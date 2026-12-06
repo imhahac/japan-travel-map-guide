@@ -1,7 +1,15 @@
 import React from 'react';
-import { MapPin, Moon, Sun, Sparkles } from 'lucide-react';
+import { MapPin, Moon, Sun, Sparkles, Heart } from 'lucide-react';
 
-export default function Navbar({ totalSpots = 0, currentCategory, theme, onToggleTheme }) {
+export default function Navbar({
+  totalSpots = 0,
+  currentCategory,
+  theme,
+  onToggleTheme,
+  favoritesCount = 0,
+  showFavoritesOnly = false,
+  onToggleFavoritesOnly
+}) {
   return (
     <header className="navbar">
       <div className="brand-section">
@@ -22,9 +30,29 @@ export default function Navbar({ totalSpots = 0, currentCategory, theme, onToggl
       <div className="nav-actions">
         {totalSpots > 0 && (
           <div className="nav-spots-badge desktop-only" title="日本全國已收錄門市總數">
-            <Sparkles size={13} color="#00489d" />
+            <Sparkles size={13} color="var(--primary)" />
             <span>{totalSpots.toLocaleString()} 處地標</span>
           </div>
+        )}
+
+        {onToggleFavoritesOnly && (
+          <button
+            type="button"
+            onClick={onToggleFavoritesOnly}
+            className={`nav-fav-btn ${showFavoritesOnly ? 'active' : ''}`}
+            title={showFavoritesOnly ? '返回所有地標' : '查看已收藏地標'}
+            aria-label="切換收藏清單"
+          >
+            <Heart
+              size={15}
+              fill={showFavoritesOnly || favoritesCount > 0 ? (showFavoritesOnly ? '#ffffff' : '#e11d48') : 'none'}
+              color={showFavoritesOnly ? '#ffffff' : (favoritesCount > 0 ? '#e11d48' : 'currentColor')}
+            />
+            <span className="desktop-only">收藏</span>
+            {favoritesCount > 0 && (
+              <span className="nav-fav-count">{favoritesCount}</span>
+            )}
+          </button>
         )}
 
         <button
@@ -33,7 +61,7 @@ export default function Navbar({ totalSpots = 0, currentCategory, theme, onToggl
           title="切換深淺色主題"
           aria-label="切換主題"
         >
-          {theme === 'dark' ? <Sun size={17} color="#f59e0b" /> : <Moon size={17} color="#475569" />}
+          {theme === 'dark' ? <Sun size={17} color="#f59e0b" /> : <Moon size={17} color="var(--text-muted)" />}
         </button>
       </div>
     </header>

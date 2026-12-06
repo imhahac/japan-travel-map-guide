@@ -186,17 +186,20 @@ export default function InteractiveMap({
   onViewportChange,
   syncWithMapBounds = true,
   mapControlsRef,
-  theme = 'light'
+  theme = 'light',
+  onNotify
 }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const tileLayerRef = useRef(null);
   const clusterGroupRef = useRef(null);
   const stationLayerRef = useRef(null);
+  const userLocationLayerRef = useRef(null);
   const markersMapRef = useRef(new Map());
 
   const [activeTileKey, setActiveTileKey] = useState(theme === 'dark' ? 'dark' : 'gsi_pale');
   const [showLayerMenu, setShowLayerMenu] = useState(false);
+  const [isLocating, setIsLocating] = useState(false);
 
   const onSelectSpotRef = useRef(onSelectSpot);
   useEffect(() => {
@@ -220,7 +223,24 @@ export default function InteractiveMap({
         zoomIn: () => mapInstanceRef.current?.zoomIn(),
         zoomOut: () => mapInstanceRef.current?.zoomOut(),
         resetJapan: () => mapInstanceRef.current?.flyTo([36.2048, 138.2529], 6, { duration: 1 }),
-        flyTo: (lat, lng, zoom = 15) => mapInstanceRef.current?.flyTo([lat, lng], zoom, { duration: 1.2 })
+        flyTo: (lat, lng, zoom = 15) => mapInstanceRef.current?.flyTo([lat, lng], zoom, { duration: 1.1 }),
+        fitSpotsBounds: (targetSpots) => {
+          const map = mapInstanceRef.current;
+          if (!map || !targetSpots || targetSpots.length === 0) return;
+          const valid = targetSpots.filter((s) => s.lat && s.lng);
+          if (valid.length === 0) return;
+          if (valid.length === 1) {
+            map.flyTo([valid[0].lat, valid[0].lng], 16, { duration: 1 });
+            return;
+          }
+          const bounds = L.latLngBounds(valid.slice(0, 500).map((s) => [s.lat, s.lng]));
+          map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15, animate: true, duration: 0.9 });
+        },
+        invalidateSize: () => {
+          setTimeout(() => {
+            mapInstanceRef.current?.invalidateSize({ animate: true });
+          }, 320);
+        }
       };
     }
   }, [mapControlsRef]);
@@ -353,7 +373,12 @@ export default function InteractiveMap({
     map.addLayer(cluster);
     clusterGroupRef.current = cluster;
     stationLayerRef.current = L.layerGroup().addTo(map);
+    userLocationLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
+
+    map.on('click', () => {
+      setShowLayerMenu(false);
+    });
 
     // Viewport change emitter
     const emitViewport = () => {
@@ -565,13 +590,13 @@ export default function InteractiveMap({
       marker.bindPopup(popupHtml, { maxWidth: 290 });
 
       marker.on('click', () => {
-        onSelectSpot(spot);
+        onSelectSpotRef.current?.(spot);
       });
 
       cluster.addLayer(marker);
       markersMapRef.current.set(spot.id, marker);
     });
-  }, [spots, onSelectSpot]);
+  }, [spots]);
 
   // 4. Handle Station Focus & Walking Radius Circles
   useEffect(() => {
@@ -649,17 +674,42 @@ export default function InteractiveMap({
   };
   const handleLocateMe = () => {
     if (!navigator.geolocation) {
-      alert('您的裝置不支援定位功能');
+      onNotify?.('您的裝置不支援定位功能');
       return;
     }
+    setIsLocating(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        setIsLocating(false);
         const { latitude, longitude } = pos.coords;
-        mapInstanceRef.current?.flyTo([latitude, longitude], 15, { duration: 1.2 });
+        const map = mapInstanceRef.current;
+        if (map && userLocationLayerRef.current) {
+          userLocationLayerRef.current.clearLayers();
+          L.circleMarker([latitude, longitude], {
+            radius: 9,
+            color: '#ffffff',
+            weight: 3,
+            fillColor: '#2563eb',
+            fillOpacity: 1
+          })
+            .bindTooltip('您的目前位置', { direction: 'top' })
+            .addTo(userLocationLayerRef.current);
+          L.circle([latitude, longitude], {
+            radius: 150,
+            color: '#2563eb',
+            weight: 1,
+            fillColor: '#3b82f6',
+            fillOpacity: 0.14
+          }).addTo(userLocationLayerRef.current);
+          map.flyTo([latitude, longitude], 15, { duration: 1.1 });
+        }
+        onNotify?.('已定位至您的目前位置');
       },
       (err) => {
-        alert('無法取得您的位置：' + err.message);
-      }
+        setIsLocating(false);
+        onNotify?.('無法取得位置權限：' + (err.message || '請確認瀏覽器定位設定'));
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
     );
   };
 
@@ -667,38 +717,11 @@ export default function InteractiveMap({
     <div className="map-container" style={{ position: 'relative' }}>
       <div id="leaflet-map" ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
 
-      {/* Viewport Sync Indicator Pill */}
+      {/* Viewport Sync Indicator Pill (Cleanly positioned at bottom-left, never colliding with top search bar) */}
       {syncWithMapBounds && spots.length > 0 && (
-        <div className="map-viewport-sync-indicator" style={{
-          position: 'absolute',
-          top: '1rem',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 990,
-          background: 'rgba(255, 255, 255, 0.94)',
-          backdropFilter: 'blur(8px)',
-          border: '1.5px solid var(--border)',
-          borderRadius: '24px',
-          padding: '0.35rem 0.9rem',
-          boxShadow: '0 4px 14px rgba(0, 72, 157, 0.12)',
-          fontSize: '0.76rem',
-          fontWeight: 700,
-          color: 'var(--primary, #00489d)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.45rem',
-          pointerEvents: 'none',
-          userSelect: 'none'
-        }}>
-          <span style={{
-            width: '7px',
-            height: '7px',
-            borderRadius: '50%',
-            background: '#10b981',
-            display: 'inline-block',
-            boxShadow: '0 0 0 2.5px rgba(16, 185, 129, 0.25)'
-          }} />
-          <span>📍 已依地圖視野同步左側商店清單</span>
+        <div className="map-viewport-sync-indicator">
+          <span className="sync-dot" />
+          <span>已依地圖視野同步清單</span>
         </div>
       )}
 
@@ -763,8 +786,13 @@ export default function InteractiveMap({
           )}
         </div>
 
-        <button className="map-control-btn" onClick={handleLocateMe} title="定位我的目前位置">
-          <Locate size={18} color="#00489d" />
+        <button
+          className={`map-control-btn ${isLocating ? 'locating' : ''}`}
+          onClick={handleLocateMe}
+          title="定位我的目前位置"
+          aria-label="定位我的目前位置"
+        >
+          <Locate size={18} color="var(--primary)" />
         </button>
         <button className="map-control-btn" onClick={handleResetJapan} title="重設地圖檢視全日本">
           <RotateCcw size={16} />

@@ -1,8 +1,15 @@
 import React from 'react';
-import { Train, Navigation, Phone, ExternalLink, MapPin, Coffee, Car } from 'lucide-react';
+import { Train, Navigation, Phone, ExternalLink, MapPin, Heart } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 
-export default function SpotCard({ spot, isSelected, selectedStation, onSelect }) {
+export default function SpotCard({
+  spot,
+  isSelected,
+  selectedStation,
+  onSelect,
+  isFavorite = false,
+  onToggleFavorite
+}) {
   // If selectedStation exists, calculate distance in meters and walking time
   let distText = '';
   if (selectedStation && spot.lat && spot.lng) {
@@ -52,6 +59,21 @@ export default function SpotCard({ spot, isSelected, selectedStation, onSelect }
             </span>
           )}
         </div>
+
+        {onToggleFavorite && (
+          <button
+            type="button"
+            className={`card-fav-btn ${isFavorite ? 'active' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleFavorite(spot);
+            }}
+            title={isFavorite ? '取消收藏' : '加入收藏名單'}
+            aria-label={isFavorite ? '取消收藏' : '加入收藏名單'}
+          >
+            <Heart size={14} fill={isFavorite ? '#e11d48' : 'none'} color={isFavorite ? '#e11d48' : '#ffffff'} />
+          </button>
+        )}
 
         {distText && (
           <div className="card-distance-tag">

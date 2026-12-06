@@ -1,14 +1,34 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import StationSearchBar from './components/StationSearchBar';
+import MapSearchBar from './components/MapSearchBar';
 import CategoryFilter from './components/CategoryFilter';
 import RegionHierarchyFilter from './components/RegionHierarchyFilter';
 import SpotCard from './components/SpotCard';
 import InteractiveMap from './components/InteractiveMap';
 import WelcomeExplorer from './components/WelcomeExplorer';
-import { Train, MapPin, RefreshCw, X, SlidersHorizontal, BedDouble, ChevronLeft, ChevronUp, ChevronDown, ExternalLink, Navigation, Map, List } from 'lucide-react';
+import {
+  Train,
+  MapPin,
+  RefreshCw,
+  X,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronDown,
+  ExternalLink,
+  Navigation,
+  Map as MapIcon,
+  List,
+  Heart,
+  Copy,
+  Check,
+  Search
+} from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
 import { buildWalkingNavUrl } from './utils/navigation.js';
+import { matchesSpotQuery, PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
 
 // Attempt to load generated spots and stations data
 let initialSpots = [];
@@ -19,6 +39,19 @@ try {
 try {
   initialStations = (await import('./data/stations.json')).default;
 } catch (_) {}
+
+const FAVORITES_STORAGE_KEY = 'japan_guide_favorites_v1';
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
 
 function calculateDistance(lat1, lng1, lat2, lng2) {
   const R = 6371e3;
@@ -35,16 +68,20 @@ function calculateDistance(lat1, lng1, lat2, lng2) {
 }
 
 export default function App() {
-  const [spots, setSpots] = useState(initialSpots);
-  const [stations, setStations] = useState(initialStations);
+  const [spots] = useState(initialSpots);
+  const [stations] = useState(initialStations);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('全部地區');
   const [selectedPrefecture, setSelectedPrefecture] = useState('全部都道府縣');
   const [walkFilter, setWalkFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedStation, setSelectedStation] = useState(null);
   const [selectedSpot, setSelectedSpot] = useState(null);
+  const [favoriteIds, setFavoriteIds] = useState(loadFavorites);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+
   const [theme, setTheme] = useState(() => localStorage.getItem('japan_guide_theme') || 'light');
   const [isMobileDrawerCollapsed, setIsMobileDrawerCollapsed] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -52,13 +89,29 @@ export default function App() {
     }
     return false;
   });
+  const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState(false);
+  const [isFiltersExpanded, setIsFiltersExpanded] = useState(true);
   const [visibleLimit, setVisibleLimit] = useState(100);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [mapViewport, setMapViewport] = useState(null);
   const [syncWithMapBounds, setSyncWithMapBounds] = useState(true);
+  const [toastMessage, setToastMessage] = useState('');
+  const [copiedAddress, setCopiedAddress] = useState(false);
 
   const cardListRef = useRef(null);
   const mapControlsRef = useRef(null);
+  const toastTimerRef = useRef(null);
+  const touchStartYRef = useRef(null);
+
+  const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
+
+  const showToast = useCallback((msg) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage('');
+    }, 2600);
+  }, []);
 
   // Apply theme to document element
   useEffect(() => {
@@ -66,10 +119,47 @@ export default function App() {
     localStorage.setItem('japan_guide_theme', theme);
   }, [theme]);
 
+  // Persist favorites
+  useEffect(() => {
+    try {
+      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteIds));
+    } catch (_) {}
+  }, [favoriteIds]);
+
+  // Invalidate Leaflet map size when desktop sidebar collapses/expands
+  useEffect(() => {
+    mapControlsRef.current?.invalidateSize?.();
+  }, [isDesktopSidebarCollapsed]);
+
+  const handleToggleFavorite = useCallback((spot) => {
+    if (!spot?.id) return;
+    setFavoriteIds((prev) => {
+      const exists = prev.includes(spot.id);
+      if (exists) {
+        showToast(`已從收藏移除「${spot.name}」`);
+        return prev.filter((id) => id !== spot.id);
+      } else {
+        showToast(`已收藏「${spot.name}」`);
+        return [spot.id, ...prev];
+      }
+    });
+  }, [showToast]);
+
+  const handleCopyAddress = useCallback((address) => {
+    if (!address) return;
+    navigator.clipboard?.writeText(address).then(() => {
+      setCopiedAddress(true);
+      showToast('已複製地址至剪貼簿');
+      setTimeout(() => setCopiedAddress(false), 1800);
+    }).catch(() => {
+      showToast('無法複製地址，請手動選取');
+    });
+  }, [showToast]);
+
   // Compute Category Counts (Tier 1)
   const categoryCounts = useMemo(() => {
     const counts = { all: spots.length };
-    spots.forEach(s => {
+    spots.forEach((s) => {
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
@@ -78,7 +168,7 @@ export default function App() {
   // Compute Subcategory Counts (Tier 2)
   const subcategoryCounts = useMemo(() => {
     const counts = {};
-    spots.forEach(s => {
+    spots.forEach((s) => {
       if (s.subcategory) {
         if (selectedCategory === 'all' || s.category === selectedCategory) {
           counts[s.subcategory] = (counts[s.subcategory] || 0) + 1;
@@ -91,7 +181,7 @@ export default function App() {
   // Compute Brand Counts for all brands across all categories (Tier 3)
   const brandCounts = useMemo(() => {
     const counts = {};
-    spots.forEach(s => {
+    spots.forEach((s) => {
       if (s.brand) {
         if (selectedCategory === 'all' || s.category === selectedCategory) {
           if (selectedSubcategory === 'all' || s.subcategory === selectedSubcategory) {
@@ -106,14 +196,24 @@ export default function App() {
   // Filter and Sort Spots
   const filteredSpots = useMemo(() => {
     return spots
-      .map(spot => {
+      .map((spot) => {
         let dist = Infinity;
         if (selectedStation && spot.lat && spot.lng) {
           dist = calculateDistance(selectedStation.lat, selectedStation.lng, spot.lat, spot.lng);
         }
         return { ...spot, currentDistance: dist };
       })
-      .filter(spot => {
+      .filter((spot) => {
+        // Favorites Filter
+        if (showFavoritesOnly && !favoriteSet.has(spot.id)) {
+          return false;
+        }
+
+        // Keyword Search Filter
+        if (searchQuery.trim() && !matchesSpotQuery(spot, searchQuery)) {
+          return false;
+        }
+
         // Category Filter (Tier 1)
         if (selectedCategory !== 'all' && spot.category !== selectedCategory) {
           return false;
@@ -153,14 +253,24 @@ export default function App() {
         return true;
       })
       .sort((a, b) => {
-        // When a station is selected, sort strictly by closest distance
         if (selectedStation) {
           return a.currentDistance - b.currentDistance;
         }
-        // Otherwise sort by walk minutes or region
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
-  }, [spots, selectedCategory, selectedSubcategory, selectedBrand, selectedRegion, selectedPrefecture, walkFilter, selectedStation]);
+  }, [
+    spots,
+    showFavoritesOnly,
+    favoriteSet,
+    searchQuery,
+    selectedCategory,
+    selectedSubcategory,
+    selectedBrand,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    selectedStation
+  ]);
 
   // Filter spots within visible map viewport when syncWithMapBounds is enabled
   const inBoundsSpots = useMemo(() => {
@@ -171,7 +281,7 @@ export default function App() {
     const { north, south, east, west } = mapViewport;
 
     return filteredSpots
-      .filter(spot => {
+      .filter((spot) => {
         if (!spot.lat || !spot.lng) return false;
         if (spot.lat < south || spot.lat > north) return false;
         if (west <= east) {
@@ -180,7 +290,7 @@ export default function App() {
           return spot.lng >= west || spot.lng <= east;
         }
       })
-      .map(spot => {
+      .map((spot) => {
         let distCenter = Infinity;
         if (mapViewport.center && spot.lat && spot.lng) {
           distCenter = calculateDistance(mapViewport.center.lat, mapViewport.center.lng, spot.lat, spot.lng);
@@ -188,15 +298,12 @@ export default function App() {
         return { ...spot, distanceToCenter: distCenter };
       })
       .sort((a, b) => {
-        // 1. If station is selected, prioritize distance to station
         if (selectedStation) {
           return a.currentDistance - b.currentDistance;
         }
-        // 2. If syncWithMapBounds is on, sort by distance to visible map center
         if (mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
           return a.distanceToCenter - b.distanceToCenter;
         }
-        // 3. Fallback to walk minutes
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
   }, [filteredSpots, syncWithMapBounds, mapViewport, selectedStation]);
@@ -204,27 +311,30 @@ export default function App() {
   // Reset visible limit back to 100 whenever filters or map viewport changes
   useEffect(() => {
     setVisibleLimit(100);
-  }, [selectedCategory, selectedSubcategory, selectedBrand, selectedRegion, selectedPrefecture, walkFilter, selectedStation, mapViewport]);
+  }, [
+    selectedCategory,
+    selectedSubcategory,
+    selectedBrand,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    searchQuery,
+    showFavoritesOnly,
+    selectedStation,
+    mapViewport
+  ]);
 
   // Handle Spot Selection
-  const handleSelectSpot = (spot) => {
+  const handleSelectSpot = useCallback((spot) => {
     setSelectedSpot(spot);
     if (!spot) return;
 
     setHasUserInteracted(true);
-    // On desktop, auto-expand drawer; on mobile, preserve map view if drawer is collapsed and show floating mini card
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 860;
     if (!isMobile) {
       setIsMobileDrawerCollapsed(false);
     }
 
-    // If spot is beyond currently loaded cards, expand visibleLimit to reveal it
-    const index = inBoundsSpots.findIndex(s => s.id === spot.id);
-    if (index >= 0 && index >= visibleLimit) {
-      setVisibleLimit(Math.ceil((index + 1) / 100) * 100);
-    }
-
-    // Find spot's element and scroll into view in desktop sidebar
     setTimeout(() => {
       if (cardListRef.current) {
         const el = document.getElementById(`spot-card-${spot.id}`);
@@ -233,22 +343,161 @@ export default function App() {
         }
       }
     }, 60);
-  };
+  }, []);
 
-  // 判斷當前是否已有任何主動篩選條件或使用者主動展開
-  const hasActiveFilter = useMemo(() => {
-    return Boolean(
-      (selectedCategory && selectedCategory !== 'all') ||
-      (selectedSubcategory && selectedSubcategory !== 'all') ||
-      selectedBrand !== 'all' ||
-      selectedRegion !== '全部地區' ||
-      selectedPrefecture !== '全部都道府縣' ||
-      walkFilter !== 'all' ||
-      selectedStation ||
-      selectedSpot
-    );
-  }, [selectedCategory, selectedSubcategory, selectedBrand, selectedRegion, selectedPrefecture, walkFilter, selectedStation, selectedSpot]);
+  // Select spot from MapSearchBar (guarantees visibility on map & flies directly to it)
+  const handleSearchSelectSpot = useCallback((spot) => {
+    if (!spot) return;
+    // Clear filters that might hide the chosen spot
+    setShowFavoritesOnly(false);
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedSubcategory('all');
+    setSelectedBrand('all');
+    setSelectedRegion('全部地區');
+    setSelectedPrefecture('全部都道府縣');
+    setWalkFilter('all');
+    setSelectedStation(null);
+    setHasUserInteracted(true);
+    setSelectedSpot(spot);
 
+    if (spot.lat && spot.lng) {
+      mapControlsRef.current?.flyTo?.(spot.lat, spot.lng, 16);
+    }
+  }, []);
+
+  // Select station from search or WelcomeExplorer
+  const handleSelectStation = useCallback((st) => {
+    if (!st) return;
+    setSearchQuery('');
+    setShowFavoritesOnly(false);
+    setSelectedStation(st);
+    if (st.region) setSelectedRegion(st.region);
+    if (st.prefecture) setSelectedPrefecture(st.prefecture);
+    setHasUserInteracted(true);
+  }, []);
+
+  // Select prefecture & smoothly fly map there!
+  const handleSelectPrefectureAndFly = useCallback((pref, reg) => {
+    setShowFavoritesOnly(false);
+    setSelectedStation(null);
+    setSelectedPrefecture(pref);
+    if (reg) setSelectedRegion(reg);
+    if (pref !== '全部都道府縣') {
+      setHasUserInteracted(true);
+      const center = PREFECTURE_CENTERS[pref];
+      if (center) {
+        mapControlsRef.current?.flyTo?.(center[0], center[1], center[2]);
+      }
+    }
+  }, []);
+
+  // Select region & smoothly fly map there!
+  const handleSelectRegionAndFly = useCallback((reg) => {
+    setSelectedRegion(reg);
+    setSelectedPrefecture('全部都道府縣');
+    if (reg !== '全部地區') {
+      setSelectedStation(null);
+      setHasUserInteracted(true);
+      const center = REGION_CENTERS[reg];
+      if (center) {
+        mapControlsRef.current?.flyTo?.(center[0], center[1], center[2]);
+      }
+    }
+  }, []);
+
+  // Select brand / subcategory / category from MapSearchBar
+  const handleSearchSelectBrandOrCategory = useCallback((item) => {
+    setSearchQuery('');
+    setShowFavoritesOnly(false);
+    setHasUserInteracted(true);
+    if (item.type === 'brand') {
+      setSelectedCategory(item.category || 'all');
+      setSelectedSubcategory(item.subcategory || 'all');
+      setSelectedBrand(item.id);
+    } else if (item.type === 'subcategory') {
+      setSelectedCategory(item.category || 'all');
+      setSelectedSubcategory(item.id);
+      setSelectedBrand('all');
+    } else if (item.type === 'category') {
+      setSelectedCategory(item.id);
+      setSelectedSubcategory('all');
+      setSelectedBrand('all');
+    }
+  }, []);
+
+  // Submit free-text keyword search on map
+  const handleSubmitKeywordSearch = useCallback((q) => {
+    const trimmed = (q || '').trim();
+    setSearchQuery(trimmed);
+    if (!trimmed) return;
+    setShowFavoritesOnly(false);
+    setSelectedStation(null);
+    setHasUserInteracted(true);
+
+    // Find matching spots and smoothly fit map bounds to them
+    const matches = spots.filter((s) => matchesSpotQuery(s, trimmed));
+    if (matches.length > 0) {
+      mapControlsRef.current?.fitSpotsBounds?.(matches);
+      showToast(`找到 ${matches.length.toLocaleString()} 處與「${trimmed}」相符的地標`);
+    } else {
+      showToast(`找不到與「${trimmed}」相符的地標`);
+    }
+  }, [spots, showToast]);
+
+  // Quick category chip toggle on map
+  const handleQuickCategoryToggle = useCallback((catId) => {
+    setShowFavoritesOnly(false);
+    setHasUserInteracted(true);
+    setSelectedCategory((prev) => (prev === catId ? 'all' : catId));
+    setSelectedSubcategory('all');
+    setSelectedBrand('all');
+  }, []);
+
+  // Toggle Favorites view
+  const handleToggleFavoritesOnly = useCallback(() => {
+    setShowFavoritesOnly((prev) => {
+      const next = !prev;
+      if (next) {
+        setHasUserInteracted(true);
+        setSyncWithMapBounds(false);
+        const favSpots = spots.filter((s) => favoriteSet.has(s.id));
+        if (favSpots.length > 0) {
+          mapControlsRef.current?.fitSpotsBounds?.(favSpots);
+        } else {
+          showToast('目前尚無收藏地標，點擊卡片上的愛心即可加入');
+        }
+      }
+      return next;
+    });
+  }, [spots, favoriteSet, showToast]);
+
+  // Active filter count for badge
+  const activeFilterCount = useMemo(() => {
+    let c = 0;
+    if (selectedCategory !== 'all') c++;
+    if (selectedSubcategory !== 'all') c++;
+    if (selectedBrand !== 'all') c++;
+    if (selectedRegion !== '全部地區') c++;
+    if (selectedPrefecture !== '全部都道府縣') c++;
+    if (walkFilter !== 'all') c++;
+    if (searchQuery.trim()) c++;
+    if (selectedStation) c++;
+    if (showFavoritesOnly) c++;
+    return c;
+  }, [
+    selectedCategory,
+    selectedSubcategory,
+    selectedBrand,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    searchQuery,
+    selectedStation,
+    showFavoritesOnly
+  ]);
+
+  const hasActiveFilter = activeFilterCount > 0 || Boolean(selectedSpot);
   const isExploreMode = !hasActiveFilter && !hasUserInteracted;
 
   // Reset all filters
@@ -259,10 +508,29 @@ export default function App() {
     setSelectedRegion('全部地區');
     setSelectedPrefecture('全部都道府縣');
     setWalkFilter('all');
+    setSearchQuery('');
+    setShowFavoritesOnly(false);
     setSelectedStation(null);
     setSelectedSpot(null);
     setVisibleLimit(100);
     setHasUserInteracted(false);
+  };
+
+  // Mobile drawer touch swipe handlers
+  const handleDrawerTouchStart = (e) => {
+    touchStartYRef.current = e.touches?.[0]?.clientY ?? null;
+  };
+
+  const handleDrawerTouchEnd = (e) => {
+    if (touchStartYRef.current === null) return;
+    const endY = e.changedTouches?.[0]?.clientY ?? touchStartYRef.current;
+    const deltaY = endY - touchStartYRef.current;
+    touchStartYRef.current = null;
+    if (deltaY < -35) {
+      setIsMobileDrawerCollapsed(false);
+    } else if (deltaY > 35) {
+      setIsMobileDrawerCollapsed(true);
+    }
   };
 
   // Visible spots capped at 100 per load to optimize DOM & memory resources
@@ -277,17 +545,37 @@ export default function App() {
         totalSpots={spots.length}
         currentCategory={selectedCategory}
         theme={theme}
-        onToggleTheme={() => setTheme(prev => prev === 'light' ? 'dark' : 'light')}
+        onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        favoritesCount={favoriteIds.length}
+        showFavoritesOnly={showFavoritesOnly}
+        onToggleFavoritesOnly={handleToggleFavoritesOnly}
       />
 
       {/* Main Body */}
       <div className="main-content">
         {/* Left Sidebar: Controls and Spot Cards */}
-        <aside className={`sidebar ${isMobileDrawerCollapsed ? 'collapsed' : ''}`}>
-          {/* Mobile Drawer Grab Handle & Status Bar */}
+        <aside
+          className={`sidebar ${isMobileDrawerCollapsed ? 'collapsed' : ''} ${
+            isDesktopSidebarCollapsed ? 'desktop-collapsed' : ''
+          }`}
+        >
+          {/* Desktop Sidebar Collapse / Expand Edge Handle */}
+          <button
+            type="button"
+            className="desktop-sidebar-toggle desktop-only"
+            onClick={() => setIsDesktopSidebarCollapsed((prev) => !prev)}
+            title={isDesktopSidebarCollapsed ? '展開側邊清單' : '收合側邊清單，放大地圖檢視'}
+            aria-label={isDesktopSidebarCollapsed ? '展開側邊清單' : '收合側邊清單'}
+          >
+            {isDesktopSidebarCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          </button>
+
+          {/* Mobile Drawer Grab Handle & Status Bar (supports tap + swipe) */}
           <div
             className="mobile-drawer-header-bar"
-            onClick={() => setIsMobileDrawerCollapsed(prev => !prev)}
+            onClick={() => setIsMobileDrawerCollapsed((prev) => !prev)}
+            onTouchStart={handleDrawerTouchStart}
+            onTouchEnd={handleDrawerTouchEnd}
             role="button"
             tabIndex={0}
             aria-label={isMobileDrawerCollapsed ? '展開列表' : '收合列表'}
@@ -295,8 +583,12 @@ export default function App() {
             <div className="mobile-drawer-handle" />
             <div className="mobile-drawer-status-summary">
               <span className="drawer-status-text">
-                {selectedStation ? (
+                {showFavoritesOnly ? (
+                  <>❤️ 我的收藏清單 (<strong>{inBoundsSpots.length}</strong> 處)</>
+                ) : selectedStation ? (
                   <>🚉 已聚焦 <strong>{selectedStation.name}</strong> 生活圈 ({inBoundsSpots.length} 間)</>
+                ) : searchQuery.trim() ? (
+                  <>🔍 搜尋「<strong>{searchQuery}</strong>」({inBoundsSpots.length} 處)</>
                 ) : syncWithMapBounds ? (
                   <>📍 視野內 <strong>{inBoundsSpots.length}</strong> 處地標</>
                 ) : (
@@ -310,18 +602,13 @@ export default function App() {
           </div>
 
           {isExploreMode ? (
-            /* Mode 1: 探索首頁模式 (Google Maps / Airbnb 風格：上方搜尋，下方探索主頁，零冗餘！) */
-            <div className="explore-mode-layout" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto' }}>
-              <div style={{ padding: '0.85rem 1rem 0.65rem 1rem', borderBottom: '1px solid var(--border-color, #e2e8f0)', background: 'var(--bg-card, #ffffff)' }}>
+            /* Mode 1: 探索首頁模式 */
+            <div className="explore-mode-layout">
+              <div className="explore-search-header">
                 <StationSearchBar
                   stations={stations}
                   selectedStation={selectedStation}
-                  onSelectStation={(st) => {
-                    setSelectedStation(st);
-                    if (st.region) setSelectedRegion(st.region);
-                    if (st.prefecture) setSelectedPrefecture(st.prefecture);
-                    setHasUserInteracted(true);
-                  }}
+                  onSelectStation={handleSelectStation}
                   onClearStation={() => setSelectedStation(null)}
                 />
               </div>
@@ -336,145 +623,126 @@ export default function App() {
                   setSelectedBrand('all');
                   setHasUserInteracted(true);
                 }}
-                onSelectStation={(st) => {
-                  setSelectedStation(st);
-                  if (st.region) setSelectedRegion(st.region);
-                  if (st.prefecture) setSelectedPrefecture(st.prefecture);
-                  setHasUserInteracted(true);
-                }}
-                onSelectPrefecture={(pref, reg) => {
-                  setSelectedPrefecture(pref);
-                  if (reg) setSelectedRegion(reg);
-                  setHasUserInteracted(true);
-                }}
+                onSelectStation={handleSelectStation}
+                onSelectPrefecture={handleSelectPrefectureAndFly}
                 onBrowseAll={() => {
                   setHasUserInteracted(true);
                 }}
               />
             </div>
           ) : (
-            /* Mode 2: 結果瀏覽模式 (當使用者點擊分類、搜尋車站或都道府縣時，展示篩選控制列與店家卡片清單) */
+            /* Mode 2: 結果瀏覽模式 */
             <>
               <div className="sidebar-header">
-                {/* 0. Results Mode Navigation Bar (Google Maps style Back Header) */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  paddingBottom: '0.45rem',
-                  borderBottom: '1px solid var(--border)',
-                  marginBottom: '0.1rem'
-                }}>
+                {/* 0. Results Mode Top Bar */}
+                <div className="results-top-bar">
                   <button
                     type="button"
                     onClick={handleResetAllFilters}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--primary, #00489d)',
-                      fontWeight: 700,
-                      fontSize: '0.84rem',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      padding: '0.2rem 0'
-                    }}
+                    className="back-explore-btn"
                   >
                     <ChevronLeft size={16} />
-                    <span>返回探索首頁</span>
+                    <span>探索首頁</span>
                   </button>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                    {syncWithMapBounds ? (
-                      <>視野內 <strong>{inBoundsSpots.length}</strong> / 全國 {filteredSpots.length} 處</>
-                    ) : (
-                      <>共 <strong>{filteredSpots.length}</strong> 處地標</>
-                    )}
-                  </span>
+
+                  <div className="results-top-actions">
+                    <button
+                      type="button"
+                      className={`filter-collapse-btn ${isFiltersExpanded ? 'active' : ''}`}
+                      onClick={() => setIsFiltersExpanded((prev) => !prev)}
+                      title={isFiltersExpanded ? '收合篩選條件，騰出更多清單空間' : '展開篩選條件'}
+                    >
+                      <SlidersHorizontal size={13} />
+                      <span>{isFiltersExpanded ? '收合篩選' : '篩選條件'}</span>
+                      {activeFilterCount > 0 && (
+                        <span className="filter-count-dot">{activeFilterCount}</span>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
-                {/* 1. Station Smart Search Autocomplete */}
-                <StationSearchBar
-                  stations={stations}
-                  selectedStation={selectedStation}
-                  onSelectStation={(st) => {
-                    setSelectedStation(st);
-                    if (st.region) setSelectedRegion(st.region);
-                    if (st.prefecture) setSelectedPrefecture(st.prefecture);
-                    setHasUserInteracted(true);
-                  }}
-                  onClearStation={() => setSelectedStation(null)}
-                />
+                {/* Collapsible Filter Controls */}
+                {isFiltersExpanded && (
+                  <div className="sidebar-filters-body">
+                    {/* 1. Three-tier Category, Subcategory & Brand Filter */}
+                    <CategoryFilter
+                      currentCategory={selectedCategory}
+                      onSelectCategory={(cat) => {
+                        setSelectedCategory(cat);
+                        setSelectedSubcategory('all');
+                        setSelectedBrand('all');
+                        setHasUserInteracted(true);
+                      }}
+                      categoryCounts={categoryCounts}
+                      currentSubcategory={selectedSubcategory}
+                      onSelectSubcategory={(sub) => {
+                        setSelectedSubcategory(sub);
+                        setSelectedBrand('all');
+                        setHasUserInteracted(true);
+                      }}
+                      subcategoryCounts={subcategoryCounts}
+                      currentBrand={selectedBrand}
+                      onSelectBrand={(b) => {
+                        setSelectedBrand(b);
+                        setHasUserInteracted(true);
+                      }}
+                      brandCounts={brandCounts}
+                    />
 
-                {/* 2. Three-tier Category, Subcategory & Brand Filter */}
-                <CategoryFilter
-                  currentCategory={selectedCategory}
-                  onSelectCategory={(cat) => {
-                    setSelectedCategory(cat);
-                    setSelectedSubcategory('all');
-                    setSelectedBrand('all');
-                    setHasUserInteracted(true);
-                  }}
-                  categoryCounts={categoryCounts}
-                  currentSubcategory={selectedSubcategory}
-                  onSelectSubcategory={(sub) => {
-                    setSelectedSubcategory(sub);
-                    setSelectedBrand('all');
-                    setHasUserInteracted(true);
-                  }}
-                  subcategoryCounts={subcategoryCounts}
-                  currentBrand={selectedBrand}
-                  onSelectBrand={(b) => {
-                    setSelectedBrand(b);
-                    setHasUserInteracted(true);
-                  }}
-                  brandCounts={brandCounts}
-                />
+                    {/* 2. Region, Prefecture & Walk Radius Filter */}
+                    <RegionHierarchyFilter
+                      selectedRegion={selectedRegion}
+                      selectedPrefecture={selectedPrefecture}
+                      walkFilter={walkFilter}
+                      onSelectRegion={handleSelectRegionAndFly}
+                      onSelectPrefecture={(pref) => handleSelectPrefectureAndFly(pref, selectedRegion)}
+                      onSelectWalkFilter={(w) => {
+                        setWalkFilter(w);
+                        if (w !== 'all') setHasUserInteracted(true);
+                      }}
+                    />
+                  </div>
+                )}
 
-                {/* 3. Region, Prefecture & Walk Radius Filter */}
-                <RegionHierarchyFilter
-                  selectedRegion={selectedRegion}
-                  selectedPrefecture={selectedPrefecture}
-                  walkFilter={walkFilter}
-                  onSelectRegion={(reg) => {
-                    setSelectedRegion(reg);
-                    if (reg !== '全部地區') setHasUserInteracted(true);
-                  }}
-                  onSelectPrefecture={(pref) => {
-                    setSelectedPrefecture(pref);
-                    if (pref !== '全部都道府縣') setHasUserInteracted(true);
-                  }}
-                  onSelectWalkFilter={(w) => {
-                    setWalkFilter(w);
-                    if (w !== 'all') setHasUserInteracted(true);
-                  }}
-                />
-
-                {/* 4. Active Station Focus Banner (When a station is active) */}
+                {/* Active Station Focus Banner */}
                 {selectedStation && (
                   <div className="active-station-banner">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <Train size={15} />
-                      <span>已聚焦 <strong>{selectedStation.name}</strong> 步行生活圈（半徑 1km 內）</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
+                      <Train size={15} style={{ flexShrink: 0 }} />
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        已聚焦 <strong>{selectedStation.name}</strong> 生活圈
+                      </span>
                     </div>
                     <button
+                      type="button"
                       className="banner-reset-btn"
                       onClick={() => setSelectedStation(null)}
                     >
-                      解除聚焦
+                      解除
                     </button>
                   </div>
                 )}
 
-                {/* Active Filter Tag Strip (允許使用者一目了然目前生效條件，並可單鍵移除) */}
-                {hasActiveFilter && (
-                  <div className="active-filters-strip" style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    padding: '0.15rem 0 0.1rem 0'
-                  }}>
+                {/* Active Filter Tag Strip */}
+                {activeFilterCount > 0 && (
+                  <div className="active-filters-strip">
+                    {showFavoritesOnly && (
+                      <span className="filter-pill-tag fav-tag">
+                        <span>❤️ 僅看收藏</span>
+                        <button type="button" onClick={() => setShowFavoritesOnly(false)} aria-label="移除收藏篩選">
+                          <X size={11} />
+                        </button>
+                      </span>
+                    )}
+                    {searchQuery.trim() && (
+                      <span className="filter-pill-tag search-tag">
+                        <Search size={10} />
+                        <span>「{searchQuery}」</span>
+                        <button type="button" onClick={() => setSearchQuery('')} aria-label="清除關鍵字">
+                          <X size={11} />
+                        </button>
+                      </span>
+                    )}
                     {selectedCategory !== 'all' && (
                       <span className="filter-pill-tag">
                         <span>{selectedCategory}</span>
@@ -527,187 +795,120 @@ export default function App() {
                 )}
 
                 {/* Stats & Viewport Control Bar */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  fontSize: '0.78rem',
-                  color: 'var(--text-muted)',
-                  flexWrap: 'wrap',
-                  gap: '0.35rem'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <span>
-                      {inBoundsSpots.length > visibleSpots.length ? (
-                        <>顯示前 <strong>{visibleSpots.length}</strong> / <strong>{inBoundsSpots.length}</strong> 處</>
-                      ) : (
-                        <>共 <strong>{inBoundsSpots.length}</strong> 處地標</>
-                      )}
-                      {syncWithMapBounds ? (
-                        <span style={{ color: 'var(--primary, #00489d)', fontWeight: 700, marginLeft: '4px' }}>
-                          (地圖範圍內)
-                        </span>
-                      ) : (
-                        <span style={{ marginLeft: '4px' }}>(全域模式)</span>
-                      )}
+                <div className="stats-control-bar">
+                  <div className="stats-summary-text">
+                    {inBoundsSpots.length > visibleSpots.length ? (
+                      <>顯示前 <strong>{visibleSpots.length}</strong> / <strong>{inBoundsSpots.length}</strong> 處</>
+                    ) : (
+                      <>共 <strong>{inBoundsSpots.length}</strong> 處地標</>
+                    )}
+                    <span className={`stats-mode-label ${syncWithMapBounds ? 'synced' : ''}`}>
+                      {syncWithMapBounds ? '(視野內)' : '(全區)'}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <div className="stats-action-group">
                     <button
                       type="button"
-                      onClick={() => setSyncWithMapBounds(prev => !prev)}
-                      title={syncWithMapBounds ? "點擊解除視野連動，檢視全部符合條件之店家" : "點擊鎖定僅顯示地圖當前視野範圍內之店家"}
-                      style={{
-                        background: syncWithMapBounds ? 'var(--primary-light, #e8f0fe)' : 'var(--bg-page, #f1f5f9)',
-                        color: syncWithMapBounds ? 'var(--primary, #00489d)' : 'var(--text-muted, #64748b)',
-                        border: `1.2px solid ${syncWithMapBounds ? 'var(--primary, #00489d)' : 'var(--border, #cbd5e1)'}`,
-                        borderRadius: '6px',
-                        padding: '2px 8px',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.3rem',
-                        transition: 'all 0.15s ease'
-                      }}
+                      onClick={() => setSyncWithMapBounds((prev) => !prev)}
+                      className={`viewport-sync-toggle ${syncWithMapBounds ? 'on' : ''}`}
+                      title={syncWithMapBounds ? '點擊解除視野連動，檢視全部符合條件之店家' : '點擊鎖定僅顯示地圖當前視野範圍內之店家'}
                     >
-                      <span>{syncWithMapBounds ? '📍 依地圖範圍' : '🌐 顯示全區'}</span>
-                      <span style={{
-                        fontSize: '8.5px',
-                        background: syncWithMapBounds ? 'var(--primary, #00489d)' : '#94a3b8',
-                        color: '#ffffff',
-                        borderRadius: '3px',
-                        padding: '1px 3.5px',
-                        fontWeight: 800
-                      }}>
-                        {syncWithMapBounds ? 'ON' : 'OFF'}
-                      </span>
+                      <span>{syncWithMapBounds ? '📍 視野同步' : '🌐 顯示全區'}</span>
+                      <span className="toggle-state-pill">{syncWithMapBounds ? 'ON' : 'OFF'}</span>
                     </button>
 
                     {hasActiveFilter && (
                       <button
+                        type="button"
                         onClick={handleResetAllFilters}
-                        style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
+                        className="reset-inline-btn"
                       >
                         <RefreshCw size={12} />
-                        重設
+                        <span>重設</span>
                       </button>
                     )}
                   </div>
                 </div>
               </div>
 
-              {/* 5. Selected Spot Information Inspector (地圖點擊/選取商家詳細資訊 - 避免誤會) */}
+              {/* Selected Spot Information Inspector */}
               {selectedSpot && (
-                <div className="selected-spot-inspector" style={{
-                  padding: '0.75rem 1rem',
-                  background: 'var(--bg-page, #f8fafc)',
-                  borderBottom: '1px solid var(--border, #e2e8f0)',
-                  boxShadow: '0 2px 8px rgba(0, 72, 157, 0.08)'
-                }}>
-                  <div style={{
-                    background: 'var(--bg-card, #ffffff)',
-                    border: '1.5px solid var(--primary, #00489d)',
-                    borderRadius: '12px',
-                    padding: '0.85rem 1rem',
-                    boxShadow: '0 4px 14px rgba(0, 72, 157, 0.1)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                      <span style={{
-                        background: 'var(--primary, #00489d)',
-                        color: '#ffffff',
-                        fontSize: '0.72rem',
-                        fontWeight: 800,
-                        padding: '2px 8px',
-                        borderRadius: '4px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.3rem'
-                      }}>
+                <div className="selected-spot-inspector">
+                  <div className="inspector-card">
+                    <div className="inspector-header">
+                      <span className="inspector-badge">
                         <span>📍 地圖選取商家</span>
-                        <span style={{ opacity: 0.85 }}>•</span>
+                        <span style={{ opacity: 0.75 }}>•</span>
                         <span>{selectedSpot.brand || selectedSpot.category}</span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSpot(null)}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          color: 'var(--text-muted, #64748b)',
-                          cursor: 'pointer',
-                          padding: '2px 4px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.2rem',
-                          fontSize: '0.75rem',
-                          fontWeight: 600
-                        }}
-                        title="解除聚焦"
-                      >
-                        <X size={14} />
-                        <span>關閉</span>
-                      </button>
+                      <div className="inspector-header-actions">
+                        <button
+                          type="button"
+                          className={`inspector-icon-btn ${favoriteSet.has(selectedSpot.id) ? 'favorited' : ''}`}
+                          onClick={() => handleToggleFavorite(selectedSpot)}
+                          title={favoriteSet.has(selectedSpot.id) ? '取消收藏' : '加入收藏'}
+                          aria-label="收藏此地標"
+                        >
+                          <Heart
+                            size={14}
+                            fill={favoriteSet.has(selectedSpot.id) ? '#e11d48' : 'none'}
+                            color={favoriteSet.has(selectedSpot.id) ? '#e11d48' : 'currentColor'}
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSpot(null)}
+                          className="inspector-close-btn"
+                          title="解除聚焦"
+                        >
+                          <X size={14} />
+                          <span>關閉</span>
+                        </button>
+                      </div>
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.2rem 0 0.4rem 0', lineHeight: 1.3 }}>
-                      {selectedSpot.name}
-                    </h3>
+                    <h3 className="inspector-title">{selectedSpot.name}</h3>
+                    {selectedSpot.nameJa && selectedSpot.nameJa !== selectedSpot.name && (
+                      <p className="inspector-subname">{selectedSpot.nameJa}</p>
+                    )}
 
-                    {/* 地址 */}
-                    <div style={{
-                      fontSize: '0.78rem',
-                      color: 'var(--text-main)',
-                      marginBottom: '0.35rem',
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.35rem',
-                      lineHeight: 1.35
-                    }}>
-                      <MapPin size={13} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--primary)' }} />
-                      <span style={{ fontWeight: 600 }}>{selectedSpot.address || `${selectedSpot.prefecture} (無詳細地址)`}</span>
+                    {/* Address with 1-click Copy */}
+                    <div className="inspector-address-row">
+                      <MapPin size={13} className="inspector-pin-icon" />
+                      <span className="inspector-address-text">
+                        {selectedSpot.address || `${selectedSpot.prefecture} (無詳細地址)`}
+                      </span>
+                      {selectedSpot.address && (
+                        <button
+                          type="button"
+                          className="inspector-copy-btn"
+                          onClick={() => handleCopyAddress(selectedSpot.address)}
+                          title="複製地址"
+                        >
+                          {copiedAddress ? <Check size={12} /> : <Copy size={12} />}
+                          <span>{copiedAddress ? '已複製' : '複製'}</span>
+                        </button>
+                      )}
                     </div>
 
-                    {/* 車站與步行距離 */}
+                    {/* Nearest Station */}
                     {selectedSpot.nearestStation && (
-                      <div style={{
-                        fontSize: '0.75rem',
-                        color: '#92400e',
-                        background: '#fef3c7',
-                        padding: '3px 8px',
-                        borderRadius: '6px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        marginBottom: '0.6rem',
-                        fontWeight: 600
-                      }}>
+                      <div className="inspector-station-pill">
                         <Train size={13} />
-                        <span>鄰近 <strong>{selectedSpot.nearestStation}</strong> (步行約 {selectedSpot.walkMinutes || 3} 分鐘)</span>
+                        <span>
+                          鄰近 <strong>{selectedSpot.nearestStation}</strong> (步行約 {selectedSpot.walkMinutes || 3} 分鐘)
+                        </span>
                       </div>
                     )}
 
-                    {/* 行動按鈕 */}
-                    <div style={{ display: 'flex', gap: '0.45rem' }}>
+                    {/* Action Buttons */}
+                    <div className="inspector-actions">
                       <a
                         href={buildWalkingNavUrl(selectedSpot, selectedStation)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-action btn-primary"
-                        style={{
-                          flex: 1,
-                          padding: '0.45rem 0.6rem',
-                          fontSize: '0.78rem',
-                          textAlign: 'center',
-                          textDecoration: 'none',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '0.3rem',
-                          borderRadius: '8px'
-                        }}
                       >
                         <Navigation size={13} />
                         <span>步行導航</span>
@@ -717,22 +918,7 @@ export default function App() {
                           href={selectedSpot.bookingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-action"
-                          style={{
-                            flex: 1,
-                            padding: '0.45rem 0.6rem',
-                            fontSize: '0.78rem',
-                            textAlign: 'center',
-                            textDecoration: 'none',
-                            background: 'var(--bg-page, #f8fafc)',
-                            color: 'var(--text-main)',
-                            border: '1px solid var(--border)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '0.3rem',
-                            borderRadius: '8px'
-                          }}
+                          className="btn-action btn-secondary"
                         >
                           <ExternalLink size={13} />
                           <span>前往官網</span>
@@ -743,60 +929,59 @@ export default function App() {
                 </div>
               )}
 
-              {/* Cards List (Only renders up to 100 cards initially to save resources) */}
+              {/* Cards List */}
               <div className="cards-scroll-container" ref={cardListRef}>
                 {inBoundsSpots.length === 0 ? (
-                  <div className="no-spots-empty-state" style={{
-                    padding: '2.5rem 1.25rem',
-                    textAlign: 'center',
-                    background: 'var(--bg-card, #ffffff)',
-                    margin: '1rem',
-                    borderRadius: '16px',
-                    border: '1.5px dashed var(--border-color, #cbd5e1)'
-                  }}>
-                    <div style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '50%',
-                      background: 'rgba(0, 72, 157, 0.08)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--primary, #00489d)',
-                      margin: '0 auto 0.85rem auto'
-                    }}>
+                  <div className="no-spots-empty-state">
+                    <div className="empty-state-icon">
                       <SlidersHorizontal size={22} />
                     </div>
-                    <h4 style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-                      {filteredSpots.length > 0 && syncWithMapBounds ? '當前地圖視野內暫無符合店家' : '未找到符合條件的地標'}
+                    <h4 className="empty-state-title">
+                      {showFavoritesOnly
+                        ? '目前還沒有收藏任何地標'
+                        : filteredSpots.length > 0 && syncWithMapBounds
+                          ? '當前地圖視野內暫無符合店家'
+                          : '未找到符合條件的地標'}
                     </h4>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.25rem', lineHeight: 1.45 }}>
-                      {filteredSpots.length > 0 && syncWithMapBounds ? (
-                        <>您目前檢視的地圖範圍內沒有符合條件的店家（在其他區域共有 <strong>{filteredSpots.length}</strong> 間），建議滑動地圖、縮小視野或切換為全區清單：</>
+                    <p className="empty-state-desc">
+                      {showFavoritesOnly ? (
+                        <>點擊任一店家卡片右上角的愛心，即可將飯店或美食加入口袋名單。</>
+                      ) : filteredSpots.length > 0 && syncWithMapBounds ? (
+                        <>
+                          目前檢視的地圖範圍內沒有符合條件的店家（在其他區域共有 <strong>{filteredSpots.length}</strong> 間），建議縮放地圖或直接檢視全區：
+                        </>
                       ) : (
-                        <>當前條件收斂過細，建議點擊下方快速建議進行放寬：</>
+                        <>當前條件收斂過細，建議點擊下方快速建議放寬條件：</>
                       )}
                     </p>
 
-                    {/* 1-Click Rescue Suggestions */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '1.25rem' }}>
+                    <div className="rescue-suggestions-list">
                       {filteredSpots.length > 0 && syncWithMapBounds && (
                         <>
                           <button
                             type="button"
-                            onClick={() => mapControlsRef.current?.zoomOut?.()}
+                            onClick={() => mapControlsRef.current?.fitSpotsBounds?.(filteredSpots)}
                             className="rescue-suggestion-btn"
                           >
-                            <span>🔍 縮小地圖視野以擴大搜尋範圍</span>
+                            <span>🎯 自動移動地圖至符合結果區域</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => setSyncWithMapBounds(false)}
                             className="rescue-suggestion-btn"
                           >
-                            <span>🌐 檢視全部 {filteredSpots.length} 間店家清單（關閉地圖範圍鎖定）</span>
+                            <span>🌐 檢視全部 {filteredSpots.length} 間店家清單（關閉視野同步）</span>
                           </button>
                         </>
+                      )}
+                      {searchQuery.trim() && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="rescue-suggestion-btn"
+                        >
+                          <span>🔤 清除關鍵字「{searchQuery}」</span>
+                        </button>
                       )}
                       {walkFilter !== 'all' && (
                         <button
@@ -804,13 +989,16 @@ export default function App() {
                           onClick={() => setWalkFilter('all')}
                           className="rescue-suggestion-btn"
                         >
-                          <span>⚡ 放寬步行時間限制（切換為不限距離）</span>
+                          <span>⚡ 放寬步行時間限制（不限距離）</span>
                         </button>
                       )}
                       {selectedPrefecture !== '全部都道府縣' && (
                         <button
                           type="button"
-                          onClick={() => { setSelectedRegion('全部地區'); setSelectedPrefecture('全部都道府縣'); }}
+                          onClick={() => {
+                            setSelectedRegion('全部地區');
+                            setSelectedPrefecture('全部都道府縣');
+                          }}
                           className="rescue-suggestion-btn"
                         >
                           <span>🗾 展開至全日本 47 都道府縣門市</span>
@@ -839,58 +1027,37 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleResetAllFilters}
-                      className="btn-action btn-primary"
-                      style={{ margin: '0 auto', padding: '0.55rem 1.25rem', fontSize: '0.84rem', borderRadius: '10px' }}
+                      className="btn-action btn-primary empty-reset-btn"
                     >
-                      <RefreshCw size={14} style={{ marginRight: '0.35rem' }} />
+                      <RefreshCw size={14} />
                       <span>重設所有篩選條件</span>
                     </button>
                   </div>
                 ) : (
                   <>
-                    {visibleSpots.map(spot => (
+                    {visibleSpots.map((spot) => (
                       <div key={spot.id} id={`spot-card-${spot.id}`}>
                         <SpotCard
                           spot={spot}
                           isSelected={selectedSpot?.id === spot.id}
                           selectedStation={selectedStation}
                           onSelect={handleSelectSpot}
+                          isFavorite={favoriteSet.has(spot.id)}
+                          onToggleFavorite={handleToggleFavorite}
                         />
                       </div>
                     ))}
 
-                    {/* 載入更多 100 筆按鈕 */}
                     {inBoundsSpots.length > visibleSpots.length && (
-                      <div style={{ padding: '1rem 0.5rem 1.5rem 0.5rem', textAlign: 'center' }}>
+                      <div style={{ padding: '0.5rem 0 1.25rem 0' }}>
                         <button
                           type="button"
-                          onClick={() => setVisibleLimit(prev => Math.min(prev + 100, inBoundsSpots.length))}
-                          style={{
-                            width: '100%',
-                            padding: '0.75rem 1rem',
-                            background: 'var(--bg-card, #ffffff)',
-                            border: '1.5px solid var(--primary, #00489d)',
-                            color: 'var(--primary, #00489d)',
-                            borderRadius: '10px',
-                            fontWeight: 700,
-                            fontSize: '0.85rem',
-                            cursor: 'pointer',
-                            boxShadow: '0 2px 8px rgba(0, 72, 157, 0.08)',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '0.2rem',
-                            transition: 'all 0.2s ease'
-                          }}
-                          onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0, 72, 157, 0.06)'; }}
-                          onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-card, #ffffff)'; }}
+                          className="load-more-btn"
+                          onClick={() => setVisibleLimit((prev) => Math.min(prev + 100, inBoundsSpots.length))}
                         >
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                            <span>⬇️ 載入更多 100 筆地標</span>
-                          </span>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', fontWeight: 500 }}>
-                            已顯示 {visibleSpots.length} / 共 {inBoundsSpots.length} 處（尚有 {inBoundsSpots.length - visibleSpots.length} 處未載入）
+                          <span>載入更多 100 筆地標</span>
+                          <span className="load-more-sub">
+                            已顯示 {visibleSpots.length} / 共 {inBoundsSpots.length} 處
                           </span>
                         </button>
                       </div>
@@ -903,7 +1070,29 @@ export default function App() {
         </aside>
 
         {/* Right Map View */}
-        <div style={{ flex: 1, position: 'relative', height: '100%' }}>
+        <div className="map-stage">
+          {/* Unified Floating Map Search Bar + Quick Category Chips */}
+          <MapSearchBar
+            stations={stations}
+            spots={spots}
+            mapViewport={mapViewport}
+            activeSearchQuery={searchQuery}
+            selectedCategory={selectedCategory}
+            showFavoritesOnly={showFavoritesOnly}
+            favoritesCount={favoriteIds.length}
+            onSelectStation={handleSelectStation}
+            onSelectSpot={handleSearchSelectSpot}
+            onSelectBrandOrCategory={handleSearchSelectBrandOrCategory}
+            onSelectPrefecture={handleSelectPrefectureAndFly}
+            onSubmitKeyword={handleSubmitKeywordSearch}
+            onClearSearch={() => {
+              setSearchQuery('');
+              setSelectedStation(null);
+            }}
+            onQuickCategoryToggle={handleQuickCategoryToggle}
+            onToggleFavoritesOnly={handleToggleFavoritesOnly}
+          />
+
           <InteractiveMap
             spots={isExploreMode ? [] : filteredSpots}
             selectedSpot={selectedSpot}
@@ -913,30 +1102,13 @@ export default function App() {
             syncWithMapBounds={syncWithMapBounds}
             mapControlsRef={mapControlsRef}
             theme={theme}
+            onNotify={showToast}
           />
-          {isExploreMode && (
-            <div style={{
-              position: 'absolute',
-              top: '1.2rem',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              zIndex: 999,
-              background: 'rgba(255, 255, 255, 0.94)',
-              backdropFilter: 'blur(8px)',
-              border: '1.5px solid var(--border-color, #e2e8f0)',
-              borderRadius: '30px',
-              padding: '0.55rem 1.25rem',
-              boxShadow: '0 4px 16px rgba(0, 72, 157, 0.12)',
-              color: 'var(--text-main, #1e293b)',
-              fontSize: '0.84rem',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              pointerEvents: 'none'
-            }}>
-              <span>🔍</span>
-              <span>請在左側搜尋車站、都道府縣或點選分類標籤，立即顯示在地生活圈店家</span>
+
+          {/* Subtle Toast Notification */}
+          {toastMessage && (
+            <div className="map-toast" role="status" aria-live="polite">
+              {toastMessage}
             </div>
           )}
 
@@ -998,12 +1170,12 @@ export default function App() {
             </div>
           )}
 
-          {/* Mobile Floating View Switcher (Google Maps / Airbnb style) */}
+          {/* Mobile Floating View Switcher */}
           <div className="mobile-floating-controls">
             <button
               type="button"
               className="mobile-view-switch-btn"
-              onClick={() => setIsMobileDrawerCollapsed(prev => !prev)}
+              onClick={() => setIsMobileDrawerCollapsed((prev) => !prev)}
               aria-label={isMobileDrawerCollapsed ? '查看列表' : '查看地圖'}
             >
               {isMobileDrawerCollapsed ? (
@@ -1013,7 +1185,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <Map size={16} />
+                  <MapIcon size={16} />
                   <span>查看地圖</span>
                 </>
               )}

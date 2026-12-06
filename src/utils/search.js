@@ -1,0 +1,352 @@
+import { CATEGORIES, SUBCATEGORIES_MAP, BRANDS_REGISTRY } from '../constants/taxonomy.js';
+
+// 常見日文漢字 / 繁體中文對應標準化表，讓使用者輸入繁中（如 淺草、澀谷、橫濱、拉麵）也能精準搜尋日文店名
+const CHAR_NORMALIZE_MAP = {
+  '駅': '站',
+  '渋': '澀',
+  '浅': '淺',
+  '横': '橫',
+  '広': '廣',
+  '県': '縣',
+  '国': '國',
+  '伝': '傳',
+  '恵': '惠',
+  '桜': '櫻',
+  '沢': '澤',
+  '浜': '濱',
+  '辺': '邊',
+  '斎': '齋',
+  '斉': '齊',
+  '鉄': '鐵',
+  '薬': '藥',
+  '麺': '麵',
+  '売': '賣',
+  '臺': '台',
+  '栄': '榮',
+  '黒': '黑',
+  '滝': '瀧',
+  '亀': '龜',
+  '蔵': '藏',
+  '関': '關',
+  '条': '條',
+  '楽': '樂',
+  '豊': '豐',
+  '稲': '稻',
+  '塩': '鹽',
+  '実': '實',
+  '満': '滿',
+  '宝': '寶',
+  '区': '區',
+  'ヶ': 'ケ',
+  'ヵ': 'ケ',
+  'っ': 'つ'
+};
+
+const CHAR_NORMALIZE_REGEX = new RegExp(`[${Object.keys(CHAR_NORMALIZE_MAP).join('')}]`, 'g');
+
+export function normalizeSearchText(str) {
+  if (!str) return '';
+  return String(str)
+    .toLowerCase()
+    // Full-width alphanumeric & space to half-width
+    .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/\u3000/g, ' ')
+    .replace(CHAR_NORMALIZE_REGEX, (ch) => CHAR_NORMALIZE_MAP[ch] || ch)
+    .trim();
+}
+
+export const REGION_PREFECTURE_MAP = {
+  '北海道': ['北海道'],
+  '東北': ['青森縣', '岩手縣', '宮城縣', '秋田縣', '山形縣', '福島縣'],
+  '關東': ['東京都', '神奈川縣', '埼玉縣', '千葉縣', '茨城縣', '栃木縣', '群馬縣'],
+  '東海・甲信越・北陸': ['愛知縣', '靜岡縣', '岐阜縣', '三重縣', '山梨縣', '長野縣', '新潟縣', '富山縣', '石川縣', '福井縣'],
+  '近畿': ['大阪府', '京都府', '兵庫縣', '奈良縣', '滋賀縣', '和歌山縣'],
+  '中國・四國': ['鳥取縣', '島根縣', '岡山縣', '廣島縣', '山口縣', '德島縣', '香川縣', '愛媛縣', '高知縣'],
+  '九州・沖繩': ['福岡縣', '佐賀縣', '長崎縣', '熊本縣', '大分縣', '宮崎縣', '鹿兒島縣', '沖繩縣']
+};
+
+export const PREFECTURE_CENTERS = {
+  '北海道': [43.0642, 141.3469, 11],
+  '青森縣': [40.8246, 140.7406, 11],
+  '岩手縣': [39.7036, 141.1527, 11],
+  '宮城縣': [38.2682, 140.8694, 12],
+  '秋田縣': [39.7186, 140.1024, 11],
+  '山形縣': [38.2404, 140.3633, 11],
+  '福島縣': [37.7503, 140.4676, 11],
+  '東京都': [35.6812, 139.7671, 12],
+  '神奈川縣': [35.4437, 139.6380, 12],
+  '埼玉縣': [35.8617, 139.6455, 12],
+  '千葉縣': [35.6074, 140.1065, 11],
+  '茨城縣': [36.3418, 140.4468, 11],
+  '栃木縣': [36.5657, 139.8836, 11],
+  '群馬縣': [36.3911, 139.0608, 11],
+  '愛知縣': [35.1815, 136.9066, 12],
+  '靜岡縣': [34.9756, 138.3828, 11],
+  '岐阜縣': [35.3912, 136.7223, 11],
+  '三重縣': [34.7303, 136.5086, 11],
+  '山梨縣': [35.6642, 138.5684, 11],
+  '長野縣': [36.6513, 138.1810, 11],
+  '新潟縣': [37.9026, 139.0236, 11],
+  '富山縣': [36.6953, 137.2113, 11],
+  '石川縣': [36.5947, 136.6256, 12],
+  '福井縣': [36.0652, 136.2216, 11],
+  '大阪府': [34.6937, 135.5023, 12],
+  '京都府': [35.0116, 135.7681, 12],
+  '兵庫縣': [34.6913, 135.1830, 12],
+  '奈良縣': [34.6851, 135.8048, 12],
+  '滋賀縣': [35.0045, 135.8686, 11],
+  '和歌山縣': [34.2260, 135.1675, 11],
+  '鳥取縣': [35.5039, 134.2377, 11],
+  '島根縣': [35.4723, 133.0505, 11],
+  '岡山縣': [34.6618, 133.9344, 12],
+  '廣島縣': [34.3966, 132.4596, 12],
+  '山口縣': [34.1859, 131.4706, 11],
+  '德島縣': [34.0658, 134.5593, 11],
+  '香川縣': [34.3401, 134.0434, 12],
+  '愛媛縣': [33.8416, 132.7657, 11],
+  '高知縣': [33.5597, 133.5311, 11],
+  '福岡縣': [33.5902, 130.4017, 12],
+  '佐賀縣': [33.2494, 130.2988, 11],
+  '長崎縣': [32.7503, 129.8777, 12],
+  '熊本縣': [32.7898, 130.7417, 12],
+  '大分縣': [33.2382, 131.6126, 11],
+  '宮崎縣': [31.9111, 131.4239, 11],
+  '鹿兒島縣': [31.5602, 130.5581, 12],
+  '沖繩縣': [26.2124, 127.6809, 12]
+};
+
+export const REGION_CENTERS = {
+  '北海道': [43.2203, 142.8635, 7],
+  '東北': [39.1000, 140.8000, 7],
+  '關東': [35.7500, 139.7500, 9],
+  '東海・甲信越・北陸': [35.8000, 137.4000, 8],
+  '近畿': [34.8000, 135.5000, 9],
+  '中國・四國': [34.3000, 133.3000, 8],
+  '九州・沖繩': [32.8000, 130.7000, 7]
+};
+
+// Build flat prefecture list once
+const ALL_PREFECTURES = Object.entries(REGION_PREFECTURE_MAP).flatMap(([region, prefs]) =>
+  prefs.map((name) => ({
+    name,
+    region,
+    normName: normalizeSearchText(name),
+    normRegion: normalizeSearchText(region),
+    center: PREFECTURE_CENTERS[name] || null
+  }))
+);
+
+function getSpotSearchHaystack(spot) {
+  if (spot.__searchHaystack !== undefined) return spot.__searchHaystack;
+  const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : (spot.tags || '');
+  const haystack = normalizeSearchText(
+    `${spot.name || ''} ${spot.nameJa || ''} ${spot.brand || ''} ${spot.category || ''} ${spot.subcategory || ''} ${spot.nearestStation || ''} ${spot.prefecture || ''} ${spot.region || ''} ${spot.address || ''} ${tagsStr}`
+  );
+  // Cache non-enumerably if extensible, otherwise just return
+  try {
+    Object.defineProperty(spot, '__searchHaystack', { value: haystack, enumerable: false });
+    Object.defineProperty(spot, '__normName', { value: normalizeSearchText(spot.name || ''), enumerable: false });
+    Object.defineProperty(spot, '__normNameJa', { value: normalizeSearchText(spot.nameJa || ''), enumerable: false });
+    Object.defineProperty(spot, '__normBrand', { value: normalizeSearchText(spot.brand || ''), enumerable: false });
+  } catch (_) {
+    // Frozen object fallback
+  }
+  return haystack;
+}
+
+export function matchesSpotQuery(spot, rawQuery) {
+  const normQuery = normalizeSearchText(rawQuery);
+  if (!normQuery) return true;
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+
+  const haystack = getSpotSearchHaystack(spot);
+  for (let i = 0; i < tokens.length; i++) {
+    if (!haystack.includes(tokens[i])) return false;
+  }
+  return true;
+}
+
+function isInViewport(spot, vp) {
+  if (!vp || !spot.lat || !spot.lng) return false;
+  if (spot.lat < vp.south || spot.lat > vp.north) return false;
+  if (vp.west <= vp.east) {
+    return spot.lng >= vp.west && spot.lng <= vp.east;
+  }
+  return spot.lng >= vp.west || spot.lng <= vp.east;
+}
+
+/**
+ * 統一地圖多實體搜尋：同時搜尋 車站、品牌/分類、都道府縣、地標商家
+ */
+export function searchMapEntities(
+  rawQuery,
+  {
+    stations = [],
+    spots = [],
+    mapViewport = null,
+    limits = { stations: 4, brands: 4, prefectures: 3, spots: 6 }
+  } = {}
+) {
+  const normQuery = normalizeSearchText(rawQuery);
+  if (!normQuery) {
+    return {
+      stations: [],
+      brands: [],
+      prefectures: [],
+      spots: [],
+      totalSpotMatches: 0
+    };
+  }
+
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+
+  // 1. Search Stations
+  const matchedStations = [];
+  for (let i = 0; i < stations.length; i++) {
+    const st = stations[i];
+    const normName = normalizeSearchText(st.name);
+    const normPref = normalizeSearchText(st.prefecture);
+    const normLine = normalizeSearchText(st.line);
+    const combined = `${normName} ${normPref} ${normLine}`;
+
+    if (tokens.every((t) => combined.includes(t))) {
+      let score = 0;
+      if (normName === normQuery || normName === `${normQuery}站`) score += 100;
+      else if (normName.startsWith(normQuery)) score += 60;
+      else if (normName.includes(normQuery)) score += 40;
+      else score += 15;
+      score += Math.min(25, (st.count || 0) / 5);
+      matchedStations.push({ item: st, score });
+    }
+  }
+  matchedStations.sort((a, b) => b.score - a.score);
+
+  // 2. Search Brands & Categories / Subcategories
+  const matchedBrands = [];
+  for (let i = 0; i < BRANDS_REGISTRY.length; i++) {
+    const b = BRANDS_REGISTRY[i];
+    const aliases = [b.id, b.label, b.shortLabel, ...(b.aliases || [])]
+      .map(normalizeSearchText)
+      .filter(Boolean);
+    const hit = tokens.every((t) => aliases.some((a) => a.includes(t)));
+    if (hit) {
+      let score = 40;
+      if (aliases.some((a) => a === normQuery)) score = 100;
+      else if (aliases.some((a) => a.startsWith(normQuery))) score = 75;
+      matchedBrands.push({
+        type: 'brand',
+        id: b.id,
+        label: b.shortLabel || b.label,
+        category: b.category,
+        subcategory: b.subcategory,
+        color: b.color,
+        score
+      });
+    }
+  }
+
+  // Also check top categories & subcategories
+  CATEGORIES.forEach((cat) => {
+    if (cat.id === 'all') return;
+    const normLabel = normalizeSearchText(`${cat.id} ${cat.label}`);
+    if (tokens.every((t) => normLabel.includes(t))) {
+      matchedBrands.push({
+        type: 'category',
+        id: cat.id,
+        label: cat.label,
+        category: cat.id,
+        color: cat.color,
+        score: normLabel.includes(normQuery) ? 85 : 50
+      });
+    }
+  });
+
+  Object.entries(SUBCATEGORIES_MAP).forEach(([catId, subs]) => {
+    subs.forEach((sub) => {
+      if (sub.id === 'all') return;
+      const normSub = normalizeSearchText(`${sub.id} ${sub.label}`);
+      if (tokens.every((t) => normSub.includes(t))) {
+        matchedBrands.push({
+          type: 'subcategory',
+          id: sub.id,
+          label: sub.label,
+          category: catId,
+          subcategory: sub.id,
+          color: '#00489d',
+          score: normSub.includes(normQuery) ? 80 : 45
+        });
+      }
+    });
+  });
+
+  matchedBrands.sort((a, b) => b.score - a.score);
+
+  // 3. Search Prefectures
+  const matchedPrefectures = [];
+  for (let i = 0; i < ALL_PREFECTURES.length; i++) {
+    const p = ALL_PREFECTURES[i];
+    const combined = `${p.normName} ${p.normRegion}`;
+    if (tokens.every((t) => combined.includes(t))) {
+      const score = p.normName.startsWith(normQuery) ? 90 : (p.normName.includes(normQuery) ? 60 : 30);
+      matchedPrefectures.push({ item: p, score });
+    }
+  }
+  matchedPrefectures.sort((a, b) => b.score - a.score);
+
+  // 4. Search Spots (14,000+ items — fast scan with top-K tracking)
+  let totalSpotMatches = 0;
+  const topSpots = [];
+  const maxSpots = limits.spots || 6;
+
+  for (let i = 0; i < spots.length; i++) {
+    const spot = spots[i];
+    const haystack = getSpotSearchHaystack(spot);
+    let matched = true;
+    for (let t = 0; t < tokens.length; t++) {
+      if (!haystack.includes(tokens[t])) {
+        matched = false;
+        break;
+      }
+    }
+    if (!matched) continue;
+
+    totalSpotMatches++;
+
+    const normName = spot.__normName || normalizeSearchText(spot.name);
+    const normNameJa = spot.__normNameJa || normalizeSearchText(spot.nameJa);
+    const normBrand = spot.__normBrand || normalizeSearchText(spot.brand);
+
+    let score = 10;
+    if (normName === normQuery || normNameJa === normQuery) score += 100;
+    else if (normName.startsWith(normQuery) || normNameJa.startsWith(normQuery)) score += 65;
+    else if (normName.includes(normQuery) || normNameJa.includes(normQuery)) score += 45;
+    else if (normBrand.includes(normQuery)) score += 25;
+
+    if (isInViewport(spot, mapViewport)) {
+      score += 30;
+    }
+    if (spot.walkMinutes && spot.walkMinutes <= 3) {
+      score += 5;
+    }
+
+    if (topSpots.length < maxSpots) {
+      topSpots.push({ item: spot, score, inView: isInViewport(spot, mapViewport) });
+      if (topSpots.length === maxSpots) {
+        topSpots.sort((a, b) => b.score - a.score);
+      }
+    } else if (score > topSpots[maxSpots - 1].score) {
+      topSpots[maxSpots - 1] = { item: spot, score, inView: isInViewport(spot, mapViewport) };
+      topSpots.sort((a, b) => b.score - a.score);
+    }
+  }
+  topSpots.sort((a, b) => b.score - a.score);
+
+  return {
+    stations: matchedStations.slice(0, limits.stations || 4).map((x) => x.item),
+    brands: matchedBrands.slice(0, limits.brands || 4),
+    prefectures: matchedPrefectures.slice(0, limits.prefectures || 3).map((x) => x.item),
+    spots: topSpots.map((x) => ({ ...x.item, _inView: x.inView })),
+    totalSpotMatches
+  };
+}
