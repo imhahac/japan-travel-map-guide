@@ -27,13 +27,15 @@ jobs:
       - name: Run Toyoko Inn Crawler in Cloud
         env:
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
-        run: npm run crawl:toyoko
+        run: |
+          npm run crawl:toyoko
+          npm run generate
 
       - name: Commit Updated Seed Data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/toyoko_seed.json src/data/spots.json
+          git add src/data/toyoko_seed.json src/data/spots.json src/data/stations.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else

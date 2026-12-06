@@ -184,10 +184,7 @@ async function run() {
   const seedPath = path.join(outDir, 'toyoko_seed.json');
   fs.writeFileSync(seedPath, JSON.stringify(finalHotels, null, 2), 'utf8');
   console.log(`Saved seed dataset to: ${seedPath} (${(fs.statSync(seedPath).size / 1024).toFixed(1)} KB)`);
-
-  const spotsPath = path.join(outDir, 'spots.json');
-  fs.writeFileSync(spotsPath, JSON.stringify(finalHotels, null, 2), 'utf8');
-  console.log(`Saved spots dataset to: ${spotsPath}`);
+  console.log(`ℹ️ 請執行 npm run generate 以合併全部種子資料並重新生成 spots.json 與 stations.json`);
 
   // Auto-sync to Google Sheet if GAS_WEBHOOK_URL is configured
   const GAS_WEBHOOK_URL = process.env.GAS_WEBHOOK_URL;

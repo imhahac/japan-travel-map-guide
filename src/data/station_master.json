@@ -738,6 +738,15 @@
     "source": "precise_railway"
   },
   {
+    "name": "Susukino站",
+    "lat": 43.056194,
+    "lng": 141.354452,
+    "prefecture": "北海道",
+    "region": "北海道",
+    "line": "Subway",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
     "name": "網走站",
     "lat": 44.020681,
     "lng": 144.253364,
@@ -753,15 +762,6 @@
     "prefecture": "北海道",
     "region": "北海道",
     "line": "JR Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "Susukino站",
-    "lat": 43.056194,
-    "lng": 141.354452,
-    "prefecture": "北海道",
-    "region": "北海道",
-    "line": "Subway",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -828,21 +828,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "那須鹽原站",
-    "lat": 36.933117111956406,
-    "lng": 140.02083383634564,
-    "prefecture": "栃木縣",
-    "region": "關東",
-    "line": "JR",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "櫪木足利站",
     "lat": 36.332916,
     "lng": 139.455434,
     "prefecture": "栃木縣",
     "region": "關東",
     "line": "JR Ryomo Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "那須鹽原站",
+    "lat": 36.933117111956406,
+    "lng": 140.02083383634564,
+    "prefecture": "栃木縣",
+    "region": "關東",
+    "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -864,24 +864,6 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "埼玉三鄉站",
-    "lat": 35.845626,
-    "lng": 139.886931,
-    "prefecture": "埼玉縣",
-    "region": "關東",
-    "line": "JR Musashino line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "草加站",
-    "lat": 35.828307,
-    "lng": 139.801675,
-    "prefecture": "埼玉縣",
-    "region": "關東",
-    "line": "Toubu Isezaki line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "朝霞站",
     "lat": 35.81588,
     "lng": 139.586658,
@@ -897,6 +879,24 @@
     "prefecture": "埼玉縣",
     "region": "關東",
     "line": "Toubu Toujou Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "埼玉三鄉站",
+    "lat": 35.845626,
+    "lng": 139.886931,
+    "prefecture": "埼玉縣",
+    "region": "關東",
+    "line": "JR Musashino line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "草加站",
+    "lat": 35.828307,
+    "lng": 139.801675,
+    "prefecture": "埼玉縣",
+    "region": "關東",
+    "line": "Toubu Isezaki line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -918,21 +918,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "京茅場町站",
-    "lat": 35.680589,
-    "lng": 139.779831,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "Tokyo Metro Tozai Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "Kuramae站",
     "lat": 35.703439,
     "lng": 139.791933,
     "prefecture": "東京都",
     "region": "關東",
     "line": "Toei Asakusa Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "京茅場町站",
+    "lat": 35.680589,
+    "lng": 139.779831,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "Tokyo Metro Tozai Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1062,6 +1062,15 @@
     "source": "seed_hotel_東橫INN"
   },
   {
+    "name": "靜岡藤枝站",
+    "lat": 34.849955,
+    "lng": 138.252695,
+    "prefecture": "靜岡縣",
+    "region": "東海・甲信越・北陸",
+    "line": "JR Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
     "name": "御殿場站",
     "lat": 35.299860527906915,
     "lng": 138.93585861021978,
@@ -1077,15 +1086,6 @@
     "prefecture": "靜岡縣",
     "region": "東海・甲信越・北陸",
     "line": "Tokaido Shinkansen",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "靜岡藤枝站",
-    "lat": 34.849955,
-    "lng": 138.252695,
-    "prefecture": "靜岡縣",
-    "region": "東海・甲信越・北陸",
-    "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1134,12 +1134,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "Kawachi-eiwa站",
-    "lat": 34.66410863016265,
-    "lng": 135.57205009081918,
+    "name": "Nakatsu站",
+    "lat": 34.709433,
+    "lng": 135.496765,
     "prefecture": "大阪府",
     "region": "近畿",
-    "line": "JR",
+    "line": "Osaka Metro Midosuji line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "Yotsubashi站",
+    "lat": 34.674634,
+    "lng": 135.495622,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "Osaka Metro Yotsubashi line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1152,12 +1161,12 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "Nakatsu站",
-    "lat": 34.709433,
-    "lng": 135.496765,
+    "name": "Tanimachiyonchome站",
+    "lat": 34.680978,
+    "lng": 135.516878,
     "prefecture": "大阪府",
     "region": "近畿",
-    "line": "Osaka Metro Midosuji line",
+    "line": "Osaka Metro Tanimachi line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1170,21 +1179,12 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "Tanimachiyonchome站",
-    "lat": 34.680978,
-    "lng": 135.516878,
+    "name": "Kawachi-eiwa站",
+    "lat": 34.66410863016265,
+    "lng": 135.57205009081918,
     "prefecture": "大阪府",
     "region": "近畿",
-    "line": "Osaka Metro Tanimachi line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "Yotsubashi站",
-    "lat": 34.674634,
-    "lng": 135.495622,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "Osaka Metro Yotsubashi line",
+    "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1746,12 +1746,12 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "熊谷站",
-    "lat": 36.141284,
-    "lng": 139.390776,
+    "name": "志木站",
+    "lat": 35.824165,
+    "lng": 139.57495,
     "prefecture": "埼玉縣",
     "region": "關東",
-    "line": "Joetsu Shinkansen",
+    "line": "Tōbu Tōjō Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1773,21 +1773,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "志木站",
-    "lat": 35.824165,
-    "lng": 139.57495,
-    "prefecture": "埼玉縣",
-    "region": "關東",
-    "line": "Tōbu Tōjō Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "所澤站",
     "lat": 35.78672168024847,
     "lng": 139.4704141743843,
     "prefecture": "埼玉縣",
     "region": "關東",
     "line": "Seibu Shinjuku Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "熊谷站",
+    "lat": 36.141284,
+    "lng": 139.390776,
+    "prefecture": "埼玉縣",
+    "region": "關東",
+    "line": "Joetsu Shinkansen",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1863,21 +1863,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "京大塚站",
-    "lat": 35.733169,
-    "lng": 139.727498,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR Yamanote line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "Higashi-shinjyuku站",
     "lat": 35.697343,
     "lng": 139.704249,
     "prefecture": "東京都",
     "region": "關東",
     "line": "Toei Ōedo Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "京大塚站",
+    "lat": 35.733169,
+    "lng": 139.727498,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "JR Yamanote line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -1944,21 +1944,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "小田原站",
-    "lat": 35.253738,
-    "lng": 139.155482,
-    "prefecture": "神奈川縣",
-    "region": "關東",
-    "line": "JR",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "平塚站",
     "lat": 35.329792,
     "lng": 139.349882,
     "prefecture": "神奈川縣",
     "region": "關東",
     "line": "JR Tokaido Main Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "小田原站",
+    "lat": 35.253738,
+    "lng": 139.155482,
+    "prefecture": "神奈川縣",
+    "region": "關東",
+    "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -2016,15 +2016,6 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "彥根站",
-    "lat": 35.270019,
-    "lng": 136.263863,
-    "prefecture": "滋賀縣",
-    "region": "近畿",
-    "line": "JR Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "草津站",
     "lat": 35.002289,
     "lng": 135.945105,
@@ -2034,21 +2025,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
+    "name": "彥根站",
+    "lat": 35.270019,
+    "lng": 136.263863,
+    "prefecture": "滋賀縣",
+    "region": "近畿",
+    "line": "JR Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
     "name": "Gojo站",
     "lat": 34.998629,
     "lng": 135.759408,
     "prefecture": "京都府",
     "region": "近畿",
     "line": "Karasuma line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "大阪門真市站",
-    "lat": 34.735331,
-    "lng": 135.58187,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "Keihan Main Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -2079,12 +2070,30 @@
     "source": "seed_hotel_東橫INN"
   },
   {
+    "name": "大阪門真市站",
+    "lat": 34.735331,
+    "lng": 135.58187,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "Keihan Main Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
     "name": "大阪堺站",
     "lat": 34.58149548001468,
     "lng": 135.47067718596128,
     "prefecture": "大阪府",
     "region": "近畿",
     "line": "Nankai Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "吳站",
+    "lat": 34.24276444930797,
+    "lng": 132.55834280194154,
+    "prefecture": "廣島縣",
+    "region": "cyugoku",
+    "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -2628,21 +2637,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "海老名站",
-    "lat": 35.451117,
-    "lng": 139.393764,
-    "prefecture": "神奈川縣",
-    "region": "關東",
-    "line": "Odakyu Odawara Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "茅之崎站",
     "lat": 35.332956,
     "lng": 139.404237,
     "prefecture": "神奈川縣",
     "region": "關東",
     "line": "JR",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "海老名站",
+    "lat": 35.451117,
+    "lng": 139.393764,
+    "prefecture": "神奈川縣",
+    "region": "關東",
+    "line": "Odakyu Odawara Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -2826,21 +2835,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "本厚木站",
-    "lat": 35.436313,
-    "lng": 139.362525,
-    "prefecture": "神奈川縣",
-    "region": "關東",
-    "line": "Odakyu Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "Chigasaki站",
     "lat": 35.334377,
     "lng": 139.404719,
     "prefecture": "神奈川縣",
     "region": "關東",
     "line": "JR Tokaido Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "本厚木站",
+    "lat": 35.436313,
+    "lng": 139.362525,
+    "prefecture": "神奈川縣",
+    "region": "關東",
+    "line": "Odakyu Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -2880,6 +2889,15 @@
     "source": "seed_hotel_東橫INN"
   },
   {
+    "name": "Ebisu站",
+    "lat": 34.660022,
+    "lng": 135.50556,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "Subway Sakaisuji Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
     "name": "大阪阪急十三站",
     "lat": 34.719251,
     "lng": 135.479492,
@@ -2904,15 +2922,6 @@
     "prefecture": "大阪府",
     "region": "近畿",
     "line": "Osaka Metro Sakaisuji Line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
-    "name": "Ebisu站",
-    "lat": 34.660022,
-    "lng": 135.50556,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "Subway Sakaisuji Line",
     "source": "seed_hotel_東橫INN"
   },
   {
@@ -3231,21 +3240,21 @@
     "source": "seed_hotel_東橫INN"
   },
   {
-    "name": "Tenmabashi站",
-    "lat": 34.686194,
-    "lng": 135.514706,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "Osaka Metro Tanimachi line",
-    "source": "seed_hotel_東橫INN"
-  },
-  {
     "name": "Nanba站",
     "lat": 34.661511,
     "lng": 135.497569,
     "prefecture": "大阪府",
     "region": "近畿",
     "line": "Osaka Metro Midosuji Line",
+    "source": "seed_hotel_東橫INN"
+  },
+  {
+    "name": "Tenmabashi站",
+    "lat": 34.686194,
+    "lng": 135.514706,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "Osaka Metro Tanimachi line",
     "source": "seed_hotel_東橫INN"
   },
   {
