@@ -2604,34 +2604,6 @@
     "notes": "東橫 INN 連鎖飯店，提供免費自助早餐與便利交通。"
   },
   {
-    "id": "toyoko-00015",
-    "hotelCode": "00015",
-    "category": "飯店",
-    "brand": "東橫INN",
-    "name": "東橫INN 東京淺草藏前1號店",
-    "nameJa": "Toyoko Inn Tokyo Asakusa Kuramae No.1",
-    "region": "關東",
-    "prefecture": "東京都",
-    "nearestStation": "Kuramae站",
-    "stationLine": "Toei Asakusa Line",
-    "stationAccess": "Toei Asakusa Line Kuramae站 步行約 4 分鐘",
-    "walkMinutes": 4,
-    "address": "〒111-0043 Taito-ku 1-3-13 Komagata",
-    "coordinates": "35.706162, 139.793872",
-    "lat": 35.706162,
-    "lng": 139.793872,
-    "phone": "03-3841-1045",
-    "bookingUrl": "https://www.toyoko-inn.com/china/search/detail/00015/",
-    "googleMapUrl": "https://goo.gl/maps/GmQpgs28B14J66Lc9",
-    "imageUrl": "https://toyoko-inn.imagewave.pictures/8dWRrGrm23aw3fTFPGNDvT",
-    "images": [
-      "https://toyoko-inn.imagewave.pictures/8dWRrGrm23aw3fTFPGNDvT",
-      "https://toyoko-inn.imagewave.pictures/ycUcEprbJBhGxQXxf2whUT"
-    ],
-    "tags": "免費早餐, 附停車場, 安心認證",
-    "notes": "東橫 INN 連鎖飯店，提供免費自助早餐與便利交通。"
-  },
-  {
     "id": "toyoko-00326",
     "hotelCode": "00326",
     "category": "飯店",
