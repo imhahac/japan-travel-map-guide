@@ -70,12 +70,12 @@ describe('Phase 4 Acceptance Tests: Contextual Features, 7 Airports & Verified D
     }
   });
 
-  it('4. 首頁 Navbar 應清楚顯示目前版本號 v0.2.0（與 package.json 一致），供靜態部署後驗證', () => {
+  it('4. 首頁 Navbar 應清楚顯示目前版本號 v0.3.0（與 package.json 一致），供靜態部署後驗證', () => {
     const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
-    expect(pkg.version).toBe('0.2.0');
+    expect(pkg.version).toBe('0.3.0');
 
-    render(<Navbar totalSpots={14462} theme="light" onToggleTheme={() => {}} />);
-    expect(screen.getByText('v0.2.0')).toBeInTheDocument();
+    render(<Navbar totalSpots={14461} theme="light" onToggleTheme={() => {}} />);
+    expect(screen.getByText('v0.3.0')).toBeInTheDocument();
     cleanup();
   });
 

@@ -5,7 +5,8 @@
  * - 嚴格限制欄位長度與筆數上限，防禦外部惡意連結 / XSS / DoS
  */
 
-import { ALL_SHARD_IDS } from './shards.js';
+import { ALL_SHARD_IDS, getShardIdForSpot } from './shards.js';
+import { normalizePrefecture, normalizeRegion } from './search.js';
 
 export const COLLECTIONS_STORAGE_KEY = 'japan_guide_collections_v2';
 export const LEGACY_FAVORITES_KEY = 'japan_guide_favorites_v1';
@@ -14,6 +15,9 @@ export const MAX_GROUPS = 20;
 export const MAX_GROUP_NAME_LEN = 30;
 export const MAX_NOTE_LEN = 80;
 export const MAX_SHARED_SPOTS = 100;
+export const MAX_SHARED_CUSTOM_SPOTS = 20;
+export const MAX_CUSTOM_NAME_LEN = 40;
+export const MAX_CUSTOM_ADDR_LEN = 80;
 export const MAX_QR_URL_LENGTH = 900;
 
 const VALID_SHARD_SET = new Set(ALL_SHARD_IDS);
@@ -30,11 +34,59 @@ function sanitizeShortText(raw, maxLen) {
   return out.trim().slice(0, maxLen);
 }
 
+function sanitizeCustomSpotRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const lat = Number(raw.lat);
+  const lng = Number(raw.lng);
+  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+    return null;
+  }
+  const id = sanitizeShortText(raw.id, 80);
+  const name = sanitizeShortText(raw.name, MAX_CUSTOM_NAME_LEN);
+  if (!id || !name) return null;
+  const address = sanitizeShortText(raw.address || '', MAX_CUSTOM_ADDR_LEN);
+  const roundedLat = Number(lat.toFixed(5));
+  const roundedLng = Number(lng.toFixed(5));
+  const prefecture = normalizePrefecture(raw.prefecture || '', address, name, roundedLat, roundedLng);
+  const region = normalizeRegion(raw.region || '', prefecture);
+  return {
+    id,
+    name,
+    nameJa: name,
+    category: '自訂私房點',
+    subcategory: '自訂點',
+    brand: '自訂私房點',
+    prefecture,
+    region,
+    shard: getShardIdForSpot({ prefecture, region }),
+    address: address || prefecture,
+    lat: roundedLat,
+    lng: roundedLng,
+    nearestStation: '',
+    walkMinutes: null,
+    tags: ['自訂私房點'],
+    isCustom: true
+  };
+}
+
+function gcCustomSpots(state) {
+  const existing = state.customSpots || {};
+  const referenced = getAllSavedSpotIds(state);
+  const nextCustom = {};
+  for (const [id, spot] of Object.entries(existing)) {
+    if (referenced.has(id)) {
+      nextCustom[id] = spot;
+    }
+  }
+  return { ...state, customSpots: nextCustom };
+}
+
 function createDefaultState(initialIds = []) {
   const cleanIds = [...new Set(initialIds.filter((id) => typeof id === 'string' && id.trim().length > 0))].slice(0, 500);
   return {
     version: 2,
     activeGroupId: 'default',
+    customSpots: {},
     groups: [
       {
         id: 'default',
@@ -65,11 +117,19 @@ export function loadCollectionsState() {
             createdAt: g.createdAt || new Date().toISOString()
           }));
         const activeValid = sanitizedGroups.some((g) => g.id === parsed.activeGroupId);
-        return {
+        const sanitizedCustom = {};
+        if (parsed.customSpots && typeof parsed.customSpots === 'object') {
+          for (const [cid, cSpot] of Object.entries(parsed.customSpots)) {
+            const clean = sanitizeCustomSpotRecord({ ...cSpot, id: cid });
+            if (clean) sanitizedCustom[clean.id] = clean;
+          }
+        }
+        return gcCustomSpots({
           version: 2,
           activeGroupId: activeValid ? parsed.activeGroupId : sanitizedGroups[0].id,
+          customSpots: sanitizedCustom,
           groups: sanitizedGroups
-        };
+        });
       }
     }
 
@@ -139,35 +199,46 @@ export function deleteGroup(state, groupId) {
   if (state.groups.length <= 1) return state;
   const remaining = state.groups.filter((g) => g.id !== groupId);
   const nextActive = state.activeGroupId === groupId ? remaining[0].id : state.activeGroupId;
-  return {
+  return gcCustomSpots({
     ...state,
     activeGroupId: nextActive,
     groups: remaining
-  };
+  });
 }
 
-export function toggleSpotInGroup(state, groupId, spotId) {
+export function toggleSpotInGroup(state, groupId, spotId, customSpotData = null) {
   if (!spotId) return state;
-  return {
-    ...state,
-    groups: state.groups.map((g) => {
-      if (g.id !== groupId) return g;
-      const exists = g.spotIds.includes(spotId);
-      if (exists) {
-        const nextNotes = { ...(g.notes || {}) };
-        delete nextNotes[spotId];
-        return {
-          ...g,
-          spotIds: g.spotIds.filter((id) => id !== spotId),
-          notes: nextNotes
-        };
-      }
+  const nextGroups = state.groups.map((g) => {
+    if (g.id !== groupId) return g;
+    const exists = g.spotIds.includes(spotId);
+    if (exists) {
+      const nextNotes = { ...(g.notes || {}) };
+      delete nextNotes[spotId];
       return {
         ...g,
-        spotIds: [spotId, ...g.spotIds]
+        spotIds: g.spotIds.filter((id) => id !== spotId),
+        notes: nextNotes
       };
-    })
-  };
+    }
+    return {
+      ...g,
+      spotIds: [spotId, ...g.spotIds]
+    };
+  });
+
+  const nextCustomSpots = { ...(state.customSpots || {}) };
+  if (customSpotData && (customSpotData.isCustom || customSpotData.isExternal)) {
+    const clean = sanitizeCustomSpotRecord({ ...customSpotData, id: spotId });
+    if (clean) {
+      nextCustomSpots[clean.id] = clean;
+    }
+  }
+
+  return gcCustomSpots({
+    ...state,
+    customSpots: nextCustomSpots,
+    groups: nextGroups
+  });
 }
 
 export function setSpotNoteInGroup(state, groupId, spotId, rawNote) {
@@ -239,9 +310,9 @@ async function decompressBytes(compressedBytes) {
 }
 
 /**
- * 將單一分組清單編碼為分享 Token（支援 deflate-raw 壓縮，自動附帶所需分片代碼）
+ * 將單一分組清單編碼為分享 Token（支援 deflate-raw 壓縮、跨分片代碼與最多 20 個自訂私房點）
  */
-export async function encodeSharedCollection(group, shardIds = []) {
+export async function encodeSharedCollection(group, shardIds = [], customSpotsMap = {}) {
   if (!group || !Array.isArray(group.spotIds)) return '';
   const spotIds = [...new Set(group.spotIds)].slice(0, MAX_SHARED_SPOTS);
   const cleanNotes = {};
@@ -253,14 +324,28 @@ export async function encodeSharedCollection(group, shardIds = []) {
   }
   const cleanShards = [...new Set(shardIds)].filter((s) => VALID_SHARD_SET.has(s));
 
+  const customTuples = [];
+  if (customSpotsMap && typeof customSpotsMap === 'object') {
+    for (const id of spotIds) {
+      if (customTuples.length >= MAX_SHARED_CUSTOM_SPOTS) break;
+      const cSpot = sanitizeCustomSpotRecord(customSpotsMap[id]);
+      if (cSpot) {
+        customTuples.push([cSpot.id, cSpot.name, cSpot.lat, cSpot.lng, cSpot.address]);
+      }
+    }
+  }
+
   const payload = {
-    v: 2,
+    v: 3,
     n: sanitizeShortText(group.name, MAX_GROUP_NAME_LEN) || '分享行程',
     i: spotIds,
     s: cleanShards
   };
   if (Object.keys(cleanNotes).length > 0) {
     payload.m = cleanNotes;
+  }
+  if (customTuples.length > 0) {
+    payload.c = customTuples;
   }
 
   const rawBytes = new TextEncoder().encode(JSON.stringify(payload));
@@ -272,7 +357,7 @@ export async function encodeSharedCollection(group, shardIds = []) {
 }
 
 /**
- * 安全解碼並驗證 #share= Token（強制長度截斷、筆數上限、合法分片白名單）
+ * 安全解碼並驗證 #share= Token（含自訂私房點座標驗證、長度截斷與筆數上限）
  */
 export async function decodeSharedCollection(token) {
   if (!token || typeof token !== 'string' || token.length > 16000) return null;
@@ -311,11 +396,29 @@ export async function decodeSharedCollection(token) {
       ? [...new Set(parsed.s.filter((s) => VALID_SHARD_SET.has(s)))]
       : [];
 
+    const customSpots = {};
+    if (Array.isArray(parsed.c)) {
+      for (const tuple of parsed.c.slice(0, MAX_SHARED_CUSTOM_SPOTS)) {
+        if (!Array.isArray(tuple) || tuple.length < 4) continue;
+        const clean = sanitizeCustomSpotRecord({
+          id: tuple[0],
+          name: tuple[1],
+          lat: tuple[2],
+          lng: tuple[3],
+          address: tuple[4] || ''
+        });
+        if (clean) {
+          customSpots[clean.id] = clean;
+        }
+      }
+    }
+
     return {
       name: sanitizeShortText(parsed.n, MAX_GROUP_NAME_LEN) || '旅伴分享清單',
       spotIds,
       notes,
-      shards
+      shards,
+      customSpots
     };
   } catch {
     return null;
@@ -326,8 +429,9 @@ export function exportCollectionsJson(state) {
   return JSON.stringify(
     {
       app: 'japan-travel-map-guide',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
+      customSpots: state.customSpots || {},
       groups: state.groups.map((g) => ({
         name: g.name,
         spotIds: g.spotIds,
@@ -340,7 +444,7 @@ export function exportCollectionsJson(state) {
 }
 
 /**
- * 安全驗證並匯入 JSON 備份檔（合併至現有清單，不覆蓋原有資料）
+ * 安全驗證並匯入 JSON 備份檔（合併分組與自訂私房點，不覆蓋原有資料）
  */
 export function mergeImportedCollectionsJson(currentState, rawJsonText) {
   if (!rawJsonText || typeof rawJsonText !== 'string' || rawJsonText.length > 500000) {
@@ -352,6 +456,14 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
   }
 
   const nextGroups = [...currentState.groups];
+  const nextCustomSpots = { ...(currentState.customSpots || {}) };
+  if (parsed.customSpots && typeof parsed.customSpots === 'object') {
+    for (const [cid, cSpot] of Object.entries(parsed.customSpots)) {
+      const clean = sanitizeCustomSpotRecord({ ...cSpot, id: cid });
+      if (clean) nextCustomSpots[clean.id] = clean;
+    }
+  }
+
   let importedGroupCount = 0;
 
   for (const rawGroup of parsed.groups) {
@@ -368,7 +480,6 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
       }
     }
 
-    // If a group with same name exists, merge spotIds & notes; otherwise append new group
     const existingIdx = nextGroups.findIndex((g) => g.name === name);
     if (existingIdx >= 0) {
       const existing = nextGroups[existingIdx];
@@ -394,10 +505,11 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
   }
 
   return {
-    state: {
+    state: gcCustomSpots({
       ...currentState,
+      customSpots: nextCustomSpots,
       groups: nextGroups
-    },
+    }),
     importedGroupCount
   };
 }

@@ -15,16 +15,16 @@
 
 ---
 
-## 一、系統架構與環境需求（v0.2.0）
+## 一、系統架構與環境需求（v0.3.0）
 
 本系統採用現代化前端 JAMstack + PWA 與無伺服器 (Serverless) 架構：
-- **目前版本**：`v0.2.0`（建置時由 `vite.config.js` 自動讀取 `package.json` 版本號與建置時間，直接顯示於首頁導覽列 `v0.2.0` 徽章，部署後可立即確認線上是否為最新版本）
+- **目前版本**：`v0.3.0`（建置時由 `vite.config.js` 自動讀取 `package.json` 版本號與建置時間，直接顯示於首頁導覽列 `v0.3.0` 徽章，部署後可立即確認線上是否為最新版本）
 - **前端核心框架**：React 19 + Vite 8 + Leaflet 1.9 + Leaflet.MarkerCluster + PWA（`public/manifest.webmanifest`、`public/sw.js`）
 - **運行與打包環境**：Node.js >= 20.x（GitHub Actions 工作流使用 Node 24）
 - **品質檢驗套件**：Vitest 5 + Testing Library + jsdom + Oxlint
 - **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署）
 - **雲端試算表與爬蟲**：Google Sheets（GAS Webhook 支援 `WEBHOOK_SECRET`）與 Cloudflare Worker（`CRAWLER_API_TOKEN` + `GAS_WEBHOOK_URL` 皆設為加密 Secret）
-- **資料規模**：內建 **14,462 筆** 全國真實門市、**364 座** 車站索引與 **7 大國際機場樞紐**
+- **資料規模**：內建 **14,461 筆** 全國真實門市、**364 座** 車站索引、**7 大國際機場樞紐**，並支援未收錄日本地點即時線上查詢（OSM Photon + GSI）與自訂私房點儲存/分享
 
 ---
 

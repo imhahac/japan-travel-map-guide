@@ -54,7 +54,10 @@ function createCustomPin(spot) {
   let bgColor = '#00489d'; // Blue for Toyoko Inn
   let iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>`;
 
-  if (spot.brand === 'APA飯店') {
+  if (spot.isCustom || spot.category === '自訂私房點') {
+    bgColor = '#7c3aed'; // Violet for Custom Saved Spot
+    iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  } else if (spot.brand === 'APA飯店') {
     bgColor = '#d97706'; // Amber / Gold for APA Hotel
     iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></svg>`;
   } else if (spot.brand === '唐吉訶德') {
@@ -186,10 +189,41 @@ function createStationPin(station) {
   });
 }
 
+function createExternalPin() {
+  const html = `
+    <div style="
+      background: #7c3aed;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.35), 0 6px 16px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </div>
+  `;
+
+  return L.divIcon({
+    className: 'external-leaflet-pin',
+    html,
+    iconSize: [40, 40],
+    iconAnchor: [20, 20],
+    popupAnchor: [0, -20]
+  });
+}
+
 export default function InteractiveMap({
   spots = [],
   selectedSpot,
   selectedStation,
+  externalPin = null,
   hoveredSpotId = null,
   userLocation = null,
   isNearbyMode = false,
@@ -207,6 +241,7 @@ export default function InteractiveMap({
   const tileLayerRef = useRef(null);
   const clusterGroupRef = useRef(null);
   const stationLayerRef = useRef(null);
+  const externalLayerRef = useRef(null);
   const userLocationLayerRef = useRef(null);
   const markersMapRef = useRef(new Map());
   const lastHoveredElRef = useRef(null);
@@ -392,6 +427,7 @@ export default function InteractiveMap({
     map.addLayer(cluster);
     clusterGroupRef.current = cluster;
     stationLayerRef.current = L.layerGroup().addTo(map);
+    externalLayerRef.current = L.layerGroup().addTo(map);
     userLocationLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
 
@@ -484,7 +520,12 @@ export default function InteractiveMap({
       let brandTextColor = '#1e40af';
       let actionLabel = '🏨 官方預約';
 
-      if (spot.brand === 'APA飯店') {
+      if (spot.isCustom || spot.category === '自訂私房點') {
+        brandColor = '#7c3aed';
+        brandBg = '#ede9fe';
+        brandTextColor = '#6d28d9';
+        actionLabel = '🗺️ 查看詳情';
+      } else if (spot.brand === 'APA飯店') {
         brandColor = '#d97706';
         brandBg = '#fef3c7';
         brandTextColor = '#92400e';
@@ -681,6 +722,51 @@ export default function InteractiveMap({
       map.flyTo(pos, 15, { duration: 1.2 });
     }
   }, [selectedStation]);
+
+  // 4b. Handle External Unlisted Place Focus Pin & Walking Radius Circles
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const externalLayer = externalLayerRef.current;
+    if (!map || !externalLayer) return;
+
+    externalLayer.clearLayers();
+
+    if (externalPin && typeof externalPin.lat === 'number' && typeof externalPin.lng === 'number') {
+      const pos = [externalPin.lat, externalPin.lng];
+      const extMarker = L.marker(pos, {
+        icon: createExternalPin(),
+        zIndexOffset: 1050
+      });
+      extMarker.bindPopup(`
+        <div style="font-family: inherit; padding: 6px; text-align: center; max-width: 240px;">
+          <div style="font-size: 11px; color: #7c3aed; font-weight: 700;">🌐 線上查詢地點（未收錄）</div>
+          <div style="font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(externalPin.name)}</div>
+          ${externalPin.address ? `<div style="font-size: 11px; color: #64748b; margin-top: 4px;">${escapeHtml(externalPin.address)}</div>` : ''}
+        </div>
+      `);
+      externalLayer.addLayer(extMarker);
+
+      const circle500 = L.circle(pos, {
+        radius: 500,
+        color: '#7c3aed',
+        weight: 2.2,
+        dashArray: '6, 6',
+        fillColor: '#7c3aed',
+        fillOpacity: 0.1
+      }).bindTooltip('距此地標 500m（步行約 6 分鐘）', { permanent: false, direction: 'top' });
+      externalLayer.addLayer(circle500);
+
+      const circle1000 = L.circle(pos, {
+        radius: 1000,
+        color: '#a855f7',
+        weight: 1.8,
+        dashArray: '5, 5',
+        fillColor: '#a855f7',
+        fillOpacity: 0.05
+      }).bindTooltip('距此地標 1000m（步行約 12 分鐘）', { permanent: false, direction: 'top' });
+      externalLayer.addLayer(circle1000);
+    }
+  }, [externalPin]);
 
   // 5. Handle Spot Selection & Zoom
   useEffect(() => {

@@ -31,10 +31,12 @@ import {
   Share2,
   FolderHeart,
   StickyNote,
-  Plane
+  Plane,
+  Globe,
+  Star
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
-import { buildWalkingNavUrl } from './utils/navigation.js';
+import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from './utils/navigation.js';
 import {
   matchesSpotQuery,
   normalizePrefecture,
@@ -101,6 +103,7 @@ export default function App() {
   const [selectedFeatures, setSelectedFeatures] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStation, setSelectedStation] = useState(null);
+  const [externalPin, setExternalPin] = useState(null);
   const [selectedSpot, setSelectedSpot] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
   const [userLocation, setUserLocation] = useState(null);
@@ -253,7 +256,11 @@ export default function App() {
         ? decoded.shards
         : await resolveShardsForSpotIds(decoded.spotIds);
       const merged = await ensureShardsLoaded(targetShards);
-      const matched = merged.filter((s) => decoded.spotIds.includes(s.id));
+      const sharedCustomList = Object.values(decoded.customSpots || {});
+      const matched = [
+        ...merged.filter((s) => decoded.spotIds.includes(s.id)),
+        ...sharedCustomList.filter((s) => decoded.spotIds.includes(s.id))
+      ];
       if (matched.length > 0) {
         mapControlsRef.current?.fitSpotsBounds?.(matched);
       }
@@ -273,9 +280,11 @@ export default function App() {
   const handleToggleFavorite = useCallback((spot) => {
     if (!spot?.id || !activeGroup) return;
     const isInActive = activeGroupSpotSet.has(spot.id);
-    setCollectionsState((prev) => toggleSpotInGroup(prev, activeGroup.id, spot.id));
+    setCollectionsState((prev) => toggleSpotInGroup(prev, activeGroup.id, spot.id, spot));
     if (isInActive) {
       showToast(`已從「${activeGroup.name}」移除「${spot.name}」`);
+    } else if (spot.isExternal || spot.isCustom) {
+      showToast(`已存為自訂私房點並加入「${activeGroup.name}」：${spot.name}`);
     } else {
       showToast(`已加入「${activeGroup.name}」：${spot.name}`);
     }
@@ -288,6 +297,10 @@ export default function App() {
       const newGroup = next.groups[next.groups.length - 1];
       return {
         ...next,
+        customSpots: {
+          ...(next.customSpots || {}),
+          ...(sharedPreview.customSpots || {})
+        },
         groups: next.groups.map((g) =>
           g.id === newGroup.id
             ? { ...g, spotIds: [...sharedPreview.spotIds], notes: { ...sharedPreview.notes } }
@@ -379,9 +392,21 @@ export default function App() {
     return counts;
   }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
 
+  // Merge curated shard spots + user-saved custom spots + shared preview custom spots
+  const combinedSpots = useMemo(() => {
+    const customList = Object.values(collectionsState.customSpots || {});
+    const sharedCustomList = Object.values(sharedPreview?.customSpots || {});
+    if (customList.length === 0 && sharedCustomList.length === 0) return spots;
+    const byId = new Map();
+    spots.forEach((s) => byId.set(s.id, s));
+    customList.forEach((s) => byId.set(s.id, s));
+    sharedCustomList.forEach((s) => byId.set(s.id, s));
+    return Array.from(byId.values());
+  }, [spots, collectionsState.customSpots, sharedPreview]);
+
   // Filter and Sort Spots
   const filteredSpots = useMemo(() => {
-    return spots
+    return combinedSpots
       .map((spot) => {
         let dist = Infinity;
         let distUser = Infinity;
@@ -467,7 +492,7 @@ export default function App() {
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
   }, [
-    spots,
+    combinedSpots,
     sharedSpotSet,
     showFavoritesOnly,
     activeGroupSpotSet,
@@ -571,6 +596,7 @@ export default function App() {
     setSelectedPrefecture('全部都道府縣');
     setWalkFilter('all');
     setSelectedStation(null);
+    setExternalPin(null);
     setHasUserInteracted(true);
 
     if (spot.lat && spot.lng) {
@@ -583,12 +609,37 @@ export default function App() {
     setSelectedSpot(fullSpot);
   }, [ensureShardsLoaded]);
 
+  // v0.3.0: Select unlisted external Japan place from online geocoding (OSM Photon / GSI)
+  const handleSelectExternalSpot = useCallback(async (place) => {
+    if (!place || typeof place.lat !== 'number' || typeof place.lng !== 'number') return;
+    setSelectedStation(null);
+    setIsNearbyMode(false);
+    setShowFavoritesOnly(false);
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedSubcategory('all');
+    setSelectedBrand('all');
+    setSelectedRegion('全部地區');
+    setSelectedPrefecture('全部都道府縣');
+    setWalkFilter('all');
+    setSelectedFeatures([]);
+    setExternalPin(place);
+    setSelectedSpot(place);
+    setHasUserInteracted(true);
+
+    mapControlsRef.current?.flyTo?.(place.lat, place.lng, 15);
+    const targetShard = place.shard || getShardIdForSpot(place);
+    await ensureShardsLoaded([targetShard]);
+    showToast(`已定位「${place.name}」，可探索周邊 500m / 1km 收錄地標`);
+  }, [ensureShardsLoaded, showToast]);
+
   // Select station / airport from search or WelcomeExplorer
   // 注意：不偷偷鎖死 region / prefecture，避免使用者跨縣市拖曳地圖（如東京滑往橫濱/千葉、大阪滑往京都）時其他縣市商店全數消失
   const handleSelectStation = useCallback((st) => {
     if (!st) return;
     setSearchQuery('');
     setShowFavoritesOnly(false);
+    setExternalPin(null);
     setSelectedRegion('全部地區');
     setSelectedPrefecture('全部都道府縣');
     setSelectedStation(st);
@@ -722,7 +773,11 @@ export default function App() {
       }
       const targetShards = await resolveShardsForSpotIds(idsToLoad);
       const merged = await ensureShardsLoaded(targetShards);
-      const favSpots = merged.filter((s) => activeGroupSpotSet.has(s.id));
+      const savedCustomList = Object.values(collectionsState.customSpots || {});
+      const favSpots = [
+        ...merged.filter((s) => activeGroupSpotSet.has(s.id)),
+        ...savedCustomList.filter((s) => activeGroupSpotSet.has(s.id))
+      ];
       if (favSpots.length > 0) {
         mapControlsRef.current?.fitSpotsBounds?.(favSpots);
       }
@@ -746,6 +801,7 @@ export default function App() {
     showFavoritesOnly,
     activeGroup,
     activeGroupSpotSet,
+    collectionsState.customSpots,
     resolveShardsForSpotIds,
     ensureShardsLoaded,
     showToast,
@@ -796,6 +852,7 @@ export default function App() {
         setUserLocation(loc);
         setIsNearbyMode(true);
         setSelectedStation(null);
+        setExternalPin(null);
         setShowFavoritesOnly(false);
         setSelectedRegion('全部地區');
         setSelectedPrefecture('全部都道府縣');
@@ -850,6 +907,7 @@ export default function App() {
     if (selectedFeatures.length > 0) c += selectedFeatures.length;
     if (searchQuery.trim()) c++;
     if (selectedStation) c++;
+    if (externalPin) c++;
     if (showFavoritesOnly) c++;
     if (isNearbyMode) c++;
     if (sharedPreview) c++;
@@ -864,6 +922,7 @@ export default function App() {
     selectedFeatures,
     searchQuery,
     selectedStation,
+    externalPin,
     showFavoritesOnly,
     isNearbyMode,
     sharedPreview
@@ -924,6 +983,7 @@ export default function App() {
     setShowFavoritesOnly(false);
     setIsNearbyMode(false);
     setSelectedStation(null);
+    setExternalPin(null);
     setSelectedSpot(null);
     setHoveredSpotId(null);
     setVisibleLimit(100);
@@ -1462,10 +1522,24 @@ export default function App() {
                 <div className="selected-spot-inspector">
                   <div className="inspector-card">
                     <div className="inspector-header">
-                      <span className="inspector-badge">
-                        <span>📍 地圖選取商家</span>
-                        <span style={{ opacity: 0.75 }}>•</span>
-                        <span>{selectedSpot.brand || selectedSpot.category}</span>
+                      <span
+                        className={`inspector-badge ${
+                          selectedSpot.isExternal || selectedSpot.isCustom ? 'external' : ''
+                        }`}
+                      >
+                        <span>
+                          {selectedSpot.isCustom
+                            ? '⭐ 自訂私房點'
+                            : selectedSpot.isExternal
+                              ? '🌐 外部地點（未收錄）'
+                              : '📍 地圖選取商家'}
+                        </span>
+                        {!selectedSpot.isExternal && !selectedSpot.isCustom && (
+                          <>
+                            <span style={{ opacity: 0.75 }}>•</span>
+                            <span>{selectedSpot.brand || selectedSpot.category}</span>
+                          </>
+                        )}
                       </span>
                       <div className="inspector-header-actions">
                         <button
@@ -1483,7 +1557,10 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setSelectedSpot(null)}
+                          onClick={() => {
+                            if (selectedSpot?.isExternal) setExternalPin(null);
+                            setSelectedSpot(null);
+                          }}
                           className="inspector-close-btn"
                           title="解除聚焦"
                         >
@@ -1552,6 +1629,21 @@ export default function App() {
 
                     {/* Action Buttons */}
                     <div className="inspector-actions">
+                      {(selectedSpot.isExternal || selectedSpot.isCustom) && (
+                        <button
+                          type="button"
+                          className={`btn-action ${activeGroupSpotSet.has(selectedSpot.id) ? 'btn-secondary' : 'btn-custom-save'}`}
+                          onClick={() => handleToggleFavorite(selectedSpot)}
+                        >
+                          <Star
+                            size={13}
+                            fill={activeGroupSpotSet.has(selectedSpot.id) ? '#7c3aed' : 'none'}
+                          />
+                          <span>
+                            {activeGroupSpotSet.has(selectedSpot.id) ? '已存私房點' : '存成私房點'}
+                          </span>
+                        </button>
+                      )}
                       <a
                         href={buildWalkingNavUrl(selectedSpot, selectedStation)}
                         target="_blank"
@@ -1561,7 +1653,7 @@ export default function App() {
                         <Navigation size={13} />
                         <span>步行導航</span>
                       </a>
-                      {sanitizeHttpUrl(selectedSpot.bookingUrl) && (
+                      {sanitizeHttpUrl(selectedSpot.bookingUrl) ? (
                         <a
                           href={sanitizeHttpUrl(selectedSpot.bookingUrl)}
                           target="_blank"
@@ -1570,6 +1662,16 @@ export default function App() {
                         >
                           <ExternalLink size={13} />
                           <span>前往官網</span>
+                        </a>
+                      ) : (
+                        <a
+                          href={buildGoogleMapSearchUrl(selectedSpot)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-action btn-secondary"
+                        >
+                          <Globe size={13} />
+                          <span>Google Maps</span>
                         </a>
                       )}
                     </div>
@@ -1740,12 +1842,14 @@ export default function App() {
             onSelectStation={handleSelectStation}
             onSelectAirport={handleSelectStation}
             onSelectSpot={handleSearchSelectSpot}
+            onSelectExternalSpot={handleSelectExternalSpot}
             onSelectBrandOrCategory={handleSearchSelectBrandOrCategory}
             onSelectPrefecture={handleSelectPrefectureAndFly}
             onSubmitKeyword={handleSubmitKeywordSearch}
             onClearSearch={() => {
               setSearchQuery('');
               setSelectedStation(null);
+              setExternalPin(null);
               const hasOtherFilter =
                 selectedCategory !== 'all' ||
                 selectedSubcategory !== 'all' ||
@@ -1768,6 +1872,7 @@ export default function App() {
             spots={isExploreMode ? [] : filteredSpots}
             selectedSpot={selectedSpot}
             selectedStation={selectedStation}
+            externalPin={externalPin}
             hoveredSpotId={hoveredSpotId}
             userLocation={userLocation}
             isNearbyMode={isNearbyMode}

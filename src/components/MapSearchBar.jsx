@@ -15,9 +15,13 @@ import {
   Heart,
   CornerDownLeft,
   Locate,
-  Plane
+  Plane,
+  Globe,
+  Loader2,
+  ExternalLink
 } from 'lucide-react';
 import { searchMapEntities } from '../utils/search.js';
+import { searchExternalJapanPlaces } from '../utils/externalSearch.js';
 
 const RECENT_STORAGE_KEY = 'japan_guide_recent_searches_v1';
 
@@ -81,6 +85,7 @@ export default function MapSearchBar({
   onSelectStation,
   onSelectAirport,
   onSelectSpot,
+  onSelectExternalSpot,
   onSelectBrandOrCategory,
   onSelectPrefecture,
   onSubmitKeyword,
@@ -93,9 +98,14 @@ export default function MapSearchBar({
   const [isOpen, setIsOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(-1);
   const [recentSearches, setRecentSearches] = useState(loadRecentSearches);
+  const [externalResults, setExternalResults] = useState([]);
+  const [isSearchingExternal, setIsSearchingExternal] = useState(false);
+  const [externalError, setExternalError] = useState('');
+  const [hasSearchedExternal, setHasSearchedExternal] = useState(false);
 
   const wrapperRef = useRef(null);
   const inputRef = useRef(null);
+  const externalSearchSeqRef = useRef(0);
 
   // Sync external activeSearchQuery changes (e.g., reset filters)
   useEffect(() => {
@@ -105,6 +115,10 @@ export default function MapSearchBar({
 
   // Debounce typing for smooth performance across 14,000+ spots
   useEffect(() => {
+    setExternalResults([]);
+    setExternalError('');
+    setHasSearchedExternal(false);
+    setIsSearchingExternal(false);
     const timer = setTimeout(() => {
       setDebouncedQuery(inputValue);
     }, 100);
@@ -171,6 +185,41 @@ export default function MapSearchBar({
 
   const recordRecent = (entry) => {
     setRecentSearches(saveRecentSearch(entry));
+  };
+
+  const handleTriggerExternalSearch = async () => {
+    const q = (debouncedQuery || inputValue || '').trim();
+    if (!q) return;
+    const seq = ++externalSearchSeqRef.current;
+    setIsSearchingExternal(true);
+    setExternalError('');
+    setHasSearchedExternal(true);
+    try {
+      const res = await searchExternalJapanPlaces(q, {
+        center: mapViewport?.center || null
+      });
+      if (seq !== externalSearchSeqRef.current) return;
+      setExternalResults(res.results || []);
+      if (res.error && (!res.results || res.results.length === 0)) {
+        setExternalError(res.error);
+      }
+    } catch {
+      if (seq !== externalSearchSeqRef.current) return;
+      setExternalResults([]);
+      setExternalError('線上搜尋服務暫時無法連線，請改用 Google Maps 搜尋');
+    } finally {
+      if (seq === externalSearchSeqRef.current) {
+        setIsSearchingExternal(false);
+      }
+    }
+  };
+
+  const handleChooseExternalPlace = (place) => {
+    setIsOpen(false);
+    setHighlightIdx(-1);
+    setInputValue(place.name);
+    recordRecent({ type: 'external', label: place.name, sub: place.prefecture || '外部地點' });
+    onSelectExternalSpot?.(place);
   };
 
   const handleChooseItem = (item) => {
@@ -277,6 +326,10 @@ export default function MapSearchBar({
       if (highlightIdx >= 0 && highlightIdx < flatItems.length) {
         handleChooseItem(flatItems[highlightIdx]);
       } else if (inputValue.trim()) {
+        if (flatItems.length === 0 && onSelectExternalSpot) {
+          handleTriggerExternalSearch();
+          return;
+        }
         const trimmed = inputValue.trim();
         setIsOpen(false);
         recordRecent({ type: 'keyword', label: trimmed, sub: '關鍵字搜尋' });
@@ -292,12 +345,104 @@ export default function MapSearchBar({
   };
 
   const hasQuery = debouncedQuery.trim().length > 0;
+  const trimmedQuery = debouncedQuery.trim();
+  const googleMapsFallbackUrl = trimmedQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trimmedQuery} 日本`)}`
+    : '#';
   const hasAnyResult =
     (searchResults.airports && searchResults.airports.length > 0) ||
     searchResults.stations.length > 0 ||
     searchResults.brands.length > 0 ||
     searchResults.prefectures.length > 0 ||
     searchResults.spots.length > 0;
+
+  const renderExternalSearchBlock = (isEmptyLocal) => {
+    if (!onSelectExternalSpot || !trimmedQuery) return null;
+    return (
+      <div className="map-search-external-block">
+        {externalResults.length > 0 && (
+          <div className="map-search-section">
+            <div className="map-search-section-header">
+              <span className="section-title">
+                <Globe size={12} />
+                線上地圖地點（未收錄）
+              </span>
+              <span className="section-count">共 {externalResults.length} 處</span>
+            </div>
+            {externalResults.map((place) => (
+              <button
+                key={place.id}
+                type="button"
+                className="map-search-item"
+                onClick={() => handleChooseExternalPlace(place)}
+              >
+                <div className="map-search-item-left">
+                  <span className="item-icon-badge external">
+                    <Globe size={13} />
+                  </span>
+                  <div className="item-text-col">
+                    <span className="item-primary-text">{place.name}</span>
+                    <span className="item-secondary-text">
+                      {place.address || place.prefecture || '日本地點'}
+                    </span>
+                  </div>
+                </div>
+                <span className="external-place-badge">外部地點</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="map-search-external-actions">
+          {!hasSearchedExternal || externalResults.length === 0 ? (
+            <button
+              type="button"
+              className="map-search-external-btn"
+              onClick={handleTriggerExternalSearch}
+              disabled={isSearchingExternal}
+            >
+              {isSearchingExternal ? (
+                <>
+                  <Loader2 size={14} className="spin-icon" />
+                  <span>正在線上搜尋日本地圖「{trimmedQuery}」…</span>
+                </>
+              ) : (
+                <>
+                  <Globe size={14} />
+                  <span>
+                    {isEmptyLocal
+                      ? `線上搜尋日本真實地點「${trimmedQuery}」`
+                      : `找不到想去的店？線上搜尋「${trimmedQuery}」`}
+                  </span>
+                </>
+              )}
+            </button>
+          ) : null}
+
+          {hasSearchedExternal && !isSearchingExternal && externalResults.length === 0 && (
+            <div className="map-search-external-feedback">
+              {externalError ||
+                '線上地圖查無相符日本地點，建議改用日文或英文店名，或直接用 Google Maps 搜尋。'}
+            </div>
+          )}
+
+          <div className="map-search-external-footer">
+            <span className="external-tip-text">💡 輸入日文或英文店名命中率更高</span>
+            <a
+              href={googleMapsFallbackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="map-search-gmaps-link"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span>直接用 Google Maps 搜尋</span>
+              <ExternalLink size={11} />
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   let runningIndex = 0;
 
@@ -445,9 +590,14 @@ export default function MapSearchBar({
               </div>
             </div>
           ) : !hasAnyResult ? (
-            <div className="map-search-no-result">
-              <div className="no-result-title">找不到與「{debouncedQuery}」相符的結果</div>
-              <div className="no-result-hint">試試輸入車站名（如：新宿、京都）、品牌（如：一蘭、東橫INN）或地區（如：淺草、道頓堀）</div>
+            <div className="map-search-results-scroll">
+              <div className="map-search-no-result">
+                <div className="no-result-title">收錄清單中找不到「{trimmedQuery}」</div>
+                <div className="no-result-hint">
+                  可點擊下方即時查詢日本真實座標並探索周邊飯店／美食，或改搜車站名（新宿、京都）與品牌
+                </div>
+              </div>
+              {renderExternalSearchBlock(true)}
             </div>
           ) : (
             <div className="map-search-results-scroll">
@@ -667,6 +817,9 @@ export default function MapSearchBar({
                   </button>
                 );
               })()}
+
+              {/* Online External Place Search Fallback */}
+              {renderExternalSearchBlock(false)}
             </div>
           )}
         </div>

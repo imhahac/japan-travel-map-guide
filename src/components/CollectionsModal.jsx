@@ -54,7 +54,7 @@ export default function CollectionsModal({
 
     (async () => {
       const shards = resolveShardsForSpotIds ? await resolveShardsForSpotIds(activeGroup.spotIds) : [];
-      const token = await encodeSharedCollection(activeGroup, shards);
+      const token = await encodeSharedCollection(activeGroup, shards, collectionsState.customSpots || {});
       if (cancelled || !token) return;
 
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -82,7 +82,7 @@ export default function CollectionsModal({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, activeGroup, resolveShardsForSpotIds]);
+  }, [isOpen, activeGroup, collectionsState?.customSpots, resolveShardsForSpotIds]);
 
   if (!isOpen || !collectionsState) return null;
 

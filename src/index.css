@@ -2813,3 +2813,140 @@ body {
   line-height: 1.4;
   vertical-align: middle;
 }
+
+/* =========================================================================
+   v0.3.0: External Unlisted Place Search & Custom Saved Spots
+   ========================================================================= */
+.map-search-external-block {
+  border-top: 1px solid var(--border);
+  padding-top: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.map-search-external-actions {
+  padding: 0.45rem 0.65rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.map-search-external-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.08);
+  color: #6d28d9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+[data-theme='dark'] .map-search-external-btn {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.map-search-external-btn:hover:not(:disabled) {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #7c3aed;
+}
+
+.map-search-external-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.map-search-external-feedback {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  background: var(--bg-soft, rgba(148, 163, 184, 0.12));
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  line-height: 1.45;
+}
+
+.map-search-external-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.external-tip-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.map-search-gmaps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.map-search-gmaps-link:hover {
+  text-decoration: underline;
+}
+
+.item-icon-badge.external {
+  background: rgba(124, 58, 237, 0.14);
+  color: #7c3aed;
+}
+
+.external-place-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .external-place-badge {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.22);
+}
+
+.inspector-badge.external {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+
+[data-theme='dark'] .inspector-badge.external {
+  background: rgba(139, 92, 246, 0.22);
+  color: #c4b5fd;
+}
+
+.btn-custom-save {
+  background: #7c3aed;
+  color: #ffffff;
+  border: 1px solid #7c3aed;
+}
+
+.btn-custom-save:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+
+.spin-icon {
+  animation: spin360 0.9s linear infinite;
+}
+
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

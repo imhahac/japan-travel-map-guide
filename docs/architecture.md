@@ -1,12 +1,12 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.2.0`（全國 14,462 筆真實門市、8 分片按需載入 + PWA、364 站 + 7 機場樞紐、分組口袋名單與 QR Code 分享、脈絡化標籤快篩）  
+> **版本**：`v0.3.0`（全國 14,461 筆真實門市、8 分片按需載入 + PWA、364 站 + 7 機場樞紐、未收錄地點即時線上查點與自訂私房點、分組口袋名單與 QR Code 分享、脈絡化標籤快篩）  
 > **更新日期**：2026-12-06  
 > **維護人員**：`imhahac`
 
 ---
 
-## 一、系統整體架構圖（v0.2.0 分片與 PWA 架構）
+## 一、系統整體架構圖（v0.3.0 分片、PWA 與即時查點架構）
 
 本專案採現代化分層解耦架構，資料產生層會同時產出供測試驗證用的 `src/data/spots.json` 以及供前端按需載入的 `public/data/` 靜態分片，首屏僅載入 **66 KB `meta_index.json`**，主 JS Bundle 壓縮後僅 ~176 KB。
 
@@ -34,9 +34,9 @@ graph TD
     subgraph Presentation Layer [前端展現層 React 19 + Leaflet 1.9 + PWA]
         D0["Service Worker (public/sw.js)\n僅快取同源 App Shell 與 JSON，不快取跨域圖磚"]
         D1["dataLoader.js: 視野 / 選區 / 跨分片按需載入與去重快取"]
-        D2["MapSearchBar.jsx: 機場/車站/品牌/地區/門市統一搜尋 + 我附近 GPS"]
-        D3["InteractiveMap.jsx: 批次 addLayers + Lazy XSS-Safe Popup + 聚合安全 Hover 高亮"]
-        D4["CollectionsModal.jsx: LocalStorage v2 多分組 + CompressionStream #share 網址 + QR Code"]
+        D2["MapSearchBar.jsx + externalSearch.js: 機場/車站/品牌/門市統一搜尋 + OSM Photon/GSI 線上查點"]
+        D3["InteractiveMap.jsx: 批次 addLayers + Lazy XSS-Safe Popup + 紫色外部焦點針 + 聚合安全 Hover 高亮"]
+        D4["CollectionsModal.jsx: LocalStorage 多分組 + customSpots 自動 GC + #share 網址/QR Code"]
         D5["三段式手機底部抽屜 (peek / half / full) & 桌機可收合側欄"]
     end
 
