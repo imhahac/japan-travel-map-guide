@@ -122,7 +122,25 @@ const REGION_ALIAS_MAP = {
   '九州・沖繩': '九州・沖繩'
 };
 
-export function normalizePrefecture(rawPref, address = '', name = '') {
+export function inferPrefectureFromCoords(lat, lng) {
+  if (typeof lat !== 'number' || typeof lng !== 'number' || Number.isNaN(lat) || Number.isNaN(lng)) {
+    return '其他';
+  }
+  let bestPref = '其他';
+  let bestDistSq = Infinity;
+  for (const [pref, center] of Object.entries(PREFECTURE_CENTERS)) {
+    const dLat = lat - center[0];
+    const dLng = lng - center[1];
+    const distSq = dLat * dLat + dLng * dLng;
+    if (distSq < bestDistSq) {
+      bestDistSq = distSq;
+      bestPref = pref;
+    }
+  }
+  return bestPref;
+}
+
+export function normalizePrefecture(rawPref, address = '', name = '', lat = null, lng = null) {
   const clean = (str) => {
     let out = String(str || '').trim();
     for (const [pattern, rep] of PREF_REPLACE_MAP) {
@@ -149,6 +167,11 @@ export function normalizePrefecture(rawPref, address = '', name = '') {
     if (stem.length >= 2 && probe.includes(stem)) {
       return pref;
     }
+  }
+
+  // Fallback: infer from valid Japan coordinates so zero legitimate Japan spots remain in '其他'
+  if (typeof lat === 'number' && typeof lng === 'number' && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146) {
+    return inferPrefectureFromCoords(lat, lng);
   }
 
   return candidate || '其他';
@@ -290,14 +313,16 @@ export function searchMapEntities(
   rawQuery,
   {
     stations = [],
+    airports = [],
     spots = [],
     mapViewport = null,
-    limits = { stations: 4, brands: 4, prefectures: 3, spots: 6 }
+    limits = { airports: 3, stations: 4, brands: 4, prefectures: 3, spots: 6 }
   } = {}
 ) {
   const normQuery = normalizeSearchText(rawQuery);
   if (!normQuery) {
     return {
+      airports: [],
       stations: [],
       brands: [],
       prefectures: [],
@@ -307,6 +332,22 @@ export function searchMapEntities(
   }
 
   const tokens = normQuery.split(/\s+/).filter(Boolean);
+
+  // 0. Search International Airports
+  const matchedAirports = [];
+  for (let i = 0; i < airports.length; i++) {
+    const ap = airports[i];
+    const combined = normalizeSearchText(
+      `${ap.code} ${ap.name} ${ap.nameJa || ''} ${ap.prefecture || ''} ${ap.line || ''} ${ap.transitSummary || ''} 機場 空港 airport`
+    );
+    if (tokens.every((t) => combined.includes(t))) {
+      let score = 40;
+      if (normalizeSearchText(ap.code) === normQuery) score = 120;
+      else if (normalizeSearchText(ap.name).includes(normQuery)) score = 95;
+      matchedAirports.push({ item: ap, score });
+    }
+  }
+  matchedAirports.sort((a, b) => b.score - a.score);
 
   // 1. Search Stations
   const matchedStations = [];
@@ -450,6 +491,7 @@ export function searchMapEntities(
   topSpots.sort((a, b) => b.score - a.score);
 
   return {
+    airports: matchedAirports.slice(0, limits.airports || 3).map((x) => x.item),
     stations: matchedStations.slice(0, limits.stations || 4).map((x) => x.item),
     brands: matchedBrands.slice(0, limits.brands || 4),
     prefectures: matchedPrefectures.slice(0, limits.prefectures || 3).map((x) => x.item),

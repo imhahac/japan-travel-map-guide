@@ -1,0 +1,20 @@
+{
+  "name": "日本在地導覽地圖",
+  "short_name": "日本地圖導覽",
+  "description": "依車站距離快速查找日本飯店、在地美食、購物藥妝與便利生活圈",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#00489d",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

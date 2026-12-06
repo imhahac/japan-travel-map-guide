@@ -5,6 +5,8 @@ import { Readable } from 'stream';
 import { buildAuthoritativeStationMaster, INVALID_STATION_NAMES, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { calculateDistance, calculateWalkingMinutes } from './core/geo.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
+import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
+import { extractSpotFeatures } from '../src/utils/features.js';
 
 const SHEET_ID = process.env.SHEET_ID || '';
 const GID = process.env.GID || '0';
@@ -63,8 +65,9 @@ function getSubcategory(category, brand = '', name = '') {
   }
   if (category === '美食餐廳') {
     if (/しゃぶ葉|涮乃葉|syabuyo|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ|温野菜/i.test(brand) || /しゃぶ葉|涮乃葉|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ/i.test(name)) return '鍋物料理';
+    if (/敘敘苑|叙々苑|游玄亭|燒肉|焼肉/i.test(brand) || /叙々苑|燒肉|焼肉/i.test(name)) return '燒肉';
     if (/吉野家|松屋|すき家|牛丼/i.test(brand) || /牛丼/i.test(name)) return '牛丼';
-    if (/一蘭|一風堂|六厘舎|舎鈴|拉麵|ラーメン/i.test(brand) || /拉麵|ラーメン|六厘舎|舎鈴/i.test(name)) return '拉麵';
+    if (/一蘭|一風堂|六厘舎|舎鈴|AFURI|神座|拉麵|ラーメン/i.test(brand) || /拉麵|ラーメン|六厘舎|舎鈴|AFURI|神座/i.test(name)) return '拉麵';
     if (/壽司郎|藏壽司|はま寿司|濱壽司|Hama|スシロー|くら寿司|壽司/i.test(brand) || /壽司|スシ|寿司/i.test(name)) return '壽司';
     if (/やよい軒|大戶屋|定食|彌生軒|ねぎし|牛たん/i.test(brand) || /定食|彌生軒|ねぎし/i.test(name)) return '定食';
     if (/薩莉亞|サイゼリヤ/i.test(brand) || /サイゼリヤ/i.test(name)) return '家庭餐廳';
@@ -107,7 +110,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     return null;
   }
 
-  const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name);
+  const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name, lat, lng);
   const canonicalRegion = normalizeRegion(row.Region || row.region || '', canonicalPrefecture);
 
   return {
@@ -143,6 +146,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     imageUrl: row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '',
     images: Array.isArray(row.images) ? row.images : (row.ImageUrl ? [row.ImageUrl] : []),
     tags: tags,
+    features: extractSpotFeatures({ name, tags, notes: row.Notes || row.notes || '' }),
     notes: row.Notes || row.notes || ''
   };
 }
@@ -171,6 +175,9 @@ async function generate() {
     ['syabuyo_seed.json', '美食餐廳', 'Syabuyo (しゃぶ葉) spots'],
     ['wendys_seed.json', '美食餐廳', "Wendy's First Kitchen spots"],
     ['negishi_seed.json', '美食餐廳', 'Negishi (ねぎし) spots'],
+    ['afuri_seed.json', '美食餐廳', 'AFURI ramen spots'],
+    ['jojoen_seed.json', '美食餐廳', 'Jojoen (敘敘苑) yakiniku spots'],
+    ['kamukura_seed.json', '美食餐廳', 'Kamukura (神座拉麵) spots'],
     ['convenience_seed.json', '便利商店', 'convenience store spots'],
     ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
     ['muji_seed.json', '購物藥妝', 'MUJI spots'],
@@ -307,7 +314,7 @@ async function generate() {
 
   console.log(`Generated ${stations.length} physically verified stations for smart search & radius filtering.`);
 
-  // Write compact JSON for spots.json to minimize bundle & parse time
+  // Write compact JSON for src/data (used by Vitest test suites & legacy imports)
   const spotsOut = path.join(outputDir, 'spots.json');
   fs.writeFileSync(spotsOut, JSON.stringify(allSpots), 'utf8');
 
@@ -316,6 +323,102 @@ async function generate() {
 
   const stationMasterOut = path.join(outputDir, 'station_master.json');
   fs.writeFileSync(stationMasterOut, JSON.stringify(stationsList), 'utf8');
+
+  // ── Phase 1: Write public/data/ sharded static assets for on-demand frontend loading ──
+  const publicDataDir = path.resolve('public/data');
+  const publicShardsDir = path.join(publicDataDir, 'shards');
+  fs.mkdirSync(publicShardsDir, { recursive: true });
+
+  const shardsMap = {};
+  for (const shardId of ALL_SHARD_IDS) {
+    shardsMap[shardId] = [];
+  }
+
+  const categoryCounts = { all: allSpots.length };
+  const subcategoryCountsByCategory = { all: {} };
+  const brandCountsByScope = { 'all::all': {} };
+  const searchLite = [];
+
+  for (const spot of allSpots) {
+    const shardId = getShardIdForSpot(spot);
+    const { coordinates: _c, images: _imgs, ...slimSpot } = spot;
+    slimSpot.shard = shardId;
+    shardsMap[shardId].push(slimSpot);
+
+    // Precompute counts for instant UI before shards are loaded
+    categoryCounts[spot.category] = (categoryCounts[spot.category] || 0) + 1;
+
+    if (spot.subcategory) {
+      subcategoryCountsByCategory.all[spot.subcategory] =
+        (subcategoryCountsByCategory.all[spot.subcategory] || 0) + 1;
+      if (!subcategoryCountsByCategory[spot.category]) {
+        subcategoryCountsByCategory[spot.category] = {};
+      }
+      subcategoryCountsByCategory[spot.category][spot.subcategory] =
+        (subcategoryCountsByCategory[spot.category][spot.subcategory] || 0) + 1;
+    }
+
+    if (spot.brand) {
+      const scopes = [
+        'all::all',
+        `${spot.category}::all`,
+        `all::${spot.subcategory || 'all'}`,
+        `${spot.category}::${spot.subcategory || 'all'}`
+      ];
+      for (const sc of scopes) {
+        if (!brandCountsByScope[sc]) brandCountsByScope[sc] = {};
+        brandCountsByScope[sc][spot.brand] = (brandCountsByScope[sc][spot.brand] || 0) + 1;
+      }
+    }
+
+    // Compact tuple for fast cross-shard search:
+    // [id, name, nameJa, brand, category, prefecture, nearestStation, walkMinutes, lat, lng, shardId]
+    searchLite.push([
+      spot.id,
+      spot.name,
+      spot.nameJa && spot.nameJa !== spot.name ? spot.nameJa : '',
+      spot.brand || '',
+      spot.category || '',
+      spot.prefecture || '',
+      spot.nearestStation || '',
+      spot.walkMinutes || 0,
+      Number(spot.lat.toFixed(5)),
+      Number(spot.lng.toFixed(5)),
+      shardId
+    ]);
+  }
+
+  const shardCounts = {};
+  for (const shardId of ALL_SHARD_IDS) {
+    const list = shardsMap[shardId];
+    shardCounts[shardId] = list.length;
+    fs.writeFileSync(path.join(publicShardsDir, `${shardId}.json`), JSON.stringify(list), 'utf8');
+  }
+
+  // Lean stations list without massive spotIds arrays for meta_index.json
+  const leanStations = stations.map(({ spotIds: _sids, ...rest }) => rest);
+
+  const metaIndex = {
+    version: 2,
+    generatedAt: new Date().toISOString(),
+    totalSpots: allSpots.length,
+    categoryCounts,
+    subcategoryCountsByCategory,
+    brandCountsByScope,
+    shardCounts,
+    stations: leanStations
+  };
+
+  const metaOut = path.join(publicDataDir, 'meta_index.json');
+  fs.writeFileSync(metaOut, JSON.stringify(metaIndex), 'utf8');
+
+  const searchLiteOut = path.join(publicDataDir, 'search_lite.json');
+  fs.writeFileSync(searchLiteOut, JSON.stringify(searchLite), 'utf8');
+
+  console.log(`📦 Generated public/data sharded assets:
+  - meta_index.json: ${(fs.statSync(metaOut).size / 1024).toFixed(1)} KB
+  - search_lite.json: ${(fs.statSync(searchLiteOut).size / 1024).toFixed(1)} KB
+  - 8 shards in public/data/shards/: ${JSON.stringify(shardCounts)}`);
 
   console.log(`✅ Data generation complete! Saved:
   - Spots: ${spotsOut}

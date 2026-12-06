@@ -1,0 +1,86 @@
+[
+  {
+    "code": "NRT",
+    "name": "成田國際機場",
+    "nameJa": "成田国際空港",
+    "prefecture": "千葉縣",
+    "region": "關東",
+    "shard": "kanto_other",
+    "lat": 35.771986,
+    "lng": 140.39285,
+    "transitSummary": "京成 Skyliner 至日暮里約 36 分 / JR N'EX 至東京站約 53 分",
+    "line": "京成電鐵 Skyliner / JR 成田特快 N'EX"
+  },
+  {
+    "code": "HND",
+    "name": "羽田機場",
+    "nameJa": "東京国際空港（羽田空港）",
+    "prefecture": "東京都",
+    "region": "關東",
+    "shard": "tokyo",
+    "lat": 35.549393,
+    "lng": 139.779839,
+    "transitSummary": "東京單軌電車至濱松町約 13 分 / 京急線至品川約 13 分",
+    "line": "東京單軌電車 / 京急空港線"
+  },
+  {
+    "code": "KIX",
+    "name": "關西國際機場",
+    "nameJa": "関西国際空港",
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "shard": "kinki",
+    "lat": 34.434722,
+    "lng": 135.244167,
+    "transitSummary": "南海電鐵 Rapi:t 至難波約 34 分 / JR Haruka 至天王寺約 35 分、京都約 75 分",
+    "line": "南海電鐵空港線 / JR 關西空港線 Haruka"
+  },
+  {
+    "code": "CTS",
+    "name": "新千歲機場",
+    "nameJa": "新千歳空港",
+    "prefecture": "北海道",
+    "region": "北海道",
+    "shard": "hokkaido",
+    "lat": 42.7752,
+    "lng": 141.692283,
+    "transitSummary": "JR 快速 Airport 至札幌站約 37 分",
+    "line": "JR 千歲線（快速 Airport）"
+  },
+  {
+    "code": "OKA",
+    "name": "那霸機場",
+    "nameJa": "那覇空港",
+    "prefecture": "沖繩縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 26.206389,
+    "lng": 127.646389,
+    "transitSummary": "沖繩單軌電車 Yui Rail 至縣廳前/國際通約 13 分",
+    "line": "沖繩都市單軌電車 Yui Rail"
+  },
+  {
+    "code": "FUK",
+    "name": "福岡機場",
+    "nameJa": "福岡空港",
+    "prefecture": "福岡縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 33.585942,
+    "lng": 130.450686,
+    "transitSummary": "福岡市地下鐵空港線至博多站僅 5 分鐘、天神約 11 分",
+    "line": "福岡市地下鐵空港線"
+  },
+  {
+    "code": "NGO",
+    "name": "中部國際機場（新特麗亞）",
+    "nameJa": "中部国際空港セントレア",
+    "prefecture": "愛知縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 34.858414,
+    "lng": 136.805408,
+    "transitSummary": "名鐵特急 μ-SKY 至名鐵名古屋站約 28 分",
+    "line": "名古屋鐵道空港線（μ-SKY）"
+  }
+]

@@ -27,6 +27,7 @@ export const SUBCATEGORIES_MAP = {
   美食餐廳: [
     { id: 'all', label: '全部美食' },
     { id: '鍋物料理', label: '鍋物料理' },
+    { id: '燒肉', label: '日式燒肉' },
     { id: '拉麵', label: '日式拉麵' },
     { id: '牛丼', label: '平價牛丼' },
     { id: '壽司', label: '迴轉壽司' },
@@ -440,6 +441,44 @@ export const BRANDS_REGISTRY = [
     dotBg: '#dc2626',
     activeBg: '#fef2f2',
     activeText: '#991b1b'
+  },
+
+  // ── 在地美食 (日式燒肉 & Phase 4 人氣拉麵) ──
+  {
+    id: '敘敘苑',
+    label: '敘敘苑 (叙々苑)',
+    shortLabel: '敘敘苑',
+    category: '美食餐廳',
+    subcategory: '燒肉',
+    aliases: ['敘敘苑', '叙々苑', 'Jojoen', '游玄亭', '燒肉'],
+    color: '#991b1b',
+    dotBg: '#991b1b',
+    activeBg: '#fef2f2',
+    activeText: '#7f1d1d'
+  },
+  {
+    id: 'AFURI',
+    label: 'AFURI (柚子鹽拉麵)',
+    shortLabel: 'AFURI',
+    category: '美食餐廳',
+    subcategory: '拉麵',
+    aliases: ['AFURI', '阿夫利', '柚子鹽拉麵'],
+    color: '#ca8a04',
+    dotBg: '#eab308',
+    activeBg: '#fefce8',
+    activeText: '#854d0e'
+  },
+  {
+    id: '神座拉麵',
+    label: 'どうとんぼり神座',
+    shortLabel: '神座拉麵',
+    category: '美食餐廳',
+    subcategory: '拉麵',
+    aliases: ['神座拉麵', 'どうとんぼり神座', '神座', 'Kamukura'],
+    color: '#ea580c',
+    dotBg: '#f97316',
+    activeBg: '#fff7ed',
+    activeText: '#9a3412'
   },
 
   // ── 便利商店 (連鎖超商) ──

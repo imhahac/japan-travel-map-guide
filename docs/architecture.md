@@ -1,64 +1,60 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：v4.0 (全國 14,264 筆真實官方門市、三層分類階層、364 站生活圈、生活雜貨/流行服飾/百円百貨與智慧步行導航架構)  
-> **更新日期**：2026-10-06  
+> **版本**：`v0.2.0`（全國 14,462 筆真實門市、8 分片按需載入 + PWA、364 站 + 7 機場樞紐、分組口袋名單與 QR Code 分享、脈絡化標籤快篩）  
+> **更新日期**：2026-12-06  
 > **維護人員**：`imhahac`
 
 ---
 
-## 一、系統整體架構圖
+## 一、系統整體架構圖（v0.2.0 分片與 PWA 架構）
 
-本專案採現代化分層解耦架構，資料來源層、核心計算檢驗層、索引彙整層與前端展現層完全獨立，支援離線種子庫、官方即時爬蟲與 Google Sheets 雲端三向資料管線。
+本專案採現代化分層解耦架構，資料產生層會同時產出供測試驗證用的 `src/data/spots.json` 以及供前端按需載入的 `public/data/` 靜態分片，首屏僅載入 **66 KB `meta_index.json`**，主 JS Bundle 壓縮後僅 ~176 KB。
 
 ```mermaid
 graph TD
     subgraph Data Sources [資料來源層 Data Sources]
-        A1[Google Sheets 雲端試算表 5 大分頁]
-        A2[25+ 大指標品牌官方爬蟲 REST / GOGA / Nuxt3 / Navitime / Canly / LBS API]
-        A3[離線種子資料庫 Seed JSONs: 14,264 筆真實地標]
+        A1["Google Sheets 雲端試算表 (ID Upsert 合併)"]
+        A2["28+ 品牌官方爬蟲 + GSI 高精度地理編碼"]
+        A3["離線種子資料庫 + 7 大國際機場 (14,462 筆)"]
     end
 
-    subgraph Core Processing [核心計算與品質檢驗 scripts/core]
-        B1["geo.js: Haversine 球面距離 & 1.25x 日本都市街廓係數"]
-        B2["station_anchors.js: 364 座權威實體車站 300m / 500m / 1000m 生活圈配對"]
-        B3["validator.js: 日本國土邊界盒 (24.0°N~46.0°N, 122.0°E~154.0°E) 檢驗"]
-        B4["dedupe.js: 空間鄰近座標 (50m) 與店名標準化去重"]
+    subgraph Core Processing [核心標準化與品質檢驗]
+        B1["search.js: 47 都道府縣 / 7 大區標準化 + 座標反查歸戶"]
+        B2["geo.js / station_anchors.js: 1.25x 街廓係數 & 2500m 車站配對"]
+        B3["validator.js: 日本國土邊界盒 (24~46°N, 122~146°E) + 海外門市過濾"]
+        B4["features.js: 脈絡化旅途標籤萃取 (免費早餐/大浴場/免稅/24H/停車場)"]
     end
 
-    subgraph Data Aggregator [資料彙整與靜態索引 scripts/datagenerate.js]
-        C1[("src/data/spots.json: 14,264 筆全域生活與旅遊地標")]
-        C2[("src/data/stations.json: 364 座日本樞紐車站生活圈索引")]
-        C3[("src/data/station_master.json: 車站實體坐標權威母檔")]
+    subgraph Sharded Static Data [靜態分片輸出 public/data]
+        C1[("meta_index.json (~66KB)\n車站、分類品牌統計")]
+        C2[("search_lite.json\n跨分片全站極速搜尋索引")]
+        C3[("shards/*.json (8 分片)\ntokyo / kanto_other / hokkaido / tohoku / chubu / kinki / chugoku_shikoku / kyushu_okinawa")]
     end
 
-    subgraph Presentation Layer [前端互動展現層 React 19 + Leaflet 1.9]
-        D1["零預設渲染控制器 (Zero-Default Render Controller)"]
-        D2["CategoryFilter.jsx: 三層分類階層與品牌專屬晶片"]
-        D3["StationSearchBar.jsx: 車站生活圈搜尋與多環半徑聚焦"]
-        D4["RegionHierarchyFilter.jsx: 8 大地區與 47 都道府縣切換"]
-        D5["InteractiveMap.jsx: Leaflet + MarkerCluster + 品牌專屬色圖釘"]
-        D6["SelectedSpotPanel: 左側獨立地圖選取商家看板 (防遮蔽)"]
-        D7["SpotCard.jsx: 單頁上限 100 筆卡片清單 (防記憶體暴增)"]
+    subgraph Presentation Layer [前端展現層 React 19 + Leaflet 1.9 + PWA]
+        D0["Service Worker (public/sw.js)\n僅快取同源 App Shell 與 JSON，不快取跨域圖磚"]
+        D1["dataLoader.js: 視野 / 選區 / 跨分片按需載入與去重快取"]
+        D2["MapSearchBar.jsx: 機場/車站/品牌/地區/門市統一搜尋 + 我附近 GPS"]
+        D3["InteractiveMap.jsx: 批次 addLayers + Lazy XSS-Safe Popup + 聚合安全 Hover 高亮"]
+        D4["CollectionsModal.jsx: LocalStorage v2 多分組 + CompressionStream #share 網址 + QR Code"]
+        D5["三段式手機底部抽屜 (peek / half / full) & 桌機可收合側欄"]
     end
 
-    A1 -->|雙向同步 / 備援| C1
+    A1 --> B1
     A2 --> B1
     A3 --> B1
-    B1 --> B2
-    B2 --> B3
-    B3 --> B4
+    B1 --> B2 --> B3 --> B4
     B4 --> C1
+    B4 --> C2
     B4 --> C3
-    C1 --> D1
-    C2 --> D3
+    C1 --> D0 --> D1
+    C2 --> D0
+    C3 --> D0
     D1 --> D2
     D1 --> D3
     D1 --> D4
-    D2 --> D5
+    D2 --> D3
     D3 --> D5
-    D4 --> D5
-    D5 -->|選取事件| D6
-    D1 -->|篩選結果動態加載| D7
 ```
 
 ---

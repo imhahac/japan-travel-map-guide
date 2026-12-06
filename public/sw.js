@@ -1,0 +1,92 @@
+/**
+ * 日本在地導覽地圖 Service Worker (Phase 1 PWA)
+ * - 嚴格採用相對路徑，相容 GitHub Pages 子路徑 (/japan-travel-map-guide/)
+ * - 僅快取同源靜態資源與 ./data/ 分片 JSON，絕不快取第三方跨域無 CORS 地圖圖磚（防止 Opaque Response 配額膨脹）
+ */
+
+const SHELL_CACHE = 'japan-map-shell-0.2.0';
+const DATA_CACHE = 'japan-map-data-0.2.0';
+const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
+
+const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './data/meta_index.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => !VALID_CACHES.has(k)).map((k) => caches.delete(k)))
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  // 嚴格略過所有第三方來源（包含 GSI / Esri / OSM 地圖圖磚），避免 Opaque Response 撐爆儲存配額
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // 1. 分片資料 JSON (/data/*.json)：Stale-While-Revalidate（離線可讀已瀏覽區域，有網自動背景更新）
+  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((res) => {
+            if (res && res.ok) {
+              cache.put(request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+    return;
+  }
+
+  // 2. Vite Hashed Assets (/assets/*)：Cache-First
+  if (url.pathname.includes('/assets/')) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const res = await fetch(request);
+        if (res && res.ok) {
+          cache.put(request, res.clone());
+        }
+        return res;
+      })
+    );
+    return;
+  }
+
+  // 3. 頁面導航請求：Network-First，離線回退快取首頁
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request).then((m) => m || caches.match('./index.html')))
+    );
+  }
+});

@@ -7,6 +7,7 @@ import RegionHierarchyFilter from './components/RegionHierarchyFilter';
 import SpotCard from './components/SpotCard';
 import InteractiveMap from './components/InteractiveMap';
 import WelcomeExplorer from './components/WelcomeExplorer';
+import CollectionsModal from './components/CollectionsModal';
 import {
   Train,
   MapPin,
@@ -24,7 +25,13 @@ import {
   Heart,
   Copy,
   Check,
-  Search
+  Search,
+  Locate,
+  AlertTriangle,
+  Share2,
+  FolderHeart,
+  StickyNote,
+  Plane
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
 import { buildWalkingNavUrl } from './utils/navigation.js';
@@ -37,43 +44,82 @@ import {
 } from './utils/search.js';
 import { calculateDistance, STATION_RADIUS_METERS } from './utils/geo.js';
 import { sanitizeHttpUrl } from './utils/sanitize.js';
-
-const FAVORITES_STORAGE_KEY = 'japan_guide_favorites_v1';
-
-function loadFavorites() {
-  try {
-    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
+import {
+  getContextualFeatureDefs,
+  spotMatchesFeatures,
+  TRAVEL_FEATURES
+} from './utils/features.js';
+import AIRPORTS_DATA from './data/airports.json';
+import {
+  ALL_SHARD_IDS,
+  getShardIdForSpot,
+  getShardLabel,
+  getShardsForFilter,
+  getShardsForViewport
+} from './utils/shards.js';
+import {
+  loadMetaIndex,
+  loadSearchLite,
+  loadShards,
+  getLoadedShardIds
+} from './utils/dataLoader.js';
+import {
+  NEARBY_RADIUS_OPTIONS,
+  isLowAccuracy,
+  getGeolocationErrorMessage,
+  resolveDrawerSnap,
+  cycleDrawerSnapOnTap,
+  getViewportForPoint
+} from './utils/nearby.js';
+import {
+  loadCollectionsState,
+  saveCollectionsState,
+  getAllSavedSpotIds,
+  createGroup,
+  renameGroup,
+  deleteGroup,
+  toggleSpotInGroup,
+  setSpotNoteInGroup,
+  decodeSharedCollection,
+  mergeImportedCollectionsJson,
+  MAX_NOTE_LEN
+} from './utils/collections.js';
 
 export default function App() {
+  const [metaIndex, setMetaIndex] = useState(null);
   const [spots, setSpots] = useState([]);
   const [stations, setStations] = useState([]);
+  const [searchLiteSpots, setSearchLiteSpots] = useState(null);
   const [isLoadingData, setIsLoadingData] = useState(true);
+  const [loadingShardText, setLoadingShardText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('全部地區');
   const [selectedPrefecture, setSelectedPrefecture] = useState('全部都道府縣');
   const [walkFilter, setWalkFilter] = useState('all');
+  const [selectedFeatures, setSelectedFeatures] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStation, setSelectedStation] = useState(null);
   const [selectedSpot, setSelectedSpot] = useState(null);
-  const [favoriteIds, setFavoriteIds] = useState(loadFavorites);
+  const [hoveredSpotId, setHoveredSpotId] = useState(null);
+  const [userLocation, setUserLocation] = useState(null);
+  const [isNearbyMode, setIsNearbyMode] = useState(false);
+  const [nearbyRadius, setNearbyRadius] = useState(1000);
+  const [isLocatingNearby, setIsLocatingNearby] = useState(false);
+  const [collectionsState, setCollectionsState] = useState(loadCollectionsState);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [isCollectionsModalOpen, setIsCollectionsModalOpen] = useState(false);
+  const [sharedPreview, setSharedPreview] = useState(null);
 
   const [theme, setTheme] = useState(() => localStorage.getItem('japan_guide_theme') || 'light');
-  const [isMobileDrawerCollapsed, setIsMobileDrawerCollapsed] = useState(() => {
+  const [mobileDrawerSnap, setMobileDrawerSnap] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.innerWidth <= 860;
+      return window.innerWidth <= 860 ? 'peek' : 'full';
     }
-    return false;
+    return 'full';
   });
+  const isMobileDrawerPeek = mobileDrawerSnap === 'peek';
   const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState(false);
   const [isFiltersExpanded, setIsFiltersExpanded] = useState(true);
   const [visibleLimit, setVisibleLimit] = useState(100);
@@ -88,7 +134,20 @@ export default function App() {
   const toastTimerRef = useRef(null);
   const touchStartYRef = useRef(null);
 
-  const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
+  const activeGroup = useMemo(
+    () =>
+      collectionsState.groups.find((g) => g.id === collectionsState.activeGroupId) ||
+      collectionsState.groups[0],
+    [collectionsState]
+  );
+
+  const favoriteSet = useMemo(() => getAllSavedSpotIds(collectionsState), [collectionsState]);
+  const activeGroupSpotSet = useMemo(() => new Set(activeGroup?.spotIds || []), [activeGroup]);
+  const sharedSpotSet = useMemo(
+    () => (sharedPreview ? new Set(sharedPreview.spotIds) : null),
+    [sharedPreview]
+  );
+  const totalFavoritesCount = favoriteSet.size;
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
@@ -98,22 +157,58 @@ export default function App() {
     }, 2600);
   }, []);
 
-  // 非同步載入地標與車站資料，避免 top-level await 阻塞首屏渲染
+  // 1. 首屏僅載入輕量 meta_index.json (~66KB)，零阻塞即時渲染
   useEffect(() => {
     let active = true;
-    Promise.all([
-      import('./data/spots.json').then((m) => m.default).catch(() => []),
-      import('./data/stations.json').then((m) => m.default).catch(() => [])
-    ]).then(([loadedSpots, loadedStations]) => {
-      if (!active) return;
-      setSpots(loadedSpots);
-      setStations(loadedStations);
-      setIsLoadingData(false);
-    });
+    loadMetaIndex()
+      .then((meta) => {
+        if (!active) return;
+        setMetaIndex(meta);
+        setStations(meta.stations || []);
+        setIsLoadingData(false);
+      })
+      .catch(() => {
+        if (active) setIsLoadingData(false);
+      });
     return () => {
       active = false;
     };
   }, []);
+
+  // 按需載入指定分片（具去重與記憶體快取）
+  const ensureShardsLoaded = useCallback(async (shardIds) => {
+    if (!shardIds || shardIds.length === 0) return spots;
+    const loaded = new Set(getLoadedShardIds());
+    const missing = [...new Set(shardIds)].filter((id) => !loaded.has(id));
+    if (missing.length === 0) return spots;
+
+    const label = missing.length === 1
+      ? `正在載入 ${getShardLabel(missing[0])} 資料…`
+      : `正在載入 ${missing.length} 個區域資料…`;
+    setLoadingShardText(label);
+    try {
+      const merged = await loadShards(missing);
+      setSpots(merged);
+      return merged;
+    } catch {
+      showToast('部分區域資料載入失敗，請檢查網路連線');
+      return spots;
+    } finally {
+      setLoadingShardText('');
+    }
+  }, [spots, showToast]);
+
+  // 懶載入全站搜尋索引 search_lite.json（聚焦搜尋列或提交搜尋時觸發）
+  const ensureSearchLiteLoaded = useCallback(async () => {
+    if (searchLiteSpots) return searchLiteSpots;
+    try {
+      const lite = await loadSearchLite();
+      setSearchLiteSpots(lite);
+      return lite;
+    } catch {
+      return null;
+    }
+  }, [searchLiteSpots]);
 
   // Apply theme to document element
   useEffect(() => {
@@ -121,14 +216,54 @@ export default function App() {
     localStorage.setItem('japan_guide_theme', theme);
   }, [theme]);
 
-  // Persist favorites
+  // Persist collections v2
   useEffect(() => {
-    try {
-      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteIds));
-    } catch {
-      // Ignore storage quota errors
+    saveCollectionsState(collectionsState);
+  }, [collectionsState]);
+
+  // Helper: resolve shard IDs for a list of spotIds using search_lite.json
+  const resolveShardsForSpotIds = useCallback(async (spotIds) => {
+    if (!spotIds || spotIds.length === 0) return [];
+    const idSet = new Set(spotIds);
+    const lite = await ensureSearchLiteLoaded();
+    if (lite && lite.length > 0) {
+      const shards = [...new Set(lite.filter((s) => idSet.has(s.id)).map((s) => s.shard).filter(Boolean))];
+      if (shards.length > 0) return shards;
     }
-  }, [favoriteIds]);
+    return ALL_SHARD_IDS;
+  }, [ensureSearchLiteLoaded]);
+
+  // Phase 3: Parse #share=... URL hash on initial load or hash change
+  useEffect(() => {
+    const parseShareHash = async () => {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#share=')) return;
+      const token = hash.slice('#share='.length);
+      const decoded = await decodeSharedCollection(token);
+      if (!decoded) {
+        showToast('分享連結格式無效或已損毀');
+        return;
+      }
+      setSharedPreview(decoded);
+      setShowFavoritesOnly(false);
+      setHasUserInteracted(true);
+      setSyncWithMapBounds(false);
+
+      const targetShards = decoded.shards.length > 0
+        ? decoded.shards
+        : await resolveShardsForSpotIds(decoded.spotIds);
+      const merged = await ensureShardsLoaded(targetShards);
+      const matched = merged.filter((s) => decoded.spotIds.includes(s.id));
+      if (matched.length > 0) {
+        mapControlsRef.current?.fitSpotsBounds?.(matched);
+      }
+      showToast(`已載入旅伴分享清單「${decoded.name}」(${decoded.spotIds.length} 處)`);
+    };
+
+    parseShareHash();
+    window.addEventListener('hashchange', parseShareHash);
+    return () => window.removeEventListener('hashchange', parseShareHash);
+  }, [ensureShardsLoaded, resolveShardsForSpotIds, showToast]);
 
   // Invalidate Leaflet map size when desktop sidebar collapses/expands
   useEffect(() => {
@@ -136,18 +271,55 @@ export default function App() {
   }, [isDesktopSidebarCollapsed]);
 
   const handleToggleFavorite = useCallback((spot) => {
-    if (!spot?.id) return;
-    setFavoriteIds((prev) => {
-      const exists = prev.includes(spot.id);
-      if (exists) {
-        showToast(`已從收藏移除「${spot.name}」`);
-        return prev.filter((id) => id !== spot.id);
-      } else {
-        showToast(`已收藏「${spot.name}」`);
-        return [spot.id, ...prev];
-      }
+    if (!spot?.id || !activeGroup) return;
+    const isInActive = activeGroupSpotSet.has(spot.id);
+    setCollectionsState((prev) => toggleSpotInGroup(prev, activeGroup.id, spot.id));
+    if (isInActive) {
+      showToast(`已從「${activeGroup.name}」移除「${spot.name}」`);
+    } else {
+      showToast(`已加入「${activeGroup.name}」：${spot.name}`);
+    }
+  }, [activeGroup, activeGroupSpotSet, showToast]);
+
+  const handleImportSharedPreview = useCallback(() => {
+    if (!sharedPreview) return;
+    setCollectionsState((prev) => {
+      const next = createGroup(prev, sharedPreview.name);
+      const newGroup = next.groups[next.groups.length - 1];
+      return {
+        ...next,
+        groups: next.groups.map((g) =>
+          g.id === newGroup.id
+            ? { ...g, spotIds: [...sharedPreview.spotIds], notes: { ...sharedPreview.notes } }
+            : g
+        )
+      };
     });
-  }, [showToast]);
+    setSharedPreview(null);
+    setShowFavoritesOnly(true);
+    if (window.location.hash.startsWith('#share=')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    showToast(`已匯入「${sharedPreview.name}」到我的口袋名單`);
+  }, [sharedPreview, showToast]);
+
+  const handleCloseSharedPreview = useCallback(() => {
+    setSharedPreview(null);
+    if (window.location.hash.startsWith('#share=')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    setHasUserInteracted(false);
+  }, []);
+
+  const handleImportJson = useCallback((rawText) => {
+    try {
+      const { state: nextState, importedGroupCount } = mergeImportedCollectionsJson(collectionsState, rawText);
+      setCollectionsState(nextState);
+      showToast(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
+    } catch (err) {
+      showToast(`匯入失敗：${err.message || 'JSON 格式錯誤'}`);
+    }
+  }, [collectionsState, showToast]);
 
   const handleCopyAddress = useCallback((address) => {
     if (!address) return;
@@ -160,17 +332,23 @@ export default function App() {
     });
   }, [showToast]);
 
-  // Compute Category Counts (Tier 1)
+  const totalSpotsCount = metaIndex?.totalSpots ?? spots.length;
+
+  // Compute Category Counts (Tier 1: 優先使用 metaIndex 即時統計)
   const categoryCounts = useMemo(() => {
+    if (metaIndex?.categoryCounts) return metaIndex.categoryCounts;
     const counts = { all: spots.length };
     spots.forEach((s) => {
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
-  }, [spots]);
+  }, [metaIndex, spots]);
 
   // Compute Subcategory Counts (Tier 2)
   const subcategoryCounts = useMemo(() => {
+    if (metaIndex?.subcategoryCountsByCategory) {
+      return metaIndex.subcategoryCountsByCategory[selectedCategory] || {};
+    }
     const counts = {};
     spots.forEach((s) => {
       if (s.subcategory) {
@@ -180,10 +358,14 @@ export default function App() {
       }
     });
     return counts;
-  }, [spots, selectedCategory]);
+  }, [metaIndex, spots, selectedCategory]);
 
   // Compute Brand Counts for all brands across all categories (Tier 3)
   const brandCounts = useMemo(() => {
+    if (metaIndex?.brandCountsByScope) {
+      const scopeKey = `${selectedCategory}::${selectedSubcategory}`;
+      return metaIndex.brandCountsByScope[scopeKey] || {};
+    }
     const counts = {};
     spots.forEach((s) => {
       if (s.brand) {
@@ -195,21 +377,30 @@ export default function App() {
       }
     });
     return counts;
-  }, [spots, selectedCategory, selectedSubcategory]);
+  }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
 
   // Filter and Sort Spots
   const filteredSpots = useMemo(() => {
     return spots
       .map((spot) => {
         let dist = Infinity;
+        let distUser = Infinity;
         if (selectedStation && spot.lat && spot.lng) {
           dist = calculateDistance(selectedStation.lat, selectedStation.lng, spot.lat, spot.lng);
         }
-        return { ...spot, currentDistance: dist };
+        if (isNearbyMode && userLocation && spot.lat && spot.lng) {
+          distUser = calculateDistance(userLocation.lat, userLocation.lng, spot.lat, spot.lng);
+        }
+        return { ...spot, currentDistance: dist, distanceToUser: distUser };
       })
       .filter((spot) => {
-        // Favorites Filter
-        if (showFavoritesOnly && !favoriteSet.has(spot.id)) {
+        // Shared Preview Filter (#share=...)
+        if (sharedSpotSet && !sharedSpotSet.has(spot.id)) {
+          return false;
+        }
+
+        // Favorites / Active Collection Group Filter
+        if (showFavoritesOnly && !activeGroupSpotSet.has(spot.id)) {
           return false;
         }
 
@@ -251,6 +442,16 @@ export default function App() {
           if (spot.walkMinutes > maxMinutes) return false;
         }
 
+        // Phase 4: Contextual Travel Feature Tags Filter
+        if (selectedFeatures.length > 0 && !spotMatchesFeatures(spot, selectedFeatures)) {
+          return false;
+        }
+
+        // Nearby GPS Radius Filter
+        if (isNearbyMode && userLocation && spot.distanceToUser > nearbyRadius) {
+          return false;
+        }
+
         // Station Radius Filter (統一使用 STATION_RADIUS_METERS = 2500m，與車站索引一致)
         if (selectedStation && spot.currentDistance > STATION_RADIUS_METERS) {
           return false;
@@ -259,6 +460,9 @@ export default function App() {
         return true;
       })
       .sort((a, b) => {
+        if (isNearbyMode && userLocation) {
+          return a.distanceToUser - b.distanceToUser;
+        }
         if (selectedStation) {
           return a.currentDistance - b.currentDistance;
         }
@@ -266,8 +470,9 @@ export default function App() {
       });
   }, [
     spots,
+    sharedSpotSet,
     showFavoritesOnly,
-    favoriteSet,
+    activeGroupSpotSet,
     searchQuery,
     selectedCategory,
     selectedSubcategory,
@@ -275,12 +480,16 @@ export default function App() {
     selectedRegion,
     selectedPrefecture,
     walkFilter,
+    selectedFeatures,
+    isNearbyMode,
+    userLocation,
+    nearbyRadius,
     selectedStation
   ]);
 
   // Filter spots within visible map viewport when syncWithMapBounds is enabled
   const inBoundsSpots = useMemo(() => {
-    if (!syncWithMapBounds || !mapViewport) {
+    if (!syncWithMapBounds || !mapViewport || isNearbyMode || sharedPreview) {
       return filteredSpots;
     }
 
@@ -312,7 +521,7 @@ export default function App() {
         }
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
-  }, [filteredSpots, syncWithMapBounds, mapViewport, selectedStation]);
+  }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, selectedStation]);
 
   // Reset visible limit back to 100 whenever filters or map viewport changes
   useEffect(() => {
@@ -324,6 +533,7 @@ export default function App() {
     selectedRegion,
     selectedPrefecture,
     walkFilter,
+    selectedFeatures,
     searchQuery,
     showFavoritesOnly,
     selectedStation,
@@ -338,7 +548,7 @@ export default function App() {
     setHasUserInteracted(true);
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 860;
     if (!isMobile) {
-      setIsMobileDrawerCollapsed(false);
+      setMobileDrawerSnap('full');
     }
 
     setTimeout(() => {
@@ -351,10 +561,9 @@ export default function App() {
     }, 60);
   }, []);
 
-  // Select spot from MapSearchBar (guarantees visibility on map & flies directly to it)
-  const handleSearchSelectSpot = useCallback((spot) => {
+  // Select spot from MapSearchBar (跨分片自動按需載入後聚焦)
+  const handleSearchSelectSpot = useCallback(async (spot) => {
     if (!spot) return;
-    // Clear filters that might hide the chosen spot
     setShowFavoritesOnly(false);
     setSearchQuery('');
     setSelectedCategory('all');
@@ -365,12 +574,16 @@ export default function App() {
     setWalkFilter('all');
     setSelectedStation(null);
     setHasUserInteracted(true);
-    setSelectedSpot(spot);
 
     if (spot.lat && spot.lng) {
       mapControlsRef.current?.flyTo?.(spot.lat, spot.lng, 16);
     }
-  }, []);
+
+    const shardId = spot.shard || getShardIdForSpot(spot);
+    const merged = await ensureShardsLoaded([shardId]);
+    const fullSpot = merged.find((s) => s.id === spot.id) || spot;
+    setSelectedSpot(fullSpot);
+  }, [ensureShardsLoaded]);
 
   // Select station from search or WelcomeExplorer
   const handleSelectStation = useCallback((st) => {
@@ -432,8 +645,8 @@ export default function App() {
     }
   }, []);
 
-  // Submit free-text keyword search on map
-  const handleSubmitKeywordSearch = useCallback((q) => {
+  // Submit free-text keyword search on map (跨分片搜尋並自動載入命中分片)
+  const handleSubmitKeywordSearch = useCallback(async (q) => {
     const trimmed = (q || '').trim();
     setSearchQuery(trimmed);
     if (!trimmed) return;
@@ -441,15 +654,20 @@ export default function App() {
     setSelectedStation(null);
     setHasUserInteracted(true);
 
-    // Find matching spots and smoothly fit map bounds to them
-    const matches = spots.filter((s) => matchesSpotQuery(s, trimmed));
-    if (matches.length > 0) {
-      mapControlsRef.current?.fitSpotsBounds?.(matches);
-      showToast(`找到 ${matches.length.toLocaleString()} 處與「${trimmed}」相符的地標`);
+    const lite = await ensureSearchLiteLoaded();
+    const searchPool = lite && lite.length > 0 ? lite : spots;
+    const liteMatches = searchPool.filter((s) => matchesSpotQuery(s, trimmed));
+
+    if (liteMatches.length > 0) {
+      const targetShards = [...new Set(liteMatches.map((s) => s.shard || getShardIdForSpot(s)))];
+      const merged = await ensureShardsLoaded(targetShards);
+      const fullMatches = merged.filter((s) => matchesSpotQuery(s, trimmed));
+      mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : liteMatches);
+      showToast(`找到 ${liteMatches.length.toLocaleString()} 處與「${trimmed}」相符的地標`);
     } else {
       showToast(`找不到與「${trimmed}」相符的地標`);
     }
-  }, [spots, showToast]);
+  }, [spots, ensureSearchLiteLoaded, ensureShardsLoaded, showToast]);
 
   // Quick category chip toggle on map (再按一次取消則清空地圖，不顯示全部)
   const handleQuickCategoryToggle = useCallback((catId) => {
@@ -458,13 +676,15 @@ export default function App() {
       setSelectedCategory('all');
       setSelectedSubcategory('all');
       setSelectedBrand('all');
+      setSelectedFeatures([]);
       setSelectedSpot(null);
       const hasOtherFilter =
         selectedRegion !== '全部地區' ||
         selectedPrefecture !== '全部都道府縣' ||
         walkFilter !== 'all' ||
         Boolean(searchQuery.trim()) ||
-        Boolean(selectedStation);
+        Boolean(selectedStation) ||
+        isNearbyMode;
       if (!hasOtherFilter) {
         setHasUserInteracted(false);
       }
@@ -475,6 +695,7 @@ export default function App() {
     setSelectedCategory(catId);
     setSelectedSubcategory('all');
     setSelectedBrand('all');
+    setSelectedFeatures([]);
     setHasUserInteracted(true);
   }, [
     selectedCategory,
@@ -483,42 +704,51 @@ export default function App() {
     selectedPrefecture,
     walkFilter,
     searchQuery,
-    selectedStation
+    selectedStation,
+    isNearbyMode
   ]);
 
-  // Toggle Favorites view (再次點擊取消收藏篩選時，若無其他條件亦清空地圖)
-  const handleToggleFavoritesOnly = useCallback(() => {
-    setShowFavoritesOnly((prev) => {
-      const next = !prev;
-      if (next) {
-        setHasUserInteracted(true);
-        setSyncWithMapBounds(false);
-        const favSpots = spots.filter((s) => favoriteSet.has(s.id));
-        if (favSpots.length > 0) {
-          mapControlsRef.current?.fitSpotsBounds?.(favSpots);
-        } else {
-          showToast('目前尚無收藏地標，點擊卡片上的愛心即可加入');
-        }
-      } else {
-        const hasOtherFilter =
-          selectedCategory !== 'all' ||
-          selectedSubcategory !== 'all' ||
-          selectedBrand !== 'all' ||
-          selectedRegion !== '全部地區' ||
-          selectedPrefecture !== '全部都道府縣' ||
-          walkFilter !== 'all' ||
-          Boolean(searchQuery.trim()) ||
-          Boolean(selectedStation);
-        if (!hasOtherFilter) {
-          setSelectedSpot(null);
-          setHasUserInteracted(false);
-        }
+  // Toggle Favorites view (跨分片自動載入目前分組地標所屬分片)
+  const handleToggleFavoritesOnly = useCallback(async () => {
+    const next = !showFavoritesOnly;
+    setShowFavoritesOnly(next);
+    if (next) {
+      setSharedPreview(null);
+      setHasUserInteracted(true);
+      setSyncWithMapBounds(false);
+      const idsToLoad = activeGroup?.spotIds || [];
+      if (idsToLoad.length === 0) {
+        showToast(`「${activeGroup?.name || '我的收藏'}」尚無地標，點擊卡片上的愛心即可加入`);
+        return;
       }
-      return next;
-    });
+      const targetShards = await resolveShardsForSpotIds(idsToLoad);
+      const merged = await ensureShardsLoaded(targetShards);
+      const favSpots = merged.filter((s) => activeGroupSpotSet.has(s.id));
+      if (favSpots.length > 0) {
+        mapControlsRef.current?.fitSpotsBounds?.(favSpots);
+      }
+    } else {
+      const hasOtherFilter =
+        selectedCategory !== 'all' ||
+        selectedSubcategory !== 'all' ||
+        selectedBrand !== 'all' ||
+        selectedRegion !== '全部地區' ||
+        selectedPrefecture !== '全部都道府縣' ||
+        walkFilter !== 'all' ||
+        Boolean(searchQuery.trim()) ||
+        Boolean(selectedStation) ||
+        isNearbyMode;
+      if (!hasOtherFilter) {
+        setSelectedSpot(null);
+        setHasUserInteracted(false);
+      }
+    }
   }, [
-    spots,
-    favoriteSet,
+    showFavoritesOnly,
+    activeGroup,
+    activeGroupSpotSet,
+    resolveShardsForSpotIds,
+    ensureShardsLoaded,
     showToast,
     selectedCategory,
     selectedSubcategory,
@@ -526,8 +756,87 @@ export default function App() {
     selectedRegion,
     selectedPrefecture,
     walkFilter,
+    selectedFeatures,
     searchQuery,
-    selectedStation
+    selectedStation,
+    isNearbyMode
+  ]);
+
+  // Phase 2: 「我附近有什麼」一鍵 GPS 定位模式
+  const handleToggleNearby = useCallback(() => {
+    if (isNearbyMode) {
+      setIsNearbyMode(false);
+      const hasOtherFilter =
+        selectedCategory !== 'all' ||
+        selectedSubcategory !== 'all' ||
+        selectedBrand !== 'all' ||
+        selectedRegion !== '全部地區' ||
+        selectedPrefecture !== '全部都道府縣' ||
+        walkFilter !== 'all' ||
+        Boolean(searchQuery.trim()) ||
+        Boolean(selectedStation) ||
+        showFavoritesOnly;
+      if (!hasOtherFilter) {
+        setSelectedSpot(null);
+        setHasUserInteracted(false);
+      }
+      return;
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      showToast('您的裝置或瀏覽器不支援 GPS 定位功能');
+      return;
+    }
+
+    setIsLocatingNearby(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        setIsLocatingNearby(false);
+        const { latitude, longitude, accuracy } = pos.coords;
+        const loc = { lat: latitude, lng: longitude, accuracy: accuracy || 0 };
+        setUserLocation(loc);
+        setIsNearbyMode(true);
+        setSelectedStation(null);
+        setShowFavoritesOnly(false);
+        setSelectedRegion('全部地區');
+        setSelectedPrefecture('全部都道府縣');
+        setHasUserInteracted(true);
+
+        const isMobile = typeof window !== 'undefined' && window.innerWidth <= 860;
+        if (isMobile) {
+          setMobileDrawerSnap('half');
+        }
+
+        mapControlsRef.current?.flyTo?.(latitude, longitude, 15);
+        const nearbyShards = getShardsForViewport(getViewportForPoint(latitude, longitude, 2500));
+        await ensureShardsLoaded(nearbyShards);
+
+        if (isLowAccuracy(accuracy)) {
+          showToast(`已定位，但室內誤差約 ±${Math.round(accuracy)}m，距離僅供參考`);
+        } else {
+          showToast('已開啟「我附近」模式，依步行距離由近到遠排序');
+        }
+      },
+      (err) => {
+        setIsLocatingNearby(false);
+        showToast(getGeolocationErrorMessage(err));
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+    );
+  }, [
+    isNearbyMode,
+    selectedCategory,
+    selectedSubcategory,
+    selectedBrand,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    selectedFeatures,
+    searchQuery,
+    selectedStation,
+    showFavoritesOnly,
+    ensureShardsLoaded,
+    showToast
   ]);
 
   // Active filter count for badge
@@ -539,9 +848,12 @@ export default function App() {
     if (selectedRegion !== '全部地區') c++;
     if (selectedPrefecture !== '全部都道府縣') c++;
     if (walkFilter !== 'all') c++;
+    if (selectedFeatures.length > 0) c += selectedFeatures.length;
     if (searchQuery.trim()) c++;
     if (selectedStation) c++;
     if (showFavoritesOnly) c++;
+    if (isNearbyMode) c++;
+    if (sharedPreview) c++;
     return c;
   }, [
     selectedCategory,
@@ -550,13 +862,52 @@ export default function App() {
     selectedRegion,
     selectedPrefecture,
     walkFilter,
+    selectedFeatures,
     searchQuery,
     selectedStation,
-    showFavoritesOnly
+    showFavoritesOnly,
+    isNearbyMode,
+    sharedPreview
   ]);
 
   const hasActiveFilter = activeFilterCount > 0 || Boolean(selectedSpot);
   const isExploreMode = !hasActiveFilter && !hasUserInteracted;
+
+  // 2. 依目前篩選條件或地圖視野自動按需載入對應分片
+  useEffect(() => {
+    if (isExploreMode) return;
+    let needed = [];
+    if (isNearbyMode && userLocation) {
+      needed = getShardsForViewport(getViewportForPoint(userLocation.lat, userLocation.lng, nearbyRadius));
+    } else if (selectedPrefecture !== '全部都道府縣' || selectedRegion !== '全部地區') {
+      needed = getShardsForFilter({ region: selectedRegion, prefecture: selectedPrefecture });
+    } else if (selectedStation) {
+      needed = [getShardIdForSpot(selectedStation)];
+    } else if (syncWithMapBounds && mapViewport) {
+      needed = getShardsForViewport(mapViewport);
+    } else if (!syncWithMapBounds && !showFavoritesOnly) {
+      needed = ALL_SHARD_IDS;
+    } else if (mapViewport) {
+      needed = getShardsForViewport(mapViewport);
+    } else {
+      needed = ['tokyo'];
+    }
+    if (needed.length > 0) {
+      ensureShardsLoaded(needed);
+    }
+  }, [
+    isExploreMode,
+    isNearbyMode,
+    userLocation,
+    nearbyRadius,
+    selectedRegion,
+    selectedPrefecture,
+    selectedStation,
+    syncWithMapBounds,
+    showFavoritesOnly,
+    mapViewport,
+    ensureShardsLoaded
+  ]);
 
   // Reset all filters
   const handleResetAllFilters = () => {
@@ -566,15 +917,18 @@ export default function App() {
     setSelectedRegion('全部地區');
     setSelectedPrefecture('全部都道府縣');
     setWalkFilter('all');
+    setSelectedFeatures([]);
     setSearchQuery('');
     setShowFavoritesOnly(false);
+    setIsNearbyMode(false);
     setSelectedStation(null);
     setSelectedSpot(null);
+    setHoveredSpotId(null);
     setVisibleLimit(100);
     setHasUserInteracted(false);
   };
 
-  // Mobile drawer touch swipe handlers
+  // Phase 2: 3-Stage Mobile Bottom Sheet touch handlers (strictly on handle bar, zero scroll conflict)
   const handleDrawerTouchStart = (e) => {
     touchStartYRef.current = e.touches?.[0]?.clientY ?? null;
   };
@@ -584,11 +938,7 @@ export default function App() {
     const endY = e.changedTouches?.[0]?.clientY ?? touchStartYRef.current;
     const deltaY = endY - touchStartYRef.current;
     touchStartYRef.current = null;
-    if (deltaY < -35) {
-      setIsMobileDrawerCollapsed(false);
-    } else if (deltaY > 35) {
-      setIsMobileDrawerCollapsed(true);
-    }
+    setMobileDrawerSnap((prev) => resolveDrawerSnap(prev, deltaY));
   };
 
   // Visible spots capped at 100 per load to optimize DOM & memory resources
@@ -600,11 +950,11 @@ export default function App() {
     <div className="app-container">
       {/* Top Navbar */}
       <Navbar
-        totalSpots={spots.length}
+        totalSpots={totalSpotsCount}
         isLoadingData={isLoadingData}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-        favoritesCount={favoriteIds.length}
+        favoritesCount={totalFavoritesCount}
         showFavoritesOnly={showFavoritesOnly}
         onToggleFavoritesOnly={handleToggleFavoritesOnly}
       />
@@ -613,7 +963,7 @@ export default function App() {
       <div className="main-content">
         {/* Left Sidebar: Controls and Spot Cards */}
         <aside
-          className={`sidebar ${isMobileDrawerCollapsed ? 'collapsed' : ''} ${
+          className={`sidebar snap-${mobileDrawerSnap} ${isMobileDrawerPeek ? 'collapsed' : ''} ${
             isDesktopSidebarCollapsed ? 'desktop-collapsed' : ''
           }`}
         >
@@ -628,20 +978,22 @@ export default function App() {
             {isDesktopSidebarCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
 
-          {/* Mobile Drawer Grab Handle & Status Bar (supports tap + swipe) */}
+          {/* Mobile Drawer Grab Handle & Status Bar (supports tap + 3-stage swipe) */}
           <div
             className="mobile-drawer-header-bar"
-            onClick={() => setIsMobileDrawerCollapsed((prev) => !prev)}
+            onClick={() => setMobileDrawerSnap((prev) => cycleDrawerSnapOnTap(prev))}
             onTouchStart={handleDrawerTouchStart}
             onTouchEnd={handleDrawerTouchEnd}
             role="button"
             tabIndex={0}
-            aria-label={isMobileDrawerCollapsed ? '展開列表' : '收合列表'}
+            aria-label={isMobileDrawerPeek ? '展開列表' : '切換抽屜高度'}
           >
             <div className="mobile-drawer-handle" />
             <div className="mobile-drawer-status-summary">
               <span className="drawer-status-text">
-                {showFavoritesOnly ? (
+                {isNearbyMode ? (
+                  <>📍 我附近 {nearbyRadius >= 1000 ? `${nearbyRadius / 1000}km` : `${nearbyRadius}m`} 內 (<strong>{inBoundsSpots.length}</strong> 處)</>
+                ) : showFavoritesOnly ? (
                   <>❤️ 我的收藏清單 (<strong>{inBoundsSpots.length}</strong> 處)</>
                 ) : selectedStation ? (
                   <>🚉 已聚焦 <strong>{selectedStation.name}</strong> 生活圈 ({inBoundsSpots.length} 間)</>
@@ -654,7 +1006,7 @@ export default function App() {
                 )}
               </span>
               <span className="drawer-status-action">
-                {isMobileDrawerCollapsed ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                {mobileDrawerSnap === 'full' ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
               </span>
             </div>
           </div>
@@ -672,16 +1024,19 @@ export default function App() {
               </div>
 
               <WelcomeExplorer
-                totalSpots={spots.length}
+                totalSpots={totalSpotsCount}
                 stations={stations}
+                airports={AIRPORTS_DATA}
                 categoryCounts={categoryCounts}
                 onSelectCategory={(cat) => {
                   setSelectedCategory(cat);
                   setSelectedSubcategory('all');
                   setSelectedBrand('all');
+                  setSelectedFeatures([]);
                   setHasUserInteracted(true);
                 }}
                 onSelectStation={handleSelectStation}
+                onSelectAirport={handleSelectStation}
                 onSelectPrefecture={handleSelectPrefectureAndFly}
                 onBrowseAll={() => {
                   setHasUserInteracted(true);
@@ -729,6 +1084,7 @@ export default function App() {
                         setSelectedCategory(cat);
                         setSelectedSubcategory('all');
                         setSelectedBrand('all');
+                        setSelectedFeatures([]);
                         setHasUserInteracted(true);
                       }}
                       categoryCounts={categoryCounts}
@@ -759,25 +1115,166 @@ export default function App() {
                         if (w !== 'all') setHasUserInteracted(true);
                       }}
                     />
+
+                    {/* 3. Phase 4: Contextual Travel Feature Quick Filters */}
+                    {getContextualFeatureDefs(selectedCategory).length > 0 && (
+                      <div className="contextual-features-row" role="group" aria-label="旅途實用標籤快篩">
+                        {getContextualFeatureDefs(selectedCategory).map((feat) => {
+                          const isActive = selectedFeatures.includes(feat.id);
+                          return (
+                            <button
+                              key={feat.id}
+                              type="button"
+                              className={`feature-chip-btn ${isActive ? 'active' : ''}`}
+                              onClick={() => {
+                                setSelectedFeatures((prev) =>
+                                  prev.includes(feat.id)
+                                    ? prev.filter((id) => id !== feat.id)
+                                    : [...prev, feat.id]
+                                );
+                                setHasUserInteracted(true);
+                              }}
+                            >
+                              {feat.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
 
-                {/* Active Station Focus Banner */}
-                {selectedStation && (
-                  <div className="active-station-banner">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
-                      <Train size={15} style={{ flexShrink: 0 }} />
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        已聚焦 <strong>{selectedStation.name}</strong> 生活圈
+                {/* Shared Preview Banner (#share=...) */}
+                {sharedPreview && (
+                  <div className="shared-preview-banner">
+                    <div className="shared-preview-top">
+                      <span className="shared-preview-title">
+                        <Share2 size={14} />
+                        <span>旅伴分享：{sharedPreview.name} ({sharedPreview.spotIds.length} 處)</span>
                       </span>
+                      <button type="button" className="banner-reset-btn" onClick={handleCloseSharedPreview}>
+                        結束預覽
+                      </button>
                     </div>
                     <button
                       type="button"
-                      className="banner-reset-btn"
-                      onClick={() => setSelectedStation(null)}
+                      className="btn-action btn-primary shared-import-btn"
+                      onClick={handleImportSharedPreview}
                     >
-                      解除
+                      <FolderHeart size={13} />
+                      <span>一鍵匯入到我的口袋名單</span>
                     </button>
+                  </div>
+                )}
+
+                {/* Active Collections Group Bar (when viewing Favorites) */}
+                {showFavoritesOnly && !sharedPreview && (
+                  <div className="collections-bar-banner">
+                    <div className="collections-bar-top">
+                      <span className="collections-bar-title">
+                        <FolderHeart size={14} />
+                        <span>口袋名單分組</span>
+                      </span>
+                      <button
+                        type="button"
+                        className="collections-manage-btn"
+                        onClick={() => setIsCollectionsModalOpen(true)}
+                      >
+                        <Share2 size={12} />
+                        <span>管理 / 分享 QR</span>
+                      </button>
+                    </div>
+                    <div className="collections-bar-pills">
+                      {collectionsState.groups.map((g) => (
+                        <button
+                          key={g.id}
+                          type="button"
+                          className={`collections-bar-pill ${g.id === activeGroup?.id ? 'active' : ''}`}
+                          onClick={async () => {
+                            setCollectionsState((prev) => ({ ...prev, activeGroupId: g.id }));
+                            if (g.spotIds.length > 0) {
+                              const shards = await resolveShardsForSpotIds(g.spotIds);
+                              const merged = await ensureShardsLoaded(shards);
+                              const set = new Set(g.spotIds);
+                              const grpSpots = merged.filter((s) => set.has(s.id));
+                              if (grpSpots.length > 0) {
+                                mapControlsRef.current?.fitSpotsBounds?.(grpSpots);
+                              }
+                            }
+                          }}
+                        >
+                          <span>{g.name}</span>
+                          <span className="pill-count">{g.spotIds.length}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Active Nearby GPS Banner */}
+                {isNearbyMode && userLocation && (
+                  <div className="active-nearby-banner">
+                    <div className="nearby-banner-top">
+                      <div className="nearby-banner-title">
+                        <Locate size={14} />
+                        <span>我附近模式（依真實距離排序）</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="banner-reset-btn"
+                        onClick={handleToggleNearby}
+                      >
+                        關閉
+                      </button>
+                    </div>
+                    <div className="nearby-radius-pills">
+                      {NEARBY_RADIUS_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.meters}
+                          type="button"
+                          className={`nearby-radius-pill ${nearbyRadius === opt.meters ? 'active' : ''}`}
+                          onClick={() => setNearbyRadius(opt.meters)}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                    {isLowAccuracy(userLocation.accuracy) && (
+                      <div className="nearby-accuracy-warning">
+                        <AlertTriangle size={12} />
+                        <span>室內/弱訊號定位誤差約 ±{Math.round(userLocation.accuracy)}m</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Active Station / Airport Focus Banner */}
+                {selectedStation && (
+                  <div className="active-station-banner" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '0.25rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
+                        {selectedStation.code ? (
+                          <Plane size={15} style={{ flexShrink: 0 }} />
+                        ) : (
+                          <Train size={15} style={{ flexShrink: 0 }} />
+                        )}
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          已聚焦 <strong>{selectedStation.name}{selectedStation.code ? ` (${selectedStation.code})` : ''}</strong> 生活圈
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="banner-reset-btn"
+                        onClick={() => setSelectedStation(null)}
+                      >
+                        解除
+                      </button>
+                    </div>
+                    {selectedStation.transitSummary && (
+                      <div style={{ fontSize: '0.72rem', opacity: 0.92, lineHeight: 1.35 }}>
+                        🚆 進市區接駁：{selectedStation.transitSummary}
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -900,6 +1397,23 @@ export default function App() {
                         </button>
                       </span>
                     )}
+                    {selectedFeatures.map((featId) => (
+                      <span key={featId} className="filter-pill-tag">
+                        <span>{TRAVEL_FEATURES[featId]?.shortLabel || featId}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedFeatures((prev) => prev.filter((id) => id !== featId));
+                            if (activeFilterCount <= 1) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                        >
+                          <X size={11} />
+                        </button>
+                      </span>
+                    ))}
                   </div>
                 )}
 
@@ -1010,6 +1524,29 @@ export default function App() {
                         </span>
                       </div>
                     )}
+
+                    {/* Phase 3: Personal Short Note for Saved / Shared Spot */}
+                    {sharedPreview?.notes?.[selectedSpot.id] ? (
+                      <div className="inspector-note-readonly">
+                        <StickyNote size={13} />
+                        <span>旅伴備註：{sharedPreview.notes[selectedSpot.id]}</span>
+                      </div>
+                    ) : activeGroupSpotSet.has(selectedSpot.id) && activeGroup ? (
+                      <div className="inspector-note-editor">
+                        <StickyNote size={13} className="note-icon" />
+                        <input
+                          type="text"
+                          placeholder={`在「${activeGroup.name}」加上備忘（如：預約 19:00）`}
+                          value={activeGroup.notes?.[selectedSpot.id] || ''}
+                          maxLength={MAX_NOTE_LEN}
+                          onChange={(e) =>
+                            setCollectionsState((prev) =>
+                              setSpotNoteInGroup(prev, activeGroup.id, selectedSpot.id, e.target.value)
+                            )
+                          }
+                        />
+                      </div>
+                    ) : null}
 
                     {/* Action Buttons */}
                     <div className="inspector-actions">
@@ -1150,7 +1687,10 @@ export default function App() {
                           spot={spot}
                           isSelected={selectedSpot?.id === spot.id}
                           selectedStation={selectedStation}
+                          userLocation={userLocation}
+                          isNearbyMode={isNearbyMode}
                           onSelect={handleSelectSpot}
+                          onHover={setHoveredSpotId}
                           isFavorite={favoriteSet.has(spot.id)}
                           onToggleFavorite={handleToggleFavorite}
                         />
@@ -1183,13 +1723,20 @@ export default function App() {
           {/* Unified Floating Map Search Bar + Quick Category Chips */}
           <MapSearchBar
             stations={stations}
+            airports={AIRPORTS_DATA}
             spots={spots}
+            searchIndexSpots={searchLiteSpots}
             mapViewport={mapViewport}
             activeSearchQuery={searchQuery}
             selectedCategory={selectedCategory}
             showFavoritesOnly={showFavoritesOnly}
-            favoritesCount={favoriteIds.length}
+            favoritesCount={totalFavoritesCount}
+            isNearbyMode={isNearbyMode}
+            isLocatingNearby={isLocatingNearby}
+            onSearchFocus={ensureSearchLiteLoaded}
+            onToggleNearby={handleToggleNearby}
             onSelectStation={handleSelectStation}
+            onSelectAirport={handleSelectStation}
             onSelectSpot={handleSearchSelectSpot}
             onSelectBrandOrCategory={handleSearchSelectBrandOrCategory}
             onSelectPrefecture={handleSelectPrefectureAndFly}
@@ -1204,7 +1751,8 @@ export default function App() {
                 selectedRegion !== '全部地區' ||
                 selectedPrefecture !== '全部都道府縣' ||
                 walkFilter !== 'all' ||
-                showFavoritesOnly;
+                showFavoritesOnly ||
+                isNearbyMode;
               if (!hasOtherFilter) {
                 setSelectedSpot(null);
                 setHasUserInteracted(false);
@@ -1218,26 +1766,31 @@ export default function App() {
             spots={isExploreMode ? [] : filteredSpots}
             selectedSpot={selectedSpot}
             selectedStation={selectedStation}
+            hoveredSpotId={hoveredSpotId}
+            userLocation={userLocation}
+            isNearbyMode={isNearbyMode}
+            nearbyRadius={nearbyRadius}
             onSelectSpot={handleSelectSpot}
             onViewportChange={(vp) => setMapViewport(vp)}
+            onRequestNearby={handleToggleNearby}
             syncWithMapBounds={syncWithMapBounds}
             mapControlsRef={mapControlsRef}
             theme={theme}
             onNotify={showToast}
           />
 
-          {/* Subtle Toast Notification */}
-          {toastMessage && (
+          {/* Subtle Toast Notification / Shard Loading Pill */}
+          {(toastMessage || loadingShardText) && (
             <div className="map-toast" role="status" aria-live="polite">
-              {toastMessage}
+              {loadingShardText || toastMessage}
             </div>
           )}
 
           {/* Mobile Spot Floating Mini Preview Card */}
-          {selectedSpot && isMobileDrawerCollapsed && (
+          {selectedSpot && isMobileDrawerPeek && (
             <div
               className="mobile-spot-preview-card"
-              onClick={() => setIsMobileDrawerCollapsed(false)}
+              onClick={() => setMobileDrawerSnap('half')}
               role="button"
               tabIndex={0}
             >
@@ -1296,10 +1849,10 @@ export default function App() {
             <button
               type="button"
               className="mobile-view-switch-btn"
-              onClick={() => setIsMobileDrawerCollapsed((prev) => !prev)}
-              aria-label={isMobileDrawerCollapsed ? '查看列表' : '查看地圖'}
+              onClick={() => setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : 'peek'))}
+              aria-label={isMobileDrawerPeek ? '查看列表' : '查看地圖'}
             >
-              {isMobileDrawerCollapsed ? (
+              {isMobileDrawerPeek ? (
                 <>
                   <List size={16} />
                   <span>查看列表 ({inBoundsSpots.length})</span>
@@ -1314,6 +1867,33 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      {/* Phase 3: Multi-Group Collections & Share Modal */}
+      <CollectionsModal
+        isOpen={isCollectionsModalOpen}
+        onClose={() => setIsCollectionsModalOpen(false)}
+        collectionsState={collectionsState}
+        resolveShardsForSpotIds={resolveShardsForSpotIds}
+        onSelectGroup={(groupId) => {
+          setCollectionsState((prev) => ({ ...prev, activeGroupId: groupId }));
+          setShowFavoritesOnly(true);
+          setHasUserInteracted(true);
+        }}
+        onCreateGroup={(name) => {
+          setCollectionsState((prev) => createGroup(prev, name));
+          showToast(`已建立分組「${name}」`);
+        }}
+        onRenameGroup={(groupId, name) => {
+          setCollectionsState((prev) => renameGroup(prev, groupId, name));
+          showToast(`已重新命名為「${name}」`);
+        }}
+        onDeleteGroup={(groupId) => {
+          setCollectionsState((prev) => deleteGroup(prev, groupId));
+          showToast('已刪除該分組');
+        }}
+        onImportJson={handleImportJson}
+        onNotify={showToast}
+      />
     </div>
   );
 }

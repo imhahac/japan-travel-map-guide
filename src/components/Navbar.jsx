@@ -1,6 +1,9 @@
 import React from 'react';
 import { MapPin, Moon, Sun, Sparkles, Heart } from 'lucide-react';
 
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.0';
+const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
+
 export default function Navbar({
   totalSpots = 0,
   isLoadingData = false,
@@ -19,7 +22,13 @@ export default function Navbar({
         </div>
         <div>
           <h1 className="brand-title">
-            日本在地導覽地圖
+            <span>日本在地導覽地圖</span>
+            <span
+              className="app-version-badge"
+              title={BUILD_TIME ? `版本 v${APP_VERSION}（建置時間：${BUILD_TIME}）` : `版本 v${APP_VERSION}`}
+            >
+              v{APP_VERSION}
+            </span>
           </h1>
           <p className="brand-subtitle">
             依車站距離快速查找飯店、在地美食與便利生活圈

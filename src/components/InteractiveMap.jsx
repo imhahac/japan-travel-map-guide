@@ -72,9 +72,15 @@ function createCustomPin(spot) {
   } else if (spot.brand === 'すき家') {
     bgColor = '#dc2626'; // Sukiya Red
     iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v20M21 15a3 3 0 0 1-3 3M18 10a3 3 0 0 0-3-3M2 2v20M5 2v20M2 15a3 3 0 0 0 3 3M5 10a3 3 0 0 1-3-3"/></svg>`;
-  } else if (spot.brand === '一蘭拉麵' || spot.brand === '一風堂') {
+  } else if (spot.brand === '一蘭拉麵' || spot.brand === '一風堂' || spot.brand === '神座拉麵') {
     bgColor = '#b91c1c'; // Ramen Crimson Red
     iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/></svg>`;
+  } else if (spot.brand === 'AFURI') {
+    bgColor = '#ca8a04'; // AFURI Yuzu Gold
+    iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/></svg>`;
+  } else if (spot.brand === '敘敘苑') {
+    bgColor = '#991b1b'; // Jojoen Yakiniku Crimson
+    iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v20M21 15a3 3 0 0 1-3 3M18 10a3 3 0 0 0-3-3M2 2v20M5 2v20M2 15a3 3 0 0 0 3 3M5 10a3 3 0 0 1-3-3"/></svg>`;
   } else if (spot.brand === '六厘舎') {
     bgColor = '#881337'; // Rokurinsha Deep Maroon Red
     iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/></svg>`;
@@ -184,8 +190,13 @@ export default function InteractiveMap({
   spots = [],
   selectedSpot,
   selectedStation,
+  hoveredSpotId = null,
+  userLocation = null,
+  isNearbyMode = false,
+  nearbyRadius = 1000,
   onSelectSpot,
   onViewportChange,
+  onRequestNearby,
   syncWithMapBounds = true,
   mapControlsRef,
   theme = 'light',
@@ -198,6 +209,7 @@ export default function InteractiveMap({
   const stationLayerRef = useRef(null);
   const userLocationLayerRef = useRef(null);
   const markersMapRef = useRef(new Map());
+  const lastHoveredElRef = useRef(null);
 
   const [activeTileKey, setActiveTileKey] = useState(theme === 'dark' ? 'dark' : 'gsi_pale');
   const [showLayerMenu, setShowLayerMenu] = useState(false);
@@ -686,6 +698,116 @@ export default function InteractiveMap({
     }
   }, [selectedSpot]);
 
+  // 6. Phase 2: Cluster-Safe Card Hover <-> Map Marker Highlight Sync
+  useEffect(() => {
+    // Clear previous highlight safely
+    if (lastHoveredElRef.current) {
+      lastHoveredElRef.current.classList.remove('marker-hovered', 'cluster-hovered');
+      lastHoveredElRef.current = null;
+    }
+
+    const cluster = clusterGroupRef.current;
+    if (!hoveredSpotId || !cluster) return;
+
+    const marker = markersMapRef.current.get(hoveredSpotId);
+    if (!marker) return;
+
+    const visibleParent = typeof cluster.getVisibleParent === 'function'
+      ? cluster.getVisibleParent(marker)
+      : marker;
+
+    if (!visibleParent) return;
+    const el = typeof visibleParent.getElement === 'function' ? visibleParent.getElement() : null;
+    if (!el) return;
+
+    if (visibleParent === marker) {
+      el.classList.add('marker-hovered');
+    } else {
+      el.classList.add('cluster-hovered');
+    }
+    lastHoveredElRef.current = el;
+
+    return () => {
+      if (lastHoveredElRef.current) {
+        lastHoveredElRef.current.classList.remove('marker-hovered', 'cluster-hovered');
+        lastHoveredElRef.current = null;
+      }
+    };
+  }, [hoveredSpotId]);
+
+  // 7. Phase 2: Render User GPS Location & Nearby 500m/1km Walking Radius Circles
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const locLayer = userLocationLayerRef.current;
+    if (!map || !locLayer) return;
+
+    locLayer.clearLayers();
+
+    if (userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number') {
+      const pos = [userLocation.lat, userLocation.lng];
+
+      // Pulsing GPS blue dot
+      L.circleMarker(pos, {
+        radius: 9,
+        color: '#ffffff',
+        weight: 3,
+        fillColor: '#2563eb',
+        fillOpacity: 1
+      })
+        .bindTooltip('您的目前位置', { direction: 'top' })
+        .addTo(locLayer);
+
+      if (isNearbyMode) {
+        // 500m walking circle (~6 min)
+        L.circle(pos, {
+          radius: 500,
+          color: '#10b981',
+          weight: 2.2,
+          dashArray: '6, 6',
+          fillColor: '#10b981',
+          fillOpacity: 0.1
+        })
+          .bindTooltip('距我 500m（步行約 6 分鐘）', { permanent: false, direction: 'top' })
+          .addTo(locLayer);
+
+        // 1000m walking circle (~12 min)
+        if (nearbyRadius >= 1000) {
+          L.circle(pos, {
+            radius: 1000,
+            color: '#f59e0b',
+            weight: 1.8,
+            dashArray: '5, 5',
+            fillColor: '#f59e0b',
+            fillOpacity: 0.05
+          })
+            .bindTooltip('距我 1km（步行約 12 分鐘）', { permanent: false, direction: 'top' })
+            .addTo(locLayer);
+        }
+
+        // Optional 2.5km outer ring
+        if (nearbyRadius > 1000) {
+          L.circle(pos, {
+            radius: nearbyRadius,
+            color: '#2563eb',
+            weight: 1.5,
+            dashArray: '4, 6',
+            fillColor: '#3b82f6',
+            fillOpacity: 0.03
+          }).addTo(locLayer);
+        }
+      } else {
+        // Subtle accuracy halo when not in nearby mode
+        L.circle(pos, {
+          radius: Math.min(200, userLocation.accuracy || 120),
+          color: '#2563eb',
+          weight: 1,
+          fillColor: '#3b82f6',
+          fillOpacity: 0.14
+        }).addTo(locLayer);
+      }
+    }
+  }, [userLocation, isNearbyMode, nearbyRadius]);
+
   // Controls Handlers
   const handleZoomIn = () => mapInstanceRef.current?.zoomIn();
   const handleZoomOut = () => mapInstanceRef.current?.zoomOut();
@@ -693,6 +815,10 @@ export default function InteractiveMap({
     mapInstanceRef.current?.flyTo([36.2048, 138.2529], 6, { duration: 1 });
   };
   const handleLocateMe = () => {
+    if (onRequestNearby) {
+      onRequestNearby();
+      return;
+    }
     if (!navigator.geolocation) {
       onNotify?.('您的裝置不支援定位功能');
       return;
@@ -702,27 +828,7 @@ export default function InteractiveMap({
       (pos) => {
         setIsLocating(false);
         const { latitude, longitude } = pos.coords;
-        const map = mapInstanceRef.current;
-        if (map && userLocationLayerRef.current) {
-          userLocationLayerRef.current.clearLayers();
-          L.circleMarker([latitude, longitude], {
-            radius: 9,
-            color: '#ffffff',
-            weight: 3,
-            fillColor: '#2563eb',
-            fillOpacity: 1
-          })
-            .bindTooltip('您的目前位置', { direction: 'top' })
-            .addTo(userLocationLayerRef.current);
-          L.circle([latitude, longitude], {
-            radius: 150,
-            color: '#2563eb',
-            weight: 1,
-            fillColor: '#3b82f6',
-            fillOpacity: 0.14
-          }).addTo(userLocationLayerRef.current);
-          map.flyTo([latitude, longitude], 15, { duration: 1.1 });
-        }
+        mapInstanceRef.current?.flyTo([latitude, longitude], 15, { duration: 1.1 });
         onNotify?.('已定位至您的目前位置');
       },
       (err) => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BedDouble, Utensils, ShoppingBag, Store, Train, Compass, MapPin } from 'lucide-react';
+import { BedDouble, Utensils, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
 
 const QUICK_CATEGORIES = [
   {
@@ -67,9 +67,11 @@ const POPULAR_PREFECTURES = [
 export default function WelcomeExplorer({
   totalSpots = 0,
   stations = [],
+  airports = [],
   categoryCounts = {},
   onSelectCategory,
   onSelectStation,
+  onSelectAirport,
   onSelectPrefecture,
   onBrowseAll
 }) {
@@ -226,6 +228,43 @@ export default function WelcomeExplorer({
           })}
         </div>
       </div>
+
+      {/* 2.5 主要國際機場樞紐 */}
+      {airports.length > 0 && (
+        <div>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+            <Plane size={14} color="#2563eb" />
+            <span>主要國際機場與進市區樞紐</span>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+            {airports.map((ap) => (
+              <button
+                key={ap.code}
+                type="button"
+                onClick={() => (onSelectAirport || onSelectStation)?.(ap)}
+                title={ap.transitSummary}
+                style={{
+                  background: 'var(--bg-card, #ffffff)',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  borderRadius: '20px',
+                  padding: '0.28rem 0.62rem',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  color: 'var(--text-main)',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.28rem',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#2563eb' }}>{ap.code}</span>
+                <span>{ap.name.replace('國際機場', '機場').replace('（新特麗亞）', '')}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 3. 熱門都道府縣捷徑 */}
       <div>

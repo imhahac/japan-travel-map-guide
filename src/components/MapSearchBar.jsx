@@ -13,7 +13,9 @@ import {
   ShoppingBag,
   Store,
   Heart,
-  CornerDownLeft
+  CornerDownLeft,
+  Locate,
+  Plane
 } from 'lucide-react';
 import { searchMapEntities } from '../utils/search.js';
 
@@ -64,13 +66,20 @@ function saveRecentSearch(entry) {
 
 export default function MapSearchBar({
   stations = [],
+  airports = [],
   spots = [],
+  searchIndexSpots = null,
   mapViewport = null,
   activeSearchQuery = '',
   selectedCategory = 'all',
   showFavoritesOnly = false,
   favoritesCount = 0,
+  isNearbyMode = false,
+  isLocatingNearby = false,
+  onSearchFocus,
+  onToggleNearby,
   onSelectStation,
+  onSelectAirport,
   onSelectSpot,
   onSelectBrandOrCategory,
   onSelectPrefecture,
@@ -133,19 +142,23 @@ export default function MapSearchBar({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const searchableSpots = searchIndexSpots && searchIndexSpots.length > 0 ? searchIndexSpots : spots;
+
   const searchResults = useMemo(() => {
     return searchMapEntities(debouncedQuery, {
       stations,
-      spots,
+      airports,
+      spots: searchableSpots,
       mapViewport,
-      limits: { stations: 4, brands: 3, prefectures: 3, spots: 6 }
+      limits: { airports: 3, stations: 4, brands: 3, prefectures: 3, spots: 6 }
     });
-  }, [debouncedQuery, stations, spots, mapViewport]);
+  }, [debouncedQuery, stations, airports, searchableSpots, mapViewport]);
 
   // Flatten selectable items for keyboard navigation
   const flatItems = useMemo(() => {
     if (!debouncedQuery.trim()) return [];
     const items = [];
+    (searchResults.airports || []).forEach((ap) => items.push({ kind: 'airport', data: ap }));
     searchResults.stations.forEach((st) => items.push({ kind: 'station', data: st }));
     searchResults.brands.forEach((b) => items.push({ kind: 'brand', data: b }));
     searchResults.prefectures.forEach((p) => items.push({ kind: 'prefecture', data: p }));
@@ -164,7 +177,12 @@ export default function MapSearchBar({
     setIsOpen(false);
     setHighlightIdx(-1);
 
-    if (item.kind === 'station') {
+    if (item.kind === 'airport') {
+      const ap = item.data;
+      setInputValue(`${ap.name} (${ap.code})`);
+      recordRecent({ type: 'airport', label: ap.name, sub: ap.code });
+      (onSelectAirport || onSelectStation)?.(ap);
+    } else if (item.kind === 'station') {
       const st = item.data;
       setInputValue(st.name);
       recordRecent({ type: 'station', label: st.name, sub: st.prefecture });
@@ -275,6 +293,7 @@ export default function MapSearchBar({
 
   const hasQuery = debouncedQuery.trim().length > 0;
   const hasAnyResult =
+    (searchResults.airports && searchResults.airports.length > 0) ||
     searchResults.stations.length > 0 ||
     searchResults.brands.length > 0 ||
     searchResults.prefectures.length > 0 ||
@@ -299,7 +318,10 @@ export default function MapSearchBar({
             setIsOpen(true);
             setHighlightIdx(-1);
           }}
-          onFocus={() => setIsOpen(true)}
+          onFocus={() => {
+            setIsOpen(true);
+            onSearchFocus?.();
+          }}
           onKeyDown={handleKeyDown}
         />
 
@@ -323,6 +345,17 @@ export default function MapSearchBar({
       {/* Quick Category Pills floating on Map */}
       {!isOpen && (
         <div className="map-quick-chips-row" role="toolbar" aria-label="地圖快速分類篩選">
+          {onToggleNearby && (
+            <button
+              type="button"
+              className={`map-quick-chip nearby-chip ${isNearbyMode ? 'active' : ''} ${isLocatingNearby ? 'locating' : ''}`}
+              onClick={() => onToggleNearby()}
+              title={isNearbyMode ? '關閉「我附近」定位模式' : '一鍵定位查看我周遭 500m/1km 地標'}
+            >
+              <Locate size={13} style={{ color: isNearbyMode ? '#ffffff' : '#2563eb' }} />
+              <span>{isLocatingNearby ? '定位中…' : '我附近'}</span>
+            </button>
+          )}
           {QUICK_MAP_CHIPS.map((chip) => {
             const Icon = chip.icon;
             const isActive = selectedCategory === chip.id && !showFavoritesOnly;
@@ -418,6 +451,41 @@ export default function MapSearchBar({
             </div>
           ) : (
             <div className="map-search-results-scroll">
+              {/* Group 0: International Airports */}
+              {searchResults.airports && searchResults.airports.length > 0 && (
+                <div className="map-search-section">
+                  <div className="map-search-section-header">
+                    <span className="section-title">
+                      <Plane size={12} />
+                      國際機場樞紐
+                    </span>
+                  </div>
+                  {searchResults.airports.map((ap) => {
+                    const idx = runningIndex++;
+                    return (
+                      <button
+                        key={`ap-${ap.code}`}
+                        type="button"
+                        className={`map-search-item ${highlightIdx === idx ? 'highlighted' : ''}`}
+                        onMouseEnter={() => setHighlightIdx(idx)}
+                        onClick={() => handleChooseItem({ kind: 'airport', data: ap })}
+                      >
+                        <div className="map-search-item-left">
+                          <span className="item-icon-badge airport">
+                            <Plane size={13} />
+                          </span>
+                          <div className="item-text-col">
+                            <span className="item-primary-text">{ap.name} ({ap.code})</span>
+                            <span className="item-secondary-text">{ap.transitSummary}</span>
+                          </div>
+                        </div>
+                        <span className="item-meta-pill">{ap.prefecture}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               {/* Group 1: Stations */}
               {searchResults.stations.length > 0 && (
                 <div className="map-search-section">

@@ -1,40 +1,41 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **專為赴日旅人量身打造的「車站生活圈導覽地圖與全日本連鎖門市資料庫」**。徹底解決自由行行前規劃與現場導航時「想在特定車站周邊快速找到推薦飯店、生活採買、平價美食、火鍋鍋物與便利商店」的痛點。
+> **版本：`v0.2.0`**（尚未釋出正式 1.0，持續迭代升級中）
 >
-> 完整收錄 **全日本 14,264+ 處真實門市與地標**、**364 座樞紐鐵路與地下鐵車站索引**，全數門市皆由官方 API 與公開圖資實時爬取，經嚴謹的日本國土邊界盒與街廓演算法驗證，拒絕虛構資料！
+> **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。結合 8 大區按需分片極速載入、地圖懸浮全站搜尋、「我附近有什麼」GPS 實戰模式、分組口袋名單與 QR Code 分享、7 大國際機場樞紐與 25+ 指標連鎖品牌。
+>
+> 完整收錄 **全日本 14,462 處真實門市與地標**、**364 座樞紐車站**與 **7 大國際機場**，全數通過日本國土邊界盒、地區/都道府縣標準化與 Schema 驗證，拒絕虛構資料！
 
-![Frontend](https://img.shields.io/badge/Frontend-Vite%20%2B%20React%2019-blue?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v0.2.0-00489d?style=flat-square)
+![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-Leaflet%201.9%20%2B%20MarkerCluster-green?style=flat-square)
-![Database](https://img.shields.io/badge/Database-Google%20Sheets%20%2B%20GAS-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C264%2B-orange?style=flat-square)
-![Stations](https://img.shields.io/badge/Indexed%20Stations-364%20Stations-red?style=flat-square)
-![Test Coverage](https://img.shields.io/badge/Vitest-16%20Suites%20%7C%20120%20Passed-brightgreen?style=flat-square)
+![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C462-orange?style=flat-square)
+![Hubs](https://img.shields.io/badge/Hubs-364%20Stations%20%2B%207%20Airports-red?style=flat-square)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-purple?style=flat-square)
 
 ---
 
-## 📚 專案技術與維運文檔 (零通靈完整手冊)
+## 📚 專案技術與維運文檔
 
-本專案提供無死角的繁體中文（台灣）維運與架構指南，所有設定步驟皆具備精確指令與圖文級引導：
-
-- 🏛️ **[系統架構與演算法規格手冊 (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)**：三層分類架構、1.25x 街廓係數、六厘舎/舎鈴坐標校準演算法、國土邊界盒防禦、零預設渲染效能機制與資料模型規範。
-- 📖 **[部署與維運手冊 (docs/DEPLOYMENT.md)](docs/DEPLOYMENT.md)**：GitHub Pages 免費 10 分鐘部署、Repository Secrets/Variables 完整清單、Actions 自動化工作流。
-- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/GOOGLE_SHEETS_GUIDE.md)](docs/GOOGLE_SHEETS_GUIDE.md)**：Google Apps Script 網頁應用程式部署、動態標頭對齊、二維矩陣批次寫入防逾時與個人筆記保護。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：v0.1.0 → v0.2.0 完整功能演進、資安強化與修復紀錄。
+- 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：8 分片按需載入與 `search_lite.json`、PWA 快取策略、三層分類、1.25x 街廓係數與安全防護規格。
+- 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：GitHub Pages 免費部署、首頁版本號驗證、Cloudflare Worker Secrets 與 GitHub Actions 工作流。
+- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：Google Apps Script 部署、`WEBHOOK_SECRET` 驗證、公式注入防禦、批次寫入與筆記保護。
 
 ---
 
-## 📊 全國已收錄門市與品牌分佈統計 (真實數據)
+## 📊 全國已收錄門市與品牌分佈統計（v0.2.0 真實數據）
 
-全站總計收錄 **14,264 筆** 通過 Schema 與經緯度檢驗之實體景點與門市：
+全站總計收錄 **14,462 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
 
 | 分類維度 | 主要品牌 / 門市類別 | 收錄筆數 | 官方資料來源 / 抓取方式 |
 | :--- | :--- | :---: | :--- |
-| **住宿飯店** | **東橫 INN** (354 間)<br>**APA 飯店** (287 間) | **634 間** | 官方預訂系統 REST API、地理座標反查 |
-| **購物藥妝** | **大創百貨 DAISO** (1,823 間)<br>**UNIQLO (優衣庫)** (788 間)<br>**無印良品 MUJI** (767 間)<br>**3COINS** (390 間)<br>**LOFT (ロフト)** 生活雜貨 (193 間)<br>**松本清 Matsumoto Kiyoshi** (116 間)<br>**Bic Camera** 大型電器旗艦店 (45 間)<br>**唐吉訶德 Don Quijote** (28 間)<br>**友都八喜 Yodobashi** (24 間)<br>其他生活家電與藥妝 (757 間) | **4,931 間** | LocationSmart 官方地圖 API、Fast Retailing 官方 Store Locator API (788 間全量門市)、無印良品 47 都道府縣 JSON-LD、PAL CLOSET 3COINS 官方 API、LOFT 官方全門市坐標、Mapion LBS、官方分店 API |
-| **美食餐廳** | **すき家 Sukiya** (1,962 間)<br>**松屋 Matsuya** (1,146 間)<br>**薩莉亞 Saizeriya** (1,085 間)<br>**客美多咖啡 Komeda** (1,029 間)<br>**壽司郎 Sushiro** (685 間)<br>**はま寿司 Hama Sushi** (617 間)<br>**藏壽司 Kura Sushi** (551 間)<br>**やよい軒 Yayoiken** (360 間)<br>**大戶屋 Ootoya** (339 間)<br>**しゃぶ葉 Syabuyo** (337 間)<br>**一蘭 / 一風堂** (336 間)<br>**舎鈴 Sharin** (77 間)<br>**Wendy's First Kitchen** (75 間)<br>**ねぎし Negishi** (52 間)<br>**Shake Shack** (19 間)<br>**六厘舎 Rokurinsha** (6 間) | **8,676 間** | 雲雀集團 GOGA API、國土地理院 GSI 校準、松富士 Nuxt3 Payload、Wendy's 官方分店圖資、ねぎし官方地標資料庫、Zensho API、Navitime Citrus API、Canly 官方 API、Komeda REST API、Mapion LBS API |
+| **住宿飯店** | **東橫 INN** (348 間)<br>**APA 飯店** (287 間) | **635 間** | 官方預訂系統 REST API、國土地理院 GSI 座標校準 |
+| **購物藥妝** | **大創百貨 DAISO** (1,823 間)<br>**UNIQLO** (788 間)<br>**無印良品 MUJI** (767 間)<br>**3COINS** (390 間)<br>**LOFT** (193 間)<br>**松本清** (116 間)<br>**Bic Camera** (45 間)<br>**唐吉訶德 / 友都八喜** 等 | **4,931 間** | 各品牌官方 Store Locator / JSON-LD / Mapion LBS API |
+| **美食餐廳** | **すき家**、**松屋**、**薩莉亞**、**客美多咖啡**、**壽司郎**、**はま寿司**、**藏壽司**、**やよい軒**、**大戶屋**、**しゃぶ葉**、**一蘭 / 一風堂**、**どうとんぼり神座** (128 間)、**舎鈴 / 六厘舎** (83 間)、**Wendy's** (75 間)、**敘敘苑** (69 間)、**ねぎし** (52 間)、**Shake Shack** (19 間)、**AFURI** (16 間) | **8,873 間** | 官方門市清單 + 國土地理院 GSI 高精度地理編碼 |
 | **便利商店** | **7-Eleven、FamilyMart 全家、Lawson 羅森** | **23 間** | 500m 車站生活圈站前精選種子店 |
-| **全站總計** | **4 大核心領域、25+ 指標連鎖品牌** | **14,264 筆** | **100% 通過日本國土範圍與車站配對驗證** |
+| **全站總計** | **4 大領域、28+ 指標連鎖品牌、364 車站、7 國際機場** | **14,462 筆** | **8 區域按需分片 + 100% 通過自動化驗證** |
 
 ---
 
@@ -185,9 +186,10 @@ japan-travel-map-guide/
 │   ├── deploy.yml                  # [CD] 自動打包並部署至 GitHub Pages
 │   └── crawl_queue.yml             # [Queue] 試算表待爬清單定時處理工作流
 ├── docs/                           # 完整繁體中文維運手冊
-│   ├── ARCHITECTURE.md             # 系統架構與演算法規格手冊
-│   ├── DEPLOYMENT.md               # GitHub Pages 部署手冊 (10 分鐘全流程)
-│   └── GOOGLE_SHEETS_GUIDE.md      # Google 試算表對齊與 GAS Webhook 手冊
+│   ├── architecture.md             # 系統架構與演算法規格手冊
+│   ├── changelog.md                # 版本升級紀錄 (v0.1.0 ~ v0.2.0)
+│   ├── deployment.md               # GitHub Pages 部署手冊
+│   └── google_sheets_guide.md      # Google 試算表對齊與 GAS Webhook 手冊
 ├── gas/
 │   └── Code.gs                     # Google Apps Script Webhook 批次寫入引擎
 ├── scripts/

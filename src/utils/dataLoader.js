@@ -1,0 +1,114 @@
+/**
+ * 按需分片資料載入器（Phase 1）
+ * 支援相對路徑 ./data/...，相容 GitHub Pages 子路徑部署與瀏覽器/SW 快取
+ */
+
+import { ALL_SHARD_IDS } from './shards.js';
+
+const memoryCache = {
+  meta: null,
+  searchLite: null,
+  shards: new Map(),
+  inFlight: new Map()
+};
+
+async function fetchJsonOnce(cacheKey, url, onLoaded) {
+  if (memoryCache.inFlight.has(cacheKey)) {
+    return memoryCache.inFlight.get(cacheKey);
+  }
+  const promise = fetch(url)
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`Failed to fetch ${url} (HTTP ${res.status})`);
+      }
+      return res.json();
+    })
+    .then((data) => {
+      onLoaded(data);
+      memoryCache.inFlight.delete(cacheKey);
+      return data;
+    })
+    .catch((err) => {
+      memoryCache.inFlight.delete(cacheKey);
+      throw err;
+    });
+
+  memoryCache.inFlight.set(cacheKey, promise);
+  return promise;
+}
+
+export async function loadMetaIndex() {
+  if (memoryCache.meta) return memoryCache.meta;
+  return fetchJsonOnce('meta', './data/meta_index.json', (data) => {
+    memoryCache.meta = data;
+  });
+}
+
+/**
+ * 將精簡 tuple 轉為與 searchMapEntities 相容的輕量地標物件
+ * tuple: [id, name, nameJa, brand, category, prefecture, nearestStation, walkMinutes, lat, lng, shardId]
+ */
+function hydrateSearchLiteTuples(tuples) {
+  if (!Array.isArray(tuples)) return [];
+  return tuples.map((t) => ({
+    id: t[0],
+    name: t[1],
+    nameJa: t[2] || t[1],
+    brand: t[3],
+    category: t[4],
+    prefecture: t[5],
+    nearestStation: t[6],
+    walkMinutes: t[7],
+    lat: t[8],
+    lng: t[9],
+    shard: t[10],
+    _isLite: true
+  }));
+}
+
+export async function loadSearchLite() {
+  if (memoryCache.searchLite) return memoryCache.searchLite;
+  return fetchJsonOnce('searchLite', './data/search_lite.json', (tuples) => {
+    memoryCache.searchLite = hydrateSearchLiteTuples(tuples);
+  }).then(() => memoryCache.searchLite);
+}
+
+export async function loadShard(shardId) {
+  if (!ALL_SHARD_IDS.includes(shardId)) return [];
+  if (memoryCache.shards.has(shardId)) {
+    return memoryCache.shards.get(shardId);
+  }
+  return fetchJsonOnce(`shard:${shardId}`, `./data/shards/${shardId}.json`, (spots) => {
+    memoryCache.shards.set(shardId, Array.isArray(spots) ? spots : []);
+  });
+}
+
+export async function loadShards(shardIds = []) {
+  const unique = [...new Set(shardIds)].filter((id) => ALL_SHARD_IDS.includes(id));
+  const missing = unique.filter((id) => !memoryCache.shards.has(id));
+  if (missing.length > 0) {
+    await Promise.all(missing.map((id) => loadShard(id)));
+  }
+  return getLoadedSpotsSnapshot();
+}
+
+export function getLoadedShardIds() {
+  return Array.from(memoryCache.shards.keys());
+}
+
+export function getLoadedSpotsSnapshot() {
+  const merged = [];
+  for (const list of memoryCache.shards.values()) {
+    for (let i = 0; i < list.length; i++) {
+      merged.push(list[i]);
+    }
+  }
+  return merged;
+}
+
+export function resetDataLoaderCache() {
+  memoryCache.meta = null;
+  memoryCache.searchLite = null;
+  memoryCache.shards.clear();
+  memoryCache.inFlight.clear();
+}

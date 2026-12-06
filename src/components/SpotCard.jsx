@@ -3,27 +3,33 @@ import { Train, Navigation, Phone, ExternalLink, MapPin, Heart } from 'lucide-re
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
+import { formatDistanceWalk } from '../utils/nearby.js';
 
 export default function SpotCard({
   spot,
   isSelected,
   selectedStation,
+  userLocation = null,
+  isNearbyMode = false,
   onSelect,
+  onHover,
   isFavorite = false,
   onToggleFavorite
 }) {
-  // If selectedStation exists, calculate distance in meters and walking time
+  // Calculate distance from GPS location (Nearby Mode) or selected station
   let distText = '';
-  if (selectedStation && spot.lat && spot.lng) {
+  if (isNearbyMode && userLocation && spot.lat && spot.lng) {
+    const distMeters = typeof spot.distanceToUser === 'number' && Number.isFinite(spot.distanceToUser)
+      ? spot.distanceToUser
+      : calculateDistance(userLocation.lat, userLocation.lng, spot.lat, spot.lng);
+    distText = `距我 ${formatDistanceWalk(distMeters)}`;
+  } else if (selectedStation && spot.lat && spot.lng) {
     const distMeters = calculateDistance(selectedStation.lat, selectedStation.lng, spot.lat, spot.lng);
-    const walkMin = Math.max(1, Math.round(distMeters / 80)); // 80m/min standard speed
-    distText = distMeters < 1000
-      ? `距 ${selectedStation.name} ${distMeters}m (步行約 ${walkMin} 分)`
-      : `距 ${selectedStation.name} ${(distMeters / 1000).toFixed(1)}km (約 ${walkMin} 分)`;
+    distText = `距 ${selectedStation.name} ${formatDistanceWalk(distMeters)}`;
   }
 
   // Google Maps Smart Walking Navigation URL (官方店名 + 日本在地地址)
-  const navUrl = buildWalkingNavUrl(spot, selectedStation);
+  const navUrl = buildWalkingNavUrl(spot, isNearbyMode ? null : selectedStation, isNearbyMode);
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeGoogleMapUrl = sanitizeHttpUrl(spot.googleMapUrl) || buildGoogleMapSearchUrl(spot);
 
@@ -31,6 +37,8 @@ export default function SpotCard({
     <div
       className={`spot-card ${isSelected ? 'selected' : ''}`}
       onClick={() => onSelect(spot)}
+      onMouseEnter={() => onHover?.(spot.id)}
+      onMouseLeave={() => onHover?.(null)}
     >
       <div className="card-image-box">
         <img
