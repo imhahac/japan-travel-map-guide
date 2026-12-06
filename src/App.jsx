@@ -28,7 +28,13 @@ import {
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
 import { buildWalkingNavUrl } from './utils/navigation.js';
-import { matchesSpotQuery, PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
+import {
+  matchesSpotQuery,
+  normalizePrefecture,
+  normalizeRegion,
+  PREFECTURE_CENTERS,
+  REGION_CENTERS
+} from './utils/search.js';
 
 // Attempt to load generated spots and stations data
 let initialSpots = [];
@@ -229,14 +235,16 @@ export default function App() {
           return false;
         }
 
-        // Region Filter
-        if (selectedRegion !== '全部地區' && spot.region !== selectedRegion) {
-          return false;
+        // Region Filter (標準化比對，避免 kyushu / 關西 / 中部 等異名造成漏篩)
+        if (selectedRegion !== '全部地區') {
+          const spotRegion = normalizeRegion(spot.region, spot.prefecture);
+          if (spotRegion !== selectedRegion) return false;
         }
 
-        // Prefecture Filter
-        if (selectedPrefecture !== '全部都道府縣' && spot.prefecture !== selectedPrefecture) {
-          return false;
+        // Prefecture Filter (標準化比對，避免 沖縄県 / 沖縄縣 / 福岡県 等日文漢字異名造成漏篩)
+        if (selectedPrefecture !== '全部都道府縣') {
+          const spotPref = normalizePrefecture(spot.prefecture, spot.address, spot.name);
+          if (spotPref !== selectedPrefecture) return false;
         }
 
         // Walk Minutes Filter
@@ -445,16 +453,42 @@ export default function App() {
     }
   }, [spots, showToast]);
 
-  // Quick category chip toggle on map
+  // Quick category chip toggle on map (再按一次取消則清空地圖，不顯示全部)
   const handleQuickCategoryToggle = useCallback((catId) => {
+    const isDeselecting = selectedCategory === catId && !showFavoritesOnly;
+    if (isDeselecting) {
+      setSelectedCategory('all');
+      setSelectedSubcategory('all');
+      setSelectedBrand('all');
+      setSelectedSpot(null);
+      const hasOtherFilter =
+        selectedRegion !== '全部地區' ||
+        selectedPrefecture !== '全部都道府縣' ||
+        walkFilter !== 'all' ||
+        Boolean(searchQuery.trim()) ||
+        Boolean(selectedStation);
+      if (!hasOtherFilter) {
+        setHasUserInteracted(false);
+      }
+      return;
+    }
+
     setShowFavoritesOnly(false);
-    setHasUserInteracted(true);
-    setSelectedCategory((prev) => (prev === catId ? 'all' : catId));
+    setSelectedCategory(catId);
     setSelectedSubcategory('all');
     setSelectedBrand('all');
-  }, []);
+    setHasUserInteracted(true);
+  }, [
+    selectedCategory,
+    showFavoritesOnly,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    searchQuery,
+    selectedStation
+  ]);
 
-  // Toggle Favorites view
+  // Toggle Favorites view (再次點擊取消收藏篩選時，若無其他條件亦清空地圖)
   const handleToggleFavoritesOnly = useCallback(() => {
     setShowFavoritesOnly((prev) => {
       const next = !prev;
@@ -467,10 +501,36 @@ export default function App() {
         } else {
           showToast('目前尚無收藏地標，點擊卡片上的愛心即可加入');
         }
+      } else {
+        const hasOtherFilter =
+          selectedCategory !== 'all' ||
+          selectedSubcategory !== 'all' ||
+          selectedBrand !== 'all' ||
+          selectedRegion !== '全部地區' ||
+          selectedPrefecture !== '全部都道府縣' ||
+          walkFilter !== 'all' ||
+          Boolean(searchQuery.trim()) ||
+          Boolean(selectedStation);
+        if (!hasOtherFilter) {
+          setSelectedSpot(null);
+          setHasUserInteracted(false);
+        }
       }
       return next;
     });
-  }, [spots, favoriteSet, showToast]);
+  }, [
+    spots,
+    favoriteSet,
+    showToast,
+    selectedCategory,
+    selectedSubcategory,
+    selectedBrand,
+    selectedRegion,
+    selectedPrefecture,
+    walkFilter,
+    searchQuery,
+    selectedStation
+  ]);
 
   // Active filter count for badge
   const activeFilterCount = useMemo(() => {
@@ -729,7 +789,7 @@ export default function App() {
                     {showFavoritesOnly && (
                       <span className="filter-pill-tag fav-tag">
                         <span>❤️ 僅看收藏</span>
-                        <button type="button" onClick={() => setShowFavoritesOnly(false)} aria-label="移除收藏篩選">
+                        <button type="button" onClick={handleToggleFavoritesOnly} aria-label="移除收藏篩選">
                           <X size={11} />
                         </button>
                       </span>
@@ -738,7 +798,17 @@ export default function App() {
                       <span className="filter-pill-tag search-tag">
                         <Search size={10} />
                         <span>「{searchQuery}」</span>
-                        <button type="button" onClick={() => setSearchQuery('')} aria-label="清除關鍵字">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery('');
+                            if (activeFilterCount <= 1) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                          aria-label="清除關鍵字"
+                        >
                           <X size={11} />
                         </button>
                       </span>
@@ -746,7 +816,19 @@ export default function App() {
                     {selectedCategory !== 'all' && (
                       <span className="filter-pill-tag">
                         <span>{selectedCategory}</span>
-                        <button type="button" onClick={() => { setSelectedCategory('all'); setSelectedSubcategory('all'); setSelectedBrand('all'); }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const removingCount = 1 + (selectedSubcategory !== 'all' ? 1 : 0) + (selectedBrand !== 'all' ? 1 : 0);
+                            setSelectedCategory('all');
+                            setSelectedSubcategory('all');
+                            setSelectedBrand('all');
+                            if (activeFilterCount <= removingCount) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                        >
                           <X size={11} />
                         </button>
                       </span>
@@ -770,7 +852,18 @@ export default function App() {
                     {selectedRegion !== '全部地區' && (
                       <span className="filter-pill-tag">
                         <span>{selectedRegion}</span>
-                        <button type="button" onClick={() => { setSelectedRegion('全部地區'); setSelectedPrefecture('全部都道府縣'); }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const removingCount = 1 + (selectedPrefecture !== '全部都道府縣' ? 1 : 0);
+                            setSelectedRegion('全部地區');
+                            setSelectedPrefecture('全部都道府縣');
+                            if (activeFilterCount <= removingCount) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                        >
                           <X size={11} />
                         </button>
                       </span>
@@ -778,7 +871,16 @@ export default function App() {
                     {selectedPrefecture !== '全部都道府縣' && (
                       <span className="filter-pill-tag">
                         <span>{selectedPrefecture}</span>
-                        <button type="button" onClick={() => setSelectedPrefecture('全部都道府縣')}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedPrefecture('全部都道府縣');
+                            if (activeFilterCount <= 1) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                        >
                           <X size={11} />
                         </button>
                       </span>
@@ -786,7 +888,16 @@ export default function App() {
                     {walkFilter !== 'all' && (
                       <span className="filter-pill-tag">
                         <span>步行 ≤{walkFilter}分</span>
-                        <button type="button" onClick={() => setWalkFilter('all')}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setWalkFilter('all');
+                            if (activeFilterCount <= 1) {
+                              setSelectedSpot(null);
+                              setHasUserInteracted(false);
+                            }
+                          }}
+                        >
                           <X size={11} />
                         </button>
                       </span>
@@ -1088,6 +1199,18 @@ export default function App() {
             onClearSearch={() => {
               setSearchQuery('');
               setSelectedStation(null);
+              const hasOtherFilter =
+                selectedCategory !== 'all' ||
+                selectedSubcategory !== 'all' ||
+                selectedBrand !== 'all' ||
+                selectedRegion !== '全部地區' ||
+                selectedPrefecture !== '全部都道府縣' ||
+                walkFilter !== 'all' ||
+                showFavoritesOnly;
+              if (!hasOtherFilter) {
+                setSelectedSpot(null);
+                setHasUserInteracted(false);
+              }
             }}
             onQuickCategoryToggle={handleQuickCategoryToggle}
             onToggleFavoritesOnly={handleToggleFavoritesOnly}

@@ -450,6 +450,9 @@ export default function InteractiveMap({
 
     cluster.clearLayers();
     markersMapRef.current.clear();
+    if (spots.length === 0) {
+      map.closePopup();
+    }
 
     spots.forEach(spot => {
       if (!spot.lat || !spot.lng) return;

@@ -4,6 +4,7 @@ import csv from 'csv-parser';
 import { Readable } from 'stream';
 import { buildAuthoritativeStationMaster, INVALID_STATION_NAMES, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { calculateDistance, calculateWalkingMinutes } from './core/geo.js';
+import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 
 const SHEET_ID = process.env.SHEET_ID || '';
 const GID = process.env.GID || '0';
@@ -92,6 +93,9 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const brand = row.Brand || row.brand || '';
   const name = row.Name || row.name || '未命名地點';
   const subcategory = row.Subcategory || row.subcategory || getSubcategory(category, brand, name);
+  const address = row.Address || row.address || '';
+  const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name);
+  const canonicalRegion = normalizeRegion(row.Region || row.region || '', canonicalPrefecture);
 
   return {
     id: String(row.ID || row.id || `spot-${Math.random().toString(36).substr(2, 9)}`),
@@ -100,8 +104,8 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     brand: brand,
     name: row.Name || row.name || '未命名地點',
     nameJa: row.NameJa || row.nameJa || row.Name || row.name || '',
-    region: row.Region || row.region || '其他',
-    prefecture: row.Prefecture || row.prefecture || '其他',
+    region: canonicalRegion,
+    prefecture: canonicalPrefecture,
     nearestStation: row.NearestStation || row.nearestStation || '鄰近車站',
     stationLine: row.StationLine || row.stationLine || '',
     stationAccess: row.StationAccess || row.stationAccess || `步行約 ${walkMin} 分鐘`,

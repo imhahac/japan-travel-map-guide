@@ -1228,7 +1228,7 @@
     "lat": 34.430405,
     "lng": 132.743126,
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-yo line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1237,7 +1237,7 @@
     "lat": 35.361841,
     "lng": 132.75677,
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in Main Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1246,7 +1246,7 @@
     "lat": 34.091462,
     "lng": 131.396461,
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR  Shinkansen",
     "source": "seed_hotel_東橫INN"
   },
@@ -1255,7 +1255,7 @@
     "lat": 34.051191,
     "lng": 131.801556,
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1264,7 +1264,7 @@
     "lat": 34.291582,
     "lng": 133.793658,
     "prefecture": "香川縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Yosan Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1273,7 +1273,7 @@
     "lat": 33.948281,
     "lng": 133.293198,
     "prefecture": "愛媛縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Yosan Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1282,7 +1282,7 @@
     "lat": 33.559318067338445,
     "lng": 133.53678181779787,
     "prefecture": "高知縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "Tosaden Kotsu",
     "source": "seed_hotel_東橫INN"
   },
@@ -1291,7 +1291,7 @@
     "lat": 33.263715,
     "lng": 130.296605,
     "prefecture": "佐賀縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Nagasaki line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1300,7 +1300,7 @@
     "lat": 32.748636,
     "lng": 129.872751,
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Streetcar",
     "source": "seed_hotel_東橫INN"
   },
@@ -1309,7 +1309,7 @@
     "lat": 33.164607,
     "lng": 129.72601,
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1318,7 +1318,7 @@
     "lat": 33.599291,
     "lng": 131.189305,
     "prefecture": "大分縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1327,7 +1327,7 @@
     "lat": 32.797633,
     "lng": 130.705081,
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto-shi streetcar",
     "source": "seed_hotel_東橫INN"
   },
@@ -1336,7 +1336,7 @@
     "lat": 32.802814,
     "lng": 130.71243,
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto streetcar",
     "source": "seed_hotel_東橫INN"
   },
@@ -1345,7 +1345,7 @@
     "lat": 32.518824,
     "lng": 130.635572,
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Kyusyu shinkansen",
     "source": "seed_hotel_東橫INN"
   },
@@ -1354,7 +1354,7 @@
     "lat": 31.914636,
     "lng": 131.431827,
     "prefecture": "宮崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1363,7 +1363,7 @@
     "lat": 31.58536,
     "lng": 130.541706,
     "prefecture": "鹿兒島縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
@@ -1372,7 +1372,7 @@
     "lat": 26.218626,
     "lng": 127.683745,
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Yui Rail",
     "source": "seed_hotel_東橫INN"
   },
@@ -1633,7 +1633,7 @@
     "lat": 35.492509,
     "lng": 134.227834,
     "prefecture": "鳥取縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1642,7 +1642,7 @@
     "lat": 35.424564,
     "lng": 133.335483,
     "prefecture": "鳥取縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1651,7 +1651,7 @@
     "lat": 35.464641,
     "lng": 133.060394,
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in Main Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -1660,7 +1660,7 @@
     "lat": 32.79970757256377,
     "lng": 130.70688364506606,
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto-shi streetcar",
     "source": "seed_hotel_東橫INN"
   },
@@ -1669,7 +1669,7 @@
     "lat": 31.58976,
     "lng": 130.552344,
     "prefecture": "鹿兒島縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Streetcar",
     "source": "seed_hotel_東橫INN"
   },
@@ -1678,7 +1678,7 @@
     "lat": 26.222129,
     "lng": 127.697444,
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Yui Monorail",
     "source": "seed_hotel_東橫INN"
   },
@@ -2092,7 +2092,7 @@
     "lat": 34.24276444930797,
     "lng": 132.55834280194154,
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR",
     "source": "seed_hotel_東橫INN"
   },
@@ -2101,7 +2101,7 @@
     "lat": 34.902217,
     "lng": 132.08571,
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "source": "seed_hotel_東橫INN"
   },
@@ -2110,7 +2110,7 @@
     "lat": 33.311207,
     "lng": 130.52145,
     "prefecture": "福岡縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Nishitetsu Tenjjin Omuta line",
     "source": "seed_hotel_東橫INN"
   },
@@ -2119,7 +2119,7 @@
     "lat": 34.670052,
     "lng": 129.483104,
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "source": "seed_hotel_東橫INN"
   },
@@ -2128,7 +2128,7 @@
     "lat": 34.204141,
     "lng": 129.289945,
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "source": "seed_hotel_東橫INN"
   },
@@ -2137,7 +2137,7 @@
     "lat": 24.338544,
     "lng": 124.148578,
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "source": "seed_hotel_東橫INN"
   },
@@ -2515,7 +2515,7 @@
     "lat": 39.287708,
     "lng": 141.118881,
     "prefecture": "岩手縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -2524,7 +2524,7 @@
     "lat": 35.303616,
     "lng": 136.79895,
     "prefecture": "愛知縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -2695,7 +2695,7 @@
     "lat": 34.488597,
     "lng": 133.358859,
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "San-yo and Kyushu Shinkansen",
     "source": "seed_hotel_東橫INN"
   },
@@ -2938,7 +2938,7 @@
     "lat": 34.169262,
     "lng": 132.222941,
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Sanyo Main Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -2947,7 +2947,7 @@
     "lat": 34.071381,
     "lng": 134.552877,
     "prefecture": "德島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Line",
     "source": "seed_hotel_東橫INN"
   },
@@ -3037,7 +3037,7 @@
     "lat": 42.918613,
     "lng": 143.204544,
     "prefecture": "北海道",
-    "region": "北海道・東北",
+    "region": "北海道",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3046,7 +3046,7 @@
     "lat": 40.512592,
     "lng": 141.49588,
     "prefecture": "青森縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3055,7 +3055,7 @@
     "lat": 38.571709,
     "lng": 140.965668,
     "prefecture": "宮城縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3064,7 +3064,7 @@
     "lat": 35.366787,
     "lng": 136.61731,
     "prefecture": "岐阜縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3072,8 +3072,8 @@
     "name": "静岡縣主要車站",
     "lat": 34.971764,
     "lng": 138.38382,
-    "prefecture": "静岡縣",
-    "region": "中部",
+    "prefecture": "靜岡縣",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3082,7 +3082,7 @@
     "lat": 34.850628,
     "lng": 136.456055,
     "prefecture": "三重縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3091,7 +3091,7 @@
     "lat": 36.636883,
     "lng": 136.953705,
     "prefecture": "富山縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3100,7 +3100,7 @@
     "lat": 36.570698,
     "lng": 136.605484,
     "prefecture": "石川縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3109,7 +3109,7 @@
     "lat": 36.342827,
     "lng": 138.634674,
     "prefecture": "長野縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
   },
@@ -3117,7 +3117,7 @@
     "name": "広島縣主要車站",
     "lat": 34.395443,
     "lng": 132.472427,
-    "prefecture": "広島縣",
+    "prefecture": "廣島縣",
     "region": "中國・四國",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
@@ -3162,7 +3162,7 @@
     "name": "鹿児島縣主要車站",
     "lat": 31.588963,
     "lng": 130.556961,
-    "prefecture": "鹿児島縣",
+    "prefecture": "鹿兒島縣",
     "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
@@ -3171,7 +3171,7 @@
     "name": "沖縄縣主要車站",
     "lat": 26.334202,
     "lng": 127.805649,
-    "prefecture": "沖縄縣",
+    "prefecture": "沖繩縣",
     "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "source": "seed_hotel_APA飯店"
@@ -3271,7 +3271,7 @@
     "lat": 32.88902216639226,
     "lng": 130.85423523882395,
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Hohi Main Line",
     "source": "seed_hotel_東橫INN"
   },

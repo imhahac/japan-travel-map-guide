@@ -1,7 +1,13 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
-import { normalizeSearchText, matchesSpotQuery, searchMapEntities } from '../../src/utils/search.js';
+import {
+  normalizeSearchText,
+  normalizePrefecture,
+  normalizeRegion,
+  matchesSpotQuery,
+  searchMapEntities
+} from '../../src/utils/search.js';
 import MapSearchBar from '../../src/components/MapSearchBar.jsx';
 
 describe('Map Search Engine (src/utils/search.js)', () => {
@@ -120,6 +126,18 @@ describe('Map Search Engine (src/utils/search.js)', () => {
 
     expect(res.stations.some((s) => s.name === '京都站')).toBe(true);
     expect(res.prefectures.some((p) => p.name === '京都府')).toBe(true);
+  });
+
+  it('normalizePrefecture 與 normalizeRegion 應將 kyushu / 沖縄県 / 關西 / 中部 等異名標準化，確保那霸東橫INN可被正確篩選', () => {
+    expect(normalizePrefecture('沖縄県')).toBe('沖繩縣');
+    expect(normalizePrefecture('沖縄縣')).toBe('沖繩縣');
+    expect(normalizePrefecture('福岡県')).toBe('福岡縣');
+    expect(normalizePrefecture('神奈川県')).toBe('神奈川縣');
+
+    expect(normalizeRegion('kyushu', '沖繩縣')).toBe('九州・沖繩');
+    expect(normalizeRegion('cyugoku', '廣島縣')).toBe('中國・四國');
+    expect(normalizeRegion('關西', '大阪府')).toBe('近畿');
+    expect(normalizeRegion('中部', '愛知縣')).toBe('東海・甲信越・北陸');
   });
 });
 

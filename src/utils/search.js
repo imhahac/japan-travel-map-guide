@@ -65,6 +65,113 @@ export const REGION_PREFECTURE_MAP = {
   '九州・沖繩': ['福岡縣', '佐賀縣', '長崎縣', '熊本縣', '大分縣', '宮崎縣', '鹿兒島縣', '沖繩縣']
 };
 
+export const PREFECTURE_TO_REGION = Object.entries(REGION_PREFECTURE_MAP).reduce((acc, [region, prefs]) => {
+  prefs.forEach((p) => {
+    acc[p] = region;
+  });
+  return acc;
+}, {});
+
+const CANONICAL_PREFECTURES = Object.keys(PREFECTURE_TO_REGION);
+
+const PREF_REPLACE_MAP = [
+  [/県/g, '縣'],
+  [/沖縄/g, '沖繩'],
+  [/静岡/g, '靜岡'],
+  [/広島/g, '廣島'],
+  [/鹿児島/g, '鹿兒島'],
+  [/徳島/g, '德島'],
+  [/埼玉/g, '埼玉'],
+  [/大阪(?!府)/g, '大阪府'],
+  [/京都(?!府)/g, '京都府'],
+  [/東京(?!都)/g, '東京都']
+];
+
+const REGION_ALIAS_MAP = {
+  'hokkaido': '北海道',
+  '北海道': '北海道',
+  'tohoku': '東北',
+  '東北': '東北',
+  'kanto': '關東',
+  '関東': '關東',
+  '關東': '關東',
+  'chubu': '東海・甲信越・北陸',
+  '中部': '東海・甲信越・北陸',
+  '東海': '東海・甲信越・北陸',
+  '甲信越': '東海・甲信越・北陸',
+  '北陸': '東海・甲信越・北陸',
+  '東海・甲信越・北陸': '東海・甲信越・北陸',
+  'kansai': '近畿',
+  'kinki': '近畿',
+  '関西': '近畿',
+  '關西': '近畿',
+  '近畿': '近畿',
+  'cyugoku': '中國・四國',
+  'chugoku': '中國・四國',
+  'shikoku': '中國・四國',
+  '中国': '中國・四國',
+  '中國': '中國・四國',
+  '四国': '中國・四國',
+  '四國': '中國・四國',
+  '中國・四國': '中國・四國',
+  'kyushu': '九州・沖繩',
+  'okinawa': '九州・沖繩',
+  '九州': '九州・沖繩',
+  '沖縄': '九州・沖繩',
+  '沖繩': '九州・沖繩',
+  '九州・沖繩': '九州・沖繩'
+};
+
+export function normalizePrefecture(rawPref, address = '', name = '') {
+  const clean = (str) => {
+    let out = String(str || '').trim();
+    for (const [pattern, rep] of PREF_REPLACE_MAP) {
+      out = out.replace(pattern, rep);
+    }
+    return out;
+  };
+
+  const candidate = clean(rawPref);
+  if (PREFECTURE_TO_REGION[candidate]) {
+    return candidate;
+  }
+
+  // Try matching canonical prefecture inside candidate, address, or name
+  const probe = clean(`${rawPref || ''} ${address || ''} ${name || ''}`);
+  for (const pref of CANONICAL_PREFECTURES) {
+    if (probe.includes(pref)) {
+      return pref;
+    }
+  }
+  // Try matching without 縣/府/都 suffix in address
+  for (const pref of CANONICAL_PREFECTURES) {
+    const stem = pref.replace(/[都府縣]$/, '');
+    if (stem.length >= 2 && probe.includes(stem)) {
+      return pref;
+    }
+  }
+
+  return candidate || '其他';
+}
+
+export function normalizeRegion(rawRegion, canonicalPref = '') {
+  const pref = PREFECTURE_TO_REGION[canonicalPref]
+    ? canonicalPref
+    : normalizePrefecture(canonicalPref);
+  if (PREFECTURE_TO_REGION[pref]) {
+    return PREFECTURE_TO_REGION[pref];
+  }
+  const key = String(rawRegion || '').trim().toLowerCase();
+  if (REGION_ALIAS_MAP[key]) {
+    return REGION_ALIAS_MAP[key];
+  }
+  const exact = String(rawRegion || '').trim();
+  if (REGION_ALIAS_MAP[exact]) {
+    return REGION_ALIAS_MAP[exact];
+  }
+  return exact || '其他';
+}
+
 export const PREFECTURE_CENTERS = {
   '北海道': [43.0642, 141.3469, 11],
   '青森縣': [40.8246, 140.7406, 11],

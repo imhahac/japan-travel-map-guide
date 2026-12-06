@@ -1204,7 +1204,7 @@
   },
   {
     "name": "広島縣主要車站",
-    "prefecture": "広島縣",
+    "prefecture": "廣島縣",
     "region": "中國・四國",
     "line": "JR / 私鐵",
     "lat": 34.395443,
@@ -3075,7 +3075,7 @@
   {
     "name": "宮崎站",
     "prefecture": "宮崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "lat": 31.914636,
     "lng": 131.431827,
@@ -3367,7 +3367,7 @@
   {
     "name": "長崎站",
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Streetcar",
     "lat": 32.748636,
     "lng": 129.872751,
@@ -3439,7 +3439,7 @@
   {
     "name": "尾張一宮站",
     "prefecture": "愛知縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 35.303616,
     "lng": 136.79895,
@@ -3894,7 +3894,7 @@
   {
     "name": "Ohashidori站",
     "prefecture": "高知縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "Tosaden Kotsu",
     "lat": 33.559318,
     "lng": 133.536782,
@@ -4265,7 +4265,7 @@
   {
     "name": "鐵久留米站",
     "prefecture": "福岡縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Nishitetsu Tenjjin Omuta line",
     "lat": 33.311207,
     "lng": 130.52145,
@@ -4622,7 +4622,7 @@
   {
     "name": "沖繩那霸Omoromachi站",
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Yui Monorail",
     "lat": 26.222129,
     "lng": 127.697444,
@@ -5175,7 +5175,7 @@
   {
     "name": "德島站",
     "prefecture": "德島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Line",
     "lat": 34.071381,
     "lng": 134.552877,
@@ -5205,7 +5205,7 @@
   {
     "name": "岐阜縣主要車站",
     "prefecture": "岐阜縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 35.366787,
     "lng": 136.61731,
@@ -5381,7 +5381,7 @@
   {
     "name": "佐賀站",
     "prefecture": "佐賀縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Nagasaki line",
     "lat": 33.263715,
     "lng": 130.296605,
@@ -5841,7 +5841,7 @@
   {
     "name": "沖繩那霸國際通美榮橋站",
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Yui Rail",
     "lat": 26.218626,
     "lng": 127.683745,
@@ -5869,7 +5869,7 @@
   {
     "name": "松江站",
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in Main Line",
     "lat": 35.464641,
     "lng": 133.060394,
@@ -6093,7 +6093,7 @@
   {
     "name": "青森縣主要車站",
     "prefecture": "青森縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "lat": 40.512592,
     "lng": 141.49588,
@@ -6229,7 +6229,7 @@
   {
     "name": "出雲市站",
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in Main Line",
     "lat": 35.361841,
     "lng": 132.75677,
@@ -6336,8 +6336,8 @@
   },
   {
     "name": "静岡縣主要車站",
-    "prefecture": "静岡縣",
-    "region": "中部",
+    "prefecture": "靜岡縣",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 34.971764,
     "lng": 138.38382,
@@ -6702,7 +6702,7 @@
   {
     "name": "福山站",
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "San-yo and Kyushu Shinkansen",
     "lat": 34.488597,
     "lng": 133.358859,
@@ -6727,7 +6727,7 @@
   },
   {
     "name": "鹿児島縣主要車站",
-    "prefecture": "鹿児島縣",
+    "prefecture": "鹿兒島縣",
     "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "lat": 31.588963,
@@ -6929,7 +6929,7 @@
   {
     "name": "鳥取站",
     "prefecture": "鳥取縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "lat": 35.492509,
     "lng": 134.227834,
@@ -7298,7 +7298,7 @@
   {
     "name": "條站",
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-yo line",
     "lat": 34.430405,
     "lng": 132.743126,
@@ -7322,7 +7322,7 @@
   {
     "name": "新居濱站",
     "prefecture": "愛媛縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Yosan Line",
     "lat": 33.948281,
     "lng": 133.293198,
@@ -7490,7 +7490,7 @@
   {
     "name": "北上站",
     "prefecture": "岩手縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "lat": 39.287708,
     "lng": 141.118881,
@@ -7931,7 +7931,7 @@
   {
     "name": "富山縣主要車站",
     "prefecture": "富山縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 36.636883,
     "lng": 136.953705,
@@ -8088,7 +8088,7 @@
   {
     "name": "佐世保站",
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "lat": 33.164607,
     "lng": 129.72601,
@@ -8330,7 +8330,7 @@
   {
     "name": "吳站",
     "prefecture": "廣島縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR",
     "lat": 34.242764,
     "lng": 132.558343,
@@ -8480,7 +8480,7 @@
   {
     "name": "鹿兒島站",
     "prefecture": "鹿兒島縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR",
     "lat": 31.58536,
     "lng": 130.541706,
@@ -8522,7 +8522,7 @@
   {
     "name": "Karashimacho站",
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto-shi streetcar",
     "lat": 32.799708,
     "lng": 130.706884,
@@ -8648,7 +8648,7 @@
   {
     "name": "宮城縣主要車站",
     "prefecture": "宮城縣",
-    "region": "北海道・東北",
+    "region": "東北",
     "line": "JR / 私鐵",
     "lat": 38.571709,
     "lng": 140.965668,
@@ -8669,7 +8669,7 @@
   {
     "name": "石川縣主要車站",
     "prefecture": "石川縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 36.570698,
     "lng": 136.605484,
@@ -8771,7 +8771,7 @@
   {
     "name": "德山站",
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Line",
     "lat": 34.051191,
     "lng": 131.801556,
@@ -8791,7 +8791,7 @@
   {
     "name": "大分中津站",
     "prefecture": "大分縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Line",
     "lat": 33.599291,
     "lng": 131.189305,
@@ -8811,7 +8811,7 @@
   {
     "name": "熊本櫻町巴士總站",
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto-shi streetcar",
     "lat": 32.797633,
     "lng": 130.705081,
@@ -8851,7 +8851,7 @@
   {
     "name": "米子站",
     "prefecture": "鳥取縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "lat": 35.424564,
     "lng": 133.335483,
@@ -8990,7 +8990,7 @@
   },
   {
     "name": "沖縄縣主要車站",
-    "prefecture": "沖縄縣",
+    "prefecture": "沖繩縣",
     "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "lat": 26.334202,
@@ -9087,7 +9087,7 @@
   {
     "name": "Suidocho站",
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Kumamoto streetcar",
     "lat": 32.802814,
     "lng": 130.71243,
@@ -9163,7 +9163,7 @@
   {
     "name": "Tenmonkan-dori站",
     "prefecture": "鹿兒島縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "Streetcar",
     "lat": 31.58976,
     "lng": 130.552344,
@@ -9239,7 +9239,7 @@
   {
     "name": "沖繩石垣站",
     "prefecture": "沖繩縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "lat": 24.338544,
     "lng": 124.148578,
@@ -9296,7 +9296,7 @@
   {
     "name": "岩國站",
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Sanyo Main Line",
     "lat": 34.169262,
     "lng": 132.222941,
@@ -9549,7 +9549,7 @@
   {
     "name": "北海道主要車站",
     "prefecture": "北海道",
-    "region": "北海道・東北",
+    "region": "北海道",
     "line": "JR / 私鐵",
     "lat": 42.918613,
     "lng": 143.204544,
@@ -9618,7 +9618,7 @@
   {
     "name": "丸龜站",
     "prefecture": "香川縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR Yosan Line",
     "lat": 34.291582,
     "lng": 133.793658,
@@ -9686,7 +9686,7 @@
   {
     "name": "濱田站",
     "prefecture": "島根縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR San-in line",
     "lat": 34.902217,
     "lng": 132.08571,
@@ -9788,7 +9788,7 @@
   {
     "name": "三重縣主要車站",
     "prefecture": "三重縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 34.850628,
     "lng": 136.456055,
@@ -9805,7 +9805,7 @@
   {
     "name": "Higo-Ōzu站",
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Hohi Main Line",
     "lat": 32.889022,
     "lng": 130.854235,
@@ -9870,7 +9870,7 @@
   {
     "name": "Shin-yamaguchi站",
     "prefecture": "山口縣",
-    "region": "cyugoku",
+    "region": "中國・四國",
     "line": "JR  Shinkansen",
     "lat": 34.091462,
     "lng": 131.396461,
@@ -10014,7 +10014,7 @@
   {
     "name": "長野縣主要車站",
     "prefecture": "長野縣",
-    "region": "中部",
+    "region": "東海・甲信越・北陸",
     "line": "JR / 私鐵",
     "lat": 36.342827,
     "lng": 138.634674,
@@ -10090,7 +10090,7 @@
   {
     "name": "新八代站",
     "prefecture": "熊本縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR Kyusyu shinkansen",
     "lat": 32.518824,
     "lng": 130.635572,
@@ -10338,7 +10338,7 @@
   {
     "name": "對馬比田站",
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "lat": 34.670052,
     "lng": 129.483104,
@@ -10352,7 +10352,7 @@
   {
     "name": "對馬嚴原站",
     "prefecture": "長崎縣",
-    "region": "kyushu",
+    "region": "九州・沖繩",
     "line": "JR / 私鐵",
     "lat": 34.204141,
     "lng": 129.289945,
