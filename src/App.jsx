@@ -42,7 +42,7 @@ import {
   PREFECTURE_CENTERS,
   REGION_CENTERS
 } from './utils/search.js';
-import { calculateDistance, STATION_RADIUS_METERS } from './utils/geo.js';
+import { calculateDistance } from './utils/geo.js';
 import { sanitizeHttpUrl } from './utils/sanitize.js';
 import {
   getContextualFeatureDefs,
@@ -452,10 +452,8 @@ export default function App() {
           return false;
         }
 
-        // Station Radius Filter (統一使用 STATION_RADIUS_METERS = 2500m，與車站索引一致)
-        if (selectedStation && spot.currentDistance > STATION_RADIUS_METERS) {
-          return false;
-        }
+        // 注意：車站聚焦時不再硬性隱藏 > 2.5km 的地標，避免使用者拖曳地圖到鄰近區域（如從上野滑到日本橋）時標記整片消失；
+        // 仍保留車站作為步行光圈、距離顯示與排序基準，由地圖視野同步自然收斂清單。
 
         return true;
       })
@@ -585,14 +583,15 @@ export default function App() {
     setSelectedSpot(fullSpot);
   }, [ensureShardsLoaded]);
 
-  // Select station from search or WelcomeExplorer
+  // Select station / airport from search or WelcomeExplorer
+  // 注意：不偷偷鎖死 region / prefecture，避免使用者跨縣市拖曳地圖（如東京滑往橫濱/千葉、大阪滑往京都）時其他縣市商店全數消失
   const handleSelectStation = useCallback((st) => {
     if (!st) return;
     setSearchQuery('');
     setShowFavoritesOnly(false);
+    setSelectedRegion('全部地區');
+    setSelectedPrefecture('全部都道府縣');
     setSelectedStation(st);
-    if (st.region) setSelectedRegion(st.region);
-    if (st.prefecture) setSelectedPrefecture(st.prefecture);
     setHasUserInteracted(true);
   }, []);
 
@@ -881,10 +880,13 @@ export default function App() {
       needed = getShardsForViewport(getViewportForPoint(userLocation.lat, userLocation.lng, nearbyRadius));
     } else if (selectedPrefecture !== '全部都道府縣' || selectedRegion !== '全部地區') {
       needed = getShardsForFilter({ region: selectedRegion, prefecture: selectedPrefecture });
-    } else if (selectedStation) {
-      needed = [getShardIdForSpot(selectedStation)];
     } else if (syncWithMapBounds && mapViewport) {
       needed = getShardsForViewport(mapViewport);
+      if (selectedStation) {
+        needed = [...new Set([...needed, getShardIdForSpot(selectedStation)])];
+      }
+    } else if (selectedStation) {
+      needed = [getShardIdForSpot(selectedStation)];
     } else if (!syncWithMapBounds && !showFavoritesOnly) {
       needed = ALL_SHARD_IDS;
     } else if (mapViewport) {
