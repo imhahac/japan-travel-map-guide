@@ -1,7 +1,24 @@
 import fs from 'fs';
 import path from 'path';
 import * as cheerio from 'cheerio';
-import { execSync } from 'child_process';
+
+const PRIVATE_HOST_REGEX = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?|0\.0\.0\.0)/i;
+
+function validateSafeHttpUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw new Error(`無效的網址格式: ${rawUrl}`);
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`不允許的 URL 協議: ${parsed.protocol}`);
+  }
+  if (PRIVATE_HOST_REGEX.test(parsed.hostname)) {
+    throw new Error(`基於安全防護，禁止存取內部網路位址: ${parsed.hostname}`);
+  }
+  return parsed.href;
+}
 
 const args = process.argv.slice(2);
 let targetUrl = '';
@@ -39,13 +56,29 @@ async function geocodeAddress(address) {
 }
 
 async function scrapeUrl(url, category = '飯店') {
-  console.log(`\n🔍 正在分析網址: ${url} (類別: ${category})`);
-  
-  // Use curl with realistic browser headers
-  const cmd = `curl -s -L -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" "${url}"`;
+  let safeUrl;
+  try {
+    safeUrl = validateSafeHttpUrl(url);
+  } catch (e) {
+    console.error('URL 安全驗證失敗:', e.message);
+    return null;
+  }
+
+  console.log(`\n🔍 正在分析網址: ${safeUrl} (類別: ${category})`);
+
   let html = '';
   try {
-    html = execSync(cmd, { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+    const res = await fetch(safeUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    html = await res.text();
   } catch (e) {
     console.error('抓取網頁失敗:', e.message);
     return null;

@@ -4,7 +4,9 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
-import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, Train } from 'lucide-react';
+import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers } from 'lucide-react';
+import { escapeHtml, sanitizeHttpUrl } from '../utils/sanitize.js';
+import { buildWalkingNavUrl } from '../utils/navigation.js';
 
 // Fix Leaflet default icon URL issues in Vite
 delete L.Icon.Default.prototype._getIconUrl;
@@ -211,6 +213,11 @@ export default function InteractiveMap({
     onViewportChangeRef.current = onViewportChange;
   }, [onViewportChange]);
 
+  const selectedStationRef = useRef(selectedStation);
+  useEffect(() => {
+    selectedStationRef.current = selectedStation;
+  }, [selectedStation]);
+
   // Sync active tile with theme
   useEffect(() => {
     setActiveTileKey(theme === 'dark' ? 'dark' : 'gsi_pale');
@@ -342,9 +349,9 @@ export default function InteractiveMap({
             item.onmouseenter = () => { item.style.background = '#e2e8f0'; };
             item.onmouseleave = () => { item.style.background = '#f8fafc'; };
             item.innerHTML = `
-              <div style="font-weight: 700; font-size: 12px; color: #1e293b; margin-bottom: 2px;">${s.name}</div>
+              <div style="font-weight: 700; font-size: 12px; color: #1e293b; margin-bottom: 2px;">${escapeHtml(s.name)}</div>
               <div style="font-size: 11px; color: #64748b; display: flex; align-items: center; justify-content: space-between;">
-                <span>${s.brand || s.category} · 步行約 ${s.walkMinutes || 3} 分</span>
+                <span>${escapeHtml(s.brand || s.category)} · 步行約 ${Number(s.walkMinutes) || 3} 分</span>
                 <span style="color: #2563eb; font-weight: 600;">查看 ›</span>
               </div>
             `;
@@ -442,7 +449,7 @@ export default function InteractiveMap({
     tileLayerRef.current = newTileLayer;
   }, [activeTileKey]);
 
-  // 3. Render Spot Markers
+  // 3. Render Spot Markers (Batch addLayers + Lazy XSS-Safe Popup)
   useEffect(() => {
     const map = mapInstanceRef.current;
     const cluster = clusterGroupRef.current;
@@ -452,19 +459,13 @@ export default function InteractiveMap({
     markersMapRef.current.clear();
     if (spots.length === 0) {
       map.closePopup();
+      return;
     }
 
-    spots.forEach(spot => {
-      if (!spot.lat || !spot.lng) return;
-
-      const marker = L.marker([spot.lat, spot.lng], {
-        icon: createCustomPin(spot),
-        title: spot.name
-      });
-      marker.__spotData = spot;
-
-      // Build rich popup content
-      const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}&travelmode=walking`;
+    const buildSpotPopupHtml = (spot, activeStation) => {
+      const navUrl = escapeHtml(buildWalkingNavUrl(spot, activeStation));
+      const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
+      const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
 
       let brandColor = '#00489d';
       let brandBg = '#e0e7ff';
@@ -547,58 +548,74 @@ export default function InteractiveMap({
         ? (Array.isArray(spot.tags) ? spot.tags : spot.tags.split(/[,，]/)).slice(0, 3)
         : [];
 
-      const popupHtml = `
+      return `
         <div style="font-family: inherit; width: 250px; padding: 4px;">
-          ${spot.imageUrl ? `
-            <img src="${spot.imageUrl}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;" onerror="this.style.display='none'" />
+          ${safeImageUrl ? `
+            <img src="${escapeHtml(safeImageUrl)}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;" onerror="this.style.display='none'" />
           ` : ''}
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
             <span style="background: ${brandBg}; color: ${brandTextColor}; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.5px;">
-              ${spot.brand || spot.category}
+              ${escapeHtml(spot.brand || spot.category)}
             </span>
             ${spot.walkMinutes ? `
               <span style="font-size: 10px; color: #10b981; font-weight: 700;">
-                步行 ${spot.walkMinutes} 分
+                步行 ${Number(spot.walkMinutes)} 分
               </span>
             ` : ''}
           </div>
           <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 2px 0 6px 0; line-height: 1.3;">
-            ${spot.name}
+            ${escapeHtml(spot.name)}
           </div>
           <div style="font-size: 12px; color: ${brandColor}; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;">
             <span>🚉</span>
-            <span>${spot.stationAccess || spot.nearestStation}</span>
+            <span>${escapeHtml(spot.stationAccess || spot.nearestStation)}</span>
           </div>
           <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">
-            📍 ${spot.address || spot.prefecture}
+            📍 ${escapeHtml(spot.address || spot.prefecture)}
           </div>
           ${tagsList.length > 0 ? `
             <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
-              ${tagsList.map(t => `<span style="font-size: 9.5px; background: #f1f5f9; color: #475569; padding: 1px 5px; border-radius: 3px;">${t.trim()}</span>`).join('')}
+              ${tagsList.map(t => `<span style="font-size: 9.5px; background: #f1f5f9; color: #475569; padding: 1px 5px; border-radius: 3px;">${escapeHtml(t.trim())}</span>`).join('')}
             </div>
           ` : ''}
           <div style="display: flex; gap: 6px;">
             <a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #f1f5f9; color: #0f172a; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; border: 1px solid #cbd5e1;">
               🚶 步行導航
             </a>
-            ${spot.bookingUrl ? `
-              <a href="${spot.bookingUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${brandColor}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+            ${safeBookingUrl ? `
+              <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${brandColor}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
                 ${actionLabel}
               </a>
             ` : ''}
           </div>
         </div>
       `;
+    };
 
-      marker.bindPopup(popupHtml, { maxWidth: 290 });
+    const batchMarkers = [];
+    for (let i = 0; i < spots.length; i++) {
+      const spot = spots[i];
+      if (!spot.lat || !spot.lng) continue;
+
+      const marker = L.marker([spot.lat, spot.lng], {
+        icon: createCustomPin(spot),
+        title: spot.name
+      });
+      marker.__spotData = spot;
+
+      marker.bindPopup(() => buildSpotPopupHtml(spot, selectedStationRef.current), { maxWidth: 290 });
 
       marker.on('click', () => {
         onSelectSpotRef.current?.(spot);
       });
 
-      cluster.addLayer(marker);
+      batchMarkers.push(marker);
       markersMapRef.current.set(spot.id, marker);
-    });
+    }
+
+    if (batchMarkers.length > 0) {
+      cluster.addLayers(batchMarkers);
+    }
   }, [spots]);
 
   // 4. Handle Station Focus & Walking Radius Circles
@@ -620,8 +637,8 @@ export default function InteractiveMap({
       stMarker.bindPopup(`
         <div style="font-family: inherit; padding: 6px; text-align: center;">
           <div style="font-size: 11px; color: #b45309; font-weight: 700;">主要樞紐車站</div>
-          <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${selectedStation.name}</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">生活圈內有 ${selectedStation.count} 間東橫 INN / 店家</div>
+          <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${escapeHtml(selectedStation.name)}</div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">生活圈內有 ${Number(selectedStation.count) || 0} 間周邊飯店 / 店家</div>
         </div>
       `);
       stationLayer.addLayer(stMarker);

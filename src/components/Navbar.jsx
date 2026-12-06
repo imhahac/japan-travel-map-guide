@@ -3,7 +3,7 @@ import { MapPin, Moon, Sun, Sparkles, Heart } from 'lucide-react';
 
 export default function Navbar({
   totalSpots = 0,
-  currentCategory,
+  isLoadingData = false,
   theme,
   onToggleTheme,
   favoritesCount = 0,
@@ -28,7 +28,12 @@ export default function Navbar({
       </div>
 
       <div className="nav-actions">
-        {totalSpots > 0 && (
+        {isLoadingData ? (
+          <div className="nav-spots-badge desktop-only">
+            <Sparkles size={13} color="var(--primary)" />
+            <span>載入地標中…</span>
+          </div>
+        ) : totalSpots > 0 && (
           <div className="nav-spots-badge desktop-only" title="日本全國已收錄門市總數">
             <Sparkles size={13} color="var(--primary)" />
             <span>{totalSpots.toLocaleString()} 處地標</span>

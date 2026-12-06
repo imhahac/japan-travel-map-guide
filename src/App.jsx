@@ -35,16 +35,8 @@ import {
   PREFECTURE_CENTERS,
   REGION_CENTERS
 } from './utils/search.js';
-
-// Attempt to load generated spots and stations data
-let initialSpots = [];
-let initialStations = [];
-try {
-  initialSpots = (await import('./data/spots.json')).default;
-} catch (_) {}
-try {
-  initialStations = (await import('./data/stations.json')).default;
-} catch (_) {}
+import { calculateDistance, STATION_RADIUS_METERS } from './utils/geo.js';
+import { sanitizeHttpUrl } from './utils/sanitize.js';
 
 const FAVORITES_STORAGE_KEY = 'japan_guide_favorites_v1';
 
@@ -54,28 +46,15 @@ function loadFavorites() {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
-  } catch (_) {
+  } catch {
     return [];
   }
 }
 
-function calculateDistance(lat1, lng1, lat2, lng2) {
-  const R = 6371e3;
-  const phi1 = (lat1 * Math.PI) / 180;
-  const phi2 = (lat2 * Math.PI) / 180;
-  const deltaPhi = ((lat2 - lat1) * Math.PI) / 180;
-  const deltaLambda = ((lng2 - lng1) * Math.PI) / 180;
-
-  const a =
-    Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
-    Math.cos(phi1) * Math.cos(phi2) * Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Math.round(R * c); // Distance in meters
-}
-
 export default function App() {
-  const [spots] = useState(initialSpots);
-  const [stations] = useState(initialStations);
+  const [spots, setSpots] = useState([]);
+  const [stations, setStations] = useState([]);
+  const [isLoadingData, setIsLoadingData] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
@@ -119,6 +98,23 @@ export default function App() {
     }, 2600);
   }, []);
 
+  // 非同步載入地標與車站資料，避免 top-level await 阻塞首屏渲染
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      import('./data/spots.json').then((m) => m.default).catch(() => []),
+      import('./data/stations.json').then((m) => m.default).catch(() => [])
+    ]).then(([loadedSpots, loadedStations]) => {
+      if (!active) return;
+      setSpots(loadedSpots);
+      setStations(loadedStations);
+      setIsLoadingData(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Apply theme to document element
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -129,7 +125,9 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteIds));
-    } catch (_) {}
+    } catch {
+      // Ignore storage quota errors
+    }
   }, [favoriteIds]);
 
   // Invalidate Leaflet map size when desktop sidebar collapses/expands
@@ -253,8 +251,8 @@ export default function App() {
           if (spot.walkMinutes > maxMinutes) return false;
         }
 
-        // Station Radius Filter (if a station is selected, filter within 3.5km, with distance priority)
-        if (selectedStation && spot.currentDistance > 3500) {
+        // Station Radius Filter (統一使用 STATION_RADIUS_METERS = 2500m，與車站索引一致)
+        if (selectedStation && spot.currentDistance > STATION_RADIUS_METERS) {
           return false;
         }
 
@@ -603,7 +601,7 @@ export default function App() {
       {/* Top Navbar */}
       <Navbar
         totalSpots={spots.length}
-        currentCategory={selectedCategory}
+        isLoadingData={isLoadingData}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         favoritesCount={favoriteIds.length}
@@ -1024,9 +1022,9 @@ export default function App() {
                         <Navigation size={13} />
                         <span>步行導航</span>
                       </a>
-                      {selectedSpot.bookingUrl && (
+                      {sanitizeHttpUrl(selectedSpot.bookingUrl) && (
                         <a
-                          href={selectedSpot.bookingUrl}
+                          href={sanitizeHttpUrl(selectedSpot.bookingUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-action btn-secondary"

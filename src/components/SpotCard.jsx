@@ -1,6 +1,8 @@
 import React from 'react';
 import { Train, Navigation, Phone, ExternalLink, MapPin, Heart } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
+import { calculateDistance } from '../utils/geo.js';
+import { sanitizeHttpUrl } from '../utils/sanitize.js';
 
 export default function SpotCard({
   spot,
@@ -13,18 +15,7 @@ export default function SpotCard({
   // If selectedStation exists, calculate distance in meters and walking time
   let distText = '';
   if (selectedStation && spot.lat && spot.lng) {
-    const R = 6371e3; // Earth radius in meters
-    const phi1 = (selectedStation.lat * Math.PI) / 180;
-    const phi2 = (spot.lat * Math.PI) / 180;
-    const deltaPhi = ((spot.lat - selectedStation.lat) * Math.PI) / 180;
-    const deltaLambda = ((spot.lng - selectedStation.lng) * Math.PI) / 180;
-
-    const a =
-      Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
-      Math.cos(phi1) * Math.cos(phi2) * Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    const distMeters = Math.round(R * c);
-
+    const distMeters = calculateDistance(selectedStation.lat, selectedStation.lng, spot.lat, spot.lng);
     const walkMin = Math.max(1, Math.round(distMeters / 80)); // 80m/min standard speed
     distText = distMeters < 1000
       ? `距 ${selectedStation.name} ${distMeters}m (步行約 ${walkMin} 分)`
@@ -33,6 +24,8 @@ export default function SpotCard({
 
   // Google Maps Smart Walking Navigation URL (官方店名 + 日本在地地址)
   const navUrl = buildWalkingNavUrl(spot, selectedStation);
+  const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
+  const safeGoogleMapUrl = sanitizeHttpUrl(spot.googleMapUrl) || buildGoogleMapSearchUrl(spot);
 
   return (
     <div
@@ -125,9 +118,9 @@ export default function SpotCard({
             <span>步行導航</span>
           </a>
 
-          {spot.bookingUrl ? (
+          {safeBookingUrl ? (
             <a
-              href={spot.bookingUrl}
+              href={safeBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-action btn-primary"
@@ -147,7 +140,7 @@ export default function SpotCard({
             </a>
           ) : (
             <a
-              href={spot.googleMapUrl || buildGoogleMapSearchUrl(spot)}
+              href={safeGoogleMapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-action btn-primary"

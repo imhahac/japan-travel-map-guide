@@ -78,10 +78,17 @@ function getSubcategory(category, brand = '', name = '') {
   return '特色精選';
 }
 
+const OVERSEAS_ADDRESS_REGEX = /(上海市|苏州市|无锡市|无锡|杭州市|杭州|北京市|广州市|深圳市|南京市|成都市|武汉市|重庆市|天津市|青岛市|大连市|厦门市|宁波市|佛山市|东莞市|台北市|新北市|台中市|高雄市|香港|澳門|新加坡|Singapore|Taiwan|China)/i;
+
 function normalizeSpot(row, fallbackCategory = '飯店') {
   const latLng = (row.Coordinates || row.coordinates || '').split(',').map(s => parseFloat(s.trim()));
-  const lat = !isNaN(latLng[0]) ? latLng[0] : (parseFloat(row.lat) || 35.6812);
-  const lng = !isNaN(latLng[1]) ? latLng[1] : (parseFloat(row.lng) || 139.7671);
+  const lat = !isNaN(latLng[0]) ? latLng[0] : parseFloat(row.lat);
+  const lng = !isNaN(latLng[1]) ? latLng[1] : parseFloat(row.lng);
+
+  // 嚴格守門：拒絕缺漏或超出日本國土範圍的座標（不再靜默回退至東京車站）
+  if (isNaN(lat) || isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+    return null;
+  }
 
   const rawTags = row.Tags || row.tags || '';
   const tags = typeof rawTags === 'string'
@@ -94,6 +101,12 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const name = row.Name || row.name || '未命名地點';
   const subcategory = row.Subcategory || row.subcategory || getSubcategory(category, brand, name);
   const address = row.Address || row.address || '';
+
+  // 過濾誤抓之海外門市（如中國上海/蘇州薩莉亞等）
+  if (OVERSEAS_ADDRESS_REGEX.test(address) || OVERSEAS_ADDRESS_REGEX.test(name)) {
+    return null;
+  }
+
   const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name);
   const canonicalRegion = normalizeRegion(row.Region || row.region || '', canonicalPrefecture);
 
@@ -136,10 +149,50 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
 
 async function generate() {
   console.log('=== Japan Travel Map Guide: Data Generator ===');
-  let allSpots = [];
+  const spotById = new Map();
+  let skippedCount = 0;
 
+  const upsertSpot = (raw, fallbackCategory) => {
+    const normalized = normalizeSpot(raw, fallbackCategory);
+    if (!normalized) {
+      skippedCount++;
+      return;
+    }
+    spotById.set(normalized.id, normalized);
+  };
+
+  // 1. 先載入全部本地種子資料，避免 Google Sheet 僅有部分分頁時靜默清空全站資料
+  const seedSources = [
+    ['toyoko_seed.json', '飯店', 'Toyoko Inn hotels'],
+    ['apa_seed.json', '飯店', 'APA hotels'],
+    ['shopping_seed.json', '購物藥妝', 'shopping & drugstore spots'],
+    ['dining_seed.json', '美食餐廳', 'dining & restaurant spots'],
+    ['matsufuji_seed.json', '美食餐廳', 'Matsufuji (六厘舎 / 舎鈴) spots'],
+    ['syabuyo_seed.json', '美食餐廳', 'Syabuyo (しゃぶ葉) spots'],
+    ['wendys_seed.json', '美食餐廳', "Wendy's First Kitchen spots"],
+    ['negishi_seed.json', '美食餐廳', 'Negishi (ねぎし) spots'],
+    ['convenience_seed.json', '便利商店', 'convenience store spots'],
+    ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
+    ['muji_seed.json', '購物藥妝', 'MUJI spots'],
+    ['3coins_seed.json', '購物藥妝', '3COINS spots'],
+    ['loft_seed.json', '購物藥妝', 'LOFT spots'],
+    ['daiso_seed.json', '購物藥妝', 'DAISO spots'],
+    ['custom_spots.json', '美食餐廳', 'custom spots']
+  ];
+
+  console.log('📦 Loading local seed datasets...');
+  for (const [filename, defaultCategory, label] of seedSources) {
+    const filePath = path.join(outputDir, filename);
+    if (fs.existsSync(filePath)) {
+      const items = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      items.forEach(item => upsertSpot(item, item.category || defaultCategory));
+      console.log(`Loaded ${items.length} ${label} from ${filename}.`);
+    }
+  }
+
+  // 2. 若有設定 Google Sheet，再以 ID Upsert 合併（優先覆蓋同 ID 項目或新增自訂點位）
   if (SHEET_ID) {
-    console.log(`📡 Connecting to Google Sheet ID: ${SHEET_ID}`);
+    console.log(`📡 Merging Google Sheet ID: ${SHEET_ID}`);
     for (const [category, gid] of Object.entries(TAB_GIDS)) {
       if (!gid) continue;
       try {
@@ -149,7 +202,7 @@ async function generate() {
         console.log(`  Parsed ${rows.length} rows from [${category}].`);
         rows.forEach(r => {
           if (r.Name || r.name) {
-            allSpots.push(normalizeSpot(r, category));
+            upsertSpot(r, category);
           }
         });
       } catch (err) {
@@ -158,127 +211,9 @@ async function generate() {
     }
   }
 
-  // Fallback or merge with local seed data if needed
-  if (allSpots.length === 0) {
-    console.log('📦 Using local seed data (src/data/toyoko_seed.json)...');
-    const seedPath = path.join(outputDir, 'toyoko_seed.json');
-    if (fs.existsSync(seedPath)) {
-      const seedHotels = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
-      seedHotels.forEach(h => allSpots.push(normalizeSpot(h, '飯店')));
-      console.log(`Loaded ${seedHotels.length} hotels from seed data.`);
-    }
-
-    // Also load APA Hotels seed if present
-    const apaPath = path.join(outputDir, 'apa_seed.json');
-    if (fs.existsSync(apaPath)) {
-      const apaHotels = JSON.parse(fs.readFileSync(apaPath, 'utf8'));
-      apaHotels.forEach(h => allSpots.push(normalizeSpot(h, '飯店')));
-      console.log(`Loaded ${apaHotels.length} APA hotels from seed data.`);
-    }
-
-    // Also load Shopping & Drugstore seed if present
-    const shoppingPath = path.join(outputDir, 'shopping_seed.json');
-    if (fs.existsSync(shoppingPath)) {
-      const shoppingSpots = JSON.parse(fs.readFileSync(shoppingPath, 'utf8'));
-      shoppingSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${shoppingSpots.length} shopping & drugstore spots from seed data.`);
-    }
-
-    // Also load Dining & Restaurant seed if present
-    const diningPath = path.join(outputDir, 'dining_seed.json');
-    if (fs.existsSync(diningPath)) {
-      const diningSpots = JSON.parse(fs.readFileSync(diningPath, 'utf8'));
-      diningSpots.forEach(s => allSpots.push(normalizeSpot(s, '美食餐廳')));
-      console.log(`Loaded ${diningSpots.length} dining & restaurant spots from seed data.`);
-    }
-
-    // Also load Matsufuji (六厘舎 & 舎鈴) seed if present
-    const matsufujiPath = path.join(outputDir, 'matsufuji_seed.json');
-    if (fs.existsSync(matsufujiPath)) {
-      const mtfjSpots = JSON.parse(fs.readFileSync(matsufujiPath, 'utf8'));
-      mtfjSpots.forEach(s => allSpots.push(normalizeSpot(s, '美食餐廳')));
-      console.log(`Loaded ${mtfjSpots.length} Matsufuji (六厘舎 / 舎鈴) spots from seed data.`);
-    }
-
-    // Also load Syabuyo (しゃぶ葉) seed if present
-    const syabuyoPath = path.join(outputDir, 'syabuyo_seed.json');
-    if (fs.existsSync(syabuyoPath)) {
-      const syabuyoSpots = JSON.parse(fs.readFileSync(syabuyoPath, 'utf8'));
-      syabuyoSpots.forEach(s => allSpots.push(normalizeSpot(s, '美食餐廳')));
-      console.log(`Loaded ${syabuyoSpots.length} Syabuyo (しゃぶ葉) spots from seed data.`);
-    }
-
-    // Also load Wendy's First Kitchen seed if present
-    const wendysPath = path.join(outputDir, 'wendys_seed.json');
-    if (fs.existsSync(wendysPath)) {
-      const wendysSpots = JSON.parse(fs.readFileSync(wendysPath, 'utf8'));
-      wendysSpots.forEach(s => allSpots.push(normalizeSpot(s, '美食餐廳')));
-      console.log(`Loaded ${wendysSpots.length} Wendy's First Kitchen spots from seed data.`);
-    }
-
-    // Also load Negishi (ねぎし) seed if present
-    const negishiPath = path.join(outputDir, 'negishi_seed.json');
-    if (fs.existsSync(negishiPath)) {
-      const negishiSpots = JSON.parse(fs.readFileSync(negishiPath, 'utf8'));
-      negishiSpots.forEach(s => allSpots.push(normalizeSpot(s, '美食餐廳')));
-      console.log(`Loaded ${negishiSpots.length} Negishi (ねぎし) spots from seed data.`);
-    }
-
-    // Also load Convenience Store seed if present
-    const conveniencePath = path.join(outputDir, 'convenience_seed.json');
-    if (fs.existsSync(conveniencePath)) {
-      const convSpots = JSON.parse(fs.readFileSync(conveniencePath, 'utf8'));
-      convSpots.forEach(s => allSpots.push(normalizeSpot(s, '便利商店')));
-      console.log(`Loaded ${convSpots.length} convenience store spots from seed data.`);
-    }
-
-    // Also load UNIQLO seed if present
-    const uniqloPath = path.join(outputDir, 'uniqlo_seed.json');
-    if (fs.existsSync(uniqloPath)) {
-      const uniqloSpots = JSON.parse(fs.readFileSync(uniqloPath, 'utf8'));
-      uniqloSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${uniqloSpots.length} UNIQLO spots from seed data.`);
-    }
-
-    // Also load MUJI (無印良品) seed if present
-    const mujiPath = path.join(outputDir, 'muji_seed.json');
-    if (fs.existsSync(mujiPath)) {
-      const mujiSpots = JSON.parse(fs.readFileSync(mujiPath, 'utf8'));
-      mujiSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${mujiSpots.length} MUJI spots from seed data.`);
-    }
-
-    // Also load 3COINS seed if present
-    const threeCoinsPath = path.join(outputDir, '3coins_seed.json');
-    if (fs.existsSync(threeCoinsPath)) {
-      const threeCoinsSpots = JSON.parse(fs.readFileSync(threeCoinsPath, 'utf8'));
-      threeCoinsSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${threeCoinsSpots.length} 3COINS spots from seed data.`);
-    }
-
-    // Also load LOFT seed if present
-    const loftPath = path.join(outputDir, 'loft_seed.json');
-    if (fs.existsSync(loftPath)) {
-      const loftSpots = JSON.parse(fs.readFileSync(loftPath, 'utf8'));
-      loftSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${loftSpots.length} LOFT spots from seed data.`);
-    }
-
-    // Also load DAISO seed if present
-    const daisoPath = path.join(outputDir, 'daiso_seed.json');
-    if (fs.existsSync(daisoPath)) {
-      const daisoSpots = JSON.parse(fs.readFileSync(daisoPath, 'utf8'));
-      daisoSpots.forEach(s => allSpots.push(normalizeSpot(s, '購物藥妝')));
-      console.log(`Loaded ${daisoSpots.length} DAISO spots from seed data.`);
-    }
-
-    // Also load any custom spots if present
-    const customPath = path.join(outputDir, 'custom_spots.json');
-    if (fs.existsSync(customPath)) {
-      const customSpots = JSON.parse(fs.readFileSync(customPath, 'utf8'));
-      customSpots.forEach(s => allSpots.push(normalizeSpot(s, s.category || '美食餐廳')));
-      console.log(`Loaded ${customSpots.length} custom spots.`);
-    }
+  const allSpots = Array.from(spotById.values());
+  if (skippedCount > 0) {
+    console.log(`🧹 Filtered out ${skippedCount} invalid/overseas records.`);
   }
 
   console.log(`Total active spots: ${allSpots.length}`);
@@ -372,15 +307,15 @@ async function generate() {
 
   console.log(`Generated ${stations.length} physically verified stations for smart search & radius filtering.`);
 
-  // Write files
+  // Write compact JSON for spots.json to minimize bundle & parse time
   const spotsOut = path.join(outputDir, 'spots.json');
-  fs.writeFileSync(spotsOut, JSON.stringify(allSpots, null, 2), 'utf8');
+  fs.writeFileSync(spotsOut, JSON.stringify(allSpots), 'utf8');
 
   const stationsOut = path.join(outputDir, 'stations.json');
-  fs.writeFileSync(stationsOut, JSON.stringify(stations, null, 2), 'utf8');
+  fs.writeFileSync(stationsOut, JSON.stringify(stations), 'utf8');
 
   const stationMasterOut = path.join(outputDir, 'station_master.json');
-  fs.writeFileSync(stationMasterOut, JSON.stringify(stationsList, null, 2), 'utf8');
+  fs.writeFileSync(stationMasterOut, JSON.stringify(stationsList), 'utf8');
 
   console.log(`✅ Data generation complete! Saved:
   - Spots: ${spotsOut}

@@ -88,9 +88,35 @@ function doGet(e) {
   });
 }
 
+/**
+ * 防止 Google Sheets 公式注入（Formula Injection）
+ */
+function sanitizeCellValue(val) {
+  if (val === null || val === undefined) return '';
+  if (typeof val === 'number' || typeof val === 'boolean') return val;
+  const str = String(val);
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
+
+/**
+ * 驗證 Webhook 共用密鑰（請在 Apps Script「專案設定 -> 指令碼屬性」新增 WEBHOOK_SECRET）
+ */
+function isAuthorizedSecret(providedSecret) {
+  const expected = PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET');
+  if (!expected) return true; // 向下相容尚未設定密鑰的舊部署，強烈建議設定 WEBHOOK_SECRET
+  return String(providedSecret || '') === String(expected);
+}
+
 function doPost(e) {
   try {
     const postData = JSON.parse(e.postData.contents);
+    if (!isAuthorizedSecret(postData.secret || (e.parameter && e.parameter.secret))) {
+      return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
+    }
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const action = postData.action || 'upsert';
 
@@ -109,7 +135,7 @@ function doPost(e) {
 
       for (let r = 1; r < existingData.length; r++) {
         const id = String(existingData[r][0]);
-        if (id) idMap.set(id, { rowNum: r + 1, data: existingData[r] }); // 1-indexed row number
+        if (id) idMap.set(id, { rowIndex: r, data: existingData[r] }); // 0-indexed into existingData
       }
 
       let inserted = 0;
@@ -136,7 +162,7 @@ function doPost(e) {
           item.imageUrl || item.ImageUrl || '',
           item.tags || item.Tags || '',
           item.notes || item.Notes || ''
-        ];
+        ].map(sanitizeCellValue);
 
         const id = String(rowValues[0]);
         if (id && idMap.has(id)) {
@@ -145,13 +171,18 @@ function doPost(e) {
           if (!rowValues[17] && existing.data[17]) {
             rowValues[17] = existing.data[17];
           }
-          sheet.getRange(existing.rowNum, 1, 1, HEADERS.length).setValues([rowValues]);
+          existingData[existing.rowIndex] = rowValues;
           updated++;
         } else {
           newRowsToAppend.push(rowValues);
           inserted++;
         }
       });
+
+      // Batch write all updated rows in a single Sheets API call
+      if (updated > 0 && existingData.length > 1) {
+        sheet.getRange(2, 1, existingData.length - 1, HEADERS.length).setValues(existingData.slice(1));
+      }
 
       // Atomic 2D batch write for all newly inserted rows (prevents 6-minute GAS timeout)
       if (newRowsToAppend.length > 0) {
@@ -169,15 +200,25 @@ function doPost(e) {
     }
 
     if (action === 'addQueue') {
+      const url = String(postData.url || '').trim();
+      if (!/^https?:\/\//i.test(url)) {
+        return jsonResponse({ success: false, error: 'Invalid URL: only http/https allowed' });
+      }
       let queueSheet = ss.getSheetByName('待爬清單');
       if (!queueSheet) {
         queueSheet = ss.insertSheet('待爬清單');
         queueSheet.appendRow(QUEUE_HEADERS);
         queueSheet.getRange(1, 1, 1, QUEUE_HEADERS.length).setFontWeight('bold').setBackground('#fef3c7');
       }
-      const url = postData.url;
       const category = postData.category || '飯店';
-      queueSheet.appendRow([url, category, 'PENDING', new Date().toISOString(), '', postData.notes || '']);
+      queueSheet.appendRow([
+        sanitizeCellValue(url),
+        sanitizeCellValue(category),
+        'PENDING',
+        new Date().toISOString(),
+        '',
+        sanitizeCellValue(postData.notes || '')
+      ]);
       return jsonResponse({ success: true, message: 'Added to queue' });
     }
 

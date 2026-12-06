@@ -289,7 +289,7 @@ export default {
    */
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const gasWebhookUrl = env.GAS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyhYIoTgwWrV32qYipfKavQ8cmNDXhtZsO8G94VZAWodAOMcbUsXoeZ3_dvESUC-UtCyA/exec';
+    const gasWebhookUrl = env.GAS_WEBHOOK_URL || '';
 
     // 0. 健康檢查端點
     if (url.pathname === '/health') {
@@ -309,8 +309,30 @@ export default {
       });
     }
 
-    // 2. 觸發 APA 飯店雲端爬蟲與 Google Sheet 直寫
+    // 2. 觸發 APA 飯店雲端爬蟲與 Google Sheet 直寫（限 POST + Bearer Token 驗證）
     if (url.pathname === '/crawl/apa' || url.pathname === '/crawl') {
+      if (request.method !== 'POST') {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Method Not Allowed: 請使用 POST 並攜帶 Authorization: Bearer <CRAWLER_API_TOKEN>'
+        }), {
+          status: 405,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', Allow: 'POST' }
+        });
+      }
+
+      const expectedToken = env.CRAWLER_API_TOKEN;
+      const authHeader = request.headers.get('Authorization') || '';
+      if (!expectedToken || authHeader !== `Bearer ${expectedToken}`) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Unauthorized: 缺少或無效的 CRAWLER_API_TOKEN'
+        }), {
+          status: 401,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' }
+        });
+      }
+
       const syncToSheet = url.searchParams.get('sync') !== 'false';
       const startTime = Date.now();
 
@@ -344,9 +366,9 @@ export default {
       status: 'ONLINE',
       mode: '100% Cloud Execution (No local computer needed)',
       endpoints: {
+        'GET /health': '服務健康檢查',
         'GET /crawlers': '查詢目前所有可用爬蟲模組與資料來源',
-        'POST or GET /crawl/apa': '執行 APA 飯店全日本爬取、GSI經緯度編碼並直寫 Google Sheet',
-        'GET /crawl/apa?sync=false': '僅執行爬取與預覽 JSON，不寫入試算表'
+        'POST /crawl/apa': '執行 APA 飯店全日本爬取並寫入 Google Sheet（需 Authorization: Bearer Token）'
       },
       gasWebhookConfigured: Boolean(gasWebhookUrl)
     }, null, 2), {

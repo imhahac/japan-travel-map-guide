@@ -41,9 +41,12 @@ jobs:
       - name: Scrape URL in Cloud
         env:
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          INPUT_URL: ${{ inputs.url }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_NAME: ${{ inputs.name }}
         run: |
-          CMD="npm run crawl:url -- --url \"${{ inputs.url }}\" --category \"${{ inputs.category }}\""
-          if [ -n "${{ inputs.name }}" ]; then
-            CMD="$CMD --name \"${{ inputs.name }}\""
+          if [ -n "$INPUT_NAME" ]; then
+            npm run crawl:url -- --url "$INPUT_URL" --category "$INPUT_CATEGORY" --name "$INPUT_NAME"
+          else
+            npm run crawl:url -- --url "$INPUT_URL" --category "$INPUT_CATEGORY"
           fi
-          eval $CMD
