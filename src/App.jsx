@@ -1805,15 +1805,28 @@ export default function App() {
               tabIndex={0}
             >
               <div className="preview-card-inner">
-                <img
-                  src={selectedSpot.imageUrl || 'https://www.toyoko-inn.com/images/ogp/ogp_default.png'}
-                  alt={selectedSpot.name}
-                  className="preview-card-thumb"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = 'https://www.toyoko-inn.com/images/ogp/ogp_default.png';
-                  }}
-                />
+                {selectedSpot.imageUrl ? (
+                  <img
+                    src={selectedSpot.imageUrl}
+                    alt={selectedSpot.name}
+                    className="preview-card-thumb"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                ) : (
+                  <div className="preview-card-thumb preview-card-thumb-fallback" aria-hidden="true">
+                    {selectedSpot.category === '美食餐廳'
+                      ? '🍜'
+                      : selectedSpot.category === '購物藥妝'
+                        ? '🛍️'
+                        : selectedSpot.category === '便利商店'
+                          ? '🏪'
+                          : selectedSpot.isCustom
+                            ? '⭐'
+                            : '🏨'}
+                  </div>
+                )}
                 <div className="preview-card-info">
                   <div className="preview-card-tags">
                     <span className="preview-badge-brand">{selectedSpot.brand || selectedSpot.category}</span>

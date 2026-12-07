@@ -1,9 +1,69 @@
-import React from 'react';
-import { Train, Navigation, Phone, ExternalLink, MapPin, Heart } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Train,
+  Navigation,
+  Phone,
+  ExternalLink,
+  MapPin,
+  Heart,
+  BedDouble,
+  Utensils,
+  ShoppingBag,
+  Store,
+  Star
+} from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
 import { formatDistanceWalk } from '../utils/nearby.js';
+
+function getCategoryPlaceholderMeta(spot) {
+  if (spot.isCustom || spot.category === '自訂私房點') {
+    return {
+      gradient: 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)',
+      Icon: Star,
+      label: spot.brand || '自訂私房點'
+    };
+  }
+  if (spot.category === '美食餐廳') {
+    const isRamen = spot.subcategory === '日式拉麵' || /拉麵|ラーメン|神座|一蘭|一風堂|六厘舎|舎鈴|AFURI/.test(spot.brand || spot.name || '');
+    return {
+      gradient: isRamen
+        ? 'linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #ea580c 100%)'
+        : 'linear-gradient(135deg, #c2410c 0%, #ea580c 60%, #f59e0b 100%)',
+      Icon: Utensils,
+      label: spot.brand || spot.subcategory || '在地美食'
+    };
+  }
+  if (spot.category === '購物藥妝') {
+    return {
+      gradient: 'linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%)',
+      Icon: ShoppingBag,
+      label: spot.brand || spot.subcategory || '購物藥妝'
+    };
+  }
+  if (spot.category === '便利商店') {
+    return {
+      gradient: 'linear-gradient(135deg, #15803d 0%, #16a34a 100%)',
+      Icon: Store,
+      label: spot.brand || '便利商店'
+    };
+  }
+  return {
+    gradient: spot.brand === 'APA飯店'
+      ? 'linear-gradient(135deg, #92400e 0%, #d97706 100%)'
+      : 'linear-gradient(135deg, #003575 0%, #00489d 60%, #1a68d1 100%)',
+    Icon: BedDouble,
+    label: spot.brand || '商務飯店'
+  };
+}
+
+function getBookingButtonLabel(spot) {
+  if (spot.category === '飯店') return '官方預約';
+  if (spot.category === '美食餐廳') return '官方資訊';
+  if (spot.category === '購物藥妝' || spot.category === '便利商店') return '官方門市';
+  return '前往官網';
+}
 
 export default function SpotCard({
   spot,
@@ -16,6 +76,8 @@ export default function SpotCard({
   isFavorite = false,
   onToggleFavorite
 }) {
+  const [failedImgUrl, setFailedImgUrl] = useState('');
+
   // Calculate distance from GPS location (Nearby Mode) or selected station
   let distText = '';
   if (isNearbyMode && userLocation && spot.lat && spot.lng) {
@@ -30,8 +92,13 @@ export default function SpotCard({
 
   // Google Maps Smart Walking Navigation URL (官方店名 + 日本在地地址)
   const navUrl = buildWalkingNavUrl(spot, isNearbyMode ? null : selectedStation, isNearbyMode);
+  const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
+  const showRealImage = Boolean(safeImageUrl) && failedImgUrl !== safeImageUrl;
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeGoogleMapUrl = sanitizeHttpUrl(spot.googleMapUrl) || buildGoogleMapSearchUrl(spot);
+  const placeholder = getCategoryPlaceholderMeta(spot);
+  const PlaceholderIcon = placeholder.Icon;
+  const bookingLabel = getBookingButtonLabel(spot);
 
   return (
     <div
@@ -41,16 +108,29 @@ export default function SpotCard({
       onMouseLeave={() => onHover?.(null)}
     >
       <div className="card-image-box">
-        <img
-          src={spot.imageUrl || 'https://www.toyoko-inn.com/images/ogp/ogp_default.png'}
-          alt={spot.name}
-          className="card-img"
-          loading="lazy"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = 'https://www.toyoko-inn.com/images/ogp/ogp_default.png';
-          }}
-        />
+        {showRealImage ? (
+          <img
+            src={safeImageUrl}
+            alt={spot.name}
+            className="card-img"
+            loading="lazy"
+            onError={() => setFailedImgUrl(safeImageUrl)}
+          />
+        ) : (
+          <div
+            className="card-img-placeholder"
+            style={{ background: placeholder.gradient }}
+            aria-hidden="true"
+          >
+            <div className="card-placeholder-icon-wrap">
+              <PlaceholderIcon size={28} strokeWidth={2} color="#ffffff" />
+            </div>
+            <span className="card-placeholder-label">{placeholder.label}</span>
+            {spot.subcategory && spot.subcategory !== placeholder.label && (
+              <span className="card-placeholder-sub">{spot.subcategory}</span>
+            )}
+          </div>
+        )}
 
         <div className="card-top-badges">
           <span className="badge-brand">{spot.brand || spot.category}</span>
@@ -132,9 +212,9 @@ export default function SpotCard({
               target="_blank"
               rel="noopener noreferrer"
               className="btn-action btn-primary"
-              title="前往官方預約"
+              title={`前往${bookingLabel}`}
             >
-              <span>官方預約</span>
+              <span>{bookingLabel}</span>
               <ExternalLink size={13} />
             </a>
           ) : spot.phone ? (
