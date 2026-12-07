@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from './utils/navigation.js';
+import { searchExternalJapanPlaces } from './utils/externalSearch.js';
 import {
   matchesSpotQuery,
   normalizePrefecture,
@@ -104,6 +105,9 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStation, setSelectedStation] = useState(null);
   const [externalPin, setExternalPin] = useState(null);
+  const [sidebarExternalResults, setSidebarExternalResults] = useState([]);
+  const [isSidebarSearchingExternal, setIsSidebarSearchingExternal] = useState(false);
+  const [sidebarExternalError, setSidebarExternalError] = useState('');
   const [selectedSpot, setSelectedSpot] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
   const [userLocation, setUserLocation] = useState(null);
@@ -589,6 +593,8 @@ export default function App() {
     if (!spot) return;
     setShowFavoritesOnly(false);
     setSearchQuery('');
+    setSidebarExternalResults([]);
+    setSidebarExternalError('');
     setSelectedCategory('all');
     setSelectedSubcategory('all');
     setSelectedBrand('all');
@@ -616,6 +622,8 @@ export default function App() {
     setIsNearbyMode(false);
     setShowFavoritesOnly(false);
     setSearchQuery('');
+    setSidebarExternalResults([]);
+    setSidebarExternalError('');
     setSelectedCategory('all');
     setSelectedSubcategory('all');
     setSelectedBrand('all');
@@ -695,10 +703,12 @@ export default function App() {
     }
   }, []);
 
-  // Submit free-text keyword search on map (跨分片搜尋並自動載入命中分片)
+  // Submit free-text keyword search on map (跨分片搜尋並自動載入命中分片；若本地 0 命中則自動線上查點)
   const handleSubmitKeywordSearch = useCallback(async (q) => {
     const trimmed = (q || '').trim();
     setSearchQuery(trimmed);
+    setSidebarExternalResults([]);
+    setSidebarExternalError('');
     if (!trimmed) return;
     setShowFavoritesOnly(false);
     setSelectedStation(null);
@@ -715,9 +725,26 @@ export default function App() {
       mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : liteMatches);
       showToast(`找到 ${liteMatches.length.toLocaleString()} 處與「${trimmed}」相符的地標`);
     } else {
-      showToast(`找不到與「${trimmed}」相符的地標`);
+      // 本地收錄清單 0 命中：自動啟動 OSM Photon + GSI 線上查點
+      setIsSidebarSearchingExternal(true);
+      try {
+        const res = await searchExternalJapanPlaces(trimmed, {
+          center: mapViewport?.center || null
+        });
+        setSidebarExternalResults(res.results || []);
+        if (res.results && res.results.length > 0) {
+          showToast(`收錄清單無「${trimmed}」，已於線上地圖找到 ${res.results.length} 處日本地點`);
+        } else {
+          setSidebarExternalError(res.error || '');
+          showToast(`找不到「${trimmed}」，可改用日文店名或 Google Maps 搜尋`);
+        }
+      } catch {
+        setSidebarExternalError('線上搜尋服務暫時無法連線，建議改用 Google Maps 搜尋');
+      } finally {
+        setIsSidebarSearchingExternal(false);
+      }
     }
-  }, [spots, ensureSearchLiteLoaded, ensureShardsLoaded, showToast]);
+  }, [spots, mapViewport, ensureSearchLiteLoaded, ensureShardsLoaded, showToast]);
 
   // Quick category chip toggle on map (再按一次取消則清空地圖，不顯示全部)
   const handleQuickCategoryToggle = useCallback((catId) => {
@@ -984,6 +1011,8 @@ export default function App() {
     setIsNearbyMode(false);
     setSelectedStation(null);
     setExternalPin(null);
+    setSidebarExternalResults([]);
+    setSidebarExternalError('');
     setSelectedSpot(null);
     setHoveredSpotId(null);
     setVisibleLimit(100);
@@ -1706,6 +1735,66 @@ export default function App() {
                     </p>
 
                     <div className="rescue-suggestions-list">
+                      {/* v0.3.0: Online External Place Search Fallback in Sidebar when local results = 0 */}
+                      {searchQuery.trim() && filteredSpots.length === 0 && (
+                        <div className="sidebar-external-panel">
+                          <div className="sidebar-external-header">
+                            <Globe size={14} />
+                            <span>
+                              {isSidebarSearchingExternal
+                                ? `正在線上搜尋日本地圖「${searchQuery.trim()}」…`
+                                : sidebarExternalResults.length > 0
+                                  ? `線上地圖找到 ${sidebarExternalResults.length} 處「${searchQuery.trim()}」（點擊定位）`
+                                  : `收錄清單無「${searchQuery.trim()}」，可試線上查詢`}
+                            </span>
+                          </div>
+
+                          {sidebarExternalResults.length > 0 && (
+                            <div className="sidebar-external-list">
+                              {sidebarExternalResults.map((place) => (
+                                <button
+                                  key={place.id}
+                                  type="button"
+                                  className="sidebar-external-item"
+                                  onClick={() => handleSelectExternalSpot(place)}
+                                >
+                                  <div className="sidebar-external-item-title">{place.name}</div>
+                                  <div className="sidebar-external-item-addr">
+                                    {place.address || place.prefecture || '日本地點'}
+                                  </div>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          {!isSidebarSearchingExternal && sidebarExternalResults.length === 0 && (
+                            <>
+                              {sidebarExternalError && (
+                                <div className="map-search-external-feedback">{sidebarExternalError}</div>
+                              )}
+                              <button
+                                type="button"
+                                className="map-search-external-btn"
+                                onClick={() => handleSubmitKeywordSearch(searchQuery)}
+                              >
+                                <Globe size={14} />
+                                <span>重新線上搜尋「{searchQuery.trim()}」</span>
+                              </button>
+                            </>
+                          )}
+
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${searchQuery.trim()} 日本`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rescue-suggestion-btn"
+                            style={{ textDecoration: 'none', justifyContent: 'center' }}
+                          >
+                            <span>🗺️ 直接用 Google Maps 搜尋「{searchQuery.trim()}」</span>
+                          </a>
+                        </div>
+                      )}
+
                       {filteredSpots.length > 0 && syncWithMapBounds && (
                         <>
                           <button

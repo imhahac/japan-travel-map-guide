@@ -1,16 +1,67 @@
 import fs from 'fs'
+import { execSync } from 'child_process'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
+function getGitShortHash() {
+  try {
+    return execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return 'local'
+  }
+}
+
+function getTaipeiBuildTime() {
+  const taipeiMs = Date.now() + 8 * 60 * 60 * 1000
+  return new Date(taipeiMs).toISOString().slice(0, 16).replace('T', ' ')
+}
+
+const BUILD_HASH = getGitShortHash()
+const BUILD_TIME = getTaipeiBuildTime()
+const VERSION_PAYLOAD = JSON.stringify(
+  {
+    version: pkg.version,
+    buildHash: BUILD_HASH,
+    buildTime: BUILD_TIME
+  },
+  null,
+  2
+)
+
+function emitVersionJsonPlugin() {
+  return {
+    name: 'emit-version-json',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && req.url.split('?')[0].endsWith('/version.json')) {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.setHeader('Cache-Control', 'no-store')
+          res.end(VERSION_PAYLOAD)
+          return
+        }
+        next()
+      })
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: VERSION_PAYLOAD
+      })
+    }
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), emitVersionJsonPlugin()],
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC')
+    __BUILD_HASH__: JSON.stringify(BUILD_HASH),
+    __BUILD_TIME__: JSON.stringify(BUILD_TIME)
   },
   test: {
     globals: true,

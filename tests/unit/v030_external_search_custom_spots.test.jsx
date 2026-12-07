@@ -19,6 +19,7 @@ import {
   mergeImportedCollectionsJson,
   MAX_SHARED_CUSTOM_SPOTS
 } from '../../src/utils/collections.js';
+import { checkStaticVersion } from '../../src/utils/versionCheck.js';
 import MapSearchBar from '../../src/components/MapSearchBar.jsx';
 
 describe('v0.3.0 External Unlisted Place Search & Custom Spots', () => {
@@ -224,5 +225,30 @@ describe('v0.3.0 External Unlisted Place Search & Custom Spots', () => {
     });
     expect(onSelectExternalSpot.mock.calls[0][0].name).toBe('東京スカイツリー');
     expect(onSelectExternalSpot.mock.calls[0][0].isExternal).toBe(true);
+  });
+
+  it('7. checkStaticVersion 應正確比對線上 version.json 的版本號與 Build Hash', async () => {
+    const sameFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ version: '0.3.0', buildHash: 'abc1234', buildTime: '2026-12-07 09:46' })
+    }));
+    const latestRes = await checkStaticVersion({
+      currentVersion: '0.3.0',
+      currentBuildHash: 'abc1234',
+      fetchImpl: sameFetch
+    });
+    expect(latestRes.status).toBe('latest');
+
+    const newerFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ version: '0.3.0', buildHash: 'def5678', buildTime: '2026-12-07 10:00' })
+    }));
+    const updateRes = await checkStaticVersion({
+      currentVersion: '0.3.0',
+      currentBuildHash: 'abc1234',
+      fetchImpl: newerFetch
+    });
+    expect(updateRes.status).toBe('update_available');
+    expect(updateRes.remoteBuildHash).toBe('def5678');
   });
 });

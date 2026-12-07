@@ -301,6 +301,11 @@ export default function MapSearchBar({
   };
 
   const handleKeyDown = (e) => {
+    // 避免中文／日文輸入法（IME）選字按 Enter 時提早觸發搜尋
+    if (e.nativeEvent?.isComposing || e.keyCode === 229) {
+      return;
+    }
+
     if (e.key === 'Escape') {
       setIsOpen(false);
       inputRef.current?.blur();
@@ -327,6 +332,7 @@ export default function MapSearchBar({
         handleChooseItem(flatItems[highlightIdx]);
       } else if (inputValue.trim()) {
         if (flatItems.length === 0 && onSelectExternalSpot) {
+          setIsOpen(true);
           handleTriggerExternalSearch();
           return;
         }

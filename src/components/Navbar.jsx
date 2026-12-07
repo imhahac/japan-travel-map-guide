@@ -1,7 +1,9 @@
-import React from 'react';
-import { MapPin, Moon, Sun, Sparkles, Heart } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle } from 'lucide-react';
+import { checkStaticVersion, applyStaticUpdate } from '../utils/versionCheck.js';
 
-const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.0';
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.0';
+const BUILD_HASH = typeof __BUILD_HASH__ !== 'undefined' ? __BUILD_HASH__ : 'local';
 const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
 
 export default function Navbar({
@@ -13,6 +15,49 @@ export default function Navbar({
   showFavoritesOnly = false,
   onToggleFavoritesOnly
 }) {
+  const [versionState, setVersionState] = useState({
+    status: 'idle', // 'idle' | 'checking' | 'latest' | 'update_available' | 'error'
+    remoteVersion: APP_VERSION,
+    remoteBuildHash: BUILD_HASH,
+    remoteBuildTime: BUILD_TIME
+  });
+  const lastCheckedRef = useRef(0);
+
+  const runVersionCheck = useCallback(async () => {
+    lastCheckedRef.current = Date.now();
+    setVersionState((prev) => ({ ...prev, status: 'checking' }));
+    const result = await checkStaticVersion({
+      currentVersion: APP_VERSION,
+      currentBuildHash: BUILD_HASH
+    });
+    setVersionState((prev) => ({
+      ...prev,
+      status: result.status,
+      remoteVersion: result.remoteVersion || prev.remoteVersion,
+      remoteBuildHash: result.remoteBuildHash || prev.remoteBuildHash,
+      remoteBuildTime: result.remoteBuildTime || prev.remoteBuildTime
+    }));
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      runVersionCheck();
+    }, 300);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastCheckedRef.current > 60000) {
+        runVersionCheck();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [runVersionCheck]);
+
+  const buildMetaText = BUILD_TIME ? `Build #${BUILD_HASH} (${BUILD_TIME})` : `Build #${BUILD_HASH}`;
+
   return (
     <header className="navbar">
       <div className="brand-section">
@@ -25,9 +70,38 @@ export default function Navbar({
             <span>日本在地導覽地圖</span>
             <span
               className="app-version-badge"
-              title={BUILD_TIME ? `版本 v${APP_VERSION}（建置時間：${BUILD_TIME}）` : `版本 v${APP_VERSION}`}
+              title={`版本 v${APP_VERSION} · ${buildMetaText}`}
             >
               v{APP_VERSION}
+            </span>
+            <span className="build-status-strip desktop-only" title={buildMetaText}>
+              <span className="build-meta-code">#{BUILD_HASH}</span>
+              {versionState.status === 'update_available' ? (
+                <button
+                  type="button"
+                  className="version-status-pill update"
+                  onClick={applyStaticUpdate}
+                  title={`發現新版本 v${versionState.remoteVersion} (#${versionState.remoteBuildHash})，點擊立即更新`}
+                >
+                  <ArrowUpCircle size={12} />
+                  <span>發現新版，點此更新</span>
+                </button>
+              ) : versionState.status === 'latest' ? (
+                <span className="version-status-pill latest">
+                  <CheckCircle2 size={12} />
+                  <span>已是最新靜態版本</span>
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className={`version-refresh-btn ${versionState.status === 'checking' ? 'spinning' : ''}`}
+                onClick={runVersionCheck}
+                disabled={versionState.status === 'checking'}
+                title={`檢查靜態部署更新（${buildMetaText}）`}
+                aria-label="檢查最新靜態版本"
+              >
+                <RefreshCw size={12} />
+              </button>
             </span>
           </h1>
           <p className="brand-subtitle">

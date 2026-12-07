@@ -40,6 +40,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 嚴格不快取 version.json，確保前端「檢查最新靜態版本」永遠直連伺服器
+  if (url.pathname.endsWith('/version.json')) {
+    return;
+  }
+
   // 1. 分片資料 JSON (/data/*.json)：Stale-While-Revalidate（離線可讀已瀏覽區域，有網自動背景更新）
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
