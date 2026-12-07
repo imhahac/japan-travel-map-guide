@@ -4,6 +4,27 @@
 
 ---
 
+## [v0.3.1] - 2026-12-07
+
+### ✨ 新增功能（Features）
+- **Tabelog 繁中版合規深連結整合（方案 A，零爬蟲）**：
+  - 於 `src/utils/navigation.js` 新增 `buildTabelogSpotSearchUrl`、`buildTabelogStationSearchUrl`、`toJapaneseAreaName` 與 `isTabelogUrl`（嚴格比對 `tabelog.com` 主網域／子網域）。
+  - 美食餐廳詳情看板、外部查點／自訂私房點與地圖 Popup 新增 **「🍽️ Tabelog 查評分」** 按鈕，自動以日文店名（剔除括號雜訊）＋日文車站／都道府縣組裝繁中版搜尋網址（`https://tabelog.com/tw/rstLst/?sw=...&sa=...`）。
+  - 車站／國際機場生活圈聚焦橫幅新增 **「🍽️ Tabelog 看此區高分美食」** 快捷連結（`SrtT=rt` 依評分排序；機場自動採日文機場名不誤加「駅」字尾）。
+- **自訂私房點支援任意安全 HTTPS 參考網址（方案 B）**：
+  - 已儲存之自訂私房點支援貼上 Tabelog / IG / 官網等任意安全 `http(s)://` 連結；若為 `tabelog.com` 自動辨識顯示專屬 **`🍽️ Tabelog`** 徽章與直達按鈕。
+  - 新增 `cleanReferenceUrl` 自動剝除 `utm_*`、`fbclid`、`igshid` 等追蹤參數並阻擋含 `user:pass@` 釣魚連結與 `javascript:` XSS。
+  - `#share=` 壓縮分享連結向下相容擴充第 6 欄 `referenceUrl`（無連結時維持 5 元組不膨脹），JSON 備份同步保留。
+- **靜態部署即時版本檢測與一鍵更新（`version.json`）**：
+  - `vite.config.js` 建置期注入 Git Build Hash 與台北建置時間並產出不快取之 `dist/version.json`（`public/sw.js` 明確排除快取）。
+  - 導覽列新增即時版本狀態膠囊（`✓ 已是最新靜態版本`／`⬆️ 發現新版，點此更新`）與手動刷新按鈕 `↻`，偵測到新版時可一鍵清除舊版 Service Worker 快取並重載。
+
+### 🐛 錯誤修復（Fixes）
+- **未收錄關鍵字 0 命中自動線上查點**：修復點擊「最近搜尋」或直接按 Enter 進入左側欄 0 結果畫面時未自動觸發線上查點的問題，並在 `MapSearchBar` 加入中文／日文輸入法（IME `isComposing`）選字按 Enter 防誤觸。
+- **PWA 快取版本升級**：`public/sw.js` 升級至 `japan-map-shell-0.3.1` / `japan-map-data-0.3.1`。
+
+---
+
 ## [v0.3.0] - 2026-12-06
 
 ### ✨ 新增功能（Features）

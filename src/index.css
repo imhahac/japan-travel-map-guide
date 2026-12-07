@@ -3092,3 +3092,83 @@ body {
 .version-refresh-btn.spinning svg {
   animation: spin360 0.9s linear infinite;
 }
+
+/* =========================================================================
+   v0.3.1: Tabelog Deep Link & Custom Spot Reference URL Styles
+   ========================================================================= */
+.btn-tabelog {
+  background: #d97706;
+  color: #ffffff;
+  border: 1px solid #b45309;
+}
+
+.btn-tabelog:hover {
+  background: #b45309;
+  border-color: #92400e;
+}
+
+.station-banner-footer {
+  display: flex;
+  align-items: center;
+  margin-top: 0.15rem;
+}
+
+.station-tabelog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.station-tabelog-link:hover {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
+[data-theme='dark'] .station-tabelog-link {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.inspector-url-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.35rem;
+}
+
+.inspector-url-editor {
+  margin-top: 0 !important;
+}
+
+.tabelog-detected-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .tabelog-detected-pill {
+  color: #fcd34d;
+}
+
+.inspector-url-error {
+  font-size: 0.7rem;
+  color: #dc2626;
+  padding-left: 0.25rem;
+}

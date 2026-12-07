@@ -33,10 +33,18 @@ import {
   StickyNote,
   Plane,
   Globe,
-  Star
+  Star,
+  Utensils,
+  Link2
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
-import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from './utils/navigation.js';
+import {
+  buildWalkingNavUrl,
+  buildGoogleMapSearchUrl,
+  buildTabelogSpotSearchUrl,
+  buildTabelogStationSearchUrl,
+  isTabelogUrl
+} from './utils/navigation.js';
 import { searchExternalJapanPlaces } from './utils/externalSearch.js';
 import {
   matchesSpotQuery,
@@ -46,7 +54,7 @@ import {
   REGION_CENTERS
 } from './utils/search.js';
 import { calculateDistance } from './utils/geo.js';
-import { sanitizeHttpUrl } from './utils/sanitize.js';
+import { sanitizeHttpUrl, cleanReferenceUrl } from './utils/sanitize.js';
 import {
   getContextualFeatureDefs,
   spotMatchesFeatures,
@@ -83,9 +91,11 @@ import {
   deleteGroup,
   toggleSpotInGroup,
   setSpotNoteInGroup,
+  setCustomSpotUrl,
   decodeSharedCollection,
   mergeImportedCollectionsJson,
-  MAX_NOTE_LEN
+  MAX_NOTE_LEN,
+  MAX_CUSTOM_URL_LEN
 } from './utils/collections.js';
 
 export default function App() {
@@ -135,6 +145,8 @@ export default function App() {
   const [syncWithMapBounds, setSyncWithMapBounds] = useState(true);
   const [toastMessage, setToastMessage] = useState('');
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [customUrlDraft, setCustomUrlDraft] = useState('');
+  const [customUrlError, setCustomUrlError] = useState('');
 
   const cardListRef = useRef(null);
   const mapControlsRef = useRef(null);
@@ -155,6 +167,21 @@ export default function App() {
     [sharedPreview]
   );
   const totalFavoritesCount = favoriteSet.size;
+
+  // 衍生目前選取地標（永遠優先讀取 collectionsState.customSpots 最新值，避免編輯參考網址後快照過期）
+  const activeSelectedSpot = useMemo(() => {
+    if (!selectedSpot) return null;
+    return (
+      collectionsState.customSpots?.[selectedSpot.id] ||
+      sharedPreview?.customSpots?.[selectedSpot.id] ||
+      selectedSpot
+    );
+  }, [selectedSpot, collectionsState.customSpots, sharedPreview]);
+
+  useEffect(() => {
+    setCustomUrlDraft(activeSelectedSpot?.referenceUrl || '');
+    setCustomUrlError('');
+  }, [activeSelectedSpot?.id, activeSelectedSpot?.referenceUrl]);
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
@@ -1366,6 +1393,18 @@ export default function App() {
                         🚆 進市區接駁：{selectedStation.transitSummary}
                       </div>
                     )}
+                    <div className="station-banner-footer">
+                      <a
+                        href={buildTabelogStationSearchUrl(selectedStation)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="station-tabelog-link"
+                      >
+                        <Utensils size={12} />
+                        <span>Tabelog 看此區高分美食</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -1547,47 +1586,47 @@ export default function App() {
               </div>
 
               {/* Selected Spot Information Inspector */}
-              {selectedSpot && (
+              {activeSelectedSpot && (
                 <div className="selected-spot-inspector">
                   <div className="inspector-card">
                     <div className="inspector-header">
                       <span
                         className={`inspector-badge ${
-                          selectedSpot.isExternal || selectedSpot.isCustom ? 'external' : ''
+                          activeSelectedSpot.isExternal || activeSelectedSpot.isCustom ? 'external' : ''
                         }`}
                       >
                         <span>
-                          {selectedSpot.isCustom
+                          {activeSelectedSpot.isCustom
                             ? '⭐ 自訂私房點'
-                            : selectedSpot.isExternal
+                            : activeSelectedSpot.isExternal
                               ? '🌐 外部地點（未收錄）'
                               : '📍 地圖選取商家'}
                         </span>
-                        {!selectedSpot.isExternal && !selectedSpot.isCustom && (
+                        {!activeSelectedSpot.isExternal && !activeSelectedSpot.isCustom && (
                           <>
                             <span style={{ opacity: 0.75 }}>•</span>
-                            <span>{selectedSpot.brand || selectedSpot.category}</span>
+                            <span>{activeSelectedSpot.brand || activeSelectedSpot.category}</span>
                           </>
                         )}
                       </span>
                       <div className="inspector-header-actions">
                         <button
                           type="button"
-                          className={`inspector-icon-btn ${favoriteSet.has(selectedSpot.id) ? 'favorited' : ''}`}
-                          onClick={() => handleToggleFavorite(selectedSpot)}
-                          title={favoriteSet.has(selectedSpot.id) ? '取消收藏' : '加入收藏'}
+                          className={`inspector-icon-btn ${favoriteSet.has(activeSelectedSpot.id) ? 'favorited' : ''}`}
+                          onClick={() => handleToggleFavorite(activeSelectedSpot)}
+                          title={favoriteSet.has(activeSelectedSpot.id) ? '取消收藏' : '加入收藏'}
                           aria-label="收藏此地標"
                         >
                           <Heart
                             size={14}
-                            fill={favoriteSet.has(selectedSpot.id) ? '#e11d48' : 'none'}
-                            color={favoriteSet.has(selectedSpot.id) ? '#e11d48' : 'currentColor'}
+                            fill={favoriteSet.has(activeSelectedSpot.id) ? '#e11d48' : 'none'}
+                            color={favoriteSet.has(activeSelectedSpot.id) ? '#e11d48' : 'currentColor'}
                           />
                         </button>
                         <button
                           type="button"
                           onClick={() => {
-                            if (selectedSpot?.isExternal) setExternalPin(null);
+                            if (activeSelectedSpot?.isExternal) setExternalPin(null);
                             setSelectedSpot(null);
                           }}
                           className="inspector-close-btn"
@@ -1599,22 +1638,22 @@ export default function App() {
                       </div>
                     </div>
 
-                    <h3 className="inspector-title">{selectedSpot.name}</h3>
-                    {selectedSpot.nameJa && selectedSpot.nameJa !== selectedSpot.name && (
-                      <p className="inspector-subname">{selectedSpot.nameJa}</p>
+                    <h3 className="inspector-title">{activeSelectedSpot.name}</h3>
+                    {activeSelectedSpot.nameJa && activeSelectedSpot.nameJa !== activeSelectedSpot.name && (
+                      <p className="inspector-subname">{activeSelectedSpot.nameJa}</p>
                     )}
 
                     {/* Address with 1-click Copy */}
                     <div className="inspector-address-row">
                       <MapPin size={13} className="inspector-pin-icon" />
                       <span className="inspector-address-text">
-                        {selectedSpot.address || `${selectedSpot.prefecture} (無詳細地址)`}
+                        {activeSelectedSpot.address || `${activeSelectedSpot.prefecture} (無詳細地址)`}
                       </span>
-                      {selectedSpot.address && (
+                      {activeSelectedSpot.address && (
                         <button
                           type="button"
                           className="inspector-copy-btn"
-                          onClick={() => handleCopyAddress(selectedSpot.address)}
+                          onClick={() => handleCopyAddress(activeSelectedSpot.address)}
                           title="複製地址"
                         >
                           {copiedAddress ? <Check size={12} /> : <Copy size={12} />}
@@ -1624,57 +1663,109 @@ export default function App() {
                     </div>
 
                     {/* Nearest Station */}
-                    {selectedSpot.nearestStation && (
+                    {activeSelectedSpot.nearestStation && (
                       <div className="inspector-station-pill">
                         <Train size={13} />
                         <span>
-                          鄰近 <strong>{selectedSpot.nearestStation}</strong> (步行約 {selectedSpot.walkMinutes || 3} 分鐘)
+                          鄰近 <strong>{activeSelectedSpot.nearestStation}</strong> (步行約 {activeSelectedSpot.walkMinutes || 3} 分鐘)
                         </span>
                       </div>
                     )}
 
                     {/* Phase 3: Personal Short Note for Saved / Shared Spot */}
-                    {sharedPreview?.notes?.[selectedSpot.id] ? (
+                    {sharedPreview?.notes?.[activeSelectedSpot.id] ? (
                       <div className="inspector-note-readonly">
                         <StickyNote size={13} />
-                        <span>旅伴備註：{sharedPreview.notes[selectedSpot.id]}</span>
+                        <span>旅伴備註：{sharedPreview.notes[activeSelectedSpot.id]}</span>
                       </div>
-                    ) : activeGroupSpotSet.has(selectedSpot.id) && activeGroup ? (
+                    ) : activeGroupSpotSet.has(activeSelectedSpot.id) && activeGroup ? (
                       <div className="inspector-note-editor">
                         <StickyNote size={13} className="note-icon" />
                         <input
                           type="text"
                           placeholder={`在「${activeGroup.name}」加上備忘（如：預約 19:00）`}
-                          value={activeGroup.notes?.[selectedSpot.id] || ''}
+                          value={activeGroup.notes?.[activeSelectedSpot.id] || ''}
                           maxLength={MAX_NOTE_LEN}
                           onChange={(e) =>
                             setCollectionsState((prev) =>
-                              setSpotNoteInGroup(prev, activeGroup.id, selectedSpot.id, e.target.value)
+                              setSpotNoteInGroup(prev, activeGroup.id, activeSelectedSpot.id, e.target.value)
                             )
                           }
                         />
                       </div>
                     ) : null}
 
+                    {/* v0.3.1: Reference URL Editor for Saved Custom Spot (Tabelog / IG / Website) */}
+                    {activeSelectedSpot.isCustom &&
+                      activeGroupSpotSet.has(activeSelectedSpot.id) &&
+                      !sharedPreview && (
+                        <div className="inspector-url-editor-wrap">
+                          <div className="inspector-note-editor inspector-url-editor">
+                            <Link2 size={13} className="note-icon" />
+                            <input
+                              type="url"
+                              placeholder="貼上 Tabelog / IG / 官網連結（選填，https://...）"
+                              value={customUrlDraft}
+                              maxLength={MAX_CUSTOM_URL_LEN}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setCustomUrlDraft(val);
+                                setCustomUrlError('');
+                                const trimmed = val.trim();
+                                if (!trimmed) {
+                                  setCollectionsState((prev) => setCustomSpotUrl(prev, activeSelectedSpot.id, ''));
+                                  return;
+                                }
+                                const cleaned = cleanReferenceUrl(trimmed, MAX_CUSTOM_URL_LEN);
+                                if (cleaned) {
+                                  setCollectionsState((prev) => setCustomSpotUrl(prev, activeSelectedSpot.id, cleaned));
+                                }
+                              }}
+                              onBlur={() => {
+                                const trimmed = customUrlDraft.trim();
+                                if (!trimmed) {
+                                  setCustomUrlError('');
+                                  return;
+                                }
+                                const cleaned = cleanReferenceUrl(trimmed, MAX_CUSTOM_URL_LEN);
+                                if (cleaned) {
+                                  setCustomUrlDraft(cleaned);
+                                  setCollectionsState((prev) => setCustomSpotUrl(prev, activeSelectedSpot.id, cleaned));
+                                  setCustomUrlError('');
+                                } else {
+                                  setCustomUrlError('請輸入以 https:// 開頭的完整有效網址');
+                                }
+                              }}
+                            />
+                            {isTabelogUrl(customUrlDraft) && (
+                              <span className="tabelog-detected-pill">🍽️ Tabelog</span>
+                            )}
+                          </div>
+                          {customUrlError && (
+                            <div className="inspector-url-error">{customUrlError}</div>
+                          )}
+                        </div>
+                      )}
+
                     {/* Action Buttons */}
                     <div className="inspector-actions">
-                      {(selectedSpot.isExternal || selectedSpot.isCustom) && (
+                      {(activeSelectedSpot.isExternal || activeSelectedSpot.isCustom) && (
                         <button
                           type="button"
-                          className={`btn-action ${activeGroupSpotSet.has(selectedSpot.id) ? 'btn-secondary' : 'btn-custom-save'}`}
-                          onClick={() => handleToggleFavorite(selectedSpot)}
+                          className={`btn-action ${activeGroupSpotSet.has(activeSelectedSpot.id) ? 'btn-secondary' : 'btn-custom-save'}`}
+                          onClick={() => handleToggleFavorite(activeSelectedSpot)}
                         >
                           <Star
                             size={13}
-                            fill={activeGroupSpotSet.has(selectedSpot.id) ? '#7c3aed' : 'none'}
+                            fill={activeGroupSpotSet.has(activeSelectedSpot.id) ? '#7c3aed' : 'none'}
                           />
                           <span>
-                            {activeGroupSpotSet.has(selectedSpot.id) ? '已存私房點' : '存成私房點'}
+                            {activeGroupSpotSet.has(activeSelectedSpot.id) ? '已存私房點' : '存成私房點'}
                           </span>
                         </button>
                       )}
                       <a
-                        href={buildWalkingNavUrl(selectedSpot, selectedStation)}
+                        href={buildWalkingNavUrl(activeSelectedSpot, selectedStation)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-action btn-primary"
@@ -1682,9 +1773,55 @@ export default function App() {
                         <Navigation size={13} />
                         <span>步行導航</span>
                       </a>
-                      {sanitizeHttpUrl(selectedSpot.bookingUrl) ? (
+                      {sanitizeHttpUrl(activeSelectedSpot.referenceUrl) ? (
+                        isTabelogUrl(activeSelectedSpot.referenceUrl) ? (
+                          <a
+                            href={sanitizeHttpUrl(activeSelectedSpot.referenceUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-action btn-tabelog"
+                          >
+                            <Utensils size={13} />
+                            <span>開啟 Tabelog</span>
+                          </a>
+                        ) : (
+                          <>
+                            <a
+                              href={sanitizeHttpUrl(activeSelectedSpot.referenceUrl)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-action btn-secondary"
+                            >
+                              <Link2 size={13} />
+                              <span>參考連結</span>
+                            </a>
+                            <a
+                              href={buildTabelogSpotSearchUrl(activeSelectedSpot)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-action btn-tabelog"
+                            >
+                              <Utensils size={13} />
+                              <span>Tabelog</span>
+                            </a>
+                          </>
+                        )
+                      ) : activeSelectedSpot.category === '美食餐廳' ||
+                        activeSelectedSpot.isExternal ||
+                        activeSelectedSpot.isCustom ? (
                         <a
-                          href={sanitizeHttpUrl(selectedSpot.bookingUrl)}
+                          href={buildTabelogSpotSearchUrl(activeSelectedSpot)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-action btn-tabelog"
+                        >
+                          <Utensils size={13} />
+                          <span>Tabelog 查評分</span>
+                        </a>
+                      ) : null}
+                      {sanitizeHttpUrl(activeSelectedSpot.bookingUrl) ? (
+                        <a
+                          href={sanitizeHttpUrl(activeSelectedSpot.bookingUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-action btn-secondary"
@@ -1694,7 +1831,7 @@ export default function App() {
                         </a>
                       ) : (
                         <a
-                          href={buildGoogleMapSearchUrl(selectedSpot)}
+                          href={buildGoogleMapSearchUrl(activeSelectedSpot)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-action btn-secondary"

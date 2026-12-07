@@ -17,7 +17,7 @@ export function escapeHtml(str) {
 }
 
 /**
- * 僅允許安全的 http:// 或 https:// 網址，阻擋 javascript: / data: 等危險協議
+ * 僅允許安全的 http:// 或 https:// 網址，阻擋 javascript: / data: 與含帳密憑證之釣魚連結
  */
 export function sanitizeHttpUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return '';
@@ -25,11 +25,41 @@ export function sanitizeHttpUrl(rawUrl) {
   if (!trimmed) return '';
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && !parsed.username && !parsed.password) {
       return parsed.href;
     }
   } catch {
     return '';
   }
   return '';
+}
+
+const TRACKING_QUERY_PARAMS = [
+  'fbclid',
+  'igshid',
+  'gclid',
+  'yclid',
+  'mc_cid',
+  'mc_eid'
+];
+
+/**
+ * 清洗使用者附掛之參考網址（移除常見社群／廣告追蹤參數並限制長度，避免撐爆分享連結）
+ */
+export function cleanReferenceUrl(rawUrl, maxLen = 300) {
+  const safe = sanitizeHttpUrl(rawUrl);
+  if (!safe) return '';
+  try {
+    const parsed = new URL(safe);
+    for (const key of [...parsed.searchParams.keys()]) {
+      const lower = key.toLowerCase();
+      if (lower.startsWith('utm_') || TRACKING_QUERY_PARAMS.includes(lower)) {
+        parsed.searchParams.delete(key);
+      }
+    }
+    const cleaned = parsed.href;
+    return cleaned.length <= maxLen ? cleaned : '';
+  } catch {
+    return '';
+  }
 }

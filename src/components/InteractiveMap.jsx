@@ -6,7 +6,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers } from 'lucide-react';
 import { escapeHtml, sanitizeHttpUrl } from '../utils/sanitize.js';
-import { buildWalkingNavUrl } from '../utils/navigation.js';
+import { buildWalkingNavUrl, buildTabelogSpotSearchUrl, isTabelogUrl } from '../utils/navigation.js';
 
 // Fix Leaflet default icon URL issues in Vite
 delete L.Icon.Default.prototype._getIconUrl;
@@ -514,6 +514,9 @@ export default function InteractiveMap({
       const navUrl = escapeHtml(buildWalkingNavUrl(spot, activeStation));
       const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
       const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
+      const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
+      const showTabelogBtn = !safeRefUrl && (spot.category === '美食餐廳' || spot.isCustom);
+      const tabelogUrl = showTabelogBtn ? escapeHtml(buildTabelogSpotSearchUrl(spot)) : '';
 
       let brandColor = '#00489d';
       let brandBg = '#e0e7ff';
@@ -631,10 +634,19 @@ export default function InteractiveMap({
               ${tagsList.map(t => `<span style="font-size: 9.5px; background: #f1f5f9; color: #475569; padding: 1px 5px; border-radius: 3px;">${escapeHtml(t.trim())}</span>`).join('')}
             </div>
           ` : ''}
-          <div style="display: flex; gap: 6px;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #f1f5f9; color: #0f172a; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; border: 1px solid #cbd5e1;">
               🚶 步行導航
             </a>
+            ${safeRefUrl ? `
+              <a href="${escapeHtml(safeRefUrl)}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${isTabelogUrl(safeRefUrl) ? '#d97706' : '#7c3aed'}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+                ${isTabelogUrl(safeRefUrl) ? '🍽️ 開啟 Tabelog' : '🔗 參考連結'}
+              </a>
+            ` : showTabelogBtn ? `
+              <a href="${tabelogUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #d97706; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+                🍽️ Tabelog
+              </a>
+            ` : ''}
             ${safeBookingUrl ? `
               <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${brandColor}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
                 ${actionLabel}

@@ -7,6 +7,8 @@
  * 與商場/地下街之專屬行人通道，並支援起點車站聯程步行路線。
  */
 
+import { sanitizeHttpUrl } from './sanitize.js';
+
 /**
  * 文字標準化清理（全形空格、多餘空格壓縮）
  * @param {string} str 
@@ -142,4 +144,117 @@ export function buildGoogleMapSearchUrl(spot) {
   if (!query) return '#';
 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+const TW_TO_JA_AREA_REPLACEMENTS = [
+  ['沖繩縣', '沖縄県'],
+  ['沖繩', '沖縄'],
+  ['福岡縣', '福岡県'],
+  ['愛知縣', '愛知県'],
+  ['廣島縣', '広島県'],
+  ['廣島', '広島'],
+  ['靜岡縣', '静岡県'],
+  ['靜岡', '静岡'],
+  ['橫濱', '横浜'],
+  ['澀谷', '渋谷'],
+  ['淺草', '浅草'],
+  ['關西', '関西'],
+  ['國際', '国際'],
+  ['機場', '空港'],
+  ['縣', '県']
+];
+
+/**
+ * 將繁體中文縣市／站名轉換為 Tabelog 可精準辨識之日文漢字
+ */
+export function toJapaneseAreaName(area) {
+  let out = normalizeText(area || '');
+  if (!out) return '';
+  for (const [tw, ja] of TW_TO_JA_AREA_REPLACEMENTS) {
+    if (out.includes(tw)) {
+      out = out.split(tw).join(ja);
+    }
+  }
+  return out;
+}
+
+/**
+ * 嚴格驗證是否為合法 tabelog.com 網域（阻擋 evil-tabelog.com 仿冒與危險協定）
+ */
+export function isTabelogUrl(rawUrl) {
+  const safe = sanitizeHttpUrl(rawUrl);
+  if (!safe) return false;
+  try {
+    const host = new URL(safe).hostname.toLowerCase();
+    return host === 'tabelog.com' || host.endsWith('.tabelog.com');
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 清理店名中括號英文／副標雜訊，提高 Tabelog sw 搜尋命中率
+ */
+function cleanTabelogKeyword(rawName) {
+  return normalizeText(
+    String(rawName || '')
+      .replace(/[（(][^）)]*[）)]/g, ' ')
+  ).slice(0, 40);
+}
+
+/**
+ * 產製單一餐廳／私房點之 Tabelog 繁體中文版搜尋連結
+ */
+export function buildTabelogSpotSearchUrl(spot) {
+  if (!spot) return 'https://tabelog.com/tw/';
+
+  const sw = cleanTabelogKeyword(spot.nameJa || spot.name || '');
+  const hasValidStation =
+    spot.nearestStation &&
+    spot.nearestStation !== '周邊生活圈' &&
+    spot.nearestStation !== '鄰近車站' &&
+    !spot.nearestStation.includes('主要車站');
+
+  let sa = '';
+  if (hasValidStation) {
+    sa = formatStationOrigin(toJapaneseAreaName(spot.nearestStation));
+  } else if (spot.prefecture) {
+    sa = toJapaneseAreaName(spot.prefecture);
+  }
+
+  const params = new URLSearchParams();
+  if (sw) params.set('sw', sw);
+  if (sa) params.set('sa', sa);
+
+  const qs = params.toString();
+  return qs ? `https://tabelog.com/tw/rstLst/?${qs}` : 'https://tabelog.com/tw/';
+}
+
+/**
+ * 產製車站或機場周邊之 Tabelog 繁體中文版「評分排序 (SrtT=rt)」美食清單連結
+ * - 國際機場自動使用日文機場名（不誤加「駅」字尾）
+ */
+export function buildTabelogStationSearchUrl(station) {
+  if (!station) return 'https://tabelog.com/tw/';
+
+  const isAirport =
+    Boolean(station.code) ||
+    String(station.name || '').includes('機場') ||
+    String(station.nameJa || '').includes('空港');
+
+  let sa = '';
+  if (isAirport) {
+    const rawAirport = station.nameJa || station.name || '';
+    // 例：「東京国際空港（羽田空港）」優先取括號內常用簡稱「羽田空港」，否則剔除括號
+    const innerMatch = rawAirport.match(/[（(]([^）)]+空港)[）)]/);
+    sa = toJapaneseAreaName(innerMatch ? innerMatch[1] : cleanTabelogKeyword(rawAirport));
+  } else {
+    const rawStation = station.nameJa || station.name || '';
+    sa = formatStationOrigin(toJapaneseAreaName(rawStation));
+  }
+
+  const params = new URLSearchParams();
+  if (sa) params.set('sa', sa);
+  params.set('SrtT', 'rt');
+  return `https://tabelog.com/tw/rstLst/?${params.toString()}`;
 }

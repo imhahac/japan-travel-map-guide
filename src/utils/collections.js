@@ -7,6 +7,7 @@
 
 import { ALL_SHARD_IDS, getShardIdForSpot } from './shards.js';
 import { normalizePrefecture, normalizeRegion } from './search.js';
+import { cleanReferenceUrl } from './sanitize.js';
 
 export const COLLECTIONS_STORAGE_KEY = 'japan_guide_collections_v2';
 export const LEGACY_FAVORITES_KEY = 'japan_guide_favorites_v1';
@@ -18,6 +19,7 @@ export const MAX_SHARED_SPOTS = 100;
 export const MAX_SHARED_CUSTOM_SPOTS = 20;
 export const MAX_CUSTOM_NAME_LEN = 40;
 export const MAX_CUSTOM_ADDR_LEN = 80;
+export const MAX_CUSTOM_URL_LEN = 300;
 export const MAX_QR_URL_LENGTH = 900;
 
 const VALID_SHARD_SET = new Set(ALL_SHARD_IDS);
@@ -65,6 +67,7 @@ function sanitizeCustomSpotRecord(raw) {
     nearestStation: '',
     walkMinutes: null,
     tags: ['自訂私房點'],
+    referenceUrl: cleanReferenceUrl(raw.referenceUrl || '', MAX_CUSTOM_URL_LEN),
     isCustom: true
   };
 }
@@ -258,6 +261,30 @@ export function setSpotNoteInGroup(state, groupId, spotId, rawNote) {
   };
 }
 
+/**
+ * 設定或清除已儲存自訂私房點之參考網址（支援 Tabelog / IG / 官網等安全 HTTPS 連結）
+ */
+export function setCustomSpotUrl(state, spotId, rawUrl) {
+  const existing = state?.customSpots?.[spotId];
+  if (!existing) return state;
+
+  const trimmed = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+  const cleaned = trimmed ? cleanReferenceUrl(trimmed, MAX_CUSTOM_URL_LEN) : '';
+  // 若使用者輸入非空但無效之網址，維持原值不寫入不安全內容
+  if (trimmed && !cleaned) return state;
+
+  return {
+    ...state,
+    customSpots: {
+      ...state.customSpots,
+      [spotId]: {
+        ...existing,
+        referenceUrl: cleaned
+      }
+    }
+  };
+}
+
 // ── Base64URL + Native CompressionStream Helpers ──
 
 function uint8ToBase64Url(bytes) {
@@ -330,7 +357,11 @@ export async function encodeSharedCollection(group, shardIds = [], customSpotsMa
       if (customTuples.length >= MAX_SHARED_CUSTOM_SPOTS) break;
       const cSpot = sanitizeCustomSpotRecord(customSpotsMap[id]);
       if (cSpot) {
-        customTuples.push([cSpot.id, cSpot.name, cSpot.lat, cSpot.lng, cSpot.address]);
+        const tuple = [cSpot.id, cSpot.name, cSpot.lat, cSpot.lng, cSpot.address];
+        if (cSpot.referenceUrl) {
+          tuple.push(cSpot.referenceUrl);
+        }
+        customTuples.push(tuple);
       }
     }
   }
@@ -405,7 +436,8 @@ export async function decodeSharedCollection(token) {
           name: tuple[1],
           lat: tuple[2],
           lng: tuple[3],
-          address: tuple[4] || ''
+          address: tuple[4] || '',
+          referenceUrl: tuple[5] || ''
         });
         if (clean) {
           customSpots[clean.id] = clean;
