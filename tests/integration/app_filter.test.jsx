@@ -290,7 +290,9 @@ describe('App Filter & Multi-tier Navigation Integration Tests', () => {
 
   describe('Location Accuracy & Selected Spot Left Panel Inspector Tests', () => {
     it('アパホテル〈小伝馬町駅前〉定位應精準對應日本橋大伝馬町14番街區，而非偏移至對街車站出入口', async () => {
-      const { default: spots } = await import('../../src/data/spots.json');
+      const fs = await import('fs');
+      const path = await import('path');
+      const spots = JSON.parse(fs.readFileSync(path.resolve('src/data/spots.json'), 'utf8'));
       const spot = spots.find(s => s.id === 'apa-no188');
       expect(spot).toBeDefined();
       expect(spot.name).toBe('アパホテル〈小伝馬町駅前〉');
@@ -305,15 +307,14 @@ describe('App Filter & Multi-tier Navigation Integration Tests', () => {
     }, 15000);
 
     it('地圖選中商家時，左側欄應醒目展示「地圖選取商家資訊」看板，避免誤會', async () => {
-      const { default: App } = await import('../../src/App.jsx');
-      // 驗證 App 原始碼中包含明確的選中商家 Inspector 結構
+      // 驗證 SpotInspector 模組中包含明確的選中商家 Inspector 結構（已自 App.jsx 模組化抽離）
       const fs = await import('fs');
       const path = await import('path');
-      const appCode = fs.readFileSync(path.resolve('src/App.jsx'), 'utf8');
-      expect(appCode).toContain('selected-spot-inspector');
-      expect(appCode).toContain('📍 地圖選取商家');
-      expect(appCode).toContain('步行導航');
-      expect(appCode).toContain('前往官網');
+      const inspectorCode = fs.readFileSync(path.resolve('src/components/SpotInspector.jsx'), 'utf8');
+      expect(inspectorCode).toContain('selected-spot-inspector');
+      expect(inspectorCode).toContain('📍 地圖選取商家');
+      expect(inspectorCode).toContain('步行導航');
+      expect(inspectorCode).toContain('前往官網');
     });
   });
 });

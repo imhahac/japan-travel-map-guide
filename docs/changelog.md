@@ -4,6 +4,28 @@
 
 ---
 
+## [v0.3.2] - 2026-12-07
+
+### ⚡ 效能優化與架構模組化（Performance & Refactor）
+- **`search_lite.json` v2 字串字典壓縮（向下相容 v1）**：將 14,461 筆搜尋索引中的 5 項重複字串欄位（品牌、大類、都道府縣、車站、分片）抽為整數字典索引，大幅縮減下載體積；`src/utils/dataLoader.js` 新增 `hydrateSearchLiteData` 同時相容 v1 舊陣列與 v2 字典格式，確保 Service Worker 過渡期零崩潰。
+- **Vite 8 Rolldown 拆包 ＋ `CollectionsModal` 懶載入**：透過 `build.rolldownOptions.output.codeSplitting` 拆出 `vendor-react`、`vendor-leaflet`、`vendor-icons` 獨立快取分包，並以 `React.lazy` 按需載入 `CollectionsModal` 與 `qrcode`，徹底消除 Vite `> 500 kB` 建置警告。
+- **大檔案模組化拆分**：
+  - 自 `src/App.jsx` 抽出 `SpotInspector.jsx`、`EmptyStateRescue.jsx`、`ActiveFiltersStrip.jsx`。
+  - 自 `src/components/InteractiveMap.jsx` 抽出 `src/utils/mapMarkers.js`（集中管理圖磚、自訂 SVG 圖釘與 XSS-Safe Popup），地圖主檔由 1,033 行瘦身至 ~510 行。
+  - 新增獨立樣式檔 `src/styles/features.css` 集中管理新功能樣式。
+
+### ✨ 新增功能（Features）
+- **外部查點「一鍵在地圖同時標出全部結果」**：搜尋未收錄連鎖店（如 `天丼てんや`）找到 2 處以上分店時，可一鍵在地圖繪製編號紫色圖釘（`1, 2, 3...`）並自動縮放視野比較位置；點擊任一圖釘聚焦並繪製單一 500m / 1km 光圈（避免多光圈重疊）。
+- **URL 篩選狀態安全雙向同步（`src/utils/urlState.js`）**：支援透過 `?station=新宿站&cat=飯店&brand=東橫INN` 等網址分享篩選視角（嚴格白名單驗證、採用 `history.replaceState` 不污染上一頁，且 `#share=` 旅伴分享連結一律優先）。
+- **全螢幕「計程車／問路用」大字體日文地址卡（`TaxiAddressModal.jsx`）**：於詳情看板點擊 **「🚕 計程車卡」**，強制以高對比純白底＋純黑超大字體呈現日文店名、郵遞區號、完整地址、最近車站與日文禮貌用語，100% 離線可用。
+- **手機版「發現新版」浮動更新橫幅**：補齊手機 PWA 使用者在 `Navbar` 下方偵測到新部署版本時的一鍵清快取更新入口。
+
+### 🐛 維護與相容更新（Maintenance）
+- `workers/apa-crawler/wrangler.toml` 停用每日自動 Cron 排程（改為 `crons = []`），避免浪費 Cloudflare Worker 資源，改為需要時手動透過 `POST /crawl/apa`（Bearer Token）觸發。
+- `public/sw.js` 快取版本升級至 `japan-map-shell-0.3.2` / `japan-map-data-0.3.2`，首頁導覽列與 `dist/version.json` 同步更新為 `v0.3.2`。
+
+---
+
 ## [v0.3.1] - 2026-12-07
 
 ### ✨ 新增功能（Features）

@@ -3,9 +3,10 @@ main = "src/index.js"
 compatibility_date = "2024-04-01"
 account_id = "02671fd27d5ae23ed6316cc9f43cf113"
 
-# 定時排程：每天日本時間 04:00 (UTC 19:00) 自動爬取更新
+# 預設停用自動定時排程（避免每日重複執行浪費資源），改為需要時手動 POST /crawl/apa（帶 Bearer Token）觸發
+# 若未來需恢復每日日本時間 04:00 (UTC 19:00) 自動排程，可改回 crons = ["0 19 * * *"]
 [triggers]
-crons = ["0 19 * * *"]
+crons = []
 
 [vars]
 CRAWL_TARGET_URL = "https://www.apahotel.com/hotel/"

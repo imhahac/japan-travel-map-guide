@@ -339,6 +339,24 @@ async function generate() {
   const brandCountsByScope = { 'all::all': {} };
   const searchLite = [];
 
+  // Build search_lite.json v2 with string interning dictionaries (cuts size by ~50%+)
+  const dictBuilders = {
+    b: { map: new Map(), list: [] },
+    c: { map: new Map(), list: [] },
+    p: { map: new Map(), list: [] },
+    st: { map: new Map(), list: [] },
+    sh: { map: new Map(), list: [] }
+  };
+  const internStr = (bucket, val) => {
+    const str = val || '';
+    const existing = bucket.map.get(str);
+    if (existing !== undefined) return existing;
+    const idx = bucket.list.length;
+    bucket.map.set(str, idx);
+    bucket.list.push(str);
+    return idx;
+  };
+
   for (const spot of allSpots) {
     const shardId = getShardIdForSpot(spot);
     const { coordinates: _c, images: _imgs, ...slimSpot } = spot;
@@ -371,20 +389,20 @@ async function generate() {
       }
     }
 
-    // Compact tuple for fast cross-shard search:
-    // [id, name, nameJa, brand, category, prefecture, nearestStation, walkMinutes, lat, lng, shardId]
+    // Compact v2 dictionary-indexed tuple for fast cross-shard search:
+    // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx]
     searchLite.push([
       spot.id,
       spot.name,
       spot.nameJa && spot.nameJa !== spot.name ? spot.nameJa : '',
-      spot.brand || '',
-      spot.category || '',
-      spot.prefecture || '',
-      spot.nearestStation || '',
+      internStr(dictBuilders.b, spot.brand || ''),
+      internStr(dictBuilders.c, spot.category || ''),
+      internStr(dictBuilders.p, spot.prefecture || ''),
+      internStr(dictBuilders.st, spot.nearestStation || ''),
       spot.walkMinutes || 0,
       Number(spot.lat.toFixed(5)),
       Number(spot.lng.toFixed(5)),
-      shardId
+      internStr(dictBuilders.sh, shardId)
     ]);
   }
 
@@ -412,8 +430,19 @@ async function generate() {
   const metaOut = path.join(publicDataDir, 'meta_index.json');
   fs.writeFileSync(metaOut, JSON.stringify(metaIndex), 'utf8');
 
+  const searchLitePayload = {
+    v: 2,
+    d: {
+      b: dictBuilders.b.list,
+      c: dictBuilders.c.list,
+      p: dictBuilders.p.list,
+      st: dictBuilders.st.list,
+      sh: dictBuilders.sh.list
+    },
+    r: searchLite
+  };
   const searchLiteOut = path.join(publicDataDir, 'search_lite.json');
-  fs.writeFileSync(searchLiteOut, JSON.stringify(searchLite), 'utf8');
+  fs.writeFileSync(searchLiteOut, JSON.stringify(searchLitePayload), 'utf8');
 
   console.log(`📦 Generated public/data sharded assets:
   - meta_index.json: ${(fs.statSync(metaOut).size / 1024).toFixed(1)} KB

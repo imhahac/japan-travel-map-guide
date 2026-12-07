@@ -1,0 +1,185 @@
+/* =========================================================================
+   v0.3.2 獨立功能樣式模組 (Mobile Update Banner & Fullscreen Taxi Card)
+   ========================================================================= */
+
+/* Mobile-only static deploy update banner */
+.mobile-update-banner {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .mobile-update-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.78rem;
+    z-index: 1200;
+  }
+
+  .mobile-update-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: #ffffff;
+    color: #1d4ed8;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+
+/* Fullscreen High-Contrast Japanese Taxi Address Card (Always Light / High Contrast) */
+.taxi-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.taxi-modal-card {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 20px;
+  border: 3px solid #0f172a;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.taxi-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: #facc15;
+  color: #000000;
+  border-bottom: 2px solid #0f172a;
+}
+
+.taxi-polite-badge {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.taxi-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.taxi-close-btn:hover {
+  background: #f1f5f9;
+}
+
+.taxi-modal-body {
+  padding: 1.6rem 1.5rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.taxi-spot-name-ja {
+  font-size: clamp(1.55rem, 4.8vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: #000000;
+  word-break: break-word;
+}
+
+.taxi-spot-name-zh {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #475569;
+  margin-top: -0.5rem;
+}
+
+.taxi-address-box {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.taxi-postal-code {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #1e293b;
+}
+
+.taxi-address-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: clamp(1.25rem, 3.8vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: #000000;
+  word-break: break-word;
+}
+
+.taxi-address-icon {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: #dc2626;
+}
+
+.taxi-station-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* Multi-External Pins Banner */
+.active-external-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  color: #6d28d9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-top: 0.45rem;
+}
+
+[data-theme='dark'] .active-external-banner {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #ddd6fe;
+}

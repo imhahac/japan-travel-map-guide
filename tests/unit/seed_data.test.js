@@ -74,11 +74,14 @@ describe('Seed Datasets Integrity Tests', () => {
   });
 
   it('新收錄 5 大品牌種子資料庫皆符合 Schema 驗證且品牌類別相符', async () => {
-    const { default: uniqloSeed } = await import('../../src/data/uniqlo_seed.json');
-    const { default: mujiSeed } = await import('../../src/data/muji_seed.json');
-    const { default: threeCoinsSeed } = await import('../../src/data/3coins_seed.json');
-    const { default: loftSeed } = await import('../../src/data/loft_seed.json');
-    const { default: daisoSeed } = await import('../../src/data/daiso_seed.json');
+    const fs = await import('fs');
+    const path = await import('path');
+    const loadJson = (f) => JSON.parse(fs.readFileSync(path.resolve('src/data', f), 'utf8'));
+    const uniqloSeed = loadJson('uniqlo_seed.json');
+    const mujiSeed = loadJson('muji_seed.json');
+    const threeCoinsSeed = loadJson('3coins_seed.json');
+    const loftSeed = loadJson('loft_seed.json');
+    const daisoSeed = loadJson('daiso_seed.json');
 
     expect(uniqloSeed.length).toBeGreaterThanOrEqual(15);
     expect(mujiSeed.length).toBeGreaterThanOrEqual(15);

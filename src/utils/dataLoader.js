@@ -45,12 +45,32 @@ export async function loadMetaIndex() {
 }
 
 /**
- * 將精簡 tuple 轉為與 searchMapEntities 相容的輕量地標物件
- * tuple: [id, name, nameJa, brand, category, prefecture, nearestStation, walkMinutes, lat, lng, shardId]
+ * 將精簡 search_lite.json 資料還原為與 searchMapEntities 相容的輕量地標物件
+ * 同時向下相容：
+ * - v2 字典壓縮格式：{ v: 2, d: { b, c, p, st, sh }, r: [...] }
+ * - v1 原始陣列格式：[[id, name, nameJa, brand, category, prefecture, nearestStation, walkMinutes, lat, lng, shardId], ...]
  */
-function hydrateSearchLiteTuples(tuples) {
-  if (!Array.isArray(tuples)) return [];
-  return tuples.map((t) => ({
+export function hydrateSearchLiteData(raw) {
+  if (raw && !Array.isArray(raw) && raw.v === 2 && raw.d && Array.isArray(raw.r)) {
+    const { b = [], c = [], p = [], st = [], sh = [] } = raw.d;
+    return raw.r.map((t) => ({
+      id: t[0],
+      name: t[1],
+      nameJa: t[2] || t[1],
+      brand: b[t[3]] ?? '',
+      category: c[t[4]] ?? '',
+      prefecture: p[t[5]] ?? '',
+      nearestStation: st[t[6]] ?? '',
+      walkMinutes: t[7],
+      lat: t[8],
+      lng: t[9],
+      shard: sh[t[10]] ?? '',
+      _isLite: true
+    }));
+  }
+
+  if (!Array.isArray(raw)) return [];
+  return raw.map((t) => ({
     id: t[0],
     name: t[1],
     nameJa: t[2] || t[1],
@@ -68,8 +88,8 @@ function hydrateSearchLiteTuples(tuples) {
 
 export async function loadSearchLite() {
   if (memoryCache.searchLite) return memoryCache.searchLite;
-  return fetchJsonOnce('searchLite', './data/search_lite.json', (tuples) => {
-    memoryCache.searchLite = hydrateSearchLiteTuples(tuples);
+  return fetchJsonOnce('searchLite', './data/search_lite.json', (raw) => {
+    memoryCache.searchLite = hydrateSearchLiteData(raw);
   }).then(() => memoryCache.searchLite);
 }
 

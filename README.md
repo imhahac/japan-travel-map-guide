@@ -1,12 +1,12 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **版本：`v0.3.1`**（尚未釋出正式 1.0，持續迭代升級中）
+> **版本：`v0.3.2`**（尚未釋出正式 1.0，持續迭代升級中）
 >
-> **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。結合 8 大區按需分片極速載入、地圖懸浮全站搜尋、**未收錄地點即時線上查點與自訂私房點**、**Tabelog 繁中版合規深連結與私房點參考網址**、靜態版本即時檢測、「我附近有什麼」GPS 實戰模式、分組口袋名單與 QR Code 分享、7 大國際機場樞紐與 25+ 指標連鎖品牌。
+> **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。結合 8 大區按需分片＋字典壓縮極速載入、地圖懸浮全站搜尋、**未收錄地點即時線上查點（支援多點編號同時顯示）與自訂私房點**、**Tabelog 繁中版合規深連結與私房點參考網址**、**全螢幕計程車大字體日文地址卡**、URL 篩選狀態同步、靜態版本即時檢測、「我附近有什麼」GPS 實戰模式、分組口袋名單與 QR Code 分享、7 大國際機場樞紐與 25+ 指標連鎖品牌。
 >
 > 完整收錄 **全日本 14,461 處真實門市與地標**、**364 座樞紐車站**與 **7 大國際機場**，全數通過日本國土邊界盒、地區/都道府縣標準化與 Schema 驗證，拒絕虛構資料！
 
-![Version](https://img.shields.io/badge/Version-v0.3.1-00489d?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v0.3.2-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-Leaflet%201.9%20%2B%20MarkerCluster-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
@@ -18,14 +18,14 @@
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：v0.1.0 → v0.3.1 完整功能演進、Tabelog 合規深連結、未收錄地點即時查點、靜態版本檢測、資安強化與修復紀錄。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：v0.1.0 → v0.3.2 完整功能演進、模組化效能瘦身、計程車地址卡、Tabelog 合規深連結、未收錄地點即時查點與資安強化紀錄。
 - 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：8 分片按需載入與 `search_lite.json`、PWA 快取策略、三層分類、1.25x 街廓係數與安全防護規格。
 - 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：GitHub Pages 免費部署、首頁版本號驗證、Cloudflare Worker Secrets 與 GitHub Actions 工作流。
 - 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：Google Apps Script 部署、`WEBHOOK_SECRET` 驗證、公式注入防禦、批次寫入與筆記保護。
 
 ---
 
-## 📊 全國已收錄門市與品牌分佈統計（v0.3.1 真實數據）
+## 📊 全國已收錄門市與品牌分佈統計（v0.3.2 真實數據）
 
 全站總計收錄 **14,462 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
 

@@ -1,0 +1,105 @@
+import React from 'react';
+import { X, Search } from 'lucide-react';
+import { TRAVEL_FEATURES } from '../utils/features.js';
+
+export default function ActiveFiltersStrip({
+  activeFilterCount,
+  showFavoritesOnly,
+  searchQuery,
+  selectedCategory,
+  selectedSubcategory,
+  selectedBrand,
+  selectedRegion,
+  selectedPrefecture,
+  walkFilter,
+  selectedFeatures = [],
+  onToggleFavoritesOnly,
+  onClearSearchQuery,
+  onClearCategory,
+  onClearSubcategory,
+  onClearBrand,
+  onClearRegion,
+  onClearPrefecture,
+  onClearWalkFilter,
+  onRemoveFeature
+}) {
+  if (activeFilterCount <= 0) return null;
+
+  return (
+    <div className="active-filters-strip">
+      {showFavoritesOnly && (
+        <span className="filter-pill-tag fav-tag">
+          <span>❤️ 僅看收藏</span>
+          <button type="button" onClick={onToggleFavoritesOnly} aria-label="移除收藏篩選">
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {searchQuery.trim() && (
+        <span className="filter-pill-tag search-tag">
+          <Search size={10} />
+          <span>「{searchQuery}」</span>
+          <button type="button" onClick={onClearSearchQuery} aria-label="清除關鍵字">
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedCategory !== 'all' && (
+        <span className="filter-pill-tag">
+          <span>{selectedCategory}</span>
+          <button type="button" onClick={onClearCategory}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedSubcategory !== 'all' && (
+        <span className="filter-pill-tag">
+          <span>{selectedSubcategory}</span>
+          <button type="button" onClick={onClearSubcategory}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedBrand !== 'all' && (
+        <span className="filter-pill-tag brand-tag">
+          <span>{selectedBrand}</span>
+          <button type="button" onClick={onClearBrand}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedRegion !== '全部地區' && (
+        <span className="filter-pill-tag">
+          <span>{selectedRegion}</span>
+          <button type="button" onClick={onClearRegion}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedPrefecture !== '全部都道府縣' && (
+        <span className="filter-pill-tag">
+          <span>{selectedPrefecture}</span>
+          <button type="button" onClick={onClearPrefecture}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {walkFilter !== 'all' && (
+        <span className="filter-pill-tag">
+          <span>步行 ≤{walkFilter}分</span>
+          <button type="button" onClick={onClearWalkFilter}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedFeatures.map((featId) => (
+        <span key={featId} className="filter-pill-tag">
+          <span>{TRAVEL_FEATURES[featId]?.shortLabel || featId}</span>
+          <button type="button" onClick={() => onRemoveFeature?.(featId)}>
+            <X size={11} />
+          </button>
+        </span>
+      ))}
+    </div>
+  );
+}

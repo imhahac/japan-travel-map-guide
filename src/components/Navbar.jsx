@@ -59,99 +59,114 @@ export default function Navbar({
   const buildMetaText = BUILD_TIME ? `Build #${BUILD_HASH} (${BUILD_TIME})` : `Build #${BUILD_HASH}`;
 
   return (
-    <header className="navbar">
-      <div className="brand-section">
-        <div className="brand-badge">
-          <MapPin size={16} />
-          <span>MAP</span>
-        </div>
-        <div>
-          <h1 className="brand-title">
-            <span>日本在地導覽地圖</span>
-            <span
-              className="app-version-badge"
-              title={`版本 v${APP_VERSION} · ${buildMetaText}`}
-            >
-              v{APP_VERSION}
-            </span>
-            <span className="build-status-strip desktop-only" title={buildMetaText}>
-              <span className="build-meta-code">#{BUILD_HASH}</span>
-              {versionState.status === 'update_available' ? (
+    <>
+      <header className="navbar">
+        <div className="brand-section">
+          <div className="brand-badge">
+            <MapPin size={16} />
+            <span>MAP</span>
+          </div>
+          <div>
+            <h1 className="brand-title">
+              <span>日本在地導覽地圖</span>
+              <span
+                className="app-version-badge"
+                title={`版本 v${APP_VERSION} · ${buildMetaText}`}
+              >
+                v{APP_VERSION}
+              </span>
+              <span className="build-status-strip desktop-only" title={buildMetaText}>
+                <span className="build-meta-code">#{BUILD_HASH}</span>
+                {versionState.status === 'update_available' ? (
+                  <button
+                    type="button"
+                    className="version-status-pill update"
+                    onClick={applyStaticUpdate}
+                    title={`發現新版本 v${versionState.remoteVersion} (#${versionState.remoteBuildHash})，點擊立即更新`}
+                  >
+                    <ArrowUpCircle size={12} />
+                    <span>發現新版，點此更新</span>
+                  </button>
+                ) : versionState.status === 'latest' ? (
+                  <span className="version-status-pill latest">
+                    <CheckCircle2 size={12} />
+                    <span>已是最新靜態版本</span>
+                  </span>
+                ) : null}
                 <button
                   type="button"
-                  className="version-status-pill update"
-                  onClick={applyStaticUpdate}
-                  title={`發現新版本 v${versionState.remoteVersion} (#${versionState.remoteBuildHash})，點擊立即更新`}
+                  className={`version-refresh-btn ${versionState.status === 'checking' ? 'spinning' : ''}`}
+                  onClick={runVersionCheck}
+                  disabled={versionState.status === 'checking'}
+                  title={`檢查靜態部署更新（${buildMetaText}）`}
+                  aria-label="檢查最新靜態版本"
                 >
-                  <ArrowUpCircle size={12} />
-                  <span>發現新版，點此更新</span>
+                  <RefreshCw size={12} />
                 </button>
-              ) : versionState.status === 'latest' ? (
-                <span className="version-status-pill latest">
-                  <CheckCircle2 size={12} />
-                  <span>已是最新靜態版本</span>
-                </span>
-              ) : null}
-              <button
-                type="button"
-                className={`version-refresh-btn ${versionState.status === 'checking' ? 'spinning' : ''}`}
-                onClick={runVersionCheck}
-                disabled={versionState.status === 'checking'}
-                title={`檢查靜態部署更新（${buildMetaText}）`}
-                aria-label="檢查最新靜態版本"
-              >
-                <RefreshCw size={12} />
-              </button>
-            </span>
-          </h1>
-          <p className="brand-subtitle">
-            依車站距離快速查找飯店、在地美食與便利生活圈
-          </p>
+              </span>
+            </h1>
+            <p className="brand-subtitle">
+              依車站距離快速查找飯店、在地美食與便利生活圈
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div className="nav-actions">
-        {isLoadingData ? (
-          <div className="nav-spots-badge desktop-only">
-            <Sparkles size={13} color="var(--primary)" />
-            <span>載入地標中…</span>
-          </div>
-        ) : totalSpots > 0 && (
-          <div className="nav-spots-badge desktop-only" title="日本全國已收錄門市總數">
-            <Sparkles size={13} color="var(--primary)" />
-            <span>{totalSpots.toLocaleString()} 處地標</span>
-          </div>
-        )}
+        <div className="nav-actions">
+          {isLoadingData ? (
+            <div className="nav-spots-badge desktop-only">
+              <Sparkles size={13} color="var(--primary)" />
+              <span>載入地標中…</span>
+            </div>
+          ) : totalSpots > 0 && (
+            <div className="nav-spots-badge desktop-only" title="日本全國已收錄門市總數">
+              <Sparkles size={13} color="var(--primary)" />
+              <span>{totalSpots.toLocaleString()} 處地標</span>
+            </div>
+          )}
 
-        {onToggleFavoritesOnly && (
+          {onToggleFavoritesOnly && (
+            <button
+              type="button"
+              onClick={onToggleFavoritesOnly}
+              className={`nav-fav-btn ${showFavoritesOnly ? 'active' : ''}`}
+              title={showFavoritesOnly ? '返回所有地標' : '查看已收藏地標'}
+              aria-label="切換收藏清單"
+            >
+              <Heart
+                size={15}
+                fill={showFavoritesOnly || favoritesCount > 0 ? (showFavoritesOnly ? '#ffffff' : '#e11d48') : 'none'}
+                color={showFavoritesOnly ? '#ffffff' : (favoritesCount > 0 ? '#e11d48' : 'currentColor')}
+              />
+              <span className="desktop-only">收藏</span>
+              {favoritesCount > 0 && (
+                <span className="nav-fav-count">{favoritesCount}</span>
+              )}
+            </button>
+          )}
+
           <button
-            type="button"
-            onClick={onToggleFavoritesOnly}
-            className={`nav-fav-btn ${showFavoritesOnly ? 'active' : ''}`}
-            title={showFavoritesOnly ? '返回所有地標' : '查看已收藏地標'}
-            aria-label="切換收藏清單"
+            onClick={onToggleTheme}
+            className="map-control-btn theme-toggle-btn"
+            title="切換深淺色主題"
+            aria-label="切換主題"
           >
-            <Heart
-              size={15}
-              fill={showFavoritesOnly || favoritesCount > 0 ? (showFavoritesOnly ? '#ffffff' : '#e11d48') : 'none'}
-              color={showFavoritesOnly ? '#ffffff' : (favoritesCount > 0 ? '#e11d48' : 'currentColor')}
-            />
-            <span className="desktop-only">收藏</span>
-            {favoritesCount > 0 && (
-              <span className="nav-fav-count">{favoritesCount}</span>
-            )}
+            {theme === 'dark' ? <Sun size={17} color="#f59e0b" /> : <Moon size={17} color="var(--text-muted)" />}
           </button>
-        )}
+        </div>
+      </header>
 
-        <button
-          onClick={onToggleTheme}
-          className="map-control-btn theme-toggle-btn"
-          title="切換深淺色主題"
-          aria-label="切換主題"
-        >
-          {theme === 'dark' ? <Sun size={17} color="#f59e0b" /> : <Moon size={17} color="var(--text-muted)" />}
-        </button>
-      </div>
-    </header>
+      {/* Mobile-only static deploy update banner (only visible when a newer build is detected) */}
+      {versionState.status === 'update_available' && (
+        <div className="mobile-update-banner" role="status">
+          <span>
+            發現新版本 <strong>v{versionState.remoteVersion}</strong> (#{versionState.remoteBuildHash})
+          </span>
+          <button type="button" className="mobile-update-btn" onClick={applyStaticUpdate}>
+            <ArrowUpCircle size={13} />
+            <span>點此立即更新</span>
+          </button>
+        </div>
+      )}
+    </>
   );
 }

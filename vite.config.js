@@ -58,6 +58,28 @@ function emitVersionJsonPlugin() {
 export default defineConfig({
   plugins: [react(), emitVersionJsonPlugin()],
   base: './',
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/
+            },
+            {
+              name: 'vendor-leaflet',
+              test: /node_modules[\\/](leaflet|leaflet\.markercluster)[\\/]/
+            },
+            {
+              name: 'vendor-icons',
+              test: /node_modules[\\/]lucide-react[\\/]/
+            }
+          ]
+        }
+      }
+    }
+  },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_HASH__: JSON.stringify(BUILD_HASH),

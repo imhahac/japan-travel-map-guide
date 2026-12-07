@@ -8,6 +8,7 @@ import {
   getShardsForViewport
 } from '../../src/utils/shards.js';
 import { searchMapEntities } from '../../src/utils/search.js';
+import { hydrateSearchLiteData } from '../../src/utils/dataLoader.js';
 
 describe('Phase 1 Acceptance Tests: 8-Shard Data Architecture, search_lite & PWA', () => {
   const spots = JSON.parse(fs.readFileSync(path.resolve('src/data/spots.json'), 'utf8'));
@@ -56,22 +57,9 @@ describe('Phase 1 Acceptance Tests: 8-Shard Data Architecture, search_lite & PWA
 
   it('4. 透過 search_lite.json 跨分片搜尋「那霸 東橫INN」應精準命中並回傳 kyushu_okinawa 分片代碼', () => {
     expect(fs.existsSync(searchLitePath)).toBe(true);
-    const tuples = JSON.parse(fs.readFileSync(searchLitePath, 'utf8'));
-    expect(tuples.length).toBe(spots.length);
-
-    const hydrated = tuples.map((t) => ({
-      id: t[0],
-      name: t[1],
-      nameJa: t[2] || t[1],
-      brand: t[3],
-      category: t[4],
-      prefecture: t[5],
-      nearestStation: t[6],
-      walkMinutes: t[7],
-      lat: t[8],
-      lng: t[9],
-      shard: t[10]
-    }));
+    const raw = JSON.parse(fs.readFileSync(searchLitePath, 'utf8'));
+    const hydrated = hydrateSearchLiteData(raw);
+    expect(hydrated.length).toBe(spots.length);
 
     const res = searchMapEntities('那霸 東橫INN', { spots: hydrated });
     expect(res.totalSpotMatches).toBeGreaterThanOrEqual(4);

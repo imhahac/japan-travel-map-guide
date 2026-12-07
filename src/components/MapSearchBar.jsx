@@ -86,6 +86,7 @@ export default function MapSearchBar({
   onSelectAirport,
   onSelectSpot,
   onSelectExternalSpot,
+  onShowAllExternalSpots,
   onSelectBrandOrCategory,
   onSelectPrefecture,
   onSubmitKeyword,
@@ -375,6 +376,22 @@ export default function MapSearchBar({
               </span>
               <span className="section-count">共 {externalResults.length} 處</span>
             </div>
+            {externalResults.length >= 2 && onShowAllExternalSpots && (
+              <div style={{ padding: '0.25rem 0.65rem 0.35rem' }}>
+                <button
+                  type="button"
+                  className="map-search-external-btn"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setHighlightIdx(-1);
+                    onShowAllExternalSpots(externalResults);
+                  }}
+                >
+                  <MapPin size={13} />
+                  <span>在地圖上同時標出這 {externalResults.length} 處</span>
+                </button>
+              </div>
+            )}
             {externalResults.map((place) => (
               <button
                 key={place.id}

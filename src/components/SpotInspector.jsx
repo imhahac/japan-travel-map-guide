@@ -1,0 +1,305 @@
+import React, { useState } from 'react';
+import {
+  MapPin,
+  Train,
+  X,
+  Heart,
+  Copy,
+  Check,
+  Navigation,
+  ExternalLink,
+  StickyNote,
+  Globe,
+  Star,
+  Utensils,
+  Link2,
+  CarFront
+} from 'lucide-react';
+import {
+  buildWalkingNavUrl,
+  buildGoogleMapSearchUrl,
+  buildTabelogSpotSearchUrl,
+  isTabelogUrl
+} from '../utils/navigation.js';
+import { sanitizeHttpUrl, cleanReferenceUrl } from '../utils/sanitize.js';
+import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
+
+export default function SpotInspector({
+  spot,
+  selectedStation,
+  activeGroup,
+  sharedPreview,
+  isFavorited,
+  isInActiveGroup,
+  copiedAddress,
+  onToggleFavorite,
+  onClose,
+  onCopyAddress,
+  onUpdateNote,
+  onUpdateCustomUrl,
+  onOpenTaxiCard
+}) {
+  const [urlDraft, setUrlDraft] = useState(spot?.referenceUrl || '');
+  const [urlError, setUrlError] = useState('');
+
+  if (!spot) return null;
+
+  const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
+  const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
+
+  return (
+    <div className="selected-spot-inspector">
+      <div className="inspector-card">
+        <div className="inspector-header">
+          <span
+            className={`inspector-badge ${
+              spot.isExternal || spot.isCustom ? 'external' : ''
+            }`}
+          >
+            <span>
+              {spot.isCustom
+                ? '⭐ 自訂私房點'
+                : spot.isExternal
+                  ? '🌐 外部地點（未收錄）'
+                  : '📍 地圖選取商家'}
+            </span>
+            {!spot.isExternal && !spot.isCustom && (
+              <>
+                <span style={{ opacity: 0.75 }}>•</span>
+                <span>{spot.brand || spot.category}</span>
+              </>
+            )}
+          </span>
+          <div className="inspector-header-actions">
+            <button
+              type="button"
+              className={`inspector-icon-btn ${isFavorited ? 'favorited' : ''}`}
+              onClick={() => onToggleFavorite?.(spot)}
+              title={isFavorited ? '取消收藏' : '加入收藏'}
+              aria-label="收藏此地標"
+            >
+              <Heart
+                size={14}
+                fill={isFavorited ? '#e11d48' : 'none'}
+                color={isFavorited ? '#e11d48' : 'currentColor'}
+              />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inspector-close-btn"
+              title="解除聚焦"
+            >
+              <X size={14} />
+              <span>關閉</span>
+            </button>
+          </div>
+        </div>
+
+        <h3 className="inspector-title">{spot.name}</h3>
+        {spot.nameJa && spot.nameJa !== spot.name && (
+          <p className="inspector-subname">{spot.nameJa}</p>
+        )}
+
+        {/* Address with 1-click Copy */}
+        <div className="inspector-address-row">
+          <MapPin size={13} className="inspector-pin-icon" />
+          <span className="inspector-address-text">
+            {spot.address || `${spot.prefecture} (無詳細地址)`}
+          </span>
+          {spot.address && (
+            <button
+              type="button"
+              className="inspector-copy-btn"
+              onClick={() => onCopyAddress?.(spot.address)}
+              title="複製地址"
+            >
+              {copiedAddress ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedAddress ? '已複製' : '複製'}</span>
+            </button>
+          )}
+        </div>
+
+        {/* Nearest Station */}
+        {spot.nearestStation && (
+          <div className="inspector-station-pill">
+            <Train size={13} />
+            <span>
+              鄰近 <strong>{spot.nearestStation}</strong> (步行約 {spot.walkMinutes || 3} 分鐘)
+            </span>
+          </div>
+        )}
+
+        {/* Personal Short Note for Saved / Shared Spot */}
+        {sharedPreview?.notes?.[spot.id] ? (
+          <div className="inspector-note-readonly">
+            <StickyNote size={13} />
+            <span>旅伴備註：{sharedPreview.notes[spot.id]}</span>
+          </div>
+        ) : isInActiveGroup && activeGroup ? (
+          <div className="inspector-note-editor">
+            <StickyNote size={13} className="note-icon" />
+            <input
+              type="text"
+              placeholder={`在「${activeGroup.name}」加上備忘（如：預約 19:00）`}
+              value={activeGroup.notes?.[spot.id] || ''}
+              maxLength={MAX_NOTE_LEN}
+              onChange={(e) => onUpdateNote?.(spot.id, e.target.value)}
+            />
+          </div>
+        ) : null}
+
+        {/* Reference URL Editor for Saved Custom Spot (Tabelog / IG / Website) */}
+        {spot.isCustom && isInActiveGroup && !sharedPreview && (
+          <div className="inspector-url-editor-wrap">
+            <div className="inspector-note-editor inspector-url-editor">
+              <Link2 size={13} className="note-icon" />
+              <input
+                type="url"
+                placeholder="貼上 Tabelog / IG / 官網連結（選填，https://...）"
+                value={urlDraft}
+                maxLength={MAX_CUSTOM_URL_LEN}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setUrlDraft(val);
+                  setUrlError('');
+                  const trimmed = val.trim();
+                  if (!trimmed) {
+                    onUpdateCustomUrl?.(spot.id, '');
+                    return;
+                  }
+                  const cleaned = cleanReferenceUrl(trimmed, MAX_CUSTOM_URL_LEN);
+                  if (cleaned) {
+                    onUpdateCustomUrl?.(spot.id, cleaned);
+                  }
+                }}
+                onBlur={() => {
+                  const trimmed = urlDraft.trim();
+                  if (!trimmed) {
+                    setUrlError('');
+                    return;
+                  }
+                  const cleaned = cleanReferenceUrl(trimmed, MAX_CUSTOM_URL_LEN);
+                  if (cleaned) {
+                    setUrlDraft(cleaned);
+                    onUpdateCustomUrl?.(spot.id, cleaned);
+                    setUrlError('');
+                  } else {
+                    setUrlError('請輸入以 https:// 開頭的完整有效網址');
+                  }
+                }}
+              />
+              {isTabelogUrl(urlDraft) && (
+                <span className="tabelog-detected-pill">🍽️ Tabelog</span>
+              )}
+            </div>
+            {urlError && <div className="inspector-url-error">{urlError}</div>}
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="inspector-actions">
+          {(spot.isExternal || spot.isCustom) && (
+            <button
+              type="button"
+              className={`btn-action ${isInActiveGroup ? 'btn-secondary' : 'btn-custom-save'}`}
+              onClick={() => onToggleFavorite?.(spot)}
+            >
+              <Star size={13} fill={isInActiveGroup ? '#7c3aed' : 'none'} />
+              <span>{isInActiveGroup ? '已存私房點' : '存成私房點'}</span>
+            </button>
+          )}
+
+          <a
+            href={buildWalkingNavUrl(spot, selectedStation)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-action btn-primary"
+          >
+            <Navigation size={13} />
+            <span>步行導航</span>
+          </a>
+
+          {onOpenTaxiCard && (
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={() => onOpenTaxiCard(spot)}
+              title="全螢幕放大顯示日文店名與地址，方便搭計程車給司機看"
+            >
+              <CarFront size={13} />
+              <span>計程車卡</span>
+            </button>
+          )}
+
+          {safeRefUrl ? (
+            isTabelogUrl(safeRefUrl) ? (
+              <a
+                href={safeRefUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-tabelog"
+              >
+                <Utensils size={13} />
+                <span>開啟 Tabelog</span>
+              </a>
+            ) : (
+              <>
+                <a
+                  href={safeRefUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-action btn-secondary"
+                >
+                  <Link2 size={13} />
+                  <span>參考連結</span>
+                </a>
+                <a
+                  href={buildTabelogSpotSearchUrl(spot)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-action btn-tabelog"
+                >
+                  <Utensils size={13} />
+                  <span>Tabelog</span>
+                </a>
+              </>
+            )
+          ) : spot.category === '美食餐廳' || spot.isExternal || spot.isCustom ? (
+            <a
+              href={buildTabelogSpotSearchUrl(spot)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-tabelog"
+            >
+              <Utensils size={13} />
+              <span>Tabelog 查評分</span>
+            </a>
+          ) : null}
+
+          {safeBookingUrl ? (
+            <a
+              href={safeBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-secondary"
+            >
+              <ExternalLink size={13} />
+              <span>前往官網</span>
+            </a>
+          ) : (
+            <a
+              href={buildGoogleMapSearchUrl(spot)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-secondary"
+            >
+              <Globe size={13} />
+              <span>Google Maps</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
