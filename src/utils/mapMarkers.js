@@ -3,7 +3,7 @@
  * 從 InteractiveMap.jsx 抽離，降低主地圖元件複雜度並便於維護
  */
 
-import L from 'leaflet';
+import L from './leafletGlobal.js';
 import { escapeHtml, sanitizeHttpUrl } from './sanitize.js';
 import { buildWalkingNavUrl, buildTabelogSpotSearchUrl, isTabelogUrl } from './navigation.js';
 

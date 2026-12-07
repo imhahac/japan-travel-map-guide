@@ -21,6 +21,7 @@
 - **手機版「發現新版」浮動更新橫幅**：補齊手機 PWA 使用者在 `Navbar` 下方偵測到新部署版本時的一鍵清快取更新入口。
 
 ### 🐛 維護與相容更新（Maintenance）
+- **修復 Vite 8 Rolldown 拆包後白畫面（`ReferenceError: L is not defined`）**：新增 `src/utils/leafletGlobal.js` 於 `leaflet.markercluster` 載入前強制將 `L` 掛載至 `window.L` / `globalThis.L`，並以生產環境 `dist/` bundle 執行 jsdom 冒煙測試確認零錯誤完整渲染。
 - `workers/apa-crawler/wrangler.toml` 停用每日自動 Cron 排程（改為 `crons = []`），避免浪費 Cloudflare Worker 資源，改為需要時手動透過 `POST /crawl/apa`（Bearer Token）觸發。
 - `public/sw.js` 快取版本升級至 `japan-map-shell-0.3.2` / `japan-map-data-0.3.2`，首頁導覽列與 `dist/version.json` 同步更新為 `v0.3.2`。
 

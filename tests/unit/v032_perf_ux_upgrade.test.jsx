@@ -106,4 +106,11 @@ describe('v0.3.2 Performance, URL Sync & Taxi Address Card Tests', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('5. leafletGlobal 應於載入時將 L 掛載至 globalThis.L 與 window.L，防止打包後 leaflet.markercluster 拋出 L is not defined', async () => {
+    const { default: L } = await import('../../src/utils/leafletGlobal.js');
+    expect(L).toBeDefined();
+    expect(globalThis.L).toBe(L);
+    expect(window.L).toBe(L);
+  });
 });
