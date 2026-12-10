@@ -593,6 +593,42 @@
 /* =========================================================================
    v0.4.0: Hotel 500m Compare, Manual Drop Pin & Route Mode Styles
    ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeInBackdrop 0.16s ease-out;
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.compare-modal-card,
+.manual-pin-modal {
+  animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Ensure floating MapSearchBar quick chips never clip awkwardly on medium desktop screens */
+@media (min-width: 861px) {
+  .map-quick-chips-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 .card-top-right-btns {
   position: absolute;
   top: 0.5rem;
