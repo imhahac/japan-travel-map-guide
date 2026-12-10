@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+if (typeof maplibregl.setWorkerUrl === 'function' && maplibreWorkerUrl) {
+  maplibregl.setWorkerUrl(maplibreWorkerUrl);
+}
 import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, MapPinPlus, Compass } from 'lucide-react';
 import { escapeHtml } from '../utils/sanitize.js';
 import {
