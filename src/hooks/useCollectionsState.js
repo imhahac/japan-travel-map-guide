@@ -1,0 +1,141 @@
+import { useState, useMemo, useEffect, useCallback } from 'react';
+import {
+  loadCollectionsState,
+  saveCollectionsState,
+  getAllSavedSpotIds,
+  createGroup,
+  renameGroup,
+  deleteGroup,
+  toggleSpotInGroup,
+  setSpotNoteInGroup,
+  setCustomSpotUrl,
+  reorderSpotInGroup,
+  addManualPinToGroup,
+  mergeImportedCollectionsJson
+} from '../utils/collections.js';
+
+export function useCollectionsState(showToast) {
+  const [collectionsState, setCollectionsState] = useState(loadCollectionsState);
+  const [sharedPreview, setSharedPreview] = useState(null);
+
+  useEffect(() => {
+    saveCollectionsState(collectionsState);
+  }, [collectionsState]);
+
+  const activeGroup = useMemo(
+    () =>
+      collectionsState.groups.find((g) => g.id === collectionsState.activeGroupId) ||
+      collectionsState.groups[0],
+    [collectionsState]
+  );
+
+  const favoriteSet = useMemo(() => getAllSavedSpotIds(collectionsState), [collectionsState]);
+  const activeGroupSpotSet = useMemo(() => new Set(activeGroup?.spotIds || []), [activeGroup]);
+  const sharedSpotSet = useMemo(
+    () => (sharedPreview ? new Set(sharedPreview.spotIds) : null),
+    [sharedPreview]
+  );
+
+  const handleToggleFavorite = useCallback((spot) => {
+    if (!spot?.id || !activeGroup) return;
+    const isInActive = activeGroupSpotSet.has(spot.id);
+    setCollectionsState((prev) => toggleSpotInGroup(prev, activeGroup.id, spot.id, spot));
+    if (isInActive) {
+      showToast?.(`已從「${activeGroup.name}」移除「${spot.name}」`);
+    } else if (spot.isExternal || spot.isCustom) {
+      showToast?.(`已存為自訂私房點並加入「${activeGroup.name}」：${spot.name}`);
+    } else {
+      showToast?.(`已加入「${activeGroup.name}」：${spot.name}`);
+    }
+  }, [activeGroup, activeGroupSpotSet, showToast]);
+
+  const handleImportSharedPreview = useCallback((onAfterImport) => {
+    if (!sharedPreview) return;
+    setCollectionsState((prev) => {
+      const next = createGroup(prev, sharedPreview.name);
+      const newGroup = next.groups[next.groups.length - 1];
+      return {
+        ...next,
+        customSpots: {
+          ...(next.customSpots || {}),
+          ...(sharedPreview.customSpots || {})
+        },
+        groups: next.groups.map((g) =>
+          g.id === newGroup.id
+            ? { ...g, spotIds: [...sharedPreview.spotIds], notes: { ...sharedPreview.notes } }
+            : g
+        )
+      };
+    });
+    const importedName = sharedPreview.name;
+    setSharedPreview(null);
+    if (window.location.hash.startsWith('#share=')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    onAfterImport?.();
+    showToast?.(`已匯入「${importedName}」到我的口袋名單`);
+  }, [sharedPreview, showToast]);
+
+  const handleCloseSharedPreview = useCallback((onAfterClose) => {
+    setSharedPreview(null);
+    if (window.location.hash.startsWith('#share=')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    onAfterClose?.();
+  }, []);
+
+  const handleImportJson = useCallback((rawText) => {
+    try {
+      const { state: nextState, importedGroupCount } = mergeImportedCollectionsJson(collectionsState, rawText);
+      setCollectionsState(nextState);
+      showToast?.(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
+    } catch (err) {
+      showToast?.(`匯入失敗：${err.message || 'JSON 格式錯誤'}`);
+    }
+  }, [collectionsState, showToast]);
+
+  const handleUpdateNote = useCallback((spotId, val) => {
+    if (!activeGroup) return;
+    setCollectionsState((prev) => setSpotNoteInGroup(prev, activeGroup.id, spotId, val));
+  }, [activeGroup]);
+
+  const handleUpdateCustomUrl = useCallback((spotId, url) => {
+    setCollectionsState((prev) => setCustomSpotUrl(prev, spotId, url));
+  }, []);
+
+  const handleReorderSpot = useCallback((spotId, direction) => {
+    if (!activeGroup) return;
+    setCollectionsState((prev) => reorderSpotInGroup(prev, activeGroup.id, spotId, direction));
+  }, [activeGroup]);
+
+  const handleAddManualPin = useCallback((groupId, pinInput) => {
+    const res = addManualPinToGroup(collectionsState, groupId || activeGroup?.id, pinInput);
+    if (!res || !res.spot) return null;
+    setCollectionsState(res.state);
+    showToast?.(`已建立自訂私房點：${res.spot.name}`);
+    return res.spot;
+  }, [collectionsState, activeGroup, showToast]);
+
+  return {
+    collectionsState,
+    setCollectionsState,
+    sharedPreview,
+    setSharedPreview,
+    activeGroup,
+    favoriteSet,
+    activeGroupSpotSet,
+    sharedSpotSet,
+    totalFavoritesCount: favoriteSet.size,
+    createGroup: (name) => setCollectionsState((prev) => createGroup(prev, name)),
+    renameGroup: (id, name) => setCollectionsState((prev) => renameGroup(prev, id, name)),
+    deleteGroup: (id) => setCollectionsState((prev) => deleteGroup(prev, id)),
+    handleToggleFavorite,
+    handleImportSharedPreview,
+    handleCloseSharedPreview,
+    handleImportJson,
+    handleUpdateNote,
+    handleUpdateCustomUrl,
+    handleReorderSpot,
+    handleAddManualPin
+  };
+}

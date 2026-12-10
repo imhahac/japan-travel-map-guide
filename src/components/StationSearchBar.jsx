@@ -1,20 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, X, Train, MapPin } from 'lucide-react';
+import { Search, X, Train } from 'lucide-react';
 
 export default function StationSearchBar({ stations = [], selectedStation, onSelectStation, onClearStation }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(selectedStation?.name || '');
+  const [prevStationName, setPrevStationName] = useState(selectedStation?.name || '');
   const [isOpen, setIsOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(-1);
   const wrapperRef = useRef(null);
 
-  // Sync query if a station is selected externally
-  useEffect(() => {
-    if (selectedStation) {
-      setQuery(selectedStation.name);
-    } else {
-      setQuery('');
-    }
-  }, [selectedStation]);
+  // Sync query when selectedStation prop changes externally (without useEffect setState)
+  const nextStationName = selectedStation?.name || '';
+  if (nextStationName !== prevStationName) {
+    setPrevStationName(nextStationName);
+    setQuery(nextStationName);
+  }
 
   // Close dropdown on outside click
   useEffect(() => {

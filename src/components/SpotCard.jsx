@@ -10,7 +10,10 @@ import {
   Utensils,
   ShoppingBag,
   Store,
-  Star
+  Star,
+  Scale,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
@@ -74,7 +77,13 @@ export default function SpotCard({
   onSelect,
   onHover,
   isFavorite = false,
-  onToggleFavorite
+  onToggleFavorite,
+  isCompared = false,
+  onToggleCompare,
+  routeIndex = null,
+  totalRouteCount = 0,
+  legInfo = null,
+  onMoveRoute
 }) {
   const [failedImgUrl, setFailedImgUrl] = useState('');
 
@@ -133,6 +142,11 @@ export default function SpotCard({
         )}
 
         <div className="card-top-badges">
+          {routeIndex !== null && (
+            <span className="badge-route-num" title={`行程第 ${routeIndex + 1} 站`}>
+              {routeIndex + 1}
+            </span>
+          )}
           <span className="badge-brand">{spot.brand || spot.category}</span>
           {spot.walkMinutes && (
             <span className="badge-walk">
@@ -141,20 +155,37 @@ export default function SpotCard({
           )}
         </div>
 
-        {onToggleFavorite && (
-          <button
-            type="button"
-            className={`card-fav-btn ${isFavorite ? 'active' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleFavorite(spot);
-            }}
-            title={isFavorite ? '取消收藏' : '加入收藏名單'}
-            aria-label={isFavorite ? '取消收藏' : '加入收藏名單'}
-          >
-            <Heart size={14} fill={isFavorite ? '#e11d48' : 'none'} color={isFavorite ? '#e11d48' : '#ffffff'} />
-          </button>
-        )}
+        <div className="card-top-right-btns">
+          {spot.category === '飯店' && onToggleCompare && (
+            <button
+              type="button"
+              className={`card-compare-btn ${isCompared ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCompare(spot);
+              }}
+              title={isCompared ? '移出飯店 PK 比較' : '加入飯店 500m 生活圈 PK 比較'}
+              aria-label="比較此飯店"
+            >
+              <Scale size={13} />
+              <span>{isCompared ? '已選' : '比較'}</span>
+            </button>
+          )}
+          {onToggleFavorite && (
+            <button
+              type="button"
+              className={`card-fav-btn ${isFavorite ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleFavorite(spot);
+              }}
+              title={isFavorite ? '取消收藏' : '加入收藏名單'}
+              aria-label={isFavorite ? '取消收藏' : '加入收藏名單'}
+            >
+              <Heart size={14} fill={isFavorite ? '#e11d48' : 'none'} color={isFavorite ? '#e11d48' : '#ffffff'} />
+            </button>
+          )}
+        </div>
 
         {distText && (
           <div className="card-distance-tag">
@@ -191,6 +222,38 @@ export default function SpotCard({
                 {t.trim()}
               </span>
             ))}
+          </div>
+        )}
+
+        {routeIndex !== null && (
+          <div className="route-card-controls" onClick={(e) => e.stopPropagation()}>
+            <div className="route-order-btns">
+              <button
+                type="button"
+                className="route-step-btn"
+                disabled={routeIndex === 0}
+                onClick={() => onMoveRoute?.(spot.id, -1)}
+                title="往前一站"
+                aria-label="上移此站"
+              >
+                <ArrowUp size={12} />
+              </button>
+              <button
+                type="button"
+                className="route-step-btn"
+                disabled={routeIndex >= totalRouteCount - 1}
+                onClick={() => onMoveRoute?.(spot.id, 1)}
+                title="往後一站"
+                aria-label="下移此站"
+              >
+                <ArrowDown size={12} />
+              </button>
+            </div>
+            {legInfo && (
+              <span className="route-leg-hint">
+                ↓ 距下一站 {legInfo.distText}（步行約 {legInfo.walkMins} 分）
+              </span>
+            )}
           </div>
         )}
 

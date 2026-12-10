@@ -13,7 +13,8 @@ import {
   Star,
   Utensils,
   Link2,
-  CarFront
+  CarFront,
+  Scale
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -37,7 +38,9 @@ export default function SpotInspector({
   onCopyAddress,
   onUpdateNote,
   onUpdateCustomUrl,
-  onOpenTaxiCard
+  onOpenTaxiCard,
+  isCompared = false,
+  onToggleCompare
 }) {
   const [urlDraft, setUrlDraft] = useState(spot?.referenceUrl || '');
   const [urlError, setUrlError] = useState('');
@@ -219,6 +222,17 @@ export default function SpotInspector({
             <Navigation size={13} />
             <span>步行導航</span>
           </a>
+
+          {spot.category === '飯店' && onToggleCompare && (
+            <button
+              type="button"
+              className={`btn-action ${isCompared ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => onToggleCompare(spot)}
+            >
+              <Scale size={13} />
+              <span>{isCompared ? '已加入比較' : 'PK 比較'}</span>
+            </button>
+          )}
 
           {onOpenTaxiCard && (
             <button

@@ -278,7 +278,7 @@ function getSpotSearchHaystack(spot) {
     Object.defineProperty(spot, '__normName', { value: normalizeSearchText(spot.name || ''), enumerable: false });
     Object.defineProperty(spot, '__normNameJa', { value: normalizeSearchText(spot.nameJa || ''), enumerable: false });
     Object.defineProperty(spot, '__normBrand', { value: normalizeSearchText(spot.brand || ''), enumerable: false });
-  } catch (_) {
+  } catch {
     // Frozen object fallback
   }
   return haystack;

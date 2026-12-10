@@ -285,6 +285,62 @@ export function setCustomSpotUrl(state, spotId, rawUrl) {
   };
 }
 
+/**
+ * v0.4.0: 調整分組內景點順序（direction: -1 上移 / +1 下移）
+ */
+export function reorderSpotInGroup(state, groupId, spotId, direction) {
+  if (!groupId || !spotId || (direction !== -1 && direction !== 1)) return state;
+  return {
+    ...state,
+    groups: state.groups.map((g) => {
+      if (g.id !== groupId) return g;
+      const idx = g.spotIds.indexOf(spotId);
+      if (idx === -1) return g;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= g.spotIds.length) return g;
+      const nextIds = [...g.spotIds];
+      const [moved] = nextIds.splice(idx, 1);
+      nextIds.splice(targetIdx, 0, moved);
+      return { ...g, spotIds: nextIds };
+    })
+  };
+}
+
+/**
+ * v0.4.0: 於地圖手動插針建立自訂私房點並寫入指定分組（含備註與參考網址）
+ */
+export function addManualPinToGroup(state, groupId, pinInput) {
+  if (!pinInput || typeof pinInput.lat !== 'number' || typeof pinInput.lng !== 'number') {
+    return state;
+  }
+  const lat = Number(pinInput.lat);
+  const lng = Number(pinInput.lng);
+  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+    return state;
+  }
+
+  const targetGroupId = groupId || state.activeGroupId || state.groups[0]?.id;
+  const id = `custom-pin-${Math.round(lat * 10000)}-${Math.round(lng * 10000)}-${Date.now().toString(36).slice(-4)}`;
+  const cleanSpot = sanitizeCustomSpotRecord({
+    id,
+    name: pinInput.name,
+    lat,
+    lng,
+    address: pinInput.address || '',
+    referenceUrl: pinInput.referenceUrl || ''
+  });
+  if (!cleanSpot) return state;
+
+  let next = toggleSpotInGroup(state, targetGroupId, cleanSpot.id, cleanSpot);
+  if (pinInput.note) {
+    next = setSpotNoteInGroup(next, targetGroupId, cleanSpot.id, pinInput.note);
+  }
+  return {
+    state: next,
+    spot: next.customSpots[cleanSpot.id] || cleanSpot
+  };
+}
+
 // ── Base64URL + Native CompressionStream Helpers ──
 
 function uint8ToBase64Url(bytes) {

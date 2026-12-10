@@ -258,3 +258,43 @@ export function buildTabelogStationSearchUrl(station) {
   params.set('SrtT', 'rt');
   return `https://tabelog.com/tw/rstLst/?${params.toString()}`;
 }
+
+export const MAX_MULTI_STOP_ROUTE_POINTS = 10;
+
+/**
+ * v0.4.0: 產製 Google Maps 多站點步行路線 Universal URL（起點 + 最多 8 個 waypoints + 終點 = 上限 10 站）
+ * - 自動清除店名中的 '|' 字元，防止破壞 Google Maps waypoints 管線分隔符
+ */
+export function buildMultiStopWalkingRouteUrl(orderedSpots = []) {
+  const valid = (orderedSpots || []).filter((s) => s && (s.name || (s.lat && s.lng)));
+  if (valid.length === 0) {
+    return { url: '#', totalCount: 0, usedCount: 0, isTruncated: false };
+  }
+  if (valid.length === 1) {
+    return {
+      url: buildWalkingNavUrl(valid[0]),
+      totalCount: 1,
+      usedCount: 1,
+      isTruncated: false
+    };
+  }
+
+  const capped = valid.slice(0, MAX_MULTI_STOP_ROUTE_POINTS);
+  const toWaypointStr = (spot) => buildNavigationQuery(spot).replace(/\|+/g, ' ').trim();
+
+  const origin = toWaypointStr(capped[0]);
+  const destination = toWaypointStr(capped[capped.length - 1]);
+  const midPoints = capped.slice(1, -1).map(toWaypointStr).filter(Boolean);
+
+  let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=walking`;
+  if (midPoints.length > 0) {
+    url += `&waypoints=${midPoints.map((w) => encodeURIComponent(w)).join('%7C')}`;
+  }
+
+  return {
+    url,
+    totalCount: valid.length,
+    usedCount: capped.length,
+    isTruncated: valid.length > MAX_MULTI_STOP_ROUTE_POINTS
+  };
+}

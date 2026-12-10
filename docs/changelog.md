@@ -4,6 +4,27 @@
 
 ---
 
+## [v0.4.0] - 2026-12-10
+
+### ✨ 新增功能（Features）
+- **飯店「500m 生活圈」PK 比較模式（`hotelCompare.js`、`HotelCompareModal.jsx`）**：
+  - 支援在飯店卡片與詳情看板一鍵加入比較（最多 3 間），自動載入所有候選飯店 500m 涵蓋之相鄰分片（含跨縣市邊界），即時對比最近車站步行時間與 500m 內樞紐車站、美食、購物藥妝、超商數及旅途設施標籤，並以獎盃標記各列勝出者。
+- **地圖「右鍵／長按／按鈕」三棲手動插針建立私房點（`ManualPinModal.jsx`）**：
+  - 桌機支援右鍵（`contextmenu`）、手機觸控支援 600ms 長按（移動 `> 10px` 自動取消防誤觸），並於地圖控制列提供 `📍 插針` 模式鈕。
+  - 強制日本國土座標驗證、支援填寫名稱、Tabelog / IG 參考網址（自動清洗追蹤參數）與個人備註，直接寫入指定分組並可透過 `#share=` 分享。
+- **口袋名單「當日行程動線模式」（`Route Mode`）**：
+  - 口袋名單分組橫幅新增 `🧭 路線模式` 開關；開啟後保留使用者 `spotIds` 順序（支援 `↑`/`↓` 調整順序）、地圖繪製編號圓點與紫色虛線動線、卡片顯示相鄰兩站預估距離與步行時間，並提供一鍵 **Google Maps 多站點步行路線**（自動清理 `|` 字元並保護 10 站上限）。
+
+### ⚡ 效能優化與架構模組化（Performance & Refactor）
+- **前端 Hooks 與 CSS 模組化瘦身**：
+  - `src/App.jsx` 抽離 `src/hooks/useShardData.js`、`src/hooks/useCollectionsState.js` 與 `src/hooks/useNearbyGps.js`，主檔降至千行以內。
+  - 拆分巨型 `src/index.css` 為 `src/styles/tokens.css`、`layout.css`、`components.css`、`features.css`。
+- **程式碼品質清零**：徹底清除 `src/` 目錄全數 Oxlint 警告（36 檔 **0 errors、0 warnings**，相容 React 19 Compiler）。
+- **8 分片 JSON 安全減重**：`scripts/datagenerate.js` 省略分片中空字串、空陣列與重複 `nameJa` 冗餘欄位，降低行動端下載與解析記憶體峰值。
+- **PWA 快取版本升級**：`public/sw.js` 升級至 `japan-map-shell-0.4.0` / `japan-map-data-0.4.0`。
+
+---
+
 ## [v0.3.2] - 2026-12-07
 
 ### ⚡ 效能優化與架構模組化（Performance & Refactor）

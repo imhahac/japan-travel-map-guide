@@ -568,8 +568,8 @@ export function isBrandMatch(spotBrand, filterBrand) {
   }
 
   // 清洗符號嚴格比對 (相等)
-  const cleanA = spotBrand.replace(/[\s\(\)（）\-\_×]/g, '').toLowerCase();
-  const cleanB = filterBrand.replace(/[\s\(\)（）\-\_×]/g, '').toLowerCase();
+  const cleanA = spotBrand.replace(/[\s()（）\-_×]/g, '').toLowerCase();
+  const cleanB = filterBrand.replace(/[\s()（）\-_×]/g, '').toLowerCase();
   return cleanA === cleanB;
 }
 

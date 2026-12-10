@@ -359,8 +359,15 @@ async function generate() {
 
   for (const spot of allSpots) {
     const shardId = getShardIdForSpot(spot);
-    const { coordinates: _c, images: _imgs, ...slimSpot } = spot;
-    slimSpot.shard = shardId;
+    const { coordinates: _c, images: _imgs, ...rawSlim } = spot;
+    // 移除空字串、空陣列與重複 nameJa，降低分片下載與行動端記憶體峰值（嚴格保留 id/name/category/prefecture/region/lat/lng/shard）
+    const slimSpot = { ...rawSlim, shard: shardId };
+    if (!slimSpot.imageUrl) delete slimSpot.imageUrl;
+    if (!slimSpot.phone) delete slimSpot.phone;
+    if (!slimSpot.bookingUrl) delete slimSpot.bookingUrl;
+    if (!slimSpot.stationAccess) delete slimSpot.stationAccess;
+    if (!slimSpot.nameJa || slimSpot.nameJa === slimSpot.name) delete slimSpot.nameJa;
+    if (Array.isArray(slimSpot.tags) && slimSpot.tags.length === 0) delete slimSpot.tags;
     shardsMap[shardId].push(slimSpot);
 
     // Precompute counts for instant UI before shards are loaded

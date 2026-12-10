@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
-import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers } from 'lucide-react';
+import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, MapPinPlus } from 'lucide-react';
 import { escapeHtml } from '../utils/sanitize.js';
 import {
   TILE_PROVIDERS,
@@ -28,12 +28,14 @@ export default function InteractiveMap({
   selectedStation,
   externalPin = null,
   externalPins = [],
+  routeSpots = [],
   hoveredSpotId = null,
   userLocation = null,
   isNearbyMode = false,
   nearbyRadius = 1000,
   onSelectSpot,
   onSelectExternalPin,
+  onRequestManualPin,
   onViewportChange,
   onRequestNearby,
   syncWithMapBounds = true,
@@ -47,13 +49,26 @@ export default function InteractiveMap({
   const clusterGroupRef = useRef(null);
   const stationLayerRef = useRef(null);
   const externalLayerRef = useRef(null);
+  const routeLayerRef = useRef(null);
   const userLocationLayerRef = useRef(null);
   const markersMapRef = useRef(new Map());
   const lastHoveredElRef = useRef(null);
 
-  const [activeTileKey, setActiveTileKey] = useState(theme === 'dark' ? 'dark' : 'gsi_pale');
+  const [userSelectedTile, setUserSelectedTile] = useState(null);
+  const effectiveTileKey = userSelectedTile || (theme === 'dark' ? 'dark' : 'gsi_pale');
+  const initialTileKeyRef = useRef(effectiveTileKey);
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [isPinDropMode, setIsPinDropMode] = useState(false);
+  const isPinDropModeRef = useRef(false);
+  useEffect(() => {
+    isPinDropModeRef.current = isPinDropMode;
+  }, [isPinDropMode]);
+
+  const onRequestManualPinRef = useRef(onRequestManualPin);
+  useEffect(() => {
+    onRequestManualPinRef.current = onRequestManualPin;
+  }, [onRequestManualPin]);
 
   const onSelectSpotRef = useRef(onSelectSpot);
   useEffect(() => {
@@ -74,11 +89,6 @@ export default function InteractiveMap({
   useEffect(() => {
     selectedStationRef.current = selectedStation;
   }, [selectedStation]);
-
-  // Sync active tile with theme
-  useEffect(() => {
-    setActiveTileKey(theme === 'dark' ? 'dark' : 'gsi_pale');
-  }, [theme]);
 
   // Expose imperative controls to parent component
   useEffect(() => {
@@ -119,7 +129,7 @@ export default function InteractiveMap({
       zoomControl: false
     });
 
-    const provider = TILE_PROVIDERS[activeTileKey] || TILE_PROVIDERS.gsi_pale;
+    const provider = TILE_PROVIDERS[initialTileKeyRef.current] || TILE_PROVIDERS.gsi_pale;
     const tileLayer = L.tileLayer(provider.url, {
       subdomains: provider.subdomains || 'abc',
       maxZoom: provider.maxZoom || 18,
@@ -222,12 +232,71 @@ export default function InteractiveMap({
     clusterGroupRef.current = cluster;
     stationLayerRef.current = L.layerGroup().addTo(map);
     externalLayerRef.current = L.layerGroup().addTo(map);
+    routeLayerRef.current = L.layerGroup().addTo(map);
     userLocationLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
 
-    map.on('click', () => {
+    map.on('click', (e) => {
       setShowLayerMenu(false);
+      if (isPinDropModeRef.current && e?.latlng) {
+        setIsPinDropMode(false);
+        onRequestManualPinRef.current?.({ lat: e.latlng.lat, lng: e.latlng.lng });
+      }
     });
+
+    // 桌機右鍵點擊插針（阻擋原生右鍵選單）
+    map.on('contextmenu', (e) => {
+      if (e?.originalEvent) e.originalEvent.preventDefault();
+      if (e?.latlng) {
+        onRequestManualPinRef.current?.({ lat: e.latlng.lat, lng: e.latlng.lng });
+      }
+    });
+
+    // 手機／觸控 600ms 長按插針（iOS Safari 相容，位移 > 10px 或雙指縮放即取消）
+    const containerEl = mapContainerRef.current;
+    let longPressTimer = null;
+    let touchStartPt = null;
+    const cancelLongPress = () => {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+      touchStartPt = null;
+    };
+    const handleTouchStart = (ev) => {
+      if (!ev.touches || ev.touches.length !== 1) {
+        cancelLongPress();
+        return;
+      }
+      const t = ev.touches[0];
+      touchStartPt = { x: t.clientX, y: t.clientY };
+      longPressTimer = setTimeout(() => {
+        if (!touchStartPt || !mapInstanceRef.current) return;
+        const rect = containerEl.getBoundingClientRect();
+        const pt = L.point(touchStartPt.x - rect.left, touchStartPt.y - rect.top);
+        const latlng = mapInstanceRef.current.containerPointToLatLng(pt);
+        cancelLongPress();
+        if (latlng) {
+          onRequestManualPinRef.current?.({ lat: latlng.lat, lng: latlng.lng });
+        }
+      }, 600);
+    };
+    const handleTouchMove = (ev) => {
+      if (!touchStartPt || !ev.touches || ev.touches.length !== 1) {
+        cancelLongPress();
+        return;
+      }
+      const t = ev.touches[0];
+      if (Math.hypot(t.clientX - touchStartPt.x, t.clientY - touchStartPt.y) > 10) {
+        cancelLongPress();
+      }
+    };
+    containerEl.addEventListener('touchstart', handleTouchStart, { passive: true });
+    containerEl.addEventListener('touchmove', handleTouchMove, { passive: true });
+    containerEl.addEventListener('touchend', cancelLongPress, { passive: true });
+    containerEl.addEventListener('touchcancel', cancelLongPress, { passive: true });
+    map.on('movestart', cancelLongPress);
+    map.on('zoomstart', cancelLongPress);
 
     const emitViewport = () => {
       if (!mapInstanceRef.current || !onViewportChangeRef.current) return;
@@ -259,6 +328,11 @@ export default function InteractiveMap({
 
     return () => {
       if (moveTimer) clearTimeout(moveTimer);
+      cancelLongPress();
+      containerEl.removeEventListener('touchstart', handleTouchStart);
+      containerEl.removeEventListener('touchmove', handleTouchMove);
+      containerEl.removeEventListener('touchend', cancelLongPress);
+      containerEl.removeEventListener('touchcancel', cancelLongPress);
       map.off('moveend', handleMapMove);
       map.off('zoomend', handleMapMove);
       map.remove();
@@ -275,13 +349,13 @@ export default function InteractiveMap({
       map.removeLayer(tileLayerRef.current);
     }
 
-    const provider = TILE_PROVIDERS[activeTileKey] || TILE_PROVIDERS.gsi_pale;
+    const provider = TILE_PROVIDERS[effectiveTileKey] || TILE_PROVIDERS.gsi_pale;
     tileLayerRef.current = L.tileLayer(provider.url, {
       subdomains: provider.subdomains || 'abc',
       maxZoom: provider.maxZoom || 18,
       attribution: provider.attribution
     }).addTo(map);
-  }, [activeTileKey]);
+  }, [effectiveTileKey]);
 
   // 3. Render Spot Markers (Batch addLayers + Lazy XSS-Safe Popup)
   useEffect(() => {
@@ -551,6 +625,38 @@ export default function InteractiveMap({
     }
   }, [userLocation, isNearbyMode, nearbyRadius]);
 
+  // 8. v0.4.0: Render Itinerary Route Polyline & Numbered Waypoints
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const routeLayer = routeLayerRef.current;
+    if (!map || !routeLayer) return;
+
+    routeLayer.clearLayers();
+    const valid = (routeSpots || []).filter((s) => s && typeof s.lat === 'number' && typeof s.lng === 'number');
+    if (valid.length < 2) return;
+
+    const latlngs = valid.map((s) => [s.lat, s.lng]);
+    L.polyline(latlngs, {
+      color: '#7c3aed',
+      weight: 3.5,
+      opacity: 0.82,
+      dashArray: '8, 7'
+    }).addTo(routeLayer);
+
+    valid.forEach((s, idx) => {
+      const badgeIcon = L.divIcon({
+        className: 'route-waypoint-pin',
+        html: `<div style="background:#7c3aed;color:#ffffff;width:24px;height:24px;border-radius:50%;border:2px solid #ffffff;box-shadow:0 2px 8px rgba(124,58,237,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">${idx + 1}</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+      L.marker([s.lat, s.lng], { icon: badgeIcon, zIndexOffset: 980 })
+        .bindTooltip(`${idx + 1}. ${escapeHtml(s.name)}`, { direction: 'top' })
+        .on('click', () => onSelectSpotRef.current?.(s))
+        .addTo(routeLayer);
+    });
+  }, [routeSpots]);
+
   const handleZoomIn = () => mapInstanceRef.current?.zoomIn();
   const handleZoomOut = () => mapInstanceRef.current?.zoomOut();
   const handleResetJapan = () => {
@@ -582,8 +688,17 @@ export default function InteractiveMap({
   };
 
   return (
-    <div className="map-container" style={{ position: 'relative' }}>
+    <div className={`map-container ${isPinDropMode ? 'pin-drop-cursor' : ''}`} style={{ position: 'relative' }}>
       <div id="leaflet-map" ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+
+      {isPinDropMode && (
+        <div className="pin-drop-mode-banner">
+          <span>📍 點擊地圖任意位置建立自訂私房點</span>
+          <button type="button" className="banner-reset-btn" onClick={() => setIsPinDropMode(false)}>
+            取消
+          </button>
+        </div>
+      )}
 
       {syncWithMapBounds && spots.length > 0 && (
         <div className="map-viewport-sync-indicator">
@@ -625,18 +740,18 @@ export default function InteractiveMap({
                 <button
                   key={p.id}
                   onClick={() => {
-                    setActiveTileKey(p.id);
+                    setUserSelectedTile(p.id);
                     setShowLayerMenu(false);
                   }}
                   style={{
-                    background: activeTileKey === p.id ? 'var(--primary-light)' : 'transparent',
-                    color: activeTileKey === p.id ? 'var(--primary)' : 'var(--text-main)',
+                    background: effectiveTileKey === p.id ? 'var(--primary-light)' : 'transparent',
+                    color: effectiveTileKey === p.id ? 'var(--primary)' : 'var(--text-main)',
                     border: 'none',
                     textAlign: 'left',
                     padding: '0.45rem 0.6rem',
                     borderRadius: '6px',
                     fontSize: '0.8rem',
-                    fontWeight: activeTileKey === p.id ? 700 : 500,
+                    fontWeight: effectiveTileKey === p.id ? 700 : 500,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -644,13 +759,23 @@ export default function InteractiveMap({
                   }}
                 >
                   <span>{p.name}</span>
-                  {activeTileKey === p.id && <span style={{ fontSize: '0.75rem' }}>✓</span>}
+                  {effectiveTileKey === p.id && <span style={{ fontSize: '0.75rem' }}>✓</span>}
                 </button>
               ))}
             </div>
           )}
         </div>
 
+        {onRequestManualPin && (
+          <button
+            className={`map-control-btn ${isPinDropMode ? 'active-pin-drop' : ''}`}
+            onClick={() => setIsPinDropMode((prev) => !prev)}
+            title="在地圖手動插針建立自訂私房點（或桌機右鍵／手機長按地圖）"
+            aria-label="手動插針建立私房點"
+          >
+            <MapPinPlus size={18} color={isPinDropMode ? '#ffffff' : '#7c3aed'} />
+          </button>
+        )}
         <button
           className={`map-control-btn ${isLocating ? 'locating' : ''}`}
           onClick={handleLocateMe}

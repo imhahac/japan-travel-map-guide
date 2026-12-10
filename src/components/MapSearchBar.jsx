@@ -49,7 +49,7 @@ function loadRecentSearches() {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.slice(0, 6) : [];
-  } catch (_) {
+  } catch {
     return [];
   }
 }
@@ -63,7 +63,7 @@ function saveRecentSearch(entry) {
     const updated = [entry, ...filtered].slice(0, 6);
     localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updated));
     return updated;
-  } catch (_) {
+  } catch {
     return [];
   }
 }
@@ -96,6 +96,7 @@ export default function MapSearchBar({
 }) {
   const [inputValue, setInputValue] = useState(activeSearchQuery || '');
   const [debouncedQuery, setDebouncedQuery] = useState(activeSearchQuery || '');
+  const [prevActiveQuery, setPrevActiveQuery] = useState(activeSearchQuery || '');
   const [isOpen, setIsOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(-1);
   const [recentSearches, setRecentSearches] = useState(loadRecentSearches);
@@ -108,18 +109,16 @@ export default function MapSearchBar({
   const inputRef = useRef(null);
   const externalSearchSeqRef = useRef(0);
 
-  // Sync external activeSearchQuery changes (e.g., reset filters)
-  useEffect(() => {
-    setInputValue(activeSearchQuery || '');
-    setDebouncedQuery(activeSearchQuery || '');
-  }, [activeSearchQuery]);
+  // Sync external activeSearchQuery changes without useEffect setState
+  const nextActiveQuery = activeSearchQuery || '';
+  if (nextActiveQuery !== prevActiveQuery) {
+    setPrevActiveQuery(nextActiveQuery);
+    setInputValue(nextActiveQuery);
+    setDebouncedQuery(nextActiveQuery);
+  }
 
   // Debounce typing for smooth performance across 14,000+ spots
   useEffect(() => {
-    setExternalResults([]);
-    setExternalError('');
-    setHasSearchedExternal(false);
-    setIsSearchingExternal(false);
     const timer = setTimeout(() => {
       setDebouncedQuery(inputValue);
     }, 100);
@@ -483,6 +482,10 @@ export default function MapSearchBar({
           value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
+            setExternalResults([]);
+            setExternalError('');
+            setHasSearchedExternal(false);
+            setIsSearchingExternal(false);
             setIsOpen(true);
             setHighlightIdx(-1);
           }}
