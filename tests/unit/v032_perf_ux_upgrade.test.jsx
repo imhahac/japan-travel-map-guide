@@ -107,10 +107,11 @@ describe('v0.3.2 Performance, URL Sync & Taxi Address Card Tests', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('5. leafletGlobal 應於載入時將 L 掛載至 globalThis.L 與 window.L，防止打包後 leaflet.markercluster 拋出 L is not defined', async () => {
-    const { default: L } = await import('../../src/utils/leafletGlobal.js');
-    expect(L).toBeDefined();
-    expect(globalThis.L).toBe(L);
-    expect(window.L).toBe(L);
+  it('5. mapGeoJson 應正確將 spots 轉為 [lng, lat] GeoJSON FeatureCollection（取代舊 Leaflet 全域掛載）', async () => {
+    const { spotsToGeoJson } = await import('../../src/utils/mapGeoJson.js');
+    const fc = spotsToGeoJson([{ id: 's1', name: '東橫INN', brand: '東橫INN', lat: 35.68, lng: 139.76 }]);
+    expect(fc.type).toBe('FeatureCollection');
+    expect(fc.features).toHaveLength(1);
+    expect(fc.features[0].geometry.coordinates).toEqual([139.76, 35.68]);
   });
 });

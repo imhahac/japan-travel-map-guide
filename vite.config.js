@@ -59,6 +59,7 @@ export default defineConfig({
   plugins: [react(), emitVersionJsonPlugin()],
   base: './',
   build: {
+    chunkSizeWarningLimit: 1200,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -68,8 +69,8 @@ export default defineConfig({
               test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/
             },
             {
-              name: 'vendor-leaflet',
-              test: /node_modules[\\/](leaflet|leaflet\.markercluster)[\\/]/
+              name: 'vendor-maplibre',
+              test: /node_modules[\\/]maplibre-gl[\\/]/
             },
             {
               name: 'vendor-icons',

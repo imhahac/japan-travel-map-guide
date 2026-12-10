@@ -15,11 +15,11 @@
 
 ---
 
-## 一、系統架構與環境需求（v0.4.0）
+## 一、系統架構與環境需求（v0.4.1）
 
 本系統採用現代化前端 JAMstack + PWA 與無伺服器 (Serverless) 架構：
-- **目前版本**：`v0.4.0`（建置時由 `vite.config.js` 自動寫入 `package.json` 版本號、Git Build Hash 與台北建置時間並產出不快取之 `dist/version.json`，首頁導覽列與手機更新橫幅即時顯示 `v0.4.0`、`#hash` 與「已是最新靜態版本 / 發現新版點此更新」狀態）
-- **前端核心框架**：React 19 + Vite 8 + Leaflet 1.9 + Leaflet.MarkerCluster + PWA（`public/manifest.webmanifest`、`public/sw.js`）
+- **目前版本**：`v0.4.1`（建置時由 `vite.config.js` 自動寫入 `package.json` 版本號、Git Build Hash 與台北建置時間並產出不快取之 `dist/version.json`，首頁導覽列與手機更新橫幅即時顯示 `v0.4.1`、`#hash` 與「已是最新靜態版本 / 發現新版點此更新」狀態）
+- **前端核心框架**：React 19 + Vite 8 + MapLibre GL JS + OpenFreeMap 向量地圖 + PWA（`public/manifest.webmanifest`、`public/sw.js`）
 - **運行與打包環境**：Node.js >= 20.x（GitHub Actions 工作流使用 Node 24）
 - **品質檢驗套件**：Vitest 5 + Testing Library + jsdom + Oxlint
 - **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署）

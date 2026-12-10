@@ -1,12 +1,12 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.4.0`（全國 14,461 筆真實門市、8 分片減重＋`search_lite.json` v2 字典壓縮＋Vite 8 拆包、Hooks/CSS 模組化且 `src/` 零 lint 警告、飯店 500m PK 比較、手動插針與當日行程動線、計程車地址卡、Tabelog 繁中版深連結）  
+> **版本**：`v0.4.1`（MapLibre GL + OpenFreeMap 60fps 3D 向量地圖、全國 14,461 筆真實門市、8 分片減重＋`search_lite.json` v2 字典壓縮＋Vite 8 拆包、Hooks/CSS 模組化且 `src/` 零 lint 警告、飯店 500m PK 比較、手動插針與當日行程動線）  
 > **更新日期**：2026-12-10  
 > **維護人員**：`imhahac`
 
 ---
 
-## 一、系統整體架構圖（v0.4.0 模組化 Hooks、分片減重與旅途實戰架構）
+## 一、系統整體架構圖（v0.4.1 MapLibre GL 向量引擎、Hooks 與旅途實戰架構）
 
 本專案採現代化分層解耦架構，資料產生層會同時產出供測試驗證用的 `src/data/spots.json` 以及供前端按需載入的 `public/data/` 靜態分片，首屏僅載入 **66 KB `meta_index.json`**，主 JS Bundle 壓縮後僅 ~176 KB。
 
@@ -31,11 +31,11 @@ graph TD
         C3[("shards/*.json (8 分片)\ntokyo / kanto_other / hokkaido / tohoku / chubu / kinki / chugoku_shikoku / kyushu_okinawa")]
     end
 
-    subgraph Presentation Layer [前端展現層 React 19 + Leaflet 1.9 + PWA]
-        D0["Service Worker (public/sw.js)\n僅快取同源 App Shell 與 JSON，不快取跨域圖磚"]
+    subgraph Presentation Layer [前端展現層 React 19 + MapLibre GL + OpenFreeMap + PWA]
+        D0["Service Worker (public/sw.js)\n僅快取同源 App Shell 與 JSON，不快取跨域向量/點陣圖磚"]
         D1["dataLoader.js: 視野 / 選區 / 跨分片按需載入與去重快取"]
         D2["MapSearchBar.jsx + externalSearch.js: 機場/車站/品牌/門市統一搜尋 + OSM Photon/GSI 線上查點"]
-        D3["InteractiveMap.jsx: 批次 addLayers + Lazy XSS-Safe Popup + 紫色外部焦點針 + 聚合安全 Hover 高亮"]
+        D3["InteractiveMap.jsx + mapGeoJson.js: WebGL Supercluster 60fps + 3D 建築 + 500m 地理圓 + 路線折線"]
         D4["CollectionsModal.jsx: LocalStorage 多分組 + customSpots 自動 GC + #share 網址/QR Code"]
         D5["三段式手機底部抽屜 (peek / half / full) & 桌機可收合側欄"]
     end

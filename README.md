@@ -1,14 +1,14 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **版本：`v0.4.0`**（尚未釋出正式 1.0，持續迭代升級中）
+> **版本：`v0.4.1`**（尚未釋出正式 1.0，持續迭代升級中）
 >
-> **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。結合 8 大區按需分片＋字典壓縮極速載入、地圖懸浮全站搜尋、**飯店 500m 生活圈 PK 比較**、**口袋名單當日行程動線與多站點步行路線**、**地圖右鍵／長按手動插針**、未收錄地點即時線上查點與自訂私房點、Tabelog 繁中版合規深連結、全螢幕計程車大字體地址卡、URL 篩選狀態同步、靜態版本即時檢測、7 大國際機場樞紐與 25+ 指標連鎖品牌。
+> **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。搭載 **MapLibre GL + OpenFreeMap 60fps 3D 向量地圖引擎**、8 大區按需分片＋字典壓縮極速載入、地圖懸浮全站搜尋、**飯店 500m 生活圈 PK 比較**、**口袋名單當日行程動線與多站點步行路線**、**地圖右鍵／長按手動插針**、未收錄地點即時線上查點與自訂私房點、Tabelog 繁中版合規深連結、全螢幕計程車大字體地址卡、URL 篩選狀態同步與靜態版本即時檢測。
 >
 > 完整收錄 **全日本 14,461 處真實門市與地標**、**364 座樞紐車站**與 **7 大國際機場**，全數通過日本國土邊界盒、地區/都道府縣標準化與 Schema 驗證，拒絕虛構資料！
 
-![Version](https://img.shields.io/badge/Version-v0.4.0-00489d?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v0.4.1-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
-![Map Engine](https://img.shields.io/badge/Map-Leaflet%201.9%20%2B%20MarkerCluster-green?style=flat-square)
+![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
 ![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C462-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-364%20Stations%20%2B%207%20Airports-red?style=flat-square)
@@ -18,14 +18,14 @@
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：v0.1.0 → v0.4.0 完整功能演進、飯店 PK 比較、當日行程動線與手動插針、模組化效能瘦身與資安強化紀錄。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：v0.1.0 → v0.4.1 完整功能演進、MapLibre GL 3D 向量地圖升級、飯店 PK 比較、當日行程動線與手動插針紀錄。
 - 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：8 分片按需載入與 `search_lite.json`、PWA 快取策略、三層分類、1.25x 街廓係數與安全防護規格。
 - 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：GitHub Pages 免費部署、首頁版本號驗證、Cloudflare Worker Secrets 與 GitHub Actions 工作流。
 - 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：Google Apps Script 部署、`WEBHOOK_SECRET` 驗證、公式注入防禦、批次寫入與筆記保護。
 
 ---
 
-## 📊 全國已收錄門市與品牌分佈統計（v0.4.0 真實數據）
+## 📊 全國已收錄門市與品牌分佈統計（v0.4.1 真實數據）
 
 全站總計收錄 **14,462 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
 

@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.4.1] - 2026-12-10
+
+### 🚀 重大引擎升級（MapLibre GL + OpenFreeMap 向量地圖）
+- **全面汰換 Leaflet 1.9，升級為 MapLibre GL JS 5 + OpenFreeMap 免費向量地圖**：
+  - **預設底圖**：OpenFreeMap **Liberty**（現代色彩、無級縮放銳利字體與高縮放 **3D 建築立體化**）。
+  - **多圖資無縫切換**：保留 **OpenFreeMap Bright（清爽圖）**、**日本官方國土地理院（詳細鐵道與出口）**、**國土地理院 衛星航拍實景（`seamlessphoto`）** 與 **Carto Dark Matter `@2x` 暗夜模式**，切換風格時透過 `style.load` 自動重建並回填所有圖層資料。
+  - **60fps WebGL GPU Supercluster 聚合**：全站 14,461 處地標直接由 GPU 渲染聚合圓點、懸停高亮光環與品牌色票，徹底消除大量 DOM 節點卡頓；並透過 `spotsByIdRef` Map 確保 GeoJSON 序列化不遺失 `tags` 陣列等原始資料。
+  - **2D / 3D 視角切換與指北針歸零**：地圖右側控制列新增 **`3D / 2D`** 傾角切換鈕（`pitch: 48°`）與指北針歸零鈕；桌機右鍵點擊加入 `< 5px` 位移守門，避免右鍵拖曳旋轉地圖後誤彈手動插針視窗。
+  - **地理公尺圓形與 WebGL 降級保護**：新增 `src/utils/mapGeoJson.js`（`createGeoJsonCircle` 依緯度 `cos(lat)` 精準繪製 500m / 1km / 2.5km 步行圈、`spotsToGeoJson`、`buildRasterStyle`）；無 WebGL 環境下安全降級顯示提示不白畫面。
+- **Vite 8 獨立分包調整**：移除 `leaflet` 與 `leaflet.markercluster` 相依，改為獨立 `vendor-maplibre` chunk；`public/sw.js` 同步升級快取版本至 `0.4.1`。
+
+---
+
 ## [v0.4.0] - 2026-12-10
 
 ### ✨ 新增功能（Features）

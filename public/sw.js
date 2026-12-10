@@ -4,8 +4,8 @@
  * - 僅快取同源靜態資源與 ./data/ 分片 JSON，絕不快取第三方跨域無 CORS 地圖圖磚（防止 Opaque Response 配額膨脹）
  */
 
-const SHELL_CACHE = 'japan-map-shell-0.4.0';
-const DATA_CACHE = 'japan-map-data-0.4.0';
+const SHELL_CACHE = 'japan-map-shell-0.4.1';
+const DATA_CACHE = 'japan-map-data-0.4.1';
 const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
 const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './data/meta_index.json'];

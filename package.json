@@ -1,7 +1,7 @@
 {
   "name": "japan-travel-map-guide",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "日本在地商店、旅館導覽地圖 - 以車站為核心查找東橫INN與在地生活圈",
   "type": "module",
   "scripts": {
@@ -40,9 +40,8 @@
   "dependencies": {
     "cheerio": "^1.2.0",
     "csv-parser": "^3.2.1",
-    "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
     "lucide-react": "^1.49.0",
+    "maplibre-gl": "^6.21.0",
     "qrcode": "^1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
