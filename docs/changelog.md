@@ -15,6 +15,21 @@
   - **地理公尺圓形與 WebGL 降級保護**：新增 `src/utils/mapGeoJson.js`（`createGeoJsonCircle` 依緯度 `cos(lat)` 精準繪製 500m / 1km / 2.5km 步行圈、`spotsToGeoJson`、`buildRasterStyle`）；無 WebGL 環境下安全降級顯示提示不白畫面。
 - **Vite 8 獨立分包調整**：移除 `leaflet` 與 `leaflet.markercluster` 相依，改為獨立 `vendor-maplibre` chunk；`public/sw.js` 同步升級快取版本至 `0.4.1`。
 
+### 🔒 資安強化、邏輯修復與行動端 UX 優化
+- **外部搜尋圖釘與清單連動修正（`App.jsx`、`MapSearchBar.jsx`、`EmptyStateRescue.jsx`）**：於地圖同時標出外部地點（如 `MOS`）時自動隱藏無關全站商店並同步於左側欄列出外部地點；點選單一外部地點僅顯示 **1km 生活圈** 內之收錄地標。
+- **全端資安防護升級**：
+  - `gas/Code.gs` 改為 `WEBHOOK_SECRET` Fail-Closed 強制驗證、`doGet(getQueue)` 加入密鑰檢查、`ALLOWED_SHEETS` 分頁白名單、`LockService` 並發寫入鎖定與前導空白公式注入防禦。
+  - 移除 `scripts/sync_to_sheet.js` 硬編碼正式 GAS URL，並於全部同步腳本與 GitHub Actions 工作流統一傳遞 `WEBHOOK_SECRET`。
+  - `scripts/crawl_url.js` 補齊 DNS 解析私網 IP 與手動跳轉（`redirect: 'manual'`）SSRF 雙重驗證，且爬取失敗項目保留 `PENDING` 不誤標 `DONE`。
+  - `src/utils/collections.js` 加入 `deflate-raw` 128 KB 解壓上限（防 Decompression Bomb）、修正達 20 組上限時匯入分享清單覆寫第 20 組與 JSON 合併提早中斷問題；`src/utils/urlState.js` 補齊 `sub`/`brand`/`pref` 白名單驗證。
+- **前端穩定性、MapLibre 互動與手機端 UX 升級**：
+  - 修復 `useShardData.js` 取消載入後狀態脫節、重複觸發 `#share=`、「我附近」誤抓全國 8 分片，以及 `externalSearch.js` 並發穿透節流與暫時性錯誤快取問題。
+  - 移除 `InteractiveMap.jsx` 外部圖釘重複 Popup 並排除圖釘/Popup 內長按誤觸手動插針；`public/sw.js` 離線 `/data/*.json` 未命中改回傳合法 `503` JSON。
+  - 消除手機版迷你預覽卡與浮動切換鈕重疊、修正手機版 `SpotCard` 路線模式按鈕裁切與縮圖徽章重疊、`SpotInspector` 按鈕網格換行、飯店比較表首欄 `sticky` 凍結、導入 `100dvh` + `safe-area-inset-bottom` 與 `icon-192.png`/`icon-512.png` PWA 圖示。
+- **管線與 CI/CD 強化**：
+  - `datagenerate.js`、`crawl_url.js`、`crawl_toyoko.js` 失敗時嚴格回傳非零 Exit Code，且移除 `crawl_toyoko.js` 阻塞式 `execSync('curl')` 與無效座標退回東京預設值。
+  - `deploy.yml` 部署前加入 `oxlint` 與 `npm test` 關卡；`deploy_worker.yml` 升級為官方 `cloudflare/wrangler-action@v4`（Node 24）；`vite.config.js` 啟用 `isolate: true`，27 個測試檔案共 179 項測試全數通過。
+
 ---
 
 ## [v0.4.0] - 2026-12-10

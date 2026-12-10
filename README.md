@@ -10,7 +10,7 @@
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C462-orange?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C461-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-364%20Stations%20%2B%207%20Airports-red?style=flat-square)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-purple?style=flat-square)
 
@@ -27,15 +27,15 @@
 
 ## 📊 全國已收錄門市與品牌分佈統計（v0.4.1 真實數據）
 
-全站總計收錄 **14,462 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
+全站總計收錄 **14,461 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
 
 | 分類維度 | 主要品牌 / 門市類別 | 收錄筆數 | 官方資料來源 / 抓取方式 |
 | :--- | :--- | :---: | :--- |
-| **住宿飯店** | **東橫 INN** (348 間)<br>**APA 飯店** (287 間) | **635 間** | 官方預訂系統 REST API、國土地理院 GSI 座標校準 |
+| **住宿飯店** | **東橫 INN** (347 間)<br>**APA 飯店** (287 間) | **634 間** | 官方預訂系統 REST API、國土地理院 GSI 座標校準 |
 | **購物藥妝** | **大創百貨 DAISO** (1,823 間)<br>**UNIQLO** (788 間)<br>**無印良品 MUJI** (767 間)<br>**3COINS** (390 間)<br>**LOFT** (193 間)<br>**松本清** (116 間)<br>**Bic Camera** (45 間)<br>**唐吉訶德 / 友都八喜** 等 | **4,931 間** | 各品牌官方 Store Locator / JSON-LD / Mapion LBS API |
-| **美食餐廳** | **すき家**、**松屋**、**薩莉亞**、**客美多咖啡**、**壽司郎**、**はま寿司**、**藏壽司**、**やよい軒**、**大戶屋**、**しゃぶ葉**、**一蘭 / 一風堂**、**どうとんぼり神座** (128 間)、**舎鈴 / 六厘舎** (83 間)、**Wendy's** (75 間)、**敘敘苑** (69 間)、**ねぎし** (52 間)、**Shake Shack** (19 間)、**AFURI** (16 間) | **8,873 間** | 官方門市清單 + 國土地理院 GSI 高精度地理編碼 |
+| **美食餐廳** | **すき家**、**松屋**、**薩莉亞**、**客美多咖啡**、**壽司郎**、**はま寿司**、**藏壽司**、**やよい軒**、**大戶屋**、**しゃぶ葉**、**一蘭 / 一風堂**、**どうとんぼり神座** (128 間)、**舎鈴 / 六厘舎** (83 間)、**Wendy's** (75 間)、**敘敘苑** (68 間)、**ねぎし** (52 間)、**Shake Shack** (19 間)、**AFURI** (16 間) | **8,873 間** | 官方門市清單 + 國土地理院 GSI 高精度地理編碼 |
 | **便利商店** | **7-Eleven、FamilyMart 全家、Lawson 羅森** | **23 間** | 500m 車站生活圈站前精選種子店 |
-| **全站總計** | **4 大領域、28+ 指標連鎖品牌、364 車站、7 國際機場** | **14,462 筆** | **8 區域按需分片 + 100% 通過自動化驗證** |
+| **全站總計** | **4 大領域、28+ 指標連鎖品牌、364 車站、7 國際機場** | **14,461 筆** | **8 區域按需分片 + 100% 通過自動化驗證** |
 
 ---
 
@@ -63,7 +63,7 @@
 - **1.25x 日本都市街廓係數**：依據日本國土交通省市區道路迂迴標準與不動產公正競爭規約（80m/min 步行基準），真實推算離站步行時間，不再使用虛假直線距離。
 
 ### 4. 🚉 車站 300m / 500m / 1000m 生活圈多環聚焦
-- **智慧自動完成**：即時支援全日本 350 座樞紐車站名稱搜尋（如：新宿、澀谷、東京、梅田、博多、京都、札幌、登戶、海濱幕張、武藏小杉、勝鬨等）。
+- **智慧自動完成**：即時支援全日本 364 座樞紐車站名稱搜尋（如：新宿、澀谷、東京、梅田、博多、京都、札幌、登戶、海濱幕張、武藏小杉、勝鬨等）。
 - **半透明多環光圈**：選定車站後自動在地圖繪製 **300m（出站即達）**、**500m（核心生活圈）** 與 **1000m（周邊延伸商圈）** 光圈，卡片清單依離站公尺數由近至遠嚴格排序。
 - **真生活圈優先綁定**：生活圈演算法優先尊重 600m 範圍內之實體出站生活圈，杜絕門市被拉扯錯配至數公里外的其他車站。
 
@@ -107,7 +107,7 @@ npm run dev
 
 ### 3. 執行全套品質測試 (Vitest)
 ```bash
-# 執行全部單元測試與端到端篩選整合測試 (16 套件、112 測資全部通過)
+# 執行全部單元測試與端到端篩選整合測試 (27 個測試檔案、179 項測資全部通過)
 npm test
 ```
 
@@ -158,7 +158,7 @@ npm run generate
 
 ## 📊 Google 試算表同步管線 (Sync CLI)
 
-專案內建強韌的 Google Sheet 同步工具 [scripts/sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js)，已預設配置有效 GAS Webhook，支援重試機制與逾時防護：
+專案內建強韌的 Google Sheet 同步工具 [scripts/sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js)，需設定 `GAS_WEBHOOK_URL` 與 `WEBHOOK_SECRET` 環境變數，支援重試機制與逾時防護：
 
 ```bash
 # 一鍵同步全部門市資料 (美食餐廳、購物藥妝、飯店、便利商店) 至對應分頁
@@ -197,7 +197,7 @@ japan-travel-map-guide/
 │   │   ├── geo.js                  # Haversine、1.25x 街廓係數與車站半徑計算
 │   │   ├── validator.js            # 日本國土邊界盒與資料結構校驗
 │   │   ├── dedupe.js               # 距離與名稱標準化去重
-│   │   └── station_anchors.js      # 350 座權威實體車站坐標與生活圈錨點
+│   │   └── station_anchors.js      # 364 座權威實體車站坐標與生活圈錨點
 │   ├── scrapers/                   # 全國 18 大指標品牌與生活通路官方爬蟲
 │   │   ├── crawl_all_nationwide.js # 全國總體爬蟲管線
 │   │   ├── crawl_syabuyo.js        # しゃぶ葉 (涮乃葉) 官方 GOGA API 爬蟲
@@ -214,20 +214,26 @@ japan-travel-map-guide/
 │   │   ├── crawl_komeda.js         # 客美多咖啡官方爬蟲 (REST API)
 │   │   ├── crawl_bic_camera.js     # Bic Camera 旗艦店爬蟲
 │   │   └── apa.js / donki.js ...   # 飯店與生活採買爬蟲
-│   ├── datagenerate.js             # 靜態打包與車站 350 站生活圈索引生成器
+│   ├── datagenerate.js             # 靜態打包與車站 364 站生活圈索引生成器
 │   └── sync_to_sheet.js            # Google 試算表批次同步 CLI
 ├── src/
 │   ├── components/                 # React UI 元件
 │   │   ├── CategoryFilter.jsx      # 三層分類標籤與品牌晶片選擇器
-│   │   ├── InteractiveMap.jsx      # Leaflet 聚合地圖、品牌色標記與多環半徑
-│   │   ├── Navbar.jsx              # 頂部導覽列、雲端同步彈窗捷徑與外觀
+│   │   ├── CollectionsModal.jsx    # 口袋名單分組、路線模式與 #share 分享彈窗
+│   │   ├── HotelCompareModal.jsx   # 飯店 500m 生活圈 PK 比較彈窗
+│   │   ├── InteractiveMap.jsx      # MapLibre GL 3D 向量地圖、GeoJSON 聚合與多環半徑
+│   │   ├── ManualPinModal.jsx      # 地圖右鍵／長按手動插針建立私房點彈窗
+│   │   ├── MapSearchBar.jsx        # 地圖懸浮全站與線上即時搜尋列
+│   │   ├── Navbar.jsx              # 頂部導覽列、版本檢測與外觀切換
 │   │   ├── RegionHierarchyFilter.jsx # 8 大地區與 47 都道府縣切換選單
 │   │   ├── SpotCard.jsx            # 商家卡片 (即時步行時間、導航、官網)
+│   │   ├── SpotInspector.jsx       # 左側選取地標詳情看板
 │   │   ├── StationSearchBar.jsx    # 車站智慧搜尋與生活圈聚焦自動完成
-│   │   └── SyncModal.jsx           # Google Sheet 雲端同步設定導覽彈窗
+│   │   ├── TaxiAddressModal.jsx    # 全螢幕計程車／問路用大字體日文地址卡
+│   │   └── WelcomeExplorer.jsx     # 探索首頁快速入口
 │   ├── data/                       # 核心產物與離線種子庫
-│   │   ├── spots.json              # 10,303 筆全域有效景點資料庫
-│   │   ├── stations.json           # 350 座日本樞紐車站座標與生活圈索引
+│   │   ├── spots.json              # 14,461 筆全域有效景點資料庫
+│   │   ├── stations.json           # 364 座日本樞紐車站座標與生活圈索引
 │   │   ├── station_master.json     # 車站權威物理母檔資料
 │   │   ├── wendys_seed.json        # 75 間 Wendy's First Kitchen 官方直營門市庫
 │   │   ├── negishi_seed.json       # 52 間ねぎし (Negishi 牛舌定食) 官方門市庫
@@ -247,7 +253,7 @@ japan-travel-map-guide/
 │   ├── App.jsx                     # 應用程式主畫面與效能狀態管理
 │   ├── index.css                   # 現代日式美學色彩系統與響應式排版
 │   └── main.jsx                    # React 19 掛載入口
-├── tests/                          # 測試套件 (16 個測試檔案、114 個測試全部通過)
+├── tests/                          # 測試套件 (27 個測試檔案、179 項測試全部通過)
 │   ├── unit/                       # 爬蟲、導航、幾何運算、去重與資料驗證測試
 │   └── integration/                # 多層篩選、定位精度與左側看板連動測試
 ├── index.html                      # SEO 優化入口 HTML

@@ -23,13 +23,13 @@
 ### 建議建立的 5 個工作表（Tabs，v0.2.0）：
 1. **`美食餐廳`**：收錄全日本 **8,873 間** 連鎖名店（すき家、松屋、薩莉亞、客美多咖啡、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、しゃぶ葉、一蘭、一風堂、どうとんぼり神座、敘敘苑、AFURI、六厘舎、舎鈴、Wendy's、ねぎし、Shake Shack）。
 2. **`購物藥妝`**：收錄全日本 **4,931 間** 生活採買門市（DAISO、UNIQLO、無印良品 MUJI、3COINS、LOFT、松本清、Bic Camera、唐吉訶德、友都八喜等）。
-3. **`飯店`**：收錄全日本 **635 間** 商務連鎖飯店（東橫 INN 348 間、APA 飯店 287 間）。
+3. **`飯店`**：收錄全日本 **634 間** 商務連鎖飯店（東橫 INN 347 間、APA 飯店 287 間）。
 4. **`便利商店`**：收錄 500m 車站生活圈精選站前門市（7-Eleven、FamilyMart 全家、Lawson 羅森）。
 5. **`待爬清單`**：選填，用於貼入旅行途中看到的特定日本官網門市網址佇列（僅允許 `http://` / `https://` 公開網址）。
 
-> 🔒 **v0.2.0 安全強化提示**：
-> - `gas/Code.gs` 已內建**公式注入過濾**（自動中和 `=`, `+`, `-`, `@` 開頭字串）與**整批寫回優化**。
-> - 建議於 Apps Script「專案設定 → 指令碼屬性」新增 `WEBHOOK_SECRET`，並於 Cloudflare Worker / GitHub Actions 將 `GAS_WEBHOOK_URL` 一律設為加密 **Secret**，切勿寫入明文程式碼或 `wrangler.toml`。
+> 🔒 **安全強化提示（v0.4.1+）**：
+> - `gas/Code.gs` 已內建**公式注入過濾**（自動中和含前導空白／換行之 `=`, `+`, `-`, `@` 開頭字串）、**`LockService` 並發寫入鎖**、**`ALLOWED_SHEETS` 分頁白名單**與**整批寫回優化**。
+> - Apps Script「專案設定 → 指令碼屬性」**必須設定 `WEBHOOK_SECRET`**（Fail-Closed 驗證，`doPost` 與 `doGet(getQueue)` 皆受保護），並於 Cloudflare Worker / GitHub Actions 將 `GAS_WEBHOOK_URL` 與 `WEBHOOK_SECRET` 一律設為加密 **Secret**，切勿寫入明文程式碼或 `wrangler.toml`。
 > - 啟用 Google Sheet 同步時，`scripts/datagenerate.js` 採 **ID Upsert 合併模式**（保留全部 14,000+ 筆本地種子並優先套用試算表更新），不再覆蓋清空本地資料。
 
 > 💡 **自動防呆提示**：若您一開始尚未建立全部工作表也完全沒關係！當 GAS Webhook 收到新分類的門市資料時，若該工作表分頁不存在，程式會**自動建立分頁並依序寫入標準 18 項標頭**！

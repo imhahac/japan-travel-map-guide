@@ -23,7 +23,7 @@
 - **運行與打包環境**：Node.js >= 20.x（GitHub Actions 工作流使用 Node 24）
 - **品質檢驗套件**：Vitest 5 + Testing Library + jsdom + Oxlint
 - **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署）
-- **雲端試算表與爬蟲**：Google Sheets（GAS Webhook 支援 `WEBHOOK_SECRET`）與 Cloudflare Worker（`CRAWLER_API_TOKEN` + `GAS_WEBHOOK_URL` 皆設為加密 Secret）
+- **雲端試算表與爬蟲**：Google Sheets（GAS Webhook 強制要求 `WEBHOOK_SECRET` Fail-Closed 驗證）與 Cloudflare Worker（`CRAWLER_API_TOKEN` + `GAS_WEBHOOK_URL` + `WEBHOOK_SECRET` 皆設為加密 Secret，並透過 `cloudflare/wrangler-action@v4` 以 Node 24 部署）
 - **資料規模**：內建 **14,461 筆** 全國真實門市、**364 座** 車站索引、**7 大國際機場樞紐**，並支援未收錄日本地點即時線上查詢（OSM Photon + GSI）與自訂私房點儲存/分享
 
 ---
@@ -50,7 +50,7 @@ npm run dev
 ### 3. 執行全套品質測試與靜態檢查
 在提交任何程式碼或發起 Pull Request 之前，請務必執行測試：
 ```bash
-# 執行全部 14 套單元測試與端到端篩選整合測試 (95 個測資全部通過)
+# 執行全部 27 個測試檔案與 179 項測資 (單元測試與端到端整合測試全部通過)
 npm test
 
 # 執行 Oxlint 高效能靜態分析檢查
@@ -151,7 +151,7 @@ npm run crawl:sukiya        # すき家
 npm run crawl:matsuya       # 松屋
 npm run crawl:nationwide     # 全國連鎖總管線
 
-# 2. 重新產生前端 spots.json (10,303 筆) 與 stations.json (350 站生活圈索引)
+# 2. 重新產生前端 spots.json (14,461 筆) 與 stations.json (364 站生活圈索引)
 npm run generate
 
 # 3. 將資料庫全量同步至 Google 試算表各分頁 (內建 200 筆批次原子寫入與自動重試)
@@ -172,7 +172,7 @@ node scripts/sync_to_sheet.js --target=shopping
 - **排查方式**：
   1. 請前往 Actions 頁面檢視失敗的 Step 日誌；
   2. 若失敗在 `npm test`，請確認是否有新增的景點未通過 `validator.js` 的 Schema 必填欄位或經緯度邊界盒檢查；
-  3. 專案的 `datagenerate.js` 設有 4 秒 Timeout 降級機制，即使 Google 外部網路異常，亦會自動平滑降級使用本地種子庫，不會中斷部署。
+  3. 專案的 `datagenerate.js` 設有 15 秒 Timeout 降級機制，即使 Google 外部網路異常，亦會自動平滑降級使用本地種子庫；若遇嚴重資料錯誤則回傳非零 Exit Code 中斷部署，避免發布殘缺資料。
 
 ### Q2：GitHub Pages 部署後網頁空白或顯示 404 Not Found？
 - **排查方式**：
