@@ -41,6 +41,15 @@ export default function CollectionsModal({
   const [copiedUrl, setCopiedUrl] = useState(false);
   const fileInputRef = useRef(null);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   const activeGroup = collectionsState?.groups?.find(
     (g) => g.id === collectionsState.activeGroupId
   ) || collectionsState?.groups?.[0];

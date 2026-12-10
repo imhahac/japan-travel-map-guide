@@ -82,7 +82,7 @@ export function buildNavigationQuery(spot) {
   }
 
   // 4. Tier 4 (極端兜底)：物理坐標浮點數
-  if (spot.lat !== undefined && spot.lng !== undefined && !isNaN(spot.lat) && !isNaN(spot.lng)) {
+  if (typeof spot.lat === 'number' && typeof spot.lng === 'number' && Number.isFinite(spot.lat) && Number.isFinite(spot.lng)) {
     return `${spot.lat},${spot.lng}`;
   }
 

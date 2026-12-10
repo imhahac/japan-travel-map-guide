@@ -51,7 +51,12 @@ export function useCollectionsState(showToast) {
 
   const handleImportSharedPreview = useCallback((onAfterImport) => {
     if (!sharedPreview) return;
+    let reachedLimit = false;
     setCollectionsState((prev) => {
+      if (prev.groups.length >= 20) {
+        reachedLimit = true;
+        return prev;
+      }
       const next = createGroup(prev, sharedPreview.name);
       const newGroup = next.groups[next.groups.length - 1];
       return {
@@ -67,6 +72,10 @@ export function useCollectionsState(showToast) {
         )
       };
     });
+    if (reachedLimit) {
+      showToast?.('已達 20 個口袋名單分組上限，請先刪除一個分組後再匯入');
+      return;
+    }
     const importedName = sharedPreview.name;
     setSharedPreview(null);
     if (window.location.hash.startsWith('#share=')) {

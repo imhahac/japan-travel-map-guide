@@ -13,8 +13,6 @@
 import fs from 'fs';
 import path from 'path';
 
-const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyhYIoTgwWrV32qYipfKavQ8cmNDXhtZsO8G94VZAWodAOMcbUsXoeZ3_dvESUC-UtCyA/exec';
-
 const args = process.argv.slice(2);
 const nonFlagArgs = args.filter(a => !a.startsWith('--'));
 const flags = Object.fromEntries(
@@ -24,7 +22,8 @@ const flags = Object.fromEntries(
   })
 );
 
-const GAS_WEBHOOK_URL = nonFlagArgs[0] || process.env.GAS_WEBHOOK_URL || DEFAULT_GAS_URL;
+const GAS_WEBHOOK_URL = nonFlagArgs[0] || process.env.GAS_WEBHOOK_URL || '';
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 const target = flags.target || 'all';
 const customFile = flags.file;
 const customSheet = flags.sheet || '飯店';
@@ -116,7 +115,7 @@ const TARGET_CONFIGS = {
   ]
 };
 
-async function syncDataset(filePath, sheetName, label) {
+async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_URL) {
   const fullPath = path.resolve(filePath);
   if (!fs.existsSync(fullPath)) {
     console.warn(`⚠️ 找不到檔案 ${filePath}，跳過 [${label}] 同步。`);
@@ -144,21 +143,25 @@ async function syncDataset(filePath, sheetName, label) {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 45000);
-
-        const res = await fetch(GAS_WEBHOOK_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-          },
-          body: JSON.stringify({
-            action: 'upsert',
-            sheetName,
-            rows: chunk
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(timeout);
+        let res;
+        try {
+          res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            },
+            body: JSON.stringify({
+              action: 'upsert',
+              sheetName,
+              secret: WEBHOOK_SECRET,
+              rows: chunk
+            }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
 
         const text = await res.text();
         let result;
@@ -196,6 +199,9 @@ async function syncDataset(filePath, sheetName, label) {
 export async function runSync(options = {}) {
   const chosenTarget = options.target || target;
   const webhookUrl = options.url || GAS_WEBHOOK_URL;
+  if (!webhookUrl) {
+    throw new Error('缺少 GAS_WEBHOOK_URL，請透過環境變數或 CLI 參數提供。');
+  }
 
   console.log('=== Japan Travel Map Guide: Google Sheet 同步工具 ===');
   console.log(`目標網址: ${webhookUrl.slice(0, 50)}...`);
@@ -212,7 +218,7 @@ export async function runSync(options = {}) {
 
   const results = [];
   for (const t of tasks) {
-    const res = await syncDataset(t.file, t.sheetName, t.label);
+    const res = await syncDataset(t.file, t.sheetName, t.label, webhookUrl);
     results.push({ ...t, ...res });
   }
 

@@ -212,6 +212,15 @@ export function dedupeExternalResults(list, radiusMeters = 50) {
 /**
  * 執行免費雙軌日本外部地點搜尋（OSM Photon + GSI）
  */
+function createTimeoutSignal(ms) {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return { signal: AbortSignal.timeout(ms), cleanup: () => {} };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  return { signal: controller.signal, cleanup: () => clearTimeout(timer) };
+}
+
 export async function searchExternalJapanPlaces(rawQuery, { center = null, bypassThrottle = false } = {}) {
   const trimmed = String(rawQuery || '').trim();
   if (!trimmed) return { results: [], fromCache: false, error: null };
@@ -224,11 +233,14 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
   }
 
   const now = Date.now();
-  if (!bypassThrottle && now - lastRequestTimestamp < EXTERNAL_THROTTLE_MS) {
-    const waitMs = EXTERNAL_THROTTLE_MS - (now - lastRequestTimestamp);
+  if (!bypassThrottle && now < lastRequestTimestamp + EXTERNAL_THROTTLE_MS) {
+    const scheduledAt = Math.max(now, lastRequestTimestamp + EXTERNAL_THROTTLE_MS);
+    const waitMs = scheduledAt - now;
+    lastRequestTimestamp = scheduledAt;
     await new Promise((r) => setTimeout(r, waitMs));
+  } else {
+    lastRequestTimestamp = now;
   }
-  lastRequestTimestamp = Date.now();
 
   let photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(jaQuery)}&bbox=122.9,24.0,145.9,45.6&limit=6`;
   if (center && isValidJapanCoord(center.lat, center.lng)) {
@@ -237,19 +249,35 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
   const gsiUrl = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(jaQuery)}`;
 
   let failedCount = 0;
+  const photonTimeout = createTimeoutSignal(EXTERNAL_TIMEOUT_MS);
+  const gsiTimeout = createTimeoutSignal(EXTERNAL_TIMEOUT_MS);
   const [photonData, gsiData] = await Promise.all([
-    fetch(photonUrl, { signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) })
-      .then((res) => (res.ok ? res.json() : null))
-      .catch(() => {
-        failedCount++;
-        return null;
-      }),
-    fetch(gsiUrl, { signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) })
-      .then((res) => (res.ok ? res.json() : null))
+    fetch(photonUrl, { signal: photonTimeout.signal })
+      .then((res) => {
+        if (!res.ok) {
+          failedCount++;
+          return null;
+        }
+        return res.json();
+      })
       .catch(() => {
         failedCount++;
         return null;
       })
+      .finally(() => photonTimeout.cleanup()),
+    fetch(gsiUrl, { signal: gsiTimeout.signal })
+      .then((res) => {
+        if (!res.ok) {
+          failedCount++;
+          return null;
+        }
+        return res.json();
+      })
+      .catch(() => {
+        failedCount++;
+        return null;
+      })
+      .finally(() => gsiTimeout.cleanup())
   ]);
 
   if (failedCount === 2) {
@@ -260,7 +288,9 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
   const gsiResults = normalizeGsiFeatures(gsiData, trimmed, jaQuery);
   const merged = dedupeExternalResults([...photonResults, ...gsiResults], 50).slice(0, 8);
 
-  queryCache.set(cacheKey, merged);
+  if (failedCount === 0) {
+    queryCache.set(cacheKey, merged);
+  }
   return { results: merged, fromCache: false, error: null };
 }
 

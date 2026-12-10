@@ -153,12 +153,12 @@ export function buildAuthoritativeStationMaster(seedSpots = []) {
   const candidateHotels = seedSpots.filter(s => {
     if (!s.nearestStation || INVALID_STATION_NAMES.has(s.nearestStation)) return false;
     if (s.category !== '飯店') return false;
-    const walkMin = s.walkMinutes || 10;
+    const walkMin = s.walkMinutes ?? 10;
     return walkMin <= 6;
   });
 
   // 依步行時間由短至長排序，取最近的站前店
-  candidateHotels.sort((a, b) => (a.walkMinutes || 5) - (b.walkMinutes || 5));
+  candidateHotels.sort((a, b) => (a.walkMinutes ?? 5) - (b.walkMinutes ?? 5));
 
   for (const hotel of candidateHotels) {
     const stName = hotel.nearestStation;

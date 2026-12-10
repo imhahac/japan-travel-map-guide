@@ -18,7 +18,7 @@ const WALKING_SPEED_MPM = 80;       // 日本不動產公定步行速度：80公
  * @returns {number} 距離（公尺，四捨五入至整數）
  */
 export function calculateDistance(lat1, lon1, lat2, lon2) {
-  if (lat1 === undefined || lon1 === undefined || lat2 === undefined || lon2 === undefined) {
+  if (!Number.isFinite(lat1) || !Number.isFinite(lon1) || !Number.isFinite(lat2) || !Number.isFinite(lon2)) {
     return 0;
   }
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -67,6 +67,7 @@ export function findNearestStation(lat, lng, stations, maxRadiusMeters = 10000) 
   let nearest = null;
 
   for (const st of stations) {
+    if (!st || !Number.isFinite(st.lat) || !Number.isFinite(st.lng)) continue;
     const d = calculateDistance(lat, lng, st.lat, st.lng);
     if (d < minDistance) {
       minDistance = d;
@@ -79,7 +80,7 @@ export function findNearestStation(lat, lng, stations, maxRadiusMeters = 10000) 
       station: null,
       nearestCandidate: nearest,
       distanceMeters: minDistance === Infinity ? 0 : minDistance,
-      walkMinutes: calculateWalkingMinutes(minDistance),
+      walkMinutes: minDistance === Infinity ? 0 : calculateWalkingMinutes(minDistance),
       isWithin500m: false,
       note: '超出搜尋半徑（建議搭乘大眾交通工具）'
     };

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { ALL_SHARD_IDS, getShardIdForSpot, getShardsForFilter, getShardsForViewport } from '../utils/shards.js';
 import { loadMetaIndex, loadSearchLite, loadShards, getLoadedShardIds, getLoadedSpotsSnapshot } from '../utils/dataLoader.js';
 import { getViewportForPoint } from '../utils/nearby.js';
@@ -22,6 +22,12 @@ export function useShardData({
   const [searchLiteSpots, setSearchLiteSpots] = useState(null);
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [loadingShardText, setLoadingShardText] = useState('');
+  const searchLiteRef = useRef(null);
+  const inFlightCountRef = useRef(0);
+  const spotsCountRef = useRef(0);
+  useEffect(() => {
+    spotsCountRef.current = spots.length;
+  }, [spots.length]);
 
   // 1. 首屏僅載入輕量 meta_index.json (~66KB)，零阻塞即時渲染
   useEffect(() => {
@@ -46,8 +52,15 @@ export function useShardData({
     if (!shardIds || shardIds.length === 0) return getLoadedSpotsSnapshot();
     const loaded = new Set(getLoadedShardIds());
     const missing = [...new Set(shardIds)].filter((id) => !loaded.has(id));
-    if (missing.length === 0) return getLoadedSpotsSnapshot();
+    if (missing.length === 0) {
+      const snap = getLoadedSpotsSnapshot();
+      if (snap.length !== spotsCountRef.current) {
+        setSpots(snap);
+      }
+      return snap;
+    }
 
+    inFlightCountRef.current += 1;
     setLoadingShardText(
       missing.length === 1 ? '正在載入區域資料…' : `正在載入 ${missing.length} 個區域資料…`
     );
@@ -59,21 +72,25 @@ export function useShardData({
       showToast?.('部分區域資料載入失敗，請檢查網路連線');
       return getLoadedSpotsSnapshot();
     } finally {
-      setLoadingShardText('');
+      inFlightCountRef.current = Math.max(0, inFlightCountRef.current - 1);
+      if (inFlightCountRef.current === 0) {
+        setLoadingShardText('');
+      }
     }
   }, [showToast]);
 
   // 懶載入全站搜尋索引 search_lite.json
   const ensureSearchLiteLoaded = useCallback(async () => {
-    if (searchLiteSpots) return searchLiteSpots;
+    if (searchLiteRef.current) return searchLiteRef.current;
     try {
       const lite = await loadSearchLite();
+      searchLiteRef.current = lite;
       setSearchLiteSpots(lite);
       return lite;
     } catch {
       return null;
     }
-  }, [searchLiteSpots]);
+  }, []);
 
   // 解析一組 spotIds 各自所屬之分片
   const resolveShardsForSpotIds = useCallback(async (spotIds) => {
@@ -91,7 +108,8 @@ export function useShardData({
   useEffect(() => {
     if (isExploreMode) return undefined;
     let needed = [];
-    if (isNearbyMode && userLocation) {
+    if (isNearbyMode) {
+      if (!userLocation) return undefined;
       needed = getShardsForViewport(getViewportForPoint(userLocation.lat, userLocation.lng, nearbyRadius));
     } else if (selectedPrefecture !== '全部都道府縣' || selectedRegion !== '全部地區') {
       needed = getShardsForFilter({ region: selectedRegion, prefecture: selectedPrefecture });
@@ -112,7 +130,13 @@ export function useShardData({
 
     const loaded = new Set(getLoadedShardIds());
     const missing = [...new Set(needed)].filter((id) => !loaded.has(id));
-    if (missing.length === 0) return undefined;
+    if (missing.length === 0) {
+      const snap = getLoadedSpotsSnapshot();
+      if (snap.length !== spotsCountRef.current) {
+        Promise.resolve().then(() => setSpots(snap));
+      }
+      return undefined;
+    }
 
     let cancelled = false;
     (async () => {

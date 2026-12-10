@@ -4,7 +4,15 @@
  * - 若網址帶有 #share= 旅伴分享連結，一律由 #share= 優先，不套用 ?query 篩選
  */
 
+import { SUBCATEGORIES_MAP, BRANDS_REGISTRY } from '../constants/taxonomy.js';
+import { PREFECTURE_CENTERS } from './search.js';
+
 const VALID_CATEGORIES = new Set(['all', '飯店', '購物藥妝', '美食餐廳', '便利商店']);
+const VALID_SUBCATEGORIES = new Set(
+  Object.values(SUBCATEGORIES_MAP).flat().map((item) => item.id).filter((id) => id !== 'all')
+);
+const VALID_BRANDS = new Set(BRANDS_REGISTRY.map((b) => b.id));
+const VALID_PREFECTURES = new Set(Object.keys(PREFECTURE_CENTERS));
 const VALID_REGIONS = new Set([
   '全部地區',
   '北海道',
@@ -47,13 +55,13 @@ export function parseFilterUrlParams(searchStr = '', hashStr = '') {
   }
 
   const sub = cleanParam(params.get('sub') || '', 30);
-  if (sub && sub !== 'all') {
+  if (sub && sub !== 'all' && VALID_SUBCATEGORIES.has(sub)) {
     parsed.subcategory = sub;
     hasAny = true;
   }
 
   const brand = cleanParam(params.get('brand') || '', 40);
-  if (brand && brand !== 'all') {
+  if (brand && brand !== 'all' && VALID_BRANDS.has(brand)) {
     parsed.brand = brand;
     hasAny = true;
   }
@@ -65,7 +73,7 @@ export function parseFilterUrlParams(searchStr = '', hashStr = '') {
   }
 
   const pref = cleanParam(params.get('pref') || '', 20);
-  if (pref && pref !== '全部都道府縣') {
+  if (pref && pref !== '全部都道府縣' && VALID_PREFECTURES.has(pref)) {
     parsed.prefecture = pref;
     hasAny = true;
   }

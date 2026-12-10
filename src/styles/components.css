@@ -314,11 +314,13 @@
 
 .inspector-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
 .inspector-actions .btn-action {
-  flex: 1;
+  flex: 1 1 calc(50% - 0.25rem);
+  min-width: 120px;
   font-size: 0.78rem;
   padding: 0.42rem 0.6rem;
 }
@@ -997,7 +999,7 @@
   .mobile-floating-controls {
     display: flex;
     position: absolute;
-    bottom: 78px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     z-index: 1020;
@@ -1039,7 +1041,7 @@
     align-items: center;
     justify-content: space-between;
     position: absolute;
-    bottom: 74px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     left: 0.75rem;
     right: 0.75rem;
     background: var(--bg-card);
@@ -1194,6 +1196,19 @@
     top: 4px;
     left: 4px;
     gap: 2px;
+    max-width: 54px;
+  }
+
+  .card-top-badges .badge-walk {
+    display: none;
+  }
+
+  .card-compare-btn {
+    padding: 0.14rem 0.28rem !important;
+  }
+
+  .card-compare-btn span {
+    display: none;
   }
 
   .badge-brand, .badge-walk {
@@ -1212,7 +1227,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 88px;
+    min-height: 88px;
+    height: auto;
+    gap: 0.25rem;
   }
 
   .card-title {
@@ -1379,7 +1396,7 @@
   top: 0.9rem;
   left: 1.5rem;
   width: min(440px, calc(100% - 5.5rem));
-  z-index: 995;
+  z-index: 1030;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

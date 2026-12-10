@@ -40,6 +40,7 @@ jobs:
         env:
           INPUT_URL: ${{ inputs.gas_webhook_url }}
           ENV_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           TARGET: ${{ inputs.target || 'all' }}
         run: |
           TARGET_URL="${INPUT_URL:-$ENV_URL}"

@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 
 const PREFECTURES = {
   1: '北海道', 2: '青森縣', 3: '岩手縣', 4: '宮城縣', 5: '秋田縣',
@@ -63,12 +62,15 @@ function formatStationName(stationStr, hotelName) {
   return cleaned + '站';
 }
 
-function fetchHotelDetail(hotelCode) {
+async function fetchHotelDetail(hotelCode) {
   try {
     const url = `https://www.toyoko-inn.com/api/trpc/public.hotels.byId?batch=1&input=${encodeURIComponent(JSON.stringify({ "0": { "json": { hotelCode } } }))}`;
-    const cmd = `curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "${url}"`;
-    const res = execSync(cmd, { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
-    const json = JSON.parse(res);
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
     return json[0]?.result?.data?.json || null;
   } catch (err) {
     console.warn(`[WARN] Failed to fetch details for hotel ${hotelCode}:`, err.message);
@@ -86,9 +88,16 @@ async function run() {
     rawList = JSON.parse(fs.readFileSync('temp_query_0.json', 'utf8')).list;
   } else {
     console.log('Fetching live hotel list from toyoko-inn.com...');
-    const cmd = `curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "https://www.toyoko-inn.com/china/hotel_list/"`;
-    const html = execSync(cmd, { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+    const res = await fetch('https://www.toyoko-inn.com/china/hotel_list/', {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!res.ok) throw new Error(`Toyoko list HTTP ${res.status}`);
+    const html = await res.text();
     const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]+?)<\/script>/);
+    if (!match || !match[1]) {
+      throw new Error('Failed to extract __NEXT_DATA__ from toyoko-inn.com hotel_list');
+    }
     const json = JSON.parse(match[1]);
     rawList = json.props.pageProps.trpcState.json.queries[0].state.data.list;
   }
@@ -124,11 +133,11 @@ async function run() {
     process.stdout.write(`\rProcessing ${i + 1} ~ ${Math.min(i + batchSize, japanHotels.length)} / ${japanHotels.length}...`);
 
     for (const h of batch) {
-      const detail = fetchHotelDetail(h.hotelCode);
+      const detail = await fetchHotelDetail(h.hotelCode);
       const ta = Array.isArray(detail?.trainAccess) && detail.trainAccess.length > 0 ? detail.trainAccess[0] : null;
 
       const stationName = formatStationName(ta?.station, h.name);
-      const walkTime = ta?.time || 3;
+      const walkTime = ta?.time ?? 3;
       const stationLine = ta?.line || '';
       const stationAccessStr = stationLine ? `${stationLine} ${stationName} 步行約 ${walkTime} 分鐘` : `鄰近 ${stationName} 步行約 ${walkTime} 分鐘`;
 
@@ -141,8 +150,12 @@ async function run() {
         ? detail.hotelImages.slice(0, 5)
         : ['https://www.toyoko-inn.com/images/ogp/ogp_default.png'];
 
-      const lat = detail?.geo?.lat || 35.6895;
-      const lng = detail?.geo?.lng || 139.6917;
+      const lat = Number(detail?.geo?.lat);
+      const lng = Number(detail?.geo?.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || !lat || !lng) {
+        console.warn(`\n[WARN] Missing valid coordinates for Toyoko ${h.hotelCode} (${h.name}), skipping.`);
+        continue;
+      }
 
       finalHotels.push({
         id: `toyoko-${h.hotelCode}`,
@@ -201,6 +214,7 @@ async function run() {
           body: JSON.stringify({
             action: 'upsert',
             sheetName: '飯店',
+            secret: process.env.WEBHOOK_SECRET || '',
             rows: chunk
           })
         });
@@ -215,4 +229,7 @@ async function run() {
   }
 }
 
-run().catch(console.error);
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

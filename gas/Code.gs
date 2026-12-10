@@ -15,6 +15,8 @@
  * 6. 將此網址設定至專案的環境變數 `GAS_WEBHOOK_URL` 即可！
  */
 
+const ALLOWED_SHEETS = new Set(['飯店', '購物藥妝', '美食餐廳', '便利商店', '待爬清單']);
+
 const HEADERS = [
   'ID',
   'Category',
@@ -51,6 +53,9 @@ function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
   if (action === 'getQueue') {
+    if (!isAuthorizedSecret(params.secret)) {
+      return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
+    }
     const queueSheet = ss.getSheetByName('待爬清單');
     if (!queueSheet) {
       return jsonResponse({ success: true, queue: [] });
@@ -95,7 +100,7 @@ function sanitizeCellValue(val) {
   if (val === null || val === undefined) return '';
   if (typeof val === 'number' || typeof val === 'boolean') return val;
   const str = String(val);
-  if (/^[=+\-@\t\r]/.test(str)) {
+  if (/^[\s\u0000-\u001f]*[=+\-@]/.test(str)) {
     return "'" + str;
   }
   return str;
@@ -106,22 +111,33 @@ function sanitizeCellValue(val) {
  */
 function isAuthorizedSecret(providedSecret) {
   const expected = PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET');
-  if (!expected) return true; // 向下相容尚未設定密鑰的舊部署，強烈建議設定 WEBHOOK_SECRET
+  if (!expected) return false;
   return String(providedSecret || '') === String(expected);
 }
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+  let hasLock = false;
   try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return jsonResponse({ success: false, error: 'Missing request body' });
+    }
     const postData = JSON.parse(e.postData.contents);
     if (!isAuthorizedSecret(postData.secret || (e.parameter && e.parameter.secret))) {
       return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
     }
 
+    lock.waitLock(30000);
+    hasLock = true;
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const action = postData.action || 'upsert';
 
     if (action === 'upsert') {
-      const targetSheetName = postData.sheetName || postData.category || '飯店';
+      const targetSheetName = String(postData.sheetName || postData.category || '飯店').trim();
+      if (!ALLOWED_SHEETS.has(targetSheetName)) {
+        return jsonResponse({ success: false, error: 'Forbidden sheetName: ' + targetSheetName });
+      }
       let sheet = ss.getSheetByName(targetSheetName);
       if (!sheet) {
         sheet = ss.insertSheet(targetSheetName);
@@ -134,13 +150,17 @@ function doPost(e) {
       const idMap = new Map();
 
       for (let r = 1; r < existingData.length; r++) {
-        const id = String(existingData[r][0]);
-        if (id) idMap.set(id, { rowIndex: r, data: existingData[r] }); // 0-indexed into existingData
+        const normalizedRow = existingData[r].slice(0, HEADERS.length);
+        while (normalizedRow.length < HEADERS.length) normalizedRow.push('');
+        existingData[r] = normalizedRow;
+        const id = String(normalizedRow[0]);
+        if (id) idMap.set(id, { rowIndex: r, data: normalizedRow });
       }
 
       let inserted = 0;
       let updated = 0;
       const newRowsToAppend = [];
+      const pendingNewIdMap = new Map();
 
       rows.forEach(item => {
         const rowValues = [
@@ -172,8 +192,16 @@ function doPost(e) {
             rowValues[17] = existing.data[17];
           }
           existingData[existing.rowIndex] = rowValues;
+          existing.data = rowValues;
           updated++;
+        } else if (id && pendingNewIdMap.has(id)) {
+          const pendingIdx = pendingNewIdMap.get(id);
+          if (!rowValues[17] && newRowsToAppend[pendingIdx][17]) {
+            rowValues[17] = newRowsToAppend[pendingIdx][17];
+          }
+          newRowsToAppend[pendingIdx] = rowValues;
         } else {
+          if (id) pendingNewIdMap.set(id, newRowsToAppend.length);
           newRowsToAppend.push(rowValues);
           inserted++;
         }
@@ -239,6 +267,8 @@ function doPost(e) {
     return jsonResponse({ success: false, error: 'Unknown action: ' + action });
   } catch (err) {
     return jsonResponse({ success: false, error: err.toString() });
+  } finally {
+    if (hasLock) lock.releaseLock();
   }
 }
 

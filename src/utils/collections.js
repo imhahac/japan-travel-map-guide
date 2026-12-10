@@ -320,6 +320,9 @@ export function addManualPinToGroup(state, groupId, pinInput) {
   }
 
   const targetGroupId = groupId || state.activeGroupId || state.groups[0]?.id;
+  if (!state.groups.some((g) => g.id === targetGroupId)) {
+    return state;
+  }
   const id = `custom-pin-${Math.round(lat * 10000)}-${Math.round(lng * 10000)}-${Date.now().toString(36).slice(-4)}`;
   const cleanSpot = sanitizeCustomSpotRecord({
     id,
@@ -377,6 +380,8 @@ async function compressBytes(inputBytes) {
   }
 }
 
+const MAX_DECOMPRESSED_BYTES = 128 * 1024;
+
 async function decompressBytes(compressedBytes) {
   if (typeof DecompressionStream === 'undefined') return null;
   try {
@@ -384,9 +389,28 @@ async function decompressBytes(compressedBytes) {
     const writer = ds.writable.getWriter();
     writer.write(compressedBytes);
     writer.close();
-    const res = new Response(ds.readable);
-    const buf = await res.arrayBuffer();
-    return new Uint8Array(buf);
+    const reader = ds.readable.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        totalBytes += value.byteLength;
+        if (totalBytes > MAX_DECOMPRESSED_BYTES) {
+          await reader.cancel();
+          return null;
+        }
+        chunks.push(value);
+      }
+    }
+    const merged = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return merged;
   } catch {
     return null;
   }
@@ -555,7 +579,6 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
   let importedGroupCount = 0;
 
   for (const rawGroup of parsed.groups) {
-    if (nextGroups.length >= MAX_GROUPS) break;
     if (!rawGroup || !Array.isArray(rawGroup.spotIds)) continue;
     const name = sanitizeShortText(rawGroup.name, MAX_GROUP_NAME_LEN) || '匯入清單';
     const spotIds = [...new Set(rawGroup.spotIds.filter((id) => typeof id === 'string' && id.trim().length > 0 && id.length <= 80))]
@@ -576,7 +599,9 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
         spotIds: [...new Set([...existing.spotIds, ...spotIds])],
         notes: { ...notes, ...(existing.notes || {}) }
       };
+      importedGroupCount++;
     } else {
+      if (nextGroups.length >= MAX_GROUPS) continue;
       nextGroups.push({
         id: `imp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
         name,
@@ -584,8 +609,8 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
         notes,
         createdAt: new Date().toISOString()
       });
+      importedGroupCount++;
     }
-    importedGroupCount++;
   }
 
   if (importedGroupCount === 0) {

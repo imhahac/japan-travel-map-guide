@@ -427,6 +427,10 @@ export default function InteractiveMap({
         cancelLongPress();
         return;
       }
+      if (ev.target && typeof ev.target.closest === 'function' && ev.target.closest('.maplibregl-marker, .maplibregl-popup')) {
+        cancelLongPress();
+        return;
+      }
       const t = ev.touches[0];
       touchStartPt = { x: t.clientX, y: t.clientY };
       longPressTimer = setTimeout(() => {
@@ -632,17 +636,8 @@ export default function InteractiveMap({
         onSelectExternalPinRef.current?.(place);
       });
 
-      const popup = new maplibregl.Popup({ offset: 20 }).setHTML(`
-        <div style="font-family: inherit; padding: 6px; text-align: center; max-width: 240px;">
-          <div style="font-size: 11px; color: #7c3aed; font-weight: 700;">🌐 線上查詢地點${isMulti ? ` #${idx + 1}` : '（未收錄）'}</div>
-          <div style="font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(place.name)}</div>
-          ${place.address ? `<div style="font-size: 11px; color: #64748b; margin-top: 4px;">${escapeHtml(place.address)}</div>` : ''}
-        </div>
-      `);
-
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([place.lng, place.lat])
-        .setPopup(popup)
         .addTo(map);
       externalMarkersRef.current.push(marker);
     });

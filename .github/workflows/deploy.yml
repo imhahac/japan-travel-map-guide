@@ -38,6 +38,11 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Lint & Test Before Build
+        run: |
+          npx oxlint src/
+          npm test
+
       - name: Build Project (Fetches Google Sheets Data & Runs Vite)
         run: npm run build
         env:

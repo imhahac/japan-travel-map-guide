@@ -41,18 +41,18 @@ const QUICK_CATEGORIES = [
 ];
 
 const HOT_STATIONS = [
-  { name: '新宿站', region: '關東', pref: '東京都' },
-  { name: '東京站', region: '關東', pref: '東京都' },
-  { name: '澀谷站', region: '關東', pref: '東京都' },
-  { name: '池袋站', region: '關東', pref: '東京都' },
-  { name: '上野站', region: '關東', pref: '東京都' },
-  { name: '秋葉原站', region: '關東', pref: '東京都' },
-  { name: '難波站', region: '近畿', pref: '大阪府' },
-  { name: '梅田站', region: '近畿', pref: '大阪府' },
-  { name: '京都站', region: '近畿', pref: '京都府' },
-  { name: '博多站', region: '九州・沖繩', pref: '福岡縣' },
-  { name: '札幌站', region: '北海道', pref: '北海道' },
-  { name: '縣廳前站', region: '九州・沖繩', pref: '沖繩縣' }
+  { name: '新宿站', region: '關東', pref: '東京都', lat: 35.689592, lng: 139.700413 },
+  { name: '東京站', region: '關東', pref: '東京都', lat: 35.681236, lng: 139.767125 },
+  { name: '澀谷站', region: '關東', pref: '東京都', lat: 35.658034, lng: 139.701636 },
+  { name: '池袋站', region: '關東', pref: '東京都', lat: 35.729756, lng: 139.711075 },
+  { name: '上野站', region: '關東', pref: '東京都', lat: 35.713768, lng: 139.777254 },
+  { name: '秋葉原站', region: '關東', pref: '東京都', lat: 35.698383, lng: 139.773072 },
+  { name: '難波站', region: '近畿', pref: '大阪府', lat: 34.662947, lng: 135.500808 },
+  { name: '梅田站', region: '近畿', pref: '大阪府', lat: 34.702485, lng: 135.495951 },
+  { name: '京都站', region: '近畿', pref: '京都府', lat: 34.985849, lng: 135.758767 },
+  { name: '博多站', region: '九州・沖繩', pref: '福岡縣', lat: 33.590184, lng: 130.420675 },
+  { name: '札幌站', region: '北海道', pref: '北海道', lat: 43.068661, lng: 141.350755 },
+  { name: '縣廳前站', region: '九州・沖繩', pref: '沖繩縣', lat: 26.214444, lng: 127.68 }
 ];
 
 const POPULAR_PREFECTURES = [
@@ -196,12 +196,12 @@ export default function WelcomeExplorer({
                   if (fullStation) {
                     onSelectStation(fullStation);
                   } else {
-                    onSelectStation({ name: st.name, lat: 35.6909, lng: 139.7000, region: st.region, prefecture: st.pref });
+                    onSelectStation({ name: st.name, lat: st.lat, lng: st.lng, region: st.region, prefecture: st.pref });
                   }
                 }}
                 style={{
                   background: 'var(--bg-card, #ffffff)',
-                  border: '1px solid var(--border-color, #e2e8f0)',
+                  border: '1px solid var(--border, #e2e8f0)',
                   borderRadius: '20px',
                   padding: '0.3rem 0.65rem',
                   fontSize: '0.78rem',
@@ -218,7 +218,7 @@ export default function WelcomeExplorer({
                   e.currentTarget.style.color = 'var(--primary, #00489d)';
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'var(--border-color, #e2e8f0)';
+                  e.currentTarget.style.borderColor = 'var(--border, #e2e8f0)';
                   e.currentTarget.style.color = 'var(--text-main)';
                 }}
               >
@@ -245,7 +245,7 @@ export default function WelcomeExplorer({
                 title={ap.transitSummary}
                 style={{
                   background: 'var(--bg-card, #ffffff)',
-                  border: '1px solid var(--border-color, #e2e8f0)',
+                  border: '1px solid var(--border, #e2e8f0)',
                   borderRadius: '20px',
                   padding: '0.28rem 0.62rem',
                   fontSize: '0.76rem',
@@ -280,7 +280,7 @@ export default function WelcomeExplorer({
               onClick={() => onSelectPrefecture(p.name, p.region)}
               style={{
                 background: 'var(--bg-card, #ffffff)',
-                border: '1px solid var(--border-color, #e2e8f0)',
+                border: '1px solid var(--border, #e2e8f0)',
                 borderRadius: '6px',
                 padding: '0.28rem 0.55rem',
                 fontSize: '0.75rem',
@@ -294,7 +294,7 @@ export default function WelcomeExplorer({
                 e.currentTarget.style.color = '#ea580c';
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--border-color, #e2e8f0)';
+                e.currentTarget.style.borderColor = 'var(--border, #e2e8f0)';
                 e.currentTarget.style.color = 'var(--text-muted)';
               }}
             >
@@ -306,7 +306,7 @@ export default function WelcomeExplorer({
 
       {/* 4. 次要操作：直接瀏覽全部 */}
       {totalSpots > 0 && onBrowseAll && (
-        <div style={{ textAlign: 'center', paddingTop: '0.5rem', borderTop: '1px dashed var(--border-color, #e2e8f0)' }}>
+        <div style={{ textAlign: 'center', paddingTop: '0.5rem', borderTop: '1px dashed var(--border, #e2e8f0)' }}>
           <button
             type="button"
             onClick={onBrowseAll}

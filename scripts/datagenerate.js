@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import csv from 'csv-parser';
 import { Readable } from 'stream';
 import { buildAuthoritativeStationMaster, INVALID_STATION_NAMES, PRECISE_STATION_COORDS } from './core/station_anchors.js';
@@ -24,7 +25,7 @@ async function fetchSheetCsv(sheetId, gid) {
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
   const res = await fetch(url, {
     headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
-    signal: AbortSignal.timeout(4000)
+    signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching gid ${gid}`);
   return await res.text();
@@ -113,12 +114,15 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name, lat, lng);
   const canonicalRegion = normalizeRegion(row.Region || row.region || '', canonicalPrefecture);
 
+  const rawName = row.Name || row.name || '未命名地點';
+  const fallbackId = `spot-${crypto.createHash('sha1').update(`${category}|${rawName}|${lat}|${lng}`).digest('hex').slice(0, 10)}`;
+
   return {
-    id: String(row.ID || row.id || `spot-${Math.random().toString(36).substr(2, 9)}`),
+    id: String(row.ID || row.id || fallbackId),
     category: category,
     subcategory: subcategory,
     brand: brand,
-    name: row.Name || row.name || '未命名地點',
+    name: rawName,
     nameJa: row.NameJa || row.nameJa || row.Name || row.name || '',
     region: canonicalRegion,
     prefecture: canonicalPrefecture,
@@ -462,4 +466,7 @@ async function generate() {
   - Station Master: ${stationMasterOut}`);
 }
 
-generate().catch(console.error);
+generate().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

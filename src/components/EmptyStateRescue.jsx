@@ -72,7 +72,7 @@ export default function EmptyStateRescue({
               <button
                 type="button"
                 className="map-search-external-btn"
-                onClick={() => onShowAllExternalSpots(sidebarExternalResults)}
+                onClick={() => onShowAllExternalSpots(sidebarExternalResults, searchQuery)}
               >
                 <MapPin size={14} />
                 <span>在地圖上同時標出這 {sidebarExternalResults.length} 處</span>

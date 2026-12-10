@@ -154,18 +154,22 @@ export function normalizePrefecture(rawPref, address = '', name = '', lat = null
     return candidate;
   }
 
-  // Try matching canonical prefecture inside candidate, address, or name
-  const probe = clean(`${rawPref || ''} ${address || ''} ${name || ''}`);
-  for (const pref of CANONICAL_PREFECTURES) {
-    if (probe.includes(pref)) {
-      return pref;
+  // Try matching canonical prefecture inside candidate, address first, then name
+  const probes = [clean(`${rawPref || ''} ${address || ''}`), clean(`${name || ''}`)].filter(Boolean);
+  for (const p of probes) {
+    for (const pref of CANONICAL_PREFECTURES) {
+      if (p.includes(pref)) {
+        return pref;
+      }
     }
   }
-  // Try matching without 縣/府/都 suffix in address
-  for (const pref of CANONICAL_PREFECTURES) {
-    const stem = pref.replace(/[都府縣]$/, '');
-    if (stem.length >= 2 && probe.includes(stem)) {
-      return pref;
+  // Try matching without 縣/府/都 suffix in address first, then name
+  for (const p of probes) {
+    for (const pref of CANONICAL_PREFECTURES) {
+      const stem = pref.replace(/[都府縣]$/, '');
+      if (stem.length >= 2 && p.includes(stem)) {
+        return pref;
+      }
     }
   }
 

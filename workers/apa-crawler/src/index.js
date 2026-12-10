@@ -69,11 +69,14 @@ function cleanHotelName(raw) {
 /**
  * 1. 爬取 APA 飯店全日本官方真實門牌地址與經緯度 (三層分類標準化)
  */
-async function crawlApaHotels() {
+async function crawlApaHotels(targetRegionSlug = '') {
   const hotels = [];
   const seenCodes = new Set();
+  const regions = targetRegionSlug
+    ? APA_REGIONS.filter((r) => r.slug === targetRegionSlug)
+    : APA_REGIONS;
 
-  for (const reg of APA_REGIONS) {
+  for (const reg of regions) {
     try {
       const res = await fetch(`https://r.jina.ai/https://www.apahotel.com/hotel/${reg.slug}/`, {
         headers: { 'User-Agent': USER_AGENT }
@@ -98,14 +101,13 @@ async function crawlApaHotels() {
         const prefMatch = address.match(PREFECTURE_REGEX) || name.match(PREFECTURE_REGEX);
         const prefecture = prefMatch ? prefMatch[1] : (reg.region === '關東' ? '東京都' : '日本各地');
 
-        // GSI 高精度地理編碼
-        let lat = 35.6812;
-        let lng = 139.7671;
+        // GSI 高精度地理編碼（若無法取得有效座標則略過，不退回東京車站）
         const coord = await geocodeAddressWithGSI(address);
-        if (coord && coord.lat && coord.lng) {
-          lat = coord.lat;
-          lng = coord.lng;
+        if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) {
+          continue;
         }
+        const lat = coord.lat;
+        const lng = coord.lng;
 
         const tags = ['連鎖飯店', '官方直營'];
         if (name.includes('リゾート') || name.includes('タワー') || name.includes('ベイ')) {
@@ -150,7 +152,7 @@ async function crawlApaHotels() {
 /**
  * 2. 批次寫入 Google Apps Script Webhook (雲端直寫，支援 50 筆批次防逾時)
  */
-async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50) {
+async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50, webhookSecret = '') {
   if (!webhookUrl) {
     return { success: false, message: '未設定 GAS_WEBHOOK_URL，跳過寫入' };
   }
@@ -167,6 +169,7 @@ async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50) {
         body: JSON.stringify({
           action: 'upsert',
           sheetName: sheetName,
+          secret: webhookSecret,
           rows: chunk
         }),
         redirect: 'follow'
@@ -178,15 +181,18 @@ async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50) {
       }
 
       const text = await res.text();
-      let data = {};
+      let data = null;
       try {
         data = JSON.parse(text);
-      } catch (_) {}
+      } catch {
+        errors.push(`第 ${i + 1} 批次回傳非 JSON: ${text.slice(0, 100)}`);
+        continue;
+      }
 
-      if (data.success !== false) {
+      if (data && data.success === true) {
         totalSynced += chunk.length;
       } else {
-        errors.push(`第 ${i + 1} 批次失敗: ${data.message || text.slice(0, 100)}`);
+        errors.push(`第 ${i + 1} 批次失敗: ${(data && (data.error || data.message)) || text.slice(0, 100)}`);
       }
     } catch (err) {
       errors.push(`第 ${i + 1} 批次網路例外: ${err.message}`);
@@ -334,13 +340,20 @@ export default {
       }
 
       const syncToSheet = url.searchParams.get('sync') !== 'false';
+      const regionSlug = url.searchParams.get('region') || '';
       const startTime = Date.now();
 
-      const hotels = await crawlApaHotels();
+      const hotels = await crawlApaHotels(regionSlug);
       let syncResult = null;
 
       if (syncToSheet && gasWebhookUrl) {
-        syncResult = await syncToGoogleSheet(gasWebhookUrl, '飯店', hotels, parseInt(env.BATCH_SIZE || '50', 10));
+        syncResult = await syncToGoogleSheet(
+          gasWebhookUrl,
+          '飯店',
+          hotels,
+          parseInt(env.BATCH_SIZE || '50', 10),
+          env.WEBHOOK_SECRET || ''
+        );
       }
 
       return new Response(JSON.stringify({

@@ -41,6 +41,7 @@ jobs:
       - name: Scrape URL in Cloud
         env:
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           INPUT_URL: ${{ inputs.url }}
           INPUT_CATEGORY: ${{ inputs.category }}
           INPUT_NAME: ${{ inputs.name }}

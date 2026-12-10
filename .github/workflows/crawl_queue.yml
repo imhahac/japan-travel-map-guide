@@ -23,6 +23,7 @@ jobs:
       - name: Run Queue Crawler
         env:
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
         run: |
           if [ -n "$GAS_WEBHOOK_URL" ]; then
             npm run crawl:url -- --from-queue

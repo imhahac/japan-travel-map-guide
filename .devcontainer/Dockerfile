@@ -6,3 +6,7 @@ RUN corepack enable && \
 
 # 切換至非 root 使用者 (node)
 USER node
+
+# 安裝 Antigravity CLI (agy) 並加入 PATH
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
+ENV PATH="/home/node/.local/bin:${PATH}"

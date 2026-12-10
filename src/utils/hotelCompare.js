@@ -67,7 +67,7 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
  * 比較 2~3 間飯店並標記每項指標之勝出者 ID（若全部相等則不標記勝出）
  */
 export function compareHotelsSurrounding(hotels = [], allSpots = [], stations = [], radiusMeters = COMPARE_RADIUS_METERS) {
-  const validHotels = (hotels || []).slice(0, MAX_COMPARE_HOTELS);
+  const validHotels = (hotels || []).filter((h) => h && h.id).slice(0, MAX_COMPARE_HOTELS);
   const rows = validHotels.map((h) => computeHotelSurroundingMetrics(h, allSpots, stations, radiusMeters));
 
   const findMaxWinnerIds = (getter) => {

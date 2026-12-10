@@ -1,10 +1,40 @@
 import fs from 'fs';
 import path from 'path';
+import dns from 'dns/promises';
+import net from 'net';
 import * as cheerio from 'cheerio';
 
-const PRIVATE_HOST_REGEX = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?|0\.0\.0\.0)/i;
+const PRIVATE_HOST_REGEX = /^(localhost|localhost\.|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?|0\.0\.0\.0)/i;
 
-function validateSafeHttpUrl(rawUrl) {
+function isPrivateOrReservedIp(ip) {
+  const cleanIp = String(ip || '').replace(/^\[|\]$/g, '');
+  const version = net.isIP(cleanIp);
+  if (version === 4) {
+    const parts = cleanIp.split('.').map((n) => parseInt(n, 10));
+    if (parts.length !== 4 || parts.some((n) => Number.isNaN(n))) return true;
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+    if (a >= 224) return true;
+    return false;
+  }
+  if (version === 6) {
+    const lower = cleanIp.toLowerCase();
+    if (lower === '::' || lower === '::1') return true;
+    if (lower.startsWith('::ffff:')) {
+      return isPrivateOrReservedIp(lower.slice(7));
+    }
+    if (/^(fc|fd)[0-9a-f]{2}:/i.test(lower)) return true; // ULA
+    if (/^fe[89ab][0-9a-f]:/i.test(lower)) return true; // Link-local
+    return false;
+  }
+  return false;
+}
+
+async function validateSafeHttpUrl(rawUrl, lookupFn = dns.lookup) {
   let parsed;
   try {
     parsed = new URL(rawUrl);
@@ -14,8 +44,17 @@ function validateSafeHttpUrl(rawUrl) {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     throw new Error(`不允許的 URL 協議: ${parsed.protocol}`);
   }
-  if (PRIVATE_HOST_REGEX.test(parsed.hostname)) {
+  const host = parsed.hostname.replace(/^\[|\]$/g, '');
+  if (PRIVATE_HOST_REGEX.test(host) || isPrivateOrReservedIp(host)) {
     throw new Error(`基於安全防護，禁止存取內部網路位址: ${parsed.hostname}`);
+  }
+  if (!net.isIP(host) && typeof lookupFn === 'function') {
+    const records = await lookupFn(host, { all: true });
+    for (const rec of records || []) {
+      if (isPrivateOrReservedIp(rec.address)) {
+        throw new Error(`基於安全防護，DNS 解析指向內部網路位址: ${rec.address}`);
+      }
+    }
   }
   return parsed.href;
 }
@@ -34,6 +73,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 const GAS_WEBHOOK_URL = process.env.GAS_WEBHOOK_URL;
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 
 async function geocodeAddress(address) {
   try {
@@ -55,10 +95,36 @@ async function geocodeAddress(address) {
   return null;
 }
 
-async function scrapeUrl(url, category = '飯店') {
+async function fetchSafeHtml(rawUrl, options = {}) {
+  const maxRedirects = 5;
+  let currentUrl = await validateSafeHttpUrl(rawUrl, options.lookupFn);
+  for (let hop = 0; hop <= maxRedirects; hop++) {
+    const res = await fetch(currentUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+      },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000)
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (!location) throw new Error(`HTTP ${res.status} redirect missing Location`);
+      const nextUrl = new URL(location, currentUrl).href;
+      currentUrl = await validateSafeHttpUrl(nextUrl, options.lookupFn);
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return await res.text();
+  }
+  throw new Error('Too many redirects');
+}
+
+async function scrapeUrl(url, category = '飯店', options = {}) {
   let safeUrl;
   try {
-    safeUrl = validateSafeHttpUrl(url);
+    safeUrl = await validateSafeHttpUrl(url, options.lookupFn);
   } catch (e) {
     console.error('URL 安全驗證失敗:', e.message);
     return null;
@@ -68,17 +134,7 @@ async function scrapeUrl(url, category = '飯店') {
 
   let html = '';
   try {
-    const res = await fetch(safeUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-      },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    html = await res.text();
+    html = await fetchSafeHtml(safeUrl, options);
   } catch (e) {
     console.error('抓取網頁失敗:', e.message);
     return null;
@@ -155,11 +211,10 @@ async function scrapeUrl(url, category = '飯店') {
     }
   }
 
-  // Fallback coords to Tokyo Station if not found
-  if (!lat || !lng) {
-    lat = 35.681236;
-    lng = 139.767125;
-    console.log('[INFO] 未取得經緯度，預設指向東京車站周邊');
+  // Skip if coordinates could not be resolved
+  if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng)) || !lat || !lng) {
+    console.warn(`[WARN] 無法取得有效經緯度，略過寫入: ${safeUrl}`);
+    return null;
   }
 
   // 7. Nearest Station and Walking Minutes
@@ -210,6 +265,7 @@ async function scrapeUrl(url, category = '飯店') {
         body: JSON.stringify({
           action: 'upsert',
           sheetName: category,
+          secret: WEBHOOK_SECRET,
           rows: [spot]
         })
       });
@@ -242,17 +298,24 @@ async function handleQueue() {
   }
   console.log('正在從 Google Sheet 取得待爬取清單...');
   try {
-    const res = await fetch(`${GAS_WEBHOOK_URL}?action=getQueue`);
+    const queueUrl = new URL(GAS_WEBHOOK_URL);
+    queueUrl.searchParams.set('action', 'getQueue');
+    if (WEBHOOK_SECRET) queueUrl.searchParams.set('secret', WEBHOOK_SECRET);
+    const res = await fetch(queueUrl.href);
     const data = await res.json();
     const queue = data.queue || [];
     console.log(`待爬清單共 ${queue.length} 筆`);
     for (const item of queue) {
-      await scrapeUrl(item.url, item.category);
-      // Mark as done
+      const scraped = await scrapeUrl(item.url, item.category);
+      if (!scraped) {
+        console.warn(`⚠️ 爬取失敗或略過，保留 PENDING 狀態: ${item.url}`);
+        continue;
+      }
+      // Mark as done only when scrape succeeded
       await fetch(GAS_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'markQueueDone', url: item.url })
+        body: JSON.stringify({ action: 'markQueueDone', url: item.url, secret: WEBHOOK_SECRET })
       });
       console.log(`已標記 ${item.url} 為 DONE`);
     }
@@ -278,4 +341,7 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

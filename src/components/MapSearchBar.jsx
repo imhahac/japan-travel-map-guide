@@ -130,12 +130,13 @@ export default function MapSearchBar({
     const handleGlobalKeyDown = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
       const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
+      const hasOpenModal = Boolean(document.querySelector('.collections-modal-backdrop, .taxi-modal-backdrop'));
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         inputRef.current?.focus();
         setIsOpen(true);
-      } else if (e.key === '/' && !isEditing) {
+      } else if (e.key === '/' && !isEditing && !hasOpenModal) {
         e.preventDefault();
         inputRef.current?.focus();
         setIsOpen(true);
@@ -145,15 +146,15 @@ export default function MapSearchBar({
     return () => document.removeEventListener('keydown', handleGlobalKeyDown);
   }, []);
 
-  // Close dropdown on outside click
+  // Close dropdown on outside pointerdown (supports touch + mouse)
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
+    return () => document.removeEventListener('pointerdown', handleClickOutside);
   }, []);
 
   const searchableSpots = searchIndexSpots && searchIndexSpots.length > 0 ? searchIndexSpots : spots;
@@ -383,7 +384,7 @@ export default function MapSearchBar({
                   onClick={() => {
                     setIsOpen(false);
                     setHighlightIdx(-1);
-                    onShowAllExternalSpots(externalResults);
+                    onShowAllExternalSpots(externalResults, trimmedQuery);
                   }}
                 >
                   <MapPin size={13} />

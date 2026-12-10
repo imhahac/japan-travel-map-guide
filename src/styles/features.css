@@ -775,6 +775,10 @@
   font-weight: 700;
   color: var(--text-muted);
   white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--bg-card);
+  z-index: 2;
 }
 
 .compare-metric-label {
@@ -932,7 +936,7 @@
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--bg-main);
+  background: var(--bg-surface);
   color: var(--text-main);
   font-size: 0.84rem;
 }
@@ -1110,7 +1114,13 @@
 }
 
 @media (max-width: 860px) {
+  .pin-drop-mode-banner {
+    top: 6.4rem;
+    max-width: calc(100% - 1.5rem);
+    font-size: 0.72rem;
+  }
+
   .floating-compare-tray {
-    bottom: 5.2rem;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
   }
 }

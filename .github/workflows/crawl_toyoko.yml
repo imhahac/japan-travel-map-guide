@@ -27,6 +27,7 @@ jobs:
       - name: Run Toyoko Inn Crawler in Cloud
         env:
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
         run: |
           npm run crawl:toyoko
           npm run generate
