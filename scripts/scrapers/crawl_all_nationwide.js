@@ -26,7 +26,7 @@ import { crawlKuraSushi } from './crawl_kura.js';
 import { crawlOotoya } from './crawl_ootoya.js';
 import { crawlKomeda } from './crawl_komeda.js';
 import { crawlYayoiken } from './crawl_yayoiken.js';
-import { crawlBicCamera } from './crawl_bic_camera.js';
+import { crawlBicCameraLive } from './crawl_bic_camera.js';
 import { crawlSaizeriya } from './crawl_saizeriya.js';
 import { crawlShakeShack } from './crawl_shakeshack.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -80,7 +80,7 @@ export async function runNationwidePipeline(options = {}) {
 
   // 1. Bic Camera
   if (brands.includes('bic_camera')) {
-    results.bicCamera = await getSeedOrFetch('bic_camera', 'bic_camera_seed.json', crawlBicCamera);
+    results.bicCamera = await getSeedOrFetch('bic_camera', 'bic_camera_seed.json', crawlBicCameraLive);
   }
 
   // 2. すき家 (Sukiya)
@@ -122,7 +122,7 @@ export async function runNationwidePipeline(options = {}) {
   // 6. 客美多咖啡 (Komeda)
   if (brands.includes('komeda')) {
     try {
-      results.komeda = await getSeedOrFetch('komeda', 'komeda_seed.json', crawlKomeda, { maxDetailFetch: 1200 });
+      results.komeda = await getSeedOrFetch('komeda', 'komeda_seed.json', crawlKomeda, { maxDetailFetch: 1500 });
     } catch (err) {
       console.error('❌ [客美多咖啡] 抓取異常:', err.message);
     }
@@ -131,7 +131,7 @@ export async function runNationwidePipeline(options = {}) {
   // 7. 壽司郎 (Sushiro)
   if (brands.includes('sushiro')) {
     try {
-      results.sushiro = await getSeedOrFetch('sushiro', 'sushiro_seed.json', crawlSushiro, { maxDetailFetch: 700 });
+      results.sushiro = await getSeedOrFetch('sushiro', 'sushiro_seed.json', crawlSushiro, { maxDetailFetch: 1000 });
     } catch (err) {
       console.error('❌ [壽司郎] 抓取異常:', err.message);
     }

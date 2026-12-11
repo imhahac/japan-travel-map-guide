@@ -33,22 +33,36 @@ const PREF_CENTERS = {
   '鹿児島県': [31.5602, 130.5581], '沖縄県': [26.2124, 127.6809]
 };
 
-function geocodeAddress(address, pref) {
-  // Direct instant resolution based on prefecture and city
-  const center = PREF_CENTERS[pref] || [35.6895, 139.6917];
-  // Slightly adjust by hash to avoid exact coordinate overlap
-  let hash = 0;
-  for (let i = 0; i < address.length; i++) {
-    hash = ((hash << 5) - hash) + address.charCodeAt(i);
-    hash |= 0;
+async function geocodeAddressWithGSI(address) {
+  if (!address) return null;
+  const cleanAddr = address
+    .replace(/^〒\d{3}-\d{4}\s*/, '')
+    .replace(/\s+/g, '')
+    .trim();
+  const candidates = [
+    cleanAddr,
+    cleanAddr.replace(/(B?\d+F|地下\d+階|\d+階).*$/i, '')
+  ].filter(Boolean);
+
+  for (const q of [...new Set(candidates)]) {
+    try {
+      const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(q)}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0 && Array.isArray(data[0]?.geometry?.coordinates)) {
+        const [lng, lat] = data[0].geometry.coordinates;
+        if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146) {
+          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+        }
+      }
+    } catch (_) {}
   }
-  const latOffset = ((Math.abs(hash) % 1000) - 500) * 0.0001;
-  const lngOffset = ((Math.abs(hash >> 3) % 1000) - 500) * 0.0001;
-  return { lat: Number((center[0] + latOffset).toFixed(6)), lng: Number((center[1] + lngOffset).toFixed(6)) };
+  return null;
 }
 
 export async function crawlKuraSushi(stationsList = [], options = {}) {
-  const { maxStores = 1000, verbose = true } = options;
+  const { maxStores = 1000, verbose = true, skipGsi = Boolean(process.env.VITEST) } = options;
   if (verbose) console.log('🚀 [藏壽司] 開始抓取官方全日本門市清單 (shop.kurasushi.co.jp/all)...');
 
   const res = await fetchWithRetry('https://shop.kurasushi.co.jp/all', {}, 3, 15000);
@@ -72,47 +86,61 @@ export async function crawlKuraSushi(stationsList = [], options = {}) {
 
   const allSpots = [];
   const limitToProcess = Math.min(rawStores.length, maxStores);
+  const targetItems = rawStores.slice(0, limitToProcess);
+  const BATCH_SIZE = 20;
+  let gsiHits = 0;
+  let fallbackHits = 0;
 
-  for (let i = 0; i < limitToProcess; i++) {
-    const item = rawStores[i];
-    const rawName = item.name || '';
-    // Clean name: remove price tags like 【１皿115円～】
-    const cleanStoreName = rawName.replace(/【[^】]+】/g, '').trim();
-    const fullName = cleanStoreName.startsWith('くら寿司') ? cleanStoreName : `くら寿司 ${cleanStoreName}`;
+  for (let i = 0; i < targetItems.length; i += BATCH_SIZE) {
+    const batch = targetItems.slice(i, i + BATCH_SIZE);
+    await Promise.all(batch.map(async (item, batchIdx) => {
+      const storeIdx = i + batchIdx;
+      const rawName = item.name || '';
+      const cleanStoreName = rawName.replace(/【[^】]+】/g, '').trim();
+      const fullName = cleanStoreName.startsWith('くら寿司') ? cleanStoreName : `くら寿司 ${cleanStoreName}`;
 
-    const pref = item.pref || item.address?.administrativeArea || '其他';
-    const addressLines = Array.isArray(item.address?.addressLines) ? item.address.addressLines.join(' ') : (item.address?.addressLines || '');
-    let fullAddress = `${pref} ${addressLines}`.trim();
-    if (addressLines.startsWith(pref)) {
-      fullAddress = addressLines;
-    }
+      const pref = item.pref || item.address?.administrativeArea || '其他';
+      const addressLines = Array.isArray(item.address?.addressLines) ? item.address.addressLines.join(' ') : (item.address?.addressLines || '');
+      let fullAddress = `${pref} ${addressLines}`.trim();
+      if (addressLines.startsWith(pref)) {
+        fullAddress = addressLines;
+      }
 
-    const phone = item.phone || '';
-    const storeId = `${i + 1}`;
+      const phone = item.phone || '';
+      const storeId = `${storeIdx + 1}`;
 
-    const { lat, lng } = await geocodeAddress(fullAddress, pref);
+      let coord = skipGsi ? null : await geocodeAddressWithGSI(fullAddress);
+      if (coord) {
+        gsiHits++;
+      } else {
+        const center = PREF_CENTERS[pref];
+        if (!center) return;
+        coord = { lat: center[0], lng: center[1] };
+        fallbackHits++;
+      }
 
-    const spot = formatSpotRecord({
-      id: `dining-kura-${storeId}`,
-      category: '美食餐廳',
-      subcategory: '壽司',
-      brand: '藏壽司',
-      name: fullName,
-      nameJa: fullName,
-      prefecture: pref,
-      address: fullAddress,
-      lat,
-      lng,
-      phone,
-      bookingUrl: 'https://shop.kurasushi.co.jp/all',
-      tags: ['無添加壽司', '扭蛋遊戲 (Bikkura Pon)', '抗菌壽司罩'],
-      notes: `藏壽司 ${cleanStoreName}，地址：${fullAddress}，電話：${phone}。`
-    }, stationsList);
+      const spot = formatSpotRecord({
+        id: `dining-kura-${storeId}`,
+        category: '美食餐廳',
+        subcategory: '壽司',
+        brand: '藏壽司',
+        name: fullName,
+        nameJa: fullName,
+        prefecture: pref,
+        address: fullAddress,
+        lat: coord.lat,
+        lng: coord.lng,
+        phone,
+        bookingUrl: 'https://shop.kurasushi.co.jp/all',
+        tags: ['無添加壽司', '扭蛋遊戲 (Bikkura Pon)', '抗菌壽司罩'],
+        notes: `藏壽司 ${cleanStoreName}，地址：${fullAddress}，電話：${phone}。`
+      }, stationsList);
 
-    if (spot) allSpots.push(spot);
+      if (spot) allSpots.push(spot);
+    }));
 
-    if (verbose && (i + 1) % 100 === 0) {
-      console.log(`  ✓ 處理進度: ${i + 1} / ${limitToProcess}`);
+    if (verbose && ((i + BATCH_SIZE) % 100 === 0 || i + BATCH_SIZE >= targetItems.length)) {
+      console.log(`  ✓ 地理編碼進度: ${Math.min(i + BATCH_SIZE, targetItems.length)} / ${targetItems.length} (GSI 精準定位: ${gsiHits}, Fallback: ${fallbackHits})`);
     }
   }
 

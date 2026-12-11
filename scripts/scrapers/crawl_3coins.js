@@ -237,23 +237,45 @@ export const THREECOINS_BENCHMARK_STORES = [
 ];
 
 export async function crawl3CoinsRaw(options = {}) {
-  const url = 'https://palcloset.storelocator.jp/api/pointlist/?limit=2000';
-  console.log(`[3COINS Scraper] 正在從 PAL CLOSET 官方 Store Locator API 擷取全量門市: ${url}`);
+  const limit = 500;
+  let page = 1;
+  let total = Infinity;
+  const rawItems = [];
+  const seenIds = new Set();
+  console.log('[3COINS Scraper] 正在從 PAL CLOSET 官方 Store Locator API 分頁擷取全量門市...');
 
-  const res = await fetchWithRetry(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-      'Referer': 'https://palcloset.storelocator.jp/list/?iframe&c=3coins'
+  while (rawItems.length < total) {
+    const url = `https://palcloset.storelocator.jp/api/pointlist/?limit=${limit}&page=${page}`;
+    const res = await fetchWithRetry(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Referer': 'https://palcloset.storelocator.jp/list/?iframe&c=3coins'
+      }
+    }, 3, 10000);
+
+    if (!res.ok) {
+      throw new Error(`PAL CLOSET API 回應失敗 (${res.status})`);
     }
-  }, 3, 10000);
 
-  if (!res.ok) {
-    throw new Error(`PAL CLOSET API 回應失敗 (${res.status})`);
+    const data = await res.json();
+    const items = Array.isArray(data?.items) ? data.items : [];
+    if (typeof data?.total === 'number' && data.total >= 0) {
+      total = data.total;
+    } else if (items.length < limit) {
+      total = rawItems.length + items.length;
+    }
+    let added = 0;
+    for (const it of items) {
+      if (it?.id && !seenIds.has(it.id)) {
+        seenIds.add(it.id);
+        rawItems.push(it);
+        added++;
+      }
+    }
+    if (items.length === 0 || added === 0 || items.length < limit) break;
+    page++;
   }
-
-  const data = await res.json();
-  const rawItems = data?.items || [];
-  console.log(`[3COINS Scraper] API 總門市項目: ${rawItems.length}，正在篩選 3COINS 旗下品牌門市...`);
+  console.log(`[3COINS Scraper] API 總門市項目: ${rawItems.length} (total=${total})，正在篩選 3COINS 旗下品牌門市...`);
 
   const threeCoinsStores = [];
   for (const item of rawItems) {

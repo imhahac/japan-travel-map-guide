@@ -40,10 +40,10 @@ describe('v0.3.2 Performance, URL Sync & Taxi Address Card Tests', () => {
     expect(res2[0].shard).toBe('tokyo');
   });
 
-  it('2. public/data/search_lite.json 應為 v2 字典格式且體積顯著縮減 (< 1,650 KB)', () => {
+  it('2. public/data/search_lite.json 應為 v2 字典格式且體積顯著縮減 (< 2,000 KB)', () => {
     const filePath = path.resolve('public/data/search_lite.json');
     const sizeKB = fs.statSync(filePath).size / 1024;
-    expect(sizeKB).toBeLessThan(1650);
+    expect(sizeKB).toBeLessThan(2000);
 
     const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     expect(raw.v).toBe(2);

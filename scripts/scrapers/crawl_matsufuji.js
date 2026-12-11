@@ -252,7 +252,18 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
     const match = html.match(/<script[^>]*>(\[\["ShallowReactive"[\s\S]*?)<\/script>/);
     if (match) {
       const parsed = JSON.parse(match[1]);
-      const storeIndices = parsed[185] || [];
+      // 動態掃描 Nuxt3 ShallowReactive payload 中的門市索引陣列，避免寫死 index 位移失效
+      const candidateArrays = parsed.filter(
+        (entry) =>
+          Array.isArray(entry) &&
+          entry.length > 0 &&
+          entry.every((x) => typeof x === 'number' && Number.isInteger(x) && x >= 0 && x < parsed.length) &&
+          parsed[entry[0]] &&
+          typeof parsed[entry[0]] === 'object' &&
+          'brand' in parsed[entry[0]] &&
+          'address' in parsed[entry[0]]
+      );
+      const storeIndices = candidateArrays.sort((a, b) => b.length - a.length)[0] || [];
 
       for (const storeIdx of storeIndices) {
         const rawStore = parsed[storeIdx];

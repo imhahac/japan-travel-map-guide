@@ -91,7 +91,7 @@ export const NEGISHI_BENCHMARK_STORES = [
     subcategory: '定食',
     brand: 'ねぎし',
     address: '大阪府大阪市北区大深町1-1 LINKS UMEDA 8階',
-    lat: 35.7028, // will calibrate or match
+    lat: 34.7028, // 大阪梅田實際緯度
     lng: 135.4958,
     phone: '06-6940-7876',
     hours: '11:00～23:00',

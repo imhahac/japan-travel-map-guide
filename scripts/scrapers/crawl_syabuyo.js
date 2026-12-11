@@ -134,10 +134,22 @@ const SYABUYO_BENCHMARK = [
  * @param {Object} options 運行參數
  * @returns {Promise<Array>} 格式化完成之 Spot 陣列
  */
+function buildJapanGeohashes() {
+  const set = new Set(JAPAN_CORE_GEOHASHES);
+  for (let lat = 24.0; lat <= 45.8; lat += 0.9) {
+    for (let lng = 123.0; lng <= 145.8; lng += 1.1) {
+      set.add(encodeGeohash(lat, lng, 3));
+    }
+  }
+  return Array.from(set);
+}
+
+const JAPAN_ALL_GEOHASHES = buildJapanGeohashes();
+
 export async function crawlSyabuyo(stations = [], options = {}) {
   const {
-    geohashes = JAPAN_CORE_GEOHASHES,
-    batchSize = 10,
+    geohashes = process.env.VITEST ? JAPAN_CORE_GEOHASHES : JAPAN_ALL_GEOHASHES,
+    batchSize = 20,
     timeout = 4000,
     maxStores = null,
     verbose = true

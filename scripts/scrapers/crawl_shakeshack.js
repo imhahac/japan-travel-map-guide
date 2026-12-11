@@ -96,8 +96,21 @@ export async function crawlShakeShack(stationsList = [], options = {}) {
     allSpots.push(...buildFromFallback());
   } else {
     try {
-      const res = await fetchWithRetry(listUrl, {}, 2, 4000);
-      const locations = await res.json();
+      const locations = [];
+      let page = 1;
+      let totalPages = 1;
+      while (page <= totalPages) {
+        const pageUrl = `${listUrl}${listUrl.includes('?') ? '&' : '?'}page=${page}`;
+        const res = await fetchWithRetry(pageUrl, {}, 2, 4000);
+        if (!res.ok) break;
+        const tp = parseInt(res.headers.get('x-wp-totalpages') || '1', 10);
+        if (Number.isFinite(tp) && tp >= 1) totalPages = tp;
+        const pageItems = await res.json();
+        if (!Array.isArray(pageItems) || pageItems.length === 0) break;
+        locations.push(...pageItems);
+        if (pageItems.length < 100) break;
+        page++;
+      }
       if (verbose) console.log(`   [Shake Shack] 成功取得官方門市列表，共 ${locations.length} 間門市。`);
 
       const targetLocations = locations.slice(0, maxStores);
@@ -146,9 +159,17 @@ export async function crawlShakeShack(stationsList = [], options = {}) {
           address = fallback.address || `東京都 (${title})`;
         }
 
-        const coord = (fallback.lat && fallback.lng)
+        let coord = (fallback.lat && fallback.lng)
           ? { lat: fallback.lat, lng: fallback.lng }
-          : { lat: 35.672778, lng: 139.718889 };
+          : null;
+
+        if (!coord && address) {
+          coord = await geocodeAddressWithGsi(address);
+        }
+        if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) {
+          if (verbose) console.warn(`⚠️ [Shake Shack] 無法解析座標，略過: ${title}`);
+          return;
+        }
 
         const cleanTitle = title.replace(/^Shake\s*Shack\s*/i, '').trim();
         const fullName = `Shake Shack ${cleanTitle}`;

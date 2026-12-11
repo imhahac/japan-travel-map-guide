@@ -1,6 +1,6 @@
 [
   {
-    "id": "shopping-3coins-5630144",
+    "id": "shopping-3coins-5723774",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -26,33 +26,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県つくば市稲岡66-1イオンモールつくば3F。"
   },
   {
-    "id": "shopping-3coins-5630142",
-    "category": "購物藥妝",
-    "subcategory": "生活雜貨",
-    "brand": "3COINS",
-    "name": "3COINS イオンモール京都桂川店",
-    "nameJa": "3COINS イオンモール京都桂川店",
-    "region": "關西",
-    "prefecture": "京都府",
-    "nearestStation": "周邊生活圈",
-    "stationLine": "",
-    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
-    "walkMinutes": 15,
-    "address": "京都府京都市南区久世高田町376番1 イオンモール京都桂川 3F",
-    "coordinates": "34.965179, 135.706496",
-    "lat": 34.965179,
-    "lng": 135.706496,
-    "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BA%AC%E9%83%BD%E6%A1%82%E5%B7%9D%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E4%B9%85%E4%B8%96%E9%AB%98%E7%94%B0%E7%94%BA376%E7%95%AA1%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BA%AC%E9%83%BD%E6%A1%82%E5%B7%9D%203F",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市南区久世高田町376番1 イオンモール京都桂川 3F。"
-  },
-  {
-    "id": "shopping-3coins-5630141",
+    "id": "shopping-3coins-5723772",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -78,7 +52,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市中央区三宮町2-10-7 グレース神戸ビル 1F。"
   },
   {
-    "id": "shopping-3coins-5630140",
+    "id": "shopping-3coins-5723771",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -104,7 +78,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都世田谷区玉川2-21-1 二子玉川ライズS.C ステーションマーケット1F。"
   },
   {
-    "id": "shopping-3coins-5630138",
+    "id": "shopping-3coins-5723769",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -130,7 +104,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市西区高島2-16横浜ポルタB1F。"
   },
   {
-    "id": "shopping-3coins-5630137",
+    "id": "shopping-3coins-5723768",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -156,7 +130,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：和歌山県和歌山市美園町5-61 和歌山MIO 本館4F。"
   },
   {
-    "id": "shopping-3coins-5630136",
+    "id": "shopping-3coins-5723767",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -182,7 +156,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：熊本県菊池郡菊陽町光の森7丁目33番地1ゆめタウン光の森2F。"
   },
   {
-    "id": "shopping-3coins-5630134",
+    "id": "shopping-3coins-5723765",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -208,7 +182,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市中央区南船場3長堀地下街4-74。"
   },
   {
-    "id": "shopping-3coins-5630133",
+    "id": "shopping-3coins-5723764",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -234,7 +208,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都大田区大森北1-6-16アトレ大森2F。"
   },
   {
-    "id": "shopping-3coins-5630055",
+    "id": "shopping-3coins-5723686",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -260,7 +234,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府和泉市あゆみ野4-4-7ららぽーと和泉2F。"
   },
   {
-    "id": "shopping-3coins-5630054",
+    "id": "shopping-3coins-5723685",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -286,7 +260,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市中央区難波5丁目なんなんタウン1号。"
   },
   {
-    "id": "shopping-3coins-5630053",
+    "id": "shopping-3coins-5723684",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -312,7 +286,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都大田区西蒲田7-69-1東急プラザ3F。"
   },
   {
-    "id": "shopping-3coins-5630051",
+    "id": "shopping-3coins-5723682",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -338,7 +312,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大分県大分市要町1番14号アミュプラザおおいた3F。"
   },
   {
-    "id": "shopping-3coins-5630048",
+    "id": "shopping-3coins-5723679",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -364,7 +338,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県松戸市松戸1149-1プラーレ松戸2F。"
   },
   {
-    "id": "shopping-3coins-5630045",
+    "id": "shopping-3coins-5723676",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -390,7 +364,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都港区新橋2丁目17-14JR新橋駅構内B1F。"
   },
   {
-    "id": "shopping-3coins-5630011",
+    "id": "shopping-3coins-5723642",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -416,7 +390,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市伏見区桃山町山ノ下32。"
   },
   {
-    "id": "shopping-3coins-5630002",
+    "id": "shopping-3coins-5723632",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -442,7 +416,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都杉並区阿佐ヶ谷南3丁目58-1 ビーンズ阿佐ヶ谷2F。"
   },
   {
-    "id": "shopping-3coins-5630001",
+    "id": "shopping-3coins-5723631",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -468,7 +442,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：熊本県熊本市南区田井島1丁目2番1号 ゆめタウンはません1F。"
   },
   {
-    "id": "shopping-3coins-5630000",
+    "id": "shopping-3coins-5723630",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -494,7 +468,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県行橋市西宮市3丁目8-1 ゆめタウン行橋1F。"
   },
   {
-    "id": "shopping-3coins-5629999",
+    "id": "shopping-3coins-5723629",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -520,7 +494,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川口市栄町3丁目1-24 JR川口駅2F 改札外。"
   },
   {
-    "id": "shopping-3coins-5629998",
+    "id": "shopping-3coins-5723628",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -546,7 +520,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：香川県丸亀市新田町150 ゆめタウン丸亀1F。"
   },
   {
-    "id": "shopping-3coins-5629997",
+    "id": "shopping-3coins-5723627",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -572,7 +546,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県福山市入船町3-1-60 ゆめタウン福山1F。"
   },
   {
-    "id": "shopping-3coins-5629996",
+    "id": "shopping-3coins-5723626",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -598,7 +572,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山口県下松市中央町21-3ゆめタウン下松3F。"
   },
   {
-    "id": "shopping-3coins-5629995",
+    "id": "shopping-3coins-5723625",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -624,33 +598,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市南区宇品西6丁目7-14 ゆめタウンみゆき1F。"
   },
   {
-    "id": "shopping-3coins-5629994",
-    "category": "購物藥妝",
-    "subcategory": "生活雜貨",
-    "brand": "3COINS",
-    "name": "3COINS リエール藤沢店",
-    "nameJa": "3COINS リエール藤沢店",
-    "region": "關東",
-    "prefecture": "神奈川県",
-    "nearestStation": "鎌倉藤澤站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 鎌倉藤澤站 步行約 7 分鐘",
-    "walkMinutes": 7,
-    "address": "神奈川県藤沢市南藤沢1-2 リエール藤沢3F",
-    "coordinates": "35.33885954, 139.4879356",
-    "lat": 35.33885954,
-    "lng": 139.4879356,
-    "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E3%83%AA%E3%82%A8%E3%83%BC%E3%83%AB%E8%97%A4%E6%B2%A2%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%8D%97%E8%97%A4%E6%B2%A21-2%20%E3%83%AA%E3%82%A8%E3%83%BC%E3%83%AB%E8%97%A4%E6%B2%A23F",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県藤沢市南藤沢1-2 リエール藤沢3F。"
-  },
-  {
-    "id": "shopping-3coins-5629993",
+    "id": "shopping-3coins-5723624",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -676,7 +624,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都台東区上野7-1-1 JR駅構内3F ecute上野内。"
   },
   {
-    "id": "shopping-3coins-5629992",
+    "id": "shopping-3coins-5723623",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -702,7 +650,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市浦和区北浦和3-3-5JR北浦和駅構内。"
   },
   {
-    "id": "shopping-3coins-5629991",
+    "id": "shopping-3coins-5723622",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -728,7 +676,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県相模原市緑区橋本6-1-25JR橋本駅構内。"
   },
   {
-    "id": "shopping-3coins-5629990",
+    "id": "shopping-3coins-5723621",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -754,7 +702,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区新宿3-38-2 JR新宿構内南改札内。"
   },
   {
-    "id": "shopping-3coins-5629989",
+    "id": "shopping-3coins-5723620",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -780,7 +728,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山口県山口市大内千坊6丁目9-1 ゆめタウン山口1F。"
   },
   {
-    "id": "shopping-3coins-5629988",
+    "id": "shopping-3coins-5723619",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -806,7 +754,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県飯塚市菰田西3丁目6-1 ゆめタウン飯塚2F。"
   },
   {
-    "id": "shopping-3coins-5629987",
+    "id": "shopping-3coins-5723618",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -832,7 +780,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県習志野市津田沼1-1-1 JR津田沼駅構内。"
   },
   {
-    "id": "shopping-3coins-5629986",
+    "id": "shopping-3coins-5723617",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -858,7 +806,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都渋谷区恵比寿南1-5-5。"
   },
   {
-    "id": "shopping-3coins-5629985",
+    "id": "shopping-3coins-5723616",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -870,21 +818,47 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 西船橋站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "千葉県船橋市西船4丁目27番7号 JR西船橋駅改札外2階",
+    "address": "千葉県船橋市西船4丁目27番7号 JR西船橋駅改札外2F",
     "coordinates": "35.7079691, 139.9576991",
     "lat": 35.7079691,
     "lng": 139.9576991,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E3%83%9A%E3%83%AA%E3%82%A8%E8%A5%BF%E8%88%B9%E6%A9%8B%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E8%88%B9%E6%A9%8B%E5%B8%82%E8%A5%BF%E8%88%B94%E4%B8%81%E7%9B%AE27%E7%95%AA7%E5%8F%B7%20JR%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85%E6%94%B9%E6%9C%AD%E5%A4%962%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E3%83%9A%E3%83%AA%E3%82%A8%E8%A5%BF%E8%88%B9%E6%A9%8B%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E8%88%B9%E6%A9%8B%E5%B8%82%E8%A5%BF%E8%88%B94%E4%B8%81%E7%9B%AE27%E7%95%AA7%E5%8F%B7%20JR%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85%E6%94%B9%E6%9C%AD%E5%A4%962F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：千葉県船橋市西船4丁目27番7号 JR西船橋駅改札外2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：千葉県船橋市西船4丁目27番7号 JR西船橋駅改札外2F。"
   },
   {
-    "id": "shopping-3coins-5629984",
+    "id": "shopping-3coins-5723615",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus リエール藤沢店【12/10 OPEN】",
+    "nameJa": "3COINS +plus リエール藤沢店【12/10 OPEN】",
+    "region": "關東",
+    "prefecture": "神奈川県",
+    "nearestStation": "鎌倉藤澤站",
+    "stationLine": "JR / 地鐵",
+    "stationAccess": "鄰近 鎌倉藤澤站 步行約 7 分鐘",
+    "walkMinutes": 7,
+    "address": "神奈川県藤沢市南藤沢1-2 リエール藤沢 3F",
+    "coordinates": "35.33885954, 139.4879356",
+    "lat": 35.33885954,
+    "lng": 139.4879356,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%83%AA%E3%82%A8%E3%83%BC%E3%83%AB%E8%97%A4%E6%B2%A2%E5%BA%97%E3%80%9012%2F10%20OPEN%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%8D%97%E8%97%A4%E6%B2%A21-2%20%E3%83%AA%E3%82%A8%E3%83%BC%E3%83%AB%E8%97%A4%E6%B2%A2%203F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県藤沢市南藤沢1-2 リエール藤沢 3F。"
+  },
+  {
+    "id": "shopping-3coins-5723614",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -896,21 +870,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "愛知県稲沢市長野7丁目1-2リーフウォーク稲沢1階",
+    "address": "愛知県稲沢市長野7丁目1-2リーフウォーク稲沢1F",
     "coordinates": "35.26133028577, 136.818549087787",
     "lat": 35.26133028577,
     "lng": 136.818549087787,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E7%A8%B2%E6%B2%A2%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%A8%B2%E6%B2%A2%E5%B8%82%E9%95%B7%E9%87%8E7%E4%B8%81%E7%9B%AE1-2%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E7%A8%B2%E6%B2%A21%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E7%A8%B2%E6%B2%A2%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%A8%B2%E6%B2%A2%E5%B8%82%E9%95%B7%E9%87%8E7%E4%B8%81%E7%9B%AE1-2%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E7%A8%B2%E6%B2%A21F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県稲沢市長野7丁目1-2リーフウォーク稲沢1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県稲沢市長野7丁目1-2リーフウォーク稲沢1F。"
   },
   {
-    "id": "shopping-3coins-5629983",
+    "id": "shopping-3coins-5723613",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -936,7 +910,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府守口市大日東町1-18 イオンモール大日2F。"
   },
   {
-    "id": "shopping-3coins-5629982",
+    "id": "shopping-3coins-5723612",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -962,7 +936,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市厚別区厚別中央2条5丁目7番 サンピアザB1F。"
   },
   {
-    "id": "shopping-3coins-5629981",
+    "id": "shopping-3coins-5723611",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -974,21 +948,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 濱松站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "静岡県浜松市中央区旭町12-1新館2階",
+    "address": "静岡県浜松市中央区旭町12-1新館2F",
     "coordinates": "34.7043201, 137.7328766",
     "lat": 34.7043201,
     "lng": 137.7328766,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%81%A0%E9%89%84%E7%99%BE%E8%B2%A8%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%AD%E7%94%BA12-1%E6%96%B0%E9%A4%A82%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%81%A0%E9%89%84%E7%99%BE%E8%B2%A8%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%AD%E7%94%BA12-1%E6%96%B0%E9%A4%A82F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：静岡県浜松市中央区旭町12-1新館2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：静岡県浜松市中央区旭町12-1新館2F。"
   },
   {
-    "id": "shopping-3coins-5629980",
+    "id": "shopping-3coins-5723610",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1014,7 +988,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市都筑区茅ヶ崎中央5番1号 港北 TOKYU S.C.A館 地下1F。"
   },
   {
-    "id": "shopping-3coins-5629979",
+    "id": "shopping-3coins-5723609",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1040,7 +1014,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市中央区南二条西三丁目 札幌地下街ポールタウンB1F。"
   },
   {
-    "id": "shopping-3coins-5629978",
+    "id": "shopping-3coins-5723608",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1066,7 +1040,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大分県中津市三佐知1032 イオンモール三光1F。"
   },
   {
-    "id": "shopping-3coins-5629977",
+    "id": "shopping-3coins-5723607",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1092,7 +1066,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横須賀市若松町2-30 モアーズシティ6F。"
   },
   {
-    "id": "shopping-3coins-5629976",
+    "id": "shopping-3coins-5723606",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1104,21 +1078,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "岐阜県関市倉知516マーゴ本館1階",
+    "address": "岐阜県関市倉知516マーゴ本館1F",
     "coordinates": "35.4779098, 136.9001118",
     "lat": 35.4779098,
     "lng": 136.9001118,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%96%A2%E3%83%9E%E3%83%BC%E3%82%B4%E5%BA%97%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%96%A2%E5%B8%82%E5%80%89%E7%9F%A5516%E3%83%9E%E3%83%BC%E3%82%B4%E6%9C%AC%E9%A4%A81%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%96%A2%E3%83%9E%E3%83%BC%E3%82%B4%E5%BA%97%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%96%A2%E5%B8%82%E5%80%89%E7%9F%A5516%E3%83%9E%E3%83%BC%E3%82%B4%E6%9C%AC%E9%A4%A81F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：岐阜県関市倉知516マーゴ本館1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：岐阜県関市倉知516マーゴ本館1F。"
   },
   {
-    "id": "shopping-3coins-5629975",
+    "id": "shopping-3coins-5723605",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1144,7 +1118,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市西区みなとみらい3-5-1MARK IS みなとみらい2F。"
   },
   {
-    "id": "shopping-3coins-5629974",
+    "id": "shopping-3coins-5723604",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1170,7 +1144,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市港区西茶屋2丁目11イオンモール名古屋茶屋店1F。"
   },
   {
-    "id": "shopping-3coins-5629973",
+    "id": "shopping-3coins-5723603",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1182,21 +1156,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "兵庫県神戸市垂水区海岸通12-2",
+    "address": "兵庫県神戸市垂水区海岸通12-2 MARINE PIA MALL2F",
     "coordinates": "34.626076079277, 135.047360220261",
     "lat": 34.626076079277,
     "lng": 135.047360220261,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%94%E3%82%A2%E7%A5%9E%E6%88%B8%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E5%9E%82%E6%B0%B4%E5%8C%BA%E6%B5%B7%E5%B2%B8%E9%80%9A12-2",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%94%E3%82%A2%E7%A5%9E%E6%88%B8%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E5%9E%82%E6%B0%B4%E5%8C%BA%E6%B5%B7%E5%B2%B8%E9%80%9A12-2%20MARINE%20PIA%20MALL2F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市垂水区海岸通12-2。"
+    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市垂水区海岸通12-2 MARINE PIA MALL2F。"
   },
   {
-    "id": "shopping-3coins-5629972",
+    "id": "shopping-3coins-5723602",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1222,7 +1196,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区高田馬場1-35-3 EmioStyle BIGBOX高田馬場 1F。"
   },
   {
-    "id": "shopping-3coins-5629971",
+    "id": "shopping-3coins-5723601",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1248,7 +1222,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県川崎市麻生区上麻生1丁目1-1 新百合ヶ丘オーパB1F。"
   },
   {
-    "id": "shopping-3coins-5629970",
+    "id": "shopping-3coins-5723600",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1274,7 +1248,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：佐賀県武雄市武雄町大字武雄4992 1F。"
   },
   {
-    "id": "shopping-3coins-5629969",
+    "id": "shopping-3coins-5723599",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1286,21 +1260,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "広島県広島市佐伯区石内東4-1-1 THE OUTLETS HIROSHIMA 2階",
+    "address": "広島県広島市佐伯区石内東4-1-1 THE OUTLETS HIROSHIMA 2F",
     "coordinates": "34.41072176, 132.3982761",
     "lat": 34.41072176,
     "lng": 132.3982761,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20THE%20OUTLETS%20HIROSHIMA%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%BD%90%E4%BC%AF%E5%8C%BA%E7%9F%B3%E5%86%85%E6%9D%B14-1-1%20THE%20OUTLETS%20HIROSHIMA%202%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20THE%20OUTLETS%20HIROSHIMA%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%BD%90%E4%BC%AF%E5%8C%BA%E7%9F%B3%E5%86%85%E6%9D%B14-1-1%20THE%20OUTLETS%20HIROSHIMA%202F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市佐伯区石内東4-1-1 THE OUTLETS HIROSHIMA 2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市佐伯区石内東4-1-1 THE OUTLETS HIROSHIMA 2F。"
   },
   {
-    "id": "shopping-3coins-5629968",
+    "id": "shopping-3coins-5723598",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1312,21 +1286,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新高岡站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "富山県高岡市下伏間江383 イオンモール高岡東館2階",
+    "address": "富山県高岡市下伏間江383 イオンモール高岡東館2F",
     "coordinates": "36.72389746, 137.0156847",
     "lat": 36.72389746,
     "lng": 137.0156847,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E9%AB%98%E5%B2%A1%E5%BA%97%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E9%AB%98%E5%B2%A1%E5%B8%82%E4%B8%8B%E4%BC%8F%E9%96%93%E6%B1%9F383%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E9%AB%98%E5%B2%A1%E6%9D%B1%E9%A4%A82%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E9%AB%98%E5%B2%A1%E5%BA%97%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E9%AB%98%E5%B2%A1%E5%B8%82%E4%B8%8B%E4%BC%8F%E9%96%93%E6%B1%9F383%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E9%AB%98%E5%B2%A1%E6%9D%B1%E9%A4%A82F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：富山県高岡市下伏間江383 イオンモール高岡東館2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：富山県高岡市下伏間江383 イオンモール高岡東館2F。"
   },
   {
-    "id": "shopping-3coins-5629967",
+    "id": "shopping-3coins-5723597",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1352,7 +1326,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県所沢市東住吉10-1 エミテラス所沢1F。"
   },
   {
-    "id": "shopping-3coins-5629966",
+    "id": "shopping-3coins-5723596",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1378,7 +1352,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都江東区亀戸5-1-1 アトレ亀戸4F。"
   },
   {
-    "id": "shopping-3coins-5629965",
+    "id": "shopping-3coins-5723595",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1404,7 +1378,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：鹿児島県鹿児島市東開町7 イオンモールKAGOSHIMA BAY2F。"
   },
   {
-    "id": "shopping-3coins-5629964",
+    "id": "shopping-3coins-5723594",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1430,7 +1404,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県越谷市南越谷1-11-4新越谷ヴァリエ2F。"
   },
   {
-    "id": "shopping-3coins-5629963",
+    "id": "shopping-3coins-5723593",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1442,21 +1416,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Higashi-shinjyuku站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "東京都新宿区歌舞伎町1-30-1 西武新宿ぺぺ3階",
+    "address": "東京都新宿区歌舞伎町1-30-1 西武新宿ぺぺ3F",
     "coordinates": "35.6943605, 139.7002095",
     "lat": 35.6943605,
     "lng": 139.7002095,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BF%E3%81%BA%E3%81%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-30-1%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BF%E3%81%BA%E3%81%BA3%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BF%E3%81%BA%E3%81%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-30-1%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BF%E3%81%BA%E3%81%BA3F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区歌舞伎町1-30-1 西武新宿ぺぺ3階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区歌舞伎町1-30-1 西武新宿ぺぺ3F。"
   },
   {
-    "id": "shopping-3coins-5629962",
+    "id": "shopping-3coins-5723592",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1482,7 +1456,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府枚方市岡東町19-1 枚方モール1F。"
   },
   {
-    "id": "shopping-3coins-5629961",
+    "id": "shopping-3coins-5723591",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1508,7 +1482,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県西宮市高松町14-2 阪急西宮ガーデンズ本館3F。"
   },
   {
-    "id": "shopping-3coins-5629960",
+    "id": "shopping-3coins-5723590",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1534,7 +1508,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：香川県高松市三条町608-1 ゆめタウン高松2F。"
   },
   {
-    "id": "shopping-3coins-5629959",
+    "id": "shopping-3coins-5723589",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1560,7 +1534,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：青森県上北郡おいらせ町中野平40-1 イオンモール下田1F。"
   },
   {
-    "id": "shopping-3coins-5629958",
+    "id": "shopping-3coins-5723588",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1586,7 +1560,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区芝田1-1-3 阪急三番街南館1F。"
   },
   {
-    "id": "shopping-3coins-5629957",
+    "id": "shopping-3coins-5723587",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1612,7 +1586,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府茨木市松ケ本町8-30 イオンモール茨木 1F。"
   },
   {
-    "id": "shopping-3coins-5629956",
+    "id": "shopping-3coins-5723586",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1638,7 +1612,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市東区矢田南4-102-3 イオンモールナゴヤドーム前2F。"
   },
   {
-    "id": "shopping-3coins-5629955",
+    "id": "shopping-3coins-5723585",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1650,21 +1624,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "兵庫県加西市北条町北条308-1",
+    "address": "兵庫県加西市北条町北条308-1 イオンモール加西北条1F",
     "coordinates": "34.9309589454574, 134.828130737013",
     "lat": 34.9309589454574,
     "lng": 134.828130737013,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%8A%A0%E8%A5%BF%E5%8C%97%E6%9D%A1%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8A%A0%E8%A5%BF%E5%B8%82%E5%8C%97%E6%9D%A1%E7%94%BA%E5%8C%97%E6%9D%A1308-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%8A%A0%E8%A5%BF%E5%8C%97%E6%9D%A1%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8A%A0%E8%A5%BF%E5%B8%82%E5%8C%97%E6%9D%A1%E7%94%BA%E5%8C%97%E6%9D%A1308-1%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%8A%A0%E8%A5%BF%E5%8C%97%E6%9D%A11F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県加西市北条町北条308-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県加西市北条町北条308-1 イオンモール加西北条1F。"
   },
   {
-    "id": "shopping-3coins-5629954",
+    "id": "shopping-3coins-5723584",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1676,21 +1650,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "群馬県伊勢崎市西小保方町368 1F",
+    "address": "群馬県伊勢崎市西小保方町368 スマーク伊勢崎1F",
     "coordinates": "36.33947271, 139.2333757",
     "lat": 36.33947271,
     "lng": 139.2333757,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B9%E3%83%9E%E3%83%BC%E3%82%AF%E4%BC%8A%E5%8B%A2%E5%B4%8E%E5%BA%97%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E4%BC%8A%E5%8B%A2%E5%B4%8E%E5%B8%82%E8%A5%BF%E5%B0%8F%E4%BF%9D%E6%96%B9%E7%94%BA368%201F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B9%E3%83%9E%E3%83%BC%E3%82%AF%E4%BC%8A%E5%8B%A2%E5%B4%8E%E5%BA%97%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E4%BC%8A%E5%8B%A2%E5%B4%8E%E5%B8%82%E8%A5%BF%E5%B0%8F%E4%BF%9D%E6%96%B9%E7%94%BA368%20%E3%82%B9%E3%83%9E%E3%83%BC%E3%82%AF%E4%BC%8A%E5%8B%A2%E5%B4%8E1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：群馬県伊勢崎市西小保方町368 1F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：群馬県伊勢崎市西小保方町368 スマーク伊勢崎1F。"
   },
   {
-    "id": "shopping-3coins-5629953",
+    "id": "shopping-3coins-5723583",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1716,7 +1690,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：栃木県小山市喜沢1475。"
   },
   {
-    "id": "shopping-3coins-5629952",
+    "id": "shopping-3coins-5723582",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1742,7 +1716,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：群馬県前橋市新堀町893 ベイシア前橋みなみモール店。"
   },
   {
-    "id": "shopping-3coins-5629951",
+    "id": "shopping-3coins-5723581",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1768,7 +1742,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県柏市末広町1-1 柏髙島屋ステーションモールS館 6F。"
   },
   {
-    "id": "shopping-3coins-5629950",
+    "id": "shopping-3coins-5723580",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1794,7 +1768,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県八千代市緑が丘2-1-3 イオンモール八千代緑が丘 2F。"
   },
   {
-    "id": "shopping-3coins-5629949",
+    "id": "shopping-3coins-5723579",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1820,7 +1794,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：新潟県新潟市江南区下早通柳田1-1-1 イオンモール新潟亀田インター3F。"
   },
   {
-    "id": "shopping-3coins-5629948",
+    "id": "shopping-3coins-5723578",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1846,7 +1820,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県木更津市築地1-4イオンモール木更津1F。"
   },
   {
-    "id": "shopping-3coins-5629947",
+    "id": "shopping-3coins-5723577",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1858,21 +1832,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Nishikasai站 步行約 38 分鐘",
     "walkMinutes": 38,
-    "address": "東京都江東区新砂3丁目4-31 南砂町ショッピングセンターSUMAMO 2階",
+    "address": "東京都江東区新砂3丁目4-31 南砂町ショッピングセンターSUMAMO 2F",
     "coordinates": "35.66512914, 139.8352809",
     "lat": 35.66512914,
     "lng": 139.8352809,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%8D%97%E7%A0%82%E7%94%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BCSUNAMO%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E6%96%B0%E7%A0%823%E4%B8%81%E7%9B%AE4-31%20%E5%8D%97%E7%A0%82%E7%94%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BCSUMAMO%202%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%8D%97%E7%A0%82%E7%94%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BCSUNAMO%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E6%96%B0%E7%A0%823%E4%B8%81%E7%9B%AE4-31%20%E5%8D%97%E7%A0%82%E7%94%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BCSUMAMO%202F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都江東区新砂3丁目4-31 南砂町ショッピングセンターSUMAMO 2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都江東区新砂3丁目4-31 南砂町ショッピングセンターSUMAMO 2F。"
   },
   {
-    "id": "shopping-3coins-5629946",
+    "id": "shopping-3coins-5723576",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1898,7 +1872,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市中央区三宮町1-10-1 三宮さんちか3番街。"
   },
   {
-    "id": "shopping-3coins-5629945",
+    "id": "shopping-3coins-5723575",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1924,7 +1898,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市東区東苗穂2条3丁目1-1 イオンモール札幌苗穂1F。"
   },
   {
-    "id": "shopping-3coins-5629944",
+    "id": "shopping-3coins-5723574",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1950,7 +1924,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：静岡県磐田市高見丘1200番地ららぽーと磐田1F。"
   },
   {
-    "id": "shopping-3coins-5629943",
+    "id": "shopping-3coins-5723573",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -1976,7 +1950,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市中央区難波5-1-60なんばCITY本館地下2F。"
   },
   {
-    "id": "shopping-3coins-5629942",
+    "id": "shopping-3coins-5723572",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2002,7 +1976,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県越谷市レイクタウン4-2-2イオンレイクタウンkaze1F。"
   },
   {
-    "id": "shopping-3coins-5629941",
+    "id": "shopping-3coins-5723571",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2028,7 +2002,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：群馬県太田市石原町81番地イオンモール太田2F。"
   },
   {
-    "id": "shopping-3coins-5629940",
+    "id": "shopping-3coins-5723570",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2054,7 +2028,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市泉区ゆめが丘31番地 2F 203。"
   },
   {
-    "id": "shopping-3coins-5629939",
+    "id": "shopping-3coins-5723569",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2080,7 +2054,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府久世郡久御山町森南大内156 イオンモール久御山 1F。"
   },
   {
-    "id": "shopping-3coins-5629938",
+    "id": "shopping-3coins-5723568",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2106,7 +2080,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市南区西九条鳥居口町1 イオンモールKYOTO3F。"
   },
   {
-    "id": "shopping-3coins-5629937",
+    "id": "shopping-3coins-5723567",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2132,7 +2106,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：滋賀県草津市新浜町300イオンモール草津3F。"
   },
   {
-    "id": "shopping-3coins-5629936",
+    "id": "shopping-3coins-5723566",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2158,7 +2132,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区角田町5-15 HEPFIVE 6F。"
   },
   {
-    "id": "shopping-3coins-5629935",
+    "id": "shopping-3coins-5723565",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2184,7 +2158,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県安芸郡府中町大須2-1-1 イオンモール広島府中2F。"
   },
   {
-    "id": "shopping-3coins-5629934",
+    "id": "shopping-3coins-5723564",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2210,7 +2184,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市港北区新横浜2-100-45キュービックプラザ新横浜4Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629933",
+    "id": "shopping-3coins-5723563",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2236,7 +2210,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長野県松本市中央4-9-51イオンモール松本晴庭1F。"
   },
   {
-    "id": "shopping-3coins-5629932",
+    "id": "shopping-3coins-5723562",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2262,7 +2236,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市中央区難波1丁目虹のまち3-2号。"
   },
   {
-    "id": "shopping-3coins-5629931",
+    "id": "shopping-3coins-5723561",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2288,7 +2262,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県習志野市津田沼1丁目23-1 イオンモール津田沼２F。"
   },
   {
-    "id": "shopping-3coins-5629930",
+    "id": "shopping-3coins-5723560",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2314,7 +2288,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都調布市小島町１丁目38-1 調布パルコ3F。"
   },
   {
-    "id": "shopping-3coins-5629929",
+    "id": "shopping-3coins-5723559",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2340,7 +2314,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市西区千代崎三丁目13番1 イオンモール大阪ドームシティ2F。"
   },
   {
-    "id": "shopping-3coins-5629928",
+    "id": "shopping-3coins-5723558",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2366,7 +2340,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市浦和区東高砂町11-1 浦和パルコ3F。"
   },
   {
-    "id": "shopping-3coins-5629927",
+    "id": "shopping-3coins-5723557",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2378,21 +2352,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "愛知県名古屋市熱田区六野一丁目2番11号 イオンモール熱田1階",
+    "address": "愛知県名古屋市熱田区六野一丁目2番11号 イオンモール熱田1F",
     "coordinates": "35.1373102, 136.9090902",
     "lat": 35.1373102,
     "lng": 136.9090902,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%86%B1%E7%94%B0%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%86%B1%E7%94%B0%E5%8C%BA%E5%85%AD%E9%87%8E%E4%B8%80%E4%B8%81%E7%9B%AE2%E7%95%AA11%E5%8F%B7%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%86%B1%E7%94%B01%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%86%B1%E7%94%B0%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%86%B1%E7%94%B0%E5%8C%BA%E5%85%AD%E9%87%8E%E4%B8%80%E4%B8%81%E7%9B%AE2%E7%95%AA11%E5%8F%B7%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%86%B1%E7%94%B01F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市熱田区六野一丁目2番11号 イオンモール熱田1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市熱田区六野一丁目2番11号 イオンモール熱田1F。"
   },
   {
-    "id": "shopping-3coins-5629926",
+    "id": "shopping-3coins-5723556",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2418,7 +2392,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：静岡県静岡市葵区鷹匠1丁目1-1新静岡セノバB1F。"
   },
   {
-    "id": "shopping-3coins-5629925",
+    "id": "shopping-3coins-5723555",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2444,7 +2418,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：秋田県大仙市和合字坪立177番地 イオンモール大曲1F。"
   },
   {
-    "id": "shopping-3coins-5629924",
+    "id": "shopping-3coins-5723554",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2470,7 +2444,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岐阜県各務原市那加萱場町3-8イオンモール各務原3F。"
   },
   {
-    "id": "shopping-3coins-5629923",
+    "id": "shopping-3coins-5723553",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2496,7 +2470,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都国分寺市南町3丁目20-3 セレオ国分寺4F。"
   },
   {
-    "id": "shopping-3coins-5629922",
+    "id": "shopping-3coins-5723552",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2508,21 +2482,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "神奈川県横浜市港南区上大岡西1丁目6-1 ウィング上大岡3階",
+    "address": "神奈川県横浜市港南区上大岡西1丁目6-1 ウィング上大岡3F",
     "coordinates": "35.40816456, 139.5963274",
     "lat": 35.40816456,
     "lng": 139.5963274,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E4%B8%8A%E5%A4%A7%E5%B2%A1%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8D%97%E5%8C%BA%E4%B8%8A%E5%A4%A7%E5%B2%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE6-1%20%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E4%B8%8A%E5%A4%A7%E5%B2%A13%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E4%B8%8A%E5%A4%A7%E5%B2%A1%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8D%97%E5%8C%BA%E4%B8%8A%E5%A4%A7%E5%B2%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE6-1%20%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E4%B8%8A%E5%A4%A7%E5%B2%A13F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市港南区上大岡西1丁目6-1 ウィング上大岡3階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市港南区上大岡西1丁目6-1 ウィング上大岡3F。"
   },
   {
-    "id": "shopping-3coins-5629921",
+    "id": "shopping-3coins-5723551",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2548,7 +2522,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道北見市北進町1丁目1-1 イオン北見1F。"
   },
   {
-    "id": "shopping-3coins-5629920",
+    "id": "shopping-3coins-5723550",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2574,7 +2548,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：栃木県佐野市高萩町1324-1イオンモール佐野新都市1F。"
   },
   {
-    "id": "shopping-3coins-5629919",
+    "id": "shopping-3coins-5723549",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2600,7 +2574,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岩手県盛岡市盛岡駅前通1-44 盛岡駅フェザン本館1F。"
   },
   {
-    "id": "shopping-3coins-5629918",
+    "id": "shopping-3coins-5723548",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2626,7 +2600,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：香川県綾歌郡綾川町萱原822-1 イオンモール綾川1F。"
   },
   {
-    "id": "shopping-3coins-5629917",
+    "id": "shopping-3coins-5723547",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2652,7 +2626,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府泉佐野市日根野2496-1 イオンモール日根野1F。"
   },
   {
-    "id": "shopping-3coins-5629916",
+    "id": "shopping-3coins-5723546",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2678,7 +2652,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県西宮市甲子園八番町1-100 ららぽーと甲子園リバーウォークモール 1F。"
   },
   {
-    "id": "shopping-3coins-5629915",
+    "id": "shopping-3coins-5723545",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2704,7 +2678,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県川崎市川崎区駅前本町26-1アトレ川崎1F。"
   },
   {
-    "id": "shopping-3coins-5629914",
+    "id": "shopping-3coins-5723544",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2730,7 +2704,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市西区糀台5丁目2番3号 専門店一番館1F。"
   },
   {
-    "id": "shopping-3coins-5629913",
+    "id": "shopping-3coins-5723543",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2756,7 +2730,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府高槻市白梅町4-1 高槻阪急スクエア1F。"
   },
   {
-    "id": "shopping-3coins-5629912",
+    "id": "shopping-3coins-5723542",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2782,7 +2756,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県小田原市中里296-1 ダイナシティEAST 1F。"
   },
   {
-    "id": "shopping-3coins-5629911",
+    "id": "shopping-3coins-5723541",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2808,7 +2782,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山形県天童市芳賀タウン北4-1-1 イオンモール天童1F。"
   },
   {
-    "id": "shopping-3coins-5629910",
+    "id": "shopping-3coins-5723540",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2820,21 +2794,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "東京都多摩市落合1丁目46-1",
+    "address": "東京都多摩市落合1丁目46-1 ココリア多摩センター1F",
     "coordinates": "35.622115, 139.4246542",
     "lat": 35.622115,
     "lng": 139.4246542,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B3%E3%82%B3%E3%83%AA%E3%82%A2%E5%A4%9A%E6%91%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%9A%E6%91%A9%E5%B8%82%E8%90%BD%E5%90%881%E4%B8%81%E7%9B%AE46-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B3%E3%82%B3%E3%83%AA%E3%82%A2%E5%A4%9A%E6%91%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%9A%E6%91%A9%E5%B8%82%E8%90%BD%E5%90%881%E4%B8%81%E7%9B%AE46-1%20%E3%82%B3%E3%82%B3%E3%83%AA%E3%82%A2%E5%A4%9A%E6%91%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都多摩市落合1丁目46-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都多摩市落合1丁目46-1 ココリア多摩センター1F。"
   },
   {
-    "id": "shopping-3coins-5629909",
+    "id": "shopping-3coins-5723539",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2860,7 +2834,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県千葉市美浜区豊砂1-1イオンモール幕張新都心グランドモール1F。"
   },
   {
-    "id": "shopping-3coins-5629908",
+    "id": "shopping-3coins-5723538",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2886,7 +2860,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県仙台市泉区寺岡6-5-1泉パークタウンタピオ南館1F。"
   },
   {
-    "id": "shopping-3coins-5629907",
+    "id": "shopping-3coins-5723537",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2912,7 +2886,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：栃木県宇都宮市インターパーク4-1-3宇都宮インターパークビレッジ１F。"
   },
   {
-    "id": "shopping-3coins-5629906",
+    "id": "shopping-3coins-5723536",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2938,7 +2912,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都立川市柴崎町3-2-1グランデュオ3F。"
   },
   {
-    "id": "shopping-3coins-5629905",
+    "id": "shopping-3coins-5723535",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2950,21 +2924,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Shijo站 步行約 12 分鐘",
     "walkMinutes": 12,
-    "address": "京都府京都市中京区河原町通四条上ル米屋町385番地 河原町OPA5階",
+    "address": "京都府京都市中京区河原町通四条上ル米屋町385番地 河原町OPA5F",
     "coordinates": "35.00450103, 135.7689086",
     "lat": 35.00450103,
     "lng": 135.7689086,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E3%82%AA%E3%83%BC%E3%83%91%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E7%B1%B3%E5%B1%8B%E7%94%BA385%E7%95%AA%E5%9C%B0%20%E6%B2%B3%E5%8E%9F%E7%94%BAOPA5%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E3%82%AA%E3%83%BC%E3%83%91%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E7%B1%B3%E5%B1%8B%E7%94%BA385%E7%95%AA%E5%9C%B0%20%E6%B2%B3%E5%8E%9F%E7%94%BAOPA5F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市中京区河原町通四条上ル米屋町385番地 河原町OPA5階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市中京区河原町通四条上ル米屋町385番地 河原町OPA5F。"
   },
   {
-    "id": "shopping-3coins-5629904",
+    "id": "shopping-3coins-5723534",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -2990,7 +2964,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都八王子市旭町1-1 セレオ八王子 北館3F。"
   },
   {
-    "id": "shopping-3coins-5629903",
+    "id": "shopping-3coins-5723533",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3002,21 +2976,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 金澤站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "石川県金沢市木ノ新保町1-1金沢百番街Rinto",
+    "address": "石川県金沢市木ノ新保町1-1 金沢百番街Rinto内",
     "coordinates": "36.578342, 136.647983",
     "lat": 36.578342,
     "lng": 136.647983,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%87%91%E6%B2%A2%E7%99%BE%E7%95%AA%E8%A1%97Rinto%E5%BA%97%20%E7%9F%B3%E5%B7%9D%E7%9C%8C%E9%87%91%E6%B2%A2%E5%B8%82%E6%9C%A8%E3%83%8E%E6%96%B0%E4%BF%9D%E7%94%BA1-1%E9%87%91%E6%B2%A2%E7%99%BE%E7%95%AA%E8%A1%97Rinto",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%87%91%E6%B2%A2%E7%99%BE%E7%95%AA%E8%A1%97Rinto%E5%BA%97%20%E7%9F%B3%E5%B7%9D%E7%9C%8C%E9%87%91%E6%B2%A2%E5%B8%82%E6%9C%A8%E3%83%8E%E6%96%B0%E4%BF%9D%E7%94%BA1-1%20%E9%87%91%E6%B2%A2%E7%99%BE%E7%95%AA%E8%A1%97Rinto%E5%86%85",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：石川県金沢市木ノ新保町1-1金沢百番街Rinto。"
+    "notes": "3COINS 日本全國連鎖門市，地址：石川県金沢市木ノ新保町1-1 金沢百番街Rinto内。"
   },
   {
-    "id": "shopping-3coins-5629902",
+    "id": "shopping-3coins-5723532",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3042,7 +3016,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市北区東浅香山町4-1-12イオンモール堺北花田1F。"
   },
   {
-    "id": "shopping-3coins-5629901",
+    "id": "shopping-3coins-5723531",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3068,7 +3042,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大分県大分市大字玉沢字楠本755-1 トキハわさだタウン2街区1F。"
   },
   {
-    "id": "shopping-3coins-5629900",
+    "id": "shopping-3coins-5723530",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3094,7 +3068,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市中央区天神4丁目3-8 ミーナ天神B1F。"
   },
   {
-    "id": "shopping-3coins-5629899",
+    "id": "shopping-3coins-5723529",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3120,7 +3094,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県朝霞市本町2-13-1 東武東上線朝霞駅構内エキア朝霞2F。"
   },
   {
-    "id": "shopping-3coins-5629898",
+    "id": "shopping-3coins-5723528",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3146,7 +3120,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県市原市ちはら台西3丁目4 ショッピングモールunimoちはら台1F。"
   },
   {
-    "id": "shopping-3coins-5629897",
+    "id": "shopping-3coins-5723527",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3172,7 +3146,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮崎県宮崎市新別府町江口862-1 イオンモール宮崎2F。"
   },
   {
-    "id": "shopping-3coins-5629896",
+    "id": "shopping-3coins-5723526",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3198,7 +3172,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：三重県四日市市富州原町2番40号 イオンモール四日市北1F。"
   },
   {
-    "id": "shopping-3coins-5629895",
+    "id": "shopping-3coins-5723525",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3224,7 +3198,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市南区皆実町2-8-17ゆめタウン広島1F。"
   },
   {
-    "id": "shopping-3coins-5629894",
+    "id": "shopping-3coins-5723524",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3236,21 +3210,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "神奈川県川崎市高津区溝口1-3-1",
+    "address": "神奈川県川崎市高津区溝口1-3-1 ノクティプラザ1 3F",
     "coordinates": "35.59911475, 139.6119026",
     "lat": 35.59911475,
     "lng": 139.6119026,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%BA%9D%E3%81%AE%E5%8F%A3%E3%83%8E%E3%82%AF%E3%83%86%E3%82%A3%E3%83%97%E3%83%A9%E3%82%B6%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E9%AB%98%E6%B4%A5%E5%8C%BA%E6%BA%9D%E5%8F%A31-3-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%BA%9D%E3%81%AE%E5%8F%A3%E3%83%8E%E3%82%AF%E3%83%86%E3%82%A3%E3%83%97%E3%83%A9%E3%82%B6%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E9%AB%98%E6%B4%A5%E5%8C%BA%E6%BA%9D%E5%8F%A31-3-1%20%E3%83%8E%E3%82%AF%E3%83%86%E3%82%A3%E3%83%97%E3%83%A9%E3%82%B61%203F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県川崎市高津区溝口1-3-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県川崎市高津区溝口1-3-1 ノクティプラザ1 3F。"
   },
   {
-    "id": "shopping-3coins-5629893",
+    "id": "shopping-3coins-5723523",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3276,7 +3250,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都西多摩郡日の出町平井字三吉野桜木237-3 イオンモール日の出2F。"
   },
   {
-    "id": "shopping-3coins-5629892",
+    "id": "shopping-3coins-5723522",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3288,21 +3262,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "兵庫県川西市栄町25-1",
+    "address": "兵庫県川西市栄町25-1 アステ川西1F",
     "coordinates": "34.82661243, 135.4126052",
     "lat": 34.82661243,
     "lng": 135.4126052,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%82%B9%E3%83%86%E5%B7%9D%E8%A5%BF%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%B7%9D%E8%A5%BF%E5%B8%82%E6%A0%84%E7%94%BA25-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%82%B9%E3%83%86%E5%B7%9D%E8%A5%BF%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%B7%9D%E8%A5%BF%E5%B8%82%E6%A0%84%E7%94%BA25-1%20%E3%82%A2%E3%82%B9%E3%83%86%E5%B7%9D%E8%A5%BF1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県川西市栄町25-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県川西市栄町25-1 アステ川西1F。"
   },
   {
-    "id": "shopping-3coins-5629891",
+    "id": "shopping-3coins-5723521",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3328,7 +3302,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市中央区東川崎町1-7-2 神戸ハーバーランドUMIE NORTH MALL2F。"
   },
   {
-    "id": "shopping-3coins-5629890",
+    "id": "shopping-3coins-5723520",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3354,7 +3328,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県仙台市太白区長町7-20-3 ザモール仙台長町本館 3F。"
   },
   {
-    "id": "shopping-3coins-5629889",
+    "id": "shopping-3coins-5723519",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3380,7 +3354,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：三重県津市高茶屋小森町145番地 イオンモール津南3F。"
   },
   {
-    "id": "shopping-3coins-5629888",
+    "id": "shopping-3coins-5723518",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3406,7 +3380,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：奈良県橿原市曲川町7-20-1 302イオンモール橿原3F。"
   },
   {
-    "id": "shopping-3coins-5629886",
+    "id": "shopping-3coins-5723516",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3432,7 +3406,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県平塚市大神8丁目1番1号 THE OUTLETS SHONAN HIRATSUKA 1F 1451区画。"
   },
   {
-    "id": "shopping-3coins-5629885",
+    "id": "shopping-3coins-5723515",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3458,7 +3432,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市金沢区泥亀1丁目27-1 イオン金沢八景ショッピングセンター1F。"
   },
   {
-    "id": "shopping-3coins-5629884",
+    "id": "shopping-3coins-5723514",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3484,7 +3458,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県豊川市白鳥町兎足1-16 イオンモール豊川3F 区画351。"
   },
   {
-    "id": "shopping-3coins-5629883",
+    "id": "shopping-3coins-5723513",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3510,7 +3484,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県春日部市下柳420-1イオンモール春日部1F。"
   },
   {
-    "id": "shopping-3coins-5629882",
+    "id": "shopping-3coins-5723512",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3536,7 +3510,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府枚方市楠葉花園町15-1 くずはモール本館2F。"
   },
   {
-    "id": "shopping-3coins-5629881",
+    "id": "shopping-3coins-5723511",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3562,7 +3536,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区梅田3-1-3 ルクア大阪 8F。"
   },
   {
-    "id": "shopping-3coins-5629880",
+    "id": "shopping-3coins-5723510",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3588,7 +3562,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区小松原町梅田地下街4-6 ホワイティ梅田 イーストモール扇町。"
   },
   {
-    "id": "shopping-3coins-5629879",
+    "id": "shopping-3coins-5723509",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3614,7 +3588,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：奈良県奈良市西大寺東町2-4-1 ならファミリー3F。"
   },
   {
-    "id": "shopping-3coins-5629878",
+    "id": "shopping-3coins-5723508",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3640,7 +3614,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県石巻市茜平4丁目104番地 1F。"
   },
   {
-    "id": "shopping-3coins-5629877",
+    "id": "shopping-3coins-5723507",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3666,7 +3640,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市天王寺区悲田院町10-48天王寺MIOプラザ館2F。"
   },
   {
-    "id": "shopping-3coins-5629876",
+    "id": "shopping-3coins-5723506",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3692,7 +3666,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府泉南市りんくう南浜3-12イオンモールりんくう泉南2F。"
   },
   {
-    "id": "shopping-3coins-5629875",
+    "id": "shopping-3coins-5723505",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3704,21 +3678,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "兵庫県神戸市東灘区御影中町3-2-1",
+    "address": "兵庫県神戸市東灘区御影中町3-2-1 御影クラッセ1F",
     "coordinates": "34.71571242, 135.2552049",
     "lat": 34.71571242,
     "lng": 135.2552049,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%BE%A1%E5%BD%B1%E3%82%AF%E3%83%A9%E3%83%83%E3%82%BB%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E6%9D%B1%E7%81%98%E5%8C%BA%E5%BE%A1%E5%BD%B1%E4%B8%AD%E7%94%BA3-2-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%BE%A1%E5%BD%B1%E3%82%AF%E3%83%A9%E3%83%83%E3%82%BB%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E6%9D%B1%E7%81%98%E5%8C%BA%E5%BE%A1%E5%BD%B1%E4%B8%AD%E7%94%BA3-2-1%20%E5%BE%A1%E5%BD%B1%E3%82%AF%E3%83%A9%E3%83%83%E3%82%BB1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市東灘区御影中町3-2-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市東灘区御影中町3-2-1 御影クラッセ1F。"
   },
   {
-    "id": "shopping-3coins-5629874",
+    "id": "shopping-3coins-5723504",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3730,21 +3704,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Korakuen站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "東京都文京区春日1-1-1 東京ドームシティ ラクーア2階",
+    "address": "東京都文京区春日1-1-1 東京ドームシティ ラクーア2F",
     "coordinates": "35.70709475, 139.7534306",
     "lat": 35.70709475,
     "lng": 139.7534306,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%98%A5%E6%97%A51-1-1%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A22%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%98%A5%E6%97%A51-1-1%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A22F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都文京区春日1-1-1 東京ドームシティ ラクーア2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都文京区春日1-1-1 東京ドームシティ ラクーア2F。"
   },
   {
-    "id": "shopping-3coins-5629873",
+    "id": "shopping-3coins-5723503",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3756,21 +3730,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大阪門真市站 步行約 9 分鐘",
     "walkMinutes": 9,
-    "address": "大阪府門真市松生町1番11号 ららぽーと門真1F 17000",
+    "address": "大阪府門真市松生町1番11号 ららぽーと門真1F 17000区画",
     "coordinates": "34.73058055, 135.5836838",
     "lat": 34.73058055,
     "lng": 135.5836838,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%96%80%E7%9C%9F%E5%B8%82%E6%9D%BE%E7%94%9F%E7%94%BA1%E7%95%AA11%E5%8F%B7%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F1F%2017000",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%96%80%E7%9C%9F%E5%B8%82%E6%9D%BE%E7%94%9F%E7%94%BA1%E7%95%AA11%E5%8F%B7%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F1F%2017000%E5%8C%BA%E7%94%BB",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：大阪府門真市松生町1番11号 ららぽーと門真1F 17000。"
+    "notes": "3COINS 日本全國連鎖門市，地址：大阪府門真市松生町1番11号 ららぽーと門真1F 17000区画。"
   },
   {
-    "id": "shopping-3coins-5629872",
+    "id": "shopping-3coins-5723502",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3796,7 +3770,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都江戸川区南小岩7丁目24-15 シャポー小岩1F。"
   },
   {
-    "id": "shopping-3coins-5629871",
+    "id": "shopping-3coins-5723501",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3822,7 +3796,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県茅ヶ崎市元町1-1ラスカ茅ヶ崎2F。"
   },
   {
-    "id": "shopping-3coins-5629870",
+    "id": "shopping-3coins-5723500",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3848,7 +3822,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：青森県五所川原市大字唐笠柳字藤巻517番地1ELM1F。"
   },
   {
-    "id": "shopping-3coins-5629869",
+    "id": "shopping-3coins-5723499",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3874,7 +3848,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：鳥取県西伯郡日吉津村日吉津1160-1 イオンモール日吉津 西館 1F。"
   },
   {
-    "id": "shopping-3coins-5629868",
+    "id": "shopping-3coins-5723498",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3900,7 +3874,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県船橋市2-1-1 ららぽーとTOKYO-BAY西館1F。"
   },
   {
-    "id": "shopping-3coins-5629867",
+    "id": "shopping-3coins-5723497",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3926,7 +3900,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県流山市おおたかの森南1-5-1 流山おおたかの森S.C本館2F。"
   },
   {
-    "id": "shopping-3coins-5629866",
+    "id": "shopping-3coins-5723496",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3952,7 +3926,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長崎県長崎市浜町1番10号 有川ビル1F。"
   },
   {
-    "id": "shopping-3coins-5629865",
+    "id": "shopping-3coins-5723495",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -3964,21 +3938,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 東大宮站 步行約 37 分鐘",
     "walkMinutes": 37,
-    "address": "埼玉県さいたま市北区宮原町1丁目854-1 2階",
+    "address": "埼玉県さいたま市北区宮原町1丁目854-1 2F",
     "coordinates": "35.93299259, 139.6226064",
     "lat": 35.93299259,
     "lng": 139.6226064,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B9%E3%83%86%E3%83%A9%E3%82%BF%E3%82%A6%E3%83%B3%E5%A4%A7%E5%AE%AE%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%8C%97%E5%8C%BA%E5%AE%AE%E5%8E%9F%E7%94%BA1%E4%B8%81%E7%9B%AE854-1%202%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B9%E3%83%86%E3%83%A9%E3%82%BF%E3%82%A6%E3%83%B3%E5%A4%A7%E5%AE%AE%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%8C%97%E5%8C%BA%E5%AE%AE%E5%8E%9F%E7%94%BA1%E4%B8%81%E7%9B%AE854-1%202F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市北区宮原町1丁目854-1 2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市北区宮原町1丁目854-1 2F。"
   },
   {
-    "id": "shopping-3coins-5629864",
+    "id": "shopping-3coins-5723494",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4004,7 +3978,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都品川区上大崎2丁目16-9 アトレ目黒1 3F。"
   },
   {
-    "id": "shopping-3coins-5629863",
+    "id": "shopping-3coins-5723493",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4030,7 +4004,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：新潟県新潟市中央区花園1-1-1 JR新潟駅CoCoLo2F。"
   },
   {
-    "id": "shopping-3coins-5629862",
+    "id": "shopping-3coins-5723492",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4042,21 +4016,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "兵庫県加古川市加古川町寺家町173-1",
+    "address": "兵庫県加古川市加古川町寺家町173-1 加古川ニッケパークタウン本館1F",
     "coordinates": "34.76921876, 134.8358928",
     "lat": 34.76921876,
     "lng": 134.8358928,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%8A%A0%E5%8F%A4%E5%B7%9D%E3%83%8B%E3%83%83%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8A%A0%E5%8F%A4%E5%B7%9D%E5%B8%82%E5%8A%A0%E5%8F%A4%E5%B7%9D%E7%94%BA%E5%AF%BA%E5%AE%B6%E7%94%BA173-1",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%8A%A0%E5%8F%A4%E5%B7%9D%E3%83%8B%E3%83%83%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8A%A0%E5%8F%A4%E5%B7%9D%E5%B8%82%E5%8A%A0%E5%8F%A4%E5%B7%9D%E7%94%BA%E5%AF%BA%E5%AE%B6%E7%94%BA173-1%20%E5%8A%A0%E5%8F%A4%E5%B7%9D%E3%83%8B%E3%83%83%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF%E3%82%BF%E3%82%A6%E3%83%B3%E6%9C%AC%E9%A4%A81F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県加古川市加古川町寺家町173-1。"
+    "notes": "3COINS 日本全國連鎖門市，地址：兵庫県加古川市加古川町寺家町173-1 加古川ニッケパークタウン本館1F。"
   },
   {
-    "id": "shopping-3coins-5629860",
+    "id": "shopping-3coins-5723490",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4082,7 +4056,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：栃木県宇都宮市陽東6-2-1ベルモール1F。"
   },
   {
-    "id": "shopping-3coins-5629858",
+    "id": "shopping-3coins-5723488",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4108,7 +4082,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都武蔵野市吉祥寺本町2-3-1 東急百貨店吉祥寺店5F。"
   },
   {
-    "id": "shopping-3coins-5629855",
+    "id": "shopping-3coins-5723485",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4134,7 +4108,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岡山県倉敷市水江1イオンモール倉敷2F。"
   },
   {
-    "id": "shopping-3coins-5629854",
+    "id": "shopping-3coins-5723484",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4146,21 +4120,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "大阪府堺市美原区黒山22番1 ららぽーと堺３F",
+    "address": "大阪府堺市美原区黒山22番1 ららぽーと堺3F",
     "coordinates": "34.54065607, 135.560698",
     "lat": 34.54065607,
     "lng": 135.560698,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%A0%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A0%BA%E5%B8%82%E7%BE%8E%E5%8E%9F%E5%8C%BA%E9%BB%92%E5%B1%B122%E7%95%AA1%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%A0%BA%EF%BC%93F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%A0%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A0%BA%E5%B8%82%E7%BE%8E%E5%8E%9F%E5%8C%BA%E9%BB%92%E5%B1%B122%E7%95%AA1%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%A0%BA3F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市美原区黒山22番1 ららぽーと堺３F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市美原区黒山22番1 ららぽーと堺3F。"
   },
   {
-    "id": "shopping-3coins-5629853",
+    "id": "shopping-3coins-5723483",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4186,7 +4160,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：奈良県大和郡山市下三橋町741  イオンモール大和郡山2F。"
   },
   {
-    "id": "shopping-3coins-5629852",
+    "id": "shopping-3coins-5723482",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4212,7 +4186,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：鳥取県鳥取市晩稲348 イオンモール鳥取北 1F。"
   },
   {
-    "id": "shopping-3coins-5629851",
+    "id": "shopping-3coins-5723481",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4238,7 +4212,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県熊谷市筑波2-115 アズ熊谷3F。"
   },
   {
-    "id": "shopping-3coins-5629850",
+    "id": "shopping-3coins-5723480",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4264,7 +4238,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市中央区北五条西3 JRタワースクエア札幌アピア B1F。"
   },
   {
-    "id": "shopping-3coins-5629848",
+    "id": "shopping-3coins-5723478",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4290,7 +4264,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県市川市鬼高1-1-1ニッケコルトンプラザ2F。"
   },
   {
-    "id": "shopping-3coins-5629847",
+    "id": "shopping-3coins-5723477",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4316,7 +4290,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市西区鳳南町3丁目199番地12 アリオ鳳1F。"
   },
   {
-    "id": "shopping-3coins-5629846",
+    "id": "shopping-3coins-5723476",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4342,7 +4316,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岐阜県本巣市三橋1100 モレラ岐阜2F。"
   },
   {
-    "id": "shopping-3coins-5629845",
+    "id": "shopping-3coins-5723475",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4368,7 +4342,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川口市前川1-1-11 イオンモール川口前川 1F。"
   },
   {
-    "id": "shopping-3coins-5629844",
+    "id": "shopping-3coins-5723474",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4394,7 +4368,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道旭川市緑町23丁目2161-3 イオンモール旭川西 2F。"
   },
   {
-    "id": "shopping-3coins-5629843",
+    "id": "shopping-3coins-5723473",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4420,7 +4394,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市保土ヶ谷区川辺町3-5 イオンスタイル天王町 2F。"
   },
   {
-    "id": "shopping-3coins-5629841",
+    "id": "shopping-3coins-5723471",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4446,7 +4420,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県柏市大島田1丁目6番地1 セブンパークアリオ柏 1F。"
   },
   {
-    "id": "shopping-3coins-5629840",
+    "id": "shopping-3coins-5723470",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4472,7 +4446,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岐阜県土岐市土岐津町土岐口1372番地1 イオンモール土岐1F。"
   },
   {
-    "id": "shopping-3coins-5629839",
+    "id": "shopping-3coins-5723469",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4484,21 +4458,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "静岡県浜松市中央区志都呂二丁目37番1号イオンモール浜松志都呂1階",
+    "address": "静岡県浜松市中央区志都呂二丁目37番1号イオンモール浜松志都呂1F",
     "coordinates": "34.69722282, 137.6523226",
     "lat": 34.69722282,
     "lng": 137.6523226,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B5%9C%E6%9D%BE%E5%BF%97%E9%83%BD%E5%91%82%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%97%E9%83%BD%E5%91%82%E4%BA%8C%E4%B8%81%E7%9B%AE37%E7%95%AA1%E5%8F%B7%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B5%9C%E6%9D%BE%E5%BF%97%E9%83%BD%E5%91%821%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B5%9C%E6%9D%BE%E5%BF%97%E9%83%BD%E5%91%82%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%97%E9%83%BD%E5%91%82%E4%BA%8C%E4%B8%81%E7%9B%AE37%E7%95%AA1%E5%8F%B7%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B5%9C%E6%9D%BE%E5%BF%97%E9%83%BD%E5%91%821F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：静岡県浜松市中央区志都呂二丁目37番1号イオンモール浜松志都呂1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：静岡県浜松市中央区志都呂二丁目37番1号イオンモール浜松志都呂1F。"
   },
   {
-    "id": "shopping-3coins-5629837",
+    "id": "shopping-3coins-5723467",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4524,7 +4498,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県成田市ウイング土屋24 イオンモール成田1F。"
   },
   {
-    "id": "shopping-3coins-5629836",
+    "id": "shopping-3coins-5723466",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4550,7 +4524,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県新座市東北2-38-10エキア志木1F。"
   },
   {
-    "id": "shopping-3coins-5629834",
+    "id": "shopping-3coins-5723464",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4576,7 +4550,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県鎌倉市大船1-4-1 大船ルミネウィング4F。"
   },
   {
-    "id": "shopping-3coins-5629833",
+    "id": "shopping-3coins-5723463",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4602,7 +4576,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都中央区銀座4-1 西銀座デパート2F。"
   },
   {
-    "id": "shopping-3coins-5629831",
+    "id": "shopping-3coins-5723461",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4628,7 +4602,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：鹿児島県姶良市西餅田264‐1 イオンタウン姶良 西街区2F。"
   },
   {
-    "id": "shopping-3coins-5629830",
+    "id": "shopping-3coins-5723460",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4654,7 +4628,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：富山県富山市婦中町下轡田165-1 ファボーレ富山2F。"
   },
   {
-    "id": "shopping-3coins-5629829",
+    "id": "shopping-3coins-5723459",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4680,7 +4654,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：滋賀県守山市今浜町2620-5 ピエリ守山1F。"
   },
   {
-    "id": "shopping-3coins-5629828",
+    "id": "shopping-3coins-5723458",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4692,21 +4666,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "広島県廿日市市下平良2丁目2番1号ゆめタウン廿日市1F区画161",
+    "address": "広島県廿日市市下平良2丁目2番1号ゆめタウン廿日市1F 区画161",
     "coordinates": "34.345822, 132.335161",
     "lat": 34.345822,
     "lng": 132.335161,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%BB%BF%E6%97%A5%E5%B8%82%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BB%BF%E6%97%A5%E5%B8%82%E5%B8%82%E4%B8%8B%E5%B9%B3%E8%89%AF2%E4%B8%81%E7%9B%AE2%E7%95%AA1%E5%8F%B7%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%BB%BF%E6%97%A5%E5%B8%821F%E5%8C%BA%E7%94%BB161",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%BB%BF%E6%97%A5%E5%B8%82%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BB%BF%E6%97%A5%E5%B8%82%E5%B8%82%E4%B8%8B%E5%B9%B3%E8%89%AF2%E4%B8%81%E7%9B%AE2%E7%95%AA1%E5%8F%B7%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%BB%BF%E6%97%A5%E5%B8%821F%20%E5%8C%BA%E7%94%BB161",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：広島県廿日市市下平良2丁目2番1号ゆめタウン廿日市1F区画161。"
+    "notes": "3COINS 日本全國連鎖門市，地址：広島県廿日市市下平良2丁目2番1号ゆめタウン廿日市1F 区画161。"
   },
   {
-    "id": "shopping-3coins-5629827",
+    "id": "shopping-3coins-5723457",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4732,7 +4706,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県水戸市内原2丁目1番地 イオンモール水戸内原3F。"
   },
   {
-    "id": "shopping-3coins-5629824",
+    "id": "shopping-3coins-5723454",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4758,7 +4732,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：徳島県板野郡藍住町奥野字東中須88-1 ゆめタウン徳島2F。"
   },
   {
-    "id": "shopping-3coins-5629823",
+    "id": "shopping-3coins-5723453",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4770,21 +4744,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "愛知県名古屋市西区二方町40番 mozoワンダーシティ３F",
+    "address": "愛知県名古屋市西区二方町40番 mozoワンダーシティ3F",
     "coordinates": "35.224858, 136.884347",
     "lat": 35.224858,
     "lng": 136.884347,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20mozo%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E4%BA%8C%E6%96%B9%E7%94%BA40%E7%95%AA%20mozo%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%EF%BC%93F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20mozo%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E4%BA%8C%E6%96%B9%E7%94%BA40%E7%95%AA%20mozo%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A33F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市西区二方町40番 mozoワンダーシティ３F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市西区二方町40番 mozoワンダーシティ3F。"
   },
   {
-    "id": "shopping-3coins-5629822",
+    "id": "shopping-3coins-5723452",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4810,7 +4784,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県浦安市入船1-1-1アトレ新浦安1F。"
   },
   {
-    "id": "shopping-3coins-5629821",
+    "id": "shopping-3coins-5723451",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4836,7 +4810,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都立川市泉町935-1ららぽーと立川立飛1F。"
   },
   {
-    "id": "shopping-3coins-5629820",
+    "id": "shopping-3coins-5723450",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4862,7 +4836,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県つくば市研究学園5丁目19番イーアスつくば3F。"
   },
   {
-    "id": "shopping-3coins-5629819",
+    "id": "shopping-3coins-5723449",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4888,7 +4862,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山形県山形市若宮3-7-8イオンモール山形南1F。"
   },
   {
-    "id": "shopping-3coins-5629818",
+    "id": "shopping-3coins-5723448",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4914,7 +4888,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：富山県富山市明輪町1番 231号 JR富山駅ビル MAROOT2F。"
   },
   {
-    "id": "shopping-3coins-5629817",
+    "id": "shopping-3coins-5723447",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4940,7 +4914,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県糟屋郡粕屋町大字酒殿字老ノ木192-1イオンモール福岡1F。"
   },
   {
-    "id": "shopping-3coins-5629816",
+    "id": "shopping-3coins-5723446",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4966,7 +4940,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府吹田市千里万博公園2-1ららぽーとEXPOCITY1F。"
   },
   {
-    "id": "shopping-3coins-5629814",
+    "id": "shopping-3coins-5723444",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -4992,7 +4966,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都豊島区西池袋1-11-1ルミネ池袋5F。"
   },
   {
-    "id": "shopping-3coins-5629813",
+    "id": "shopping-3coins-5723443",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5018,7 +4992,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：秋田県秋田市御所野地蔵田1-1-1 イオンモール秋田1F。"
   },
   {
-    "id": "shopping-3coins-5629812",
+    "id": "shopping-3coins-5723442",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5044,7 +5018,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市都筑区中川中央1-25-1 ノースポートモール2F。"
   },
   {
-    "id": "shopping-3coins-5629811",
+    "id": "shopping-3coins-5723441",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5070,7 +5044,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：熊本県熊本市中央区上通町2-2 New-S 2F。"
   },
   {
-    "id": "shopping-3coins-5629810",
+    "id": "shopping-3coins-5723440",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5096,7 +5070,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県土浦市上高津367番地 イオンモール土浦３F。"
   },
   {
-    "id": "shopping-3coins-5629809",
+    "id": "shopping-3coins-5723439",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5122,7 +5096,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県千葉市中央区川崎町52-7 アリオ蘇我1F。"
   },
   {
-    "id": "shopping-3coins-5629808",
+    "id": "shopping-3coins-5723438",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5148,7 +5122,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都墨田区錦糸2-2-1 アルカキット錦糸町3F。"
   },
   {
-    "id": "shopping-3coins-5629805",
+    "id": "shopping-3coins-5723435",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5174,7 +5148,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都多摩市関戸1-10-1 京王聖蹟桜ヶ丘ショッピングセンター5Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629804",
+    "id": "shopping-3coins-5723434",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5200,7 +5174,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市中区栄3丁目4-5 メルサ栄本店4F。"
   },
   {
-    "id": "shopping-3coins-5629803",
+    "id": "shopping-3coins-5723433",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5226,7 +5200,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岡山県岡山市北区下石井1丁目2番1号イオンモール岡山3F。"
   },
   {
-    "id": "shopping-3coins-5629802",
+    "id": "shopping-3coins-5723432",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5252,7 +5226,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県明石市大久保町ゆりのき通1丁目3－3 明石ビブレ2Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629801",
+    "id": "shopping-3coins-5723431",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5264,21 +5238,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "福岡県福岡市博多区那珂6丁目23番1号 ららぽーと福岡1階",
+    "address": "福岡県福岡市博多区那珂6丁目23番1号 ららぽーと福岡1F",
     "coordinates": "33.56530425, 130.440141",
     "lat": 33.56530425,
     "lng": 130.440141,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1%E5%BA%97%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E9%82%A3%E7%8F%826%E4%B8%81%E7%9B%AE23%E7%95%AA1%E5%8F%B7%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A11%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1%E5%BA%97%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E9%82%A3%E7%8F%826%E4%B8%81%E7%9B%AE23%E7%95%AA1%E5%8F%B7%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A11F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市博多区那珂6丁目23番1号 ららぽーと福岡1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市博多区那珂6丁目23番1号 ららぽーと福岡1F。"
   },
   {
-    "id": "shopping-3coins-5629800",
+    "id": "shopping-3coins-5723430",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5304,7 +5278,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府四條畷市砂4丁目3番2号イオンモール四條畷3F。"
   },
   {
-    "id": "shopping-3coins-5629799",
+    "id": "shopping-3coins-5723429",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5330,7 +5304,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市南区茶山台1-3-1泉北パンジョ3F。"
   },
   {
-    "id": "shopping-3coins-5629798",
+    "id": "shopping-3coins-5723428",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5356,7 +5330,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県久留米市新合川1-2-1ゆめタウン1F。"
   },
   {
-    "id": "shopping-3coins-5629796",
+    "id": "shopping-3coins-5723426",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5382,7 +5356,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県伊丹市藤ノ木1-1-1イオンモール伊丹3F。"
   },
   {
-    "id": "shopping-3coins-5629795",
+    "id": "shopping-3coins-5723425",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5408,7 +5382,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福井県福井市大和田２丁目1212番地 エルパ福井1F。"
   },
   {
-    "id": "shopping-3coins-5629793",
+    "id": "shopping-3coins-5723423",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5434,7 +5408,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県北九州市八幡東区東田3-2-102イオンモール八幡東1F。"
   },
   {
-    "id": "shopping-3coins-5629792",
+    "id": "shopping-3coins-5723422",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5460,7 +5434,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都千代田区外神田1-17-6 アトレ秋葉原1 3F。"
   },
   {
-    "id": "shopping-3coins-5629790",
+    "id": "shopping-3coins-5723420",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5486,7 +5460,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都渋谷区神宮前6-12-22 秋田ビル1F。"
   },
   {
-    "id": "shopping-3coins-5629789",
+    "id": "shopping-3coins-5723419",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5512,7 +5486,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県千葉市中央区新千葉1-1-1 ペリエ千葉ストリート1F。"
   },
   {
-    "id": "shopping-3coins-5629788",
+    "id": "shopping-3coins-5723418",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5538,7 +5512,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県柏市豊町2-5-25イオンモール柏1F。"
   },
   {
-    "id": "shopping-3coins-5629786",
+    "id": "shopping-3coins-5723416",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5564,7 +5538,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県姫路市大津区大津町 2丁目5番 イオンモール姫路大津1F。"
   },
   {
-    "id": "shopping-3coins-5629785",
+    "id": "shopping-3coins-5723415",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5590,7 +5564,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府松原市天美東3丁目500番地 セブンパーク天美1F。"
   },
   {
-    "id": "shopping-3coins-5629783",
+    "id": "shopping-3coins-5723413",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5616,7 +5590,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県一宮市木曽川町黒田字南八ッケ池25-1イオンモール木曽川1F。"
   },
   {
-    "id": "shopping-3coins-5629782",
+    "id": "shopping-3coins-5723412",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5642,7 +5616,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：群馬県高崎市八島町222番地高崎駅ビル・モントレー4F。"
   },
   {
-    "id": "shopping-3coins-5629781",
+    "id": "shopping-3coins-5723411",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5654,21 +5628,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 名古屋站 步行約 17 分鐘",
     "walkMinutes": 17,
-    "address": "愛知県名古屋市西区則武新町3丁目1番17号 イオンモールNagoya Noritake Garden２F",
+    "address": "愛知県名古屋市西区則武新町3丁目1番17号 イオンモールNagoya Noritake Garden2F",
     "coordinates": "35.18045974, 136.8789554",
     "lat": 35.18045974,
     "lng": 136.8789554,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA3%E4%B8%81%E7%9B%AE1%E7%95%AA17%E5%8F%B7%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%ABNagoya%20Noritake%20Garden%EF%BC%92F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA3%E4%B8%81%E7%9B%AE1%E7%95%AA17%E5%8F%B7%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%ABNagoya%20Noritake%20Garden2F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市西区則武新町3丁目1番17号 イオンモールNagoya Noritake Garden２F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市西区則武新町3丁目1番17号 イオンモールNagoya Noritake Garden2F。"
   },
   {
-    "id": "shopping-3coins-5629780",
+    "id": "shopping-3coins-5723410",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5694,7 +5668,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県稲沢市天池五反田町1番地 アピタタウン稲沢1F。"
   },
   {
-    "id": "shopping-3coins-5629779",
+    "id": "shopping-3coins-5723409",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5720,7 +5694,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都台東区浅草1-25-15浅草ROX2F。"
   },
   {
-    "id": "shopping-3coins-5629778",
+    "id": "shopping-3coins-5723408",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5746,7 +5720,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市左京区高野西開町36 洛北阪急スクエア1F。"
   },
   {
-    "id": "shopping-3coins-5629777",
+    "id": "shopping-3coins-5723407",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5772,7 +5746,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市右京区西院追分町25-1 イオンモール京都五条1Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629776",
+    "id": "shopping-3coins-5723406",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5798,7 +5772,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県戸田市美女木東1-3-1イオンモール北戸田2F。"
   },
   {
-    "id": "shopping-3coins-5629775",
+    "id": "shopping-3coins-5723405",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5824,7 +5798,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県春日井市六軒屋町東丘22 ヨロッカ春日井1F。"
   },
   {
-    "id": "shopping-3coins-5629774",
+    "id": "shopping-3coins-5723404",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5850,7 +5824,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県仙台市青葉区中央2-6-4 雫石ビル1F。"
   },
   {
-    "id": "shopping-3coins-5629773",
+    "id": "shopping-3coins-5723403",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5876,7 +5850,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：石川県白山市横江町5001番地 イオンモール白山3F。"
   },
   {
-    "id": "shopping-3coins-5629772",
+    "id": "shopping-3coins-5723402",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5902,7 +5876,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県富士見市山室1丁目1313番ららぽーと富士見1F。"
   },
   {
-    "id": "shopping-3coins-5629770",
+    "id": "shopping-3coins-5723400",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5914,21 +5888,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C.アネックス館6階",
+    "address": "神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C.アネックス館6F",
     "coordinates": "35.43037389, 139.5586337",
     "lat": 35.43037389,
     "lng": 139.5586337,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E8%A5%BF%E6%AD%A6%E6%9D%B1%E6%88%B8%E5%A1%9AS.C.%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%88%B8%E5%A1%9A%E5%8C%BA%E5%93%81%E6%BF%83%E7%94%BA537-1%20%E8%A5%BF%E6%AD%A6%E6%9D%B1%E6%88%B8%E5%A1%9AS.C.%E3%82%A2%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B9%E9%A4%A86%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E8%A5%BF%E6%AD%A6%E6%9D%B1%E6%88%B8%E5%A1%9AS.C.%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%88%B8%E5%A1%9A%E5%8C%BA%E5%93%81%E6%BF%83%E7%94%BA537-1%20%E8%A5%BF%E6%AD%A6%E6%9D%B1%E6%88%B8%E5%A1%9AS.C.%E3%82%A2%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B9%E9%A4%A86F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C.アネックス館6階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C.アネックス館6F。"
   },
   {
-    "id": "shopping-3coins-5629769",
+    "id": "shopping-3coins-5723399",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5954,7 +5928,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川口市安行領根岸3180番地 イオンモール川口２F。"
   },
   {
-    "id": "shopping-3coins-5629768",
+    "id": "shopping-3coins-5723398",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -5980,7 +5954,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市西区発寒8条12丁目1番地 イオンモール札幌発寒2F。"
   },
   {
-    "id": "shopping-3coins-5629767",
+    "id": "shopping-3coins-5723397",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6006,7 +5980,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府八尾市光町2-3 アリオ八尾1F。"
   },
   {
-    "id": "shopping-3coins-5629766",
+    "id": "shopping-3coins-5723396",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6018,21 +5992,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 飯田橋站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "東京都新宿区神楽坂1-13 東京メトロ飯田橋駅B1階改札前",
+    "address": "東京都新宿区神楽坂1-13 東京メトロ飯田橋駅B1F改札前",
     "coordinates": "35.70207148, 139.7439669",
     "lat": 35.70207148,
     "lng": 139.7439669,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E9%A3%AF%E7%94%B0%E6%A9%8B%E3%83%A1%E3%83%88%E3%83%AD%E3%83%94%E3%82%A2%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E7%A5%9E%E6%A5%BD%E5%9D%821-13%20%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD%E9%A3%AF%E7%94%B0%E6%A9%8B%E9%A7%85B1%E9%9A%8E%E6%94%B9%E6%9C%AD%E5%89%8D",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E9%A3%AF%E7%94%B0%E6%A9%8B%E3%83%A1%E3%83%88%E3%83%AD%E3%83%94%E3%82%A2%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E7%A5%9E%E6%A5%BD%E5%9D%821-13%20%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD%E9%A3%AF%E7%94%B0%E6%A9%8B%E9%A7%85B1F%E6%94%B9%E6%9C%AD%E5%89%8D",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区神楽坂1-13 東京メトロ飯田橋駅B1階改札前。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区神楽坂1-13 東京メトロ飯田橋駅B1F改札前。"
   },
   {
-    "id": "shopping-3coins-5629765",
+    "id": "shopping-3coins-5723395",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6058,7 +6032,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長崎県長崎市元船町10-1 ゆめタウン夢彩都1F。"
   },
   {
-    "id": "shopping-3coins-5629763",
+    "id": "shopping-3coins-5723393",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6084,7 +6058,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都品川区大井1-2-1 アトレ大井町3F。"
   },
   {
-    "id": "shopping-3coins-5629762",
+    "id": "shopping-3coins-5723392",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6110,7 +6084,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福津市日薪野6丁目16番1イオンモール福津3F。"
   },
   {
-    "id": "shopping-3coins-5629760",
+    "id": "shopping-3coins-5723390",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6136,7 +6110,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県羽生市川崎2-281-3イオンモール羽生3F-357。"
   },
   {
-    "id": "shopping-3coins-5629759",
+    "id": "shopping-3coins-5723389",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6162,7 +6136,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県北九州市小倉北区浅野1丁目1番1号 アミュプラザ小倉西館5F。"
   },
   {
-    "id": "shopping-3coins-5629758",
+    "id": "shopping-3coins-5723388",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6188,7 +6162,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県船橋市本町7-1-1シャポー船橋B1F。"
   },
   {
-    "id": "shopping-3coins-5629757",
+    "id": "shopping-3coins-5723387",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6214,7 +6188,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県宮城郡利府町新中道3丁目1-1 イオンモール新利府南館 3F。"
   },
   {
-    "id": "shopping-3coins-5629756",
+    "id": "shopping-3coins-5723386",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6240,7 +6214,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府茨木市城の前町 2 番地 1 イオンタウン茨木太田 本館1F。"
   },
   {
-    "id": "shopping-3coins-5629754",
+    "id": "shopping-3coins-5723384",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6266,7 +6240,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道釧路郡釧路町桂木1-1-7 イオン釧路1F。"
   },
   {
-    "id": "shopping-3coins-5629751",
+    "id": "shopping-3coins-5723382",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6292,7 +6266,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛媛県伊予郡松前町筒井850 エミフルMASAKI 2Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629749",
+    "id": "shopping-3coins-5723380",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6318,7 +6292,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区梅田3-1-3 ルクア大阪地下1F。"
   },
   {
-    "id": "shopping-3coins-5629748",
+    "id": "shopping-3coins-5723379",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6344,7 +6318,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：沖縄県那覇市おもろまち4-4-9 那覇メインプレイス 1Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629747",
+    "id": "shopping-3coins-5723378",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6370,7 +6344,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県市原市更級4-3-2 アリオ市原1Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629746",
+    "id": "shopping-3coins-5723377",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6396,7 +6370,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県岡崎市戸崎町字外山38-5イオンモール岡崎3F。"
   },
   {
-    "id": "shopping-3coins-5629745",
+    "id": "shopping-3coins-5723376",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6422,7 +6396,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市戸塚区戸塚町16-1 東急プラザ戸塚1F。"
   },
   {
-    "id": "shopping-3coins-5629744",
+    "id": "shopping-3coins-5723375",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6448,7 +6422,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市西区扇2丁目1番45号 LECT 1F。"
   },
   {
-    "id": "shopping-3coins-5629742",
+    "id": "shopping-3coins-5723373",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6474,7 +6448,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市鶴見区鶴見4-17-1イオンモール鶴見緑地2F。"
   },
   {
-    "id": "shopping-3coins-5629741",
+    "id": "shopping-3coins-5723372",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6500,7 +6474,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県愛知郡東郷町東郷中央土地区画整理事業62街区1・3 ららぽーと愛知東郷2F。"
   },
   {
-    "id": "shopping-3coins-5629740",
+    "id": "shopping-3coins-5723371",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6526,7 +6500,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：高知県高知市秦南町1-4-8 イオンモール高知2Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629739",
+    "id": "shopping-3coins-5723370",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6552,7 +6526,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県所沢市くすのき台1-14-5 グランエミオ所沢1F。"
   },
   {
-    "id": "shopping-3coins-5629738",
+    "id": "shopping-3coins-5723369",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6578,7 +6552,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市港北区師岡町700 トレッサ横浜 南棟2F。"
   },
   {
-    "id": "shopping-3coins-5629737",
+    "id": "shopping-3coins-5723368",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6604,7 +6578,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：沖縄県中頭郡北中城村字ライカム1番地 イオンモール沖縄ライカム1Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629736",
+    "id": "shopping-3coins-5723367",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6616,21 +6590,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 町田站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "東京都町田市原町田6丁目1－6 町田マルイ2階",
+    "address": "東京都町田市原町田6丁目1－6 町田マルイ2F",
     "coordinates": "35.54240434, 139.4453608",
     "lat": 35.54240434,
     "lng": 139.4453608,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E7%94%BA%E7%94%B0%E3%83%9E%E3%83%AB%E3%82%A4%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%8E%9F%E7%94%BA%E7%94%B06%E4%B8%81%E7%9B%AE1%EF%BC%8D6%20%E7%94%BA%E7%94%B0%E3%83%9E%E3%83%AB%E3%82%A42%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E7%94%BA%E7%94%B0%E3%83%9E%E3%83%AB%E3%82%A4%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%8E%9F%E7%94%BA%E7%94%B06%E4%B8%81%E7%9B%AE1%EF%BC%8D6%20%E7%94%BA%E7%94%B0%E3%83%9E%E3%83%AB%E3%82%A42F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都町田市原町田6丁目1－6 町田マルイ2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都町田市原町田6丁目1－6 町田マルイ2F。"
   },
   {
-    "id": "shopping-3coins-5629735",
+    "id": "shopping-3coins-5723366",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6656,7 +6630,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市中区本通9-27。"
   },
   {
-    "id": "shopping-3coins-5629734",
+    "id": "shopping-3coins-5723365",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6682,7 +6656,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：群馬県高崎市棟高町1400番地 イオンモール高崎3F。"
   },
   {
-    "id": "shopping-3coins-5629733",
+    "id": "shopping-3coins-5723364",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6708,7 +6682,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市中央区大通西2丁目 札幌地下街オーロラタウン地下1F。"
   },
   {
-    "id": "shopping-3coins-5629732",
+    "id": "shopping-3coins-5723363",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6720,21 +6694,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 出雲市站 步行約 28 分鐘",
     "walkMinutes": 28,
-    "address": "島根県出雲市大塚町650-1 東館2階",
+    "address": "島根県出雲市大塚町650-1 東館2F",
     "coordinates": "35.37757861, 132.7560825",
     "lat": 35.37757861,
     "lng": 132.7560825,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%87%BA%E9%9B%B2%E5%BA%97%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E5%87%BA%E9%9B%B2%E5%B8%82%E5%A4%A7%E5%A1%9A%E7%94%BA650-1%20%E6%9D%B1%E9%A4%A82%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%87%BA%E9%9B%B2%E5%BA%97%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E5%87%BA%E9%9B%B2%E5%B8%82%E5%A4%A7%E5%A1%9A%E7%94%BA650-1%20%E6%9D%B1%E9%A4%A82F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：島根県出雲市大塚町650-1 東館2階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：島根県出雲市大塚町650-1 東館2F。"
   },
   {
-    "id": "shopping-3coins-5629730",
+    "id": "shopping-3coins-5723361",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6760,7 +6734,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：三重県員弁郡東員町長深字築田510-1 イオンモール東員1F。"
   },
   {
-    "id": "shopping-3coins-5629729",
+    "id": "shopping-3coins-5723360",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6786,7 +6760,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市緑区南大高2丁目450番地 イオンモール大高 1F。"
   },
   {
-    "id": "shopping-3coins-5629728",
+    "id": "shopping-3coins-5723359",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6812,7 +6786,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県市川市市川1-1-1 シャポー市川 B1F。"
   },
   {
-    "id": "shopping-3coins-5629725",
+    "id": "shopping-3coins-5723356",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6838,7 +6812,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市北区大深町1番1号  ヨドバシ梅田タワー LINKS UMEDA 3F。"
   },
   {
-    "id": "shopping-3coins-5629724",
+    "id": "shopping-3coins-5723355",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6864,7 +6838,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都江東区北砂2-17-1 アリオモール1F。"
   },
   {
-    "id": "shopping-3coins-5629722",
+    "id": "shopping-3coins-5723353",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6890,7 +6864,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：沖縄県浦添市西洲3丁目1-1 PARCO CITY 1F。"
   },
   {
-    "id": "shopping-3coins-5629721",
+    "id": "shopping-3coins-5723352",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6916,7 +6890,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府豊中市新千里東町１丁目3-229 せんちゅうパル2F。"
   },
   {
-    "id": "shopping-3coins-5629720",
+    "id": "shopping-3coins-5723351",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6942,7 +6916,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都葛飾区亀有3-49-3 アリオ亀有3F。"
   },
   {
-    "id": "shopping-3coins-5629717",
+    "id": "shopping-3coins-5723348",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6968,7 +6942,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市旭区二俣川2丁目50-14 ジョイナステラス二俣川2F。"
   },
   {
-    "id": "shopping-3coins-5629716",
+    "id": "shopping-3coins-5723347",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -6994,7 +6968,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県西宮市田中町1-6 エビスタ西宮 2F。"
   },
   {
-    "id": "shopping-3coins-5629714",
+    "id": "shopping-3coins-5723345",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7020,7 +6994,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市中央区地行浜2丁目2番1号 MARK IS 福岡ももち 3F。"
   },
   {
-    "id": "shopping-3coins-5629713",
+    "id": "shopping-3coins-5723344",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7046,7 +7020,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県草加市氷川町1970 草加VARIE2。"
   },
   {
-    "id": "shopping-3coins-5629712",
+    "id": "shopping-3coins-5723343",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7072,7 +7046,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市港区港明2丁目3番2号 ららぽーと名古屋みなとアクルス1F。"
   },
   {
-    "id": "shopping-3coins-5629710",
+    "id": "shopping-3coins-5723341",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7098,7 +7072,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都世田谷区太子堂4-1-1 キャロットタワー1F「Carrot St.SANCHA」。"
   },
   {
-    "id": "shopping-3coins-5629709",
+    "id": "shopping-3coins-5723340",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7124,33 +7098,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福島県いわき市小名浜字辰巳町79番地 イオンモールいわき小名浜3F。"
   },
   {
-    "id": "shopping-3coins-5629708",
-    "category": "購物藥妝",
-    "subcategory": "生活雜貨",
-    "brand": "3COINS",
-    "name": "3COINS +plus アミュプラザ鹿児島店",
-    "nameJa": "3COINS +plus アミュプラザ鹿児島店",
-    "region": "九州",
-    "prefecture": "鹿児島県",
-    "nearestStation": "鹿兒島中央站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 鹿兒島中央站 步行約 2 分鐘",
-    "walkMinutes": 2,
-    "address": "鹿児島県鹿児島市中央町1-1 アミュプラザ鹿児島本館1F",
-    "coordinates": "31.58415052, 130.5426223",
-    "lat": 31.58415052,
-    "lng": 130.5426223,
-    "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%E6%9C%AC%E9%A4%A81F",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：鹿児島県鹿児島市中央町1-1 アミュプラザ鹿児島本館1F。"
-  },
-  {
-    "id": "shopping-3coins-5629707",
+    "id": "shopping-3coins-5723339",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7176,7 +7124,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県浦安市舞浜1-4 イクスピアリ3F。"
   },
   {
-    "id": "shopping-3coins-5629706",
+    "id": "shopping-3coins-5723338",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7202,7 +7150,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都杉並区上萩1-7-1ルミネ荻窪4F。"
   },
   {
-    "id": "shopping-3coins-5629703",
+    "id": "shopping-3coins-5723335",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7228,7 +7176,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県尼崎市塚口本町4-8-1 グンゼタウンセンターつかしん店 1F。"
   },
   {
-    "id": "shopping-3coins-5629702",
+    "id": "shopping-3coins-5723334",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7254,7 +7202,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市東区東浜1-1-1 ゆめタウン博多1F。"
   },
   {
-    "id": "shopping-3coins-5629701",
+    "id": "shopping-3coins-5723333",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7280,7 +7228,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県藤沢市辻堂神台1-3-1テラスモール湘南4F。"
   },
   {
-    "id": "shopping-3coins-5629699",
+    "id": "shopping-3coins-5723331",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7306,7 +7254,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都台東区東上野3-19-6銀座線上野駅構内エチカフィット上野 B1F。"
   },
   {
-    "id": "shopping-3coins-5629698",
+    "id": "shopping-3coins-5723330",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7332,7 +7280,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県日進市赤池町箕ノ手1番プライムツリー赤池1F。"
   },
   {
-    "id": "shopping-3coins-5629696",
+    "id": "shopping-3coins-5723328",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7358,7 +7306,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市大宮区錦町630 ルミネ1 5F。"
   },
   {
-    "id": "shopping-3coins-5629695",
+    "id": "shopping-3coins-5723327",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7384,7 +7332,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都豊島区東池袋3-1-1 サンシャインシティ アルパB1F。"
   },
   {
-    "id": "shopping-3coins-5629694",
+    "id": "shopping-3coins-5723326",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7410,7 +7358,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長野県上田市天神3-5-1アリオ上田1F。"
   },
   {
-    "id": "shopping-3coins-5629693",
+    "id": "shopping-3coins-5723325",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7436,7 +7384,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県相模原市南区相模大野3-8-1相模大野ステーションスクエアA館5F。"
   },
   {
-    "id": "shopping-3coins-5629692",
+    "id": "shopping-3coins-5723324",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7462,7 +7410,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県印西市中央区北3-1-1イオン1F。"
   },
   {
-    "id": "shopping-3coins-5629691",
+    "id": "shopping-3coins-5723323",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7474,21 +7422,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 川越站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "埼玉県川越市脇田町105番地アトレマルヒロ川越３F",
+    "address": "埼玉県川越市脇田町105番地アトレマルヒロ川越3F",
     "coordinates": "35.908289, 139.483121",
     "lat": 35.908289,
     "lng": 139.483121,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%83%88%E3%83%AC%E3%83%9E%E3%83%AB%E3%83%92%E3%83%AD%E5%B7%9D%E8%B6%8A%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%B7%9D%E8%B6%8A%E5%B8%82%E8%84%87%E7%94%B0%E7%94%BA105%E7%95%AA%E5%9C%B0%E3%82%A2%E3%83%88%E3%83%AC%E3%83%9E%E3%83%AB%E3%83%92%E3%83%AD%E5%B7%9D%E8%B6%8A%EF%BC%93F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%83%88%E3%83%AC%E3%83%9E%E3%83%AB%E3%83%92%E3%83%AD%E5%B7%9D%E8%B6%8A%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%B7%9D%E8%B6%8A%E5%B8%82%E8%84%87%E7%94%B0%E7%94%BA105%E7%95%AA%E5%9C%B0%E3%82%A2%E3%83%88%E3%83%AC%E3%83%9E%E3%83%AB%E3%83%92%E3%83%AD%E5%B7%9D%E8%B6%8A3F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川越市脇田町105番地アトレマルヒロ川越３F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川越市脇田町105番地アトレマルヒロ川越3F。"
   },
   {
-    "id": "shopping-3coins-5629690",
+    "id": "shopping-3coins-5723322",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7514,7 +7462,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市緑区長津田4-1-1東急田園都市線長津田駅2F 正面改札外。"
   },
   {
-    "id": "shopping-3coins-5629689",
+    "id": "shopping-3coins-5723321",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7540,33 +7488,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛媛県新居浜市前田町8-8イオンモール新居浜1F。"
   },
   {
-    "id": "shopping-3coins-5629688",
-    "category": "購物藥妝",
-    "subcategory": "生活雜貨",
-    "brand": "3COINS",
-    "name": "3COINS +plus 【改装中】イオンモール直方店",
-    "nameJa": "3COINS +plus 【改装中】イオンモール直方店",
-    "region": "九州",
-    "prefecture": "福岡県",
-    "nearestStation": "周邊生活圈",
-    "stationLine": "",
-    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
-    "walkMinutes": 15,
-    "address": "福岡県直方市湯野原2-1-1イオンモール直方1F",
-    "coordinates": "33.769039, 130.749394",
-    "lat": 33.769039,
-    "lng": 130.749394,
-    "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%80%90%E6%94%B9%E8%A3%85%E4%B8%AD%E3%80%91%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%9B%B4%E6%96%B9%E5%BA%97%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%9B%B4%E6%96%B9%E5%B8%82%E6%B9%AF%E9%87%8E%E5%8E%9F2-1-1%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%9B%B4%E6%96%B91F",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：福岡県直方市湯野原2-1-1イオンモール直方1F。"
-  },
-  {
-    "id": "shopping-3coins-5629686",
+    "id": "shopping-3coins-5723319",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7592,7 +7514,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：石川県小松市清六町315番地 イオンモール新小松2F。"
   },
   {
-    "id": "shopping-3coins-5629684",
+    "id": "shopping-3coins-5723317",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7618,7 +7540,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岐阜県岐阜市柳津町丸野3-3-6カラフルタウン岐阜1F。"
   },
   {
-    "id": "shopping-3coins-5629683",
+    "id": "shopping-3coins-5723316",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7644,33 +7566,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市都島区東野田町2-1-38京阪モール本館1F。"
   },
   {
-    "id": "shopping-3coins-5629682",
-    "category": "購物藥妝",
-    "subcategory": "生活雜貨",
-    "brand": "3COINS",
-    "name": "3COINS アクアウォーク大垣店",
-    "nameJa": "3COINS アクアウォーク大垣店",
-    "region": "中部",
-    "prefecture": "岐阜県",
-    "nearestStation": "岐阜縣主要車站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 岐阜縣主要車站 步行約 6 分鐘",
-    "walkMinutes": 6,
-    "address": "岐阜県大垣市林町6丁目80番地21アクアウォーク大垣1F",
-    "coordinates": "35.370155, 136.617033",
-    "lat": 35.370155,
-    "lng": 136.617033,
-    "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%A4%A7%E5%9E%A3%E5%BA%97%20%E5%B2%90%E9%98%9C%E7%9C%8C%E5%A4%A7%E5%9E%A3%E5%B8%82%E6%9E%97%E7%94%BA6%E4%B8%81%E7%9B%AE80%E7%95%AA%E5%9C%B021%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%A4%A7%E5%9E%A31F",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：岐阜県大垣市林町6丁目80番地21アクアウォーク大垣1F。"
-  },
-  {
-    "id": "shopping-3coins-5629681",
+    "id": "shopping-3coins-5723315",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7696,7 +7592,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市博多区博多駅中央街1-1アミュエスト1F。"
   },
   {
-    "id": "shopping-3coins-5629680",
+    "id": "shopping-3coins-5723314",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7722,7 +7618,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県相模原市緑区大山町1-22アリオ橋本1F。"
   },
   {
-    "id": "shopping-3coins-5629679",
+    "id": "shopping-3coins-5723313",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7748,7 +7644,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市緑区大門3710イオンモール浦和美園1F。"
   },
   {
-    "id": "shopping-3coins-5629678",
+    "id": "shopping-3coins-5723312",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7774,7 +7670,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県明石市大明石町1-1-23ピオレ明石西館W134。"
   },
   {
-    "id": "shopping-3coins-5629677",
+    "id": "shopping-3coins-5723311",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7800,7 +7696,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都武蔵野市吉祥寺南町1-1-24アトレ吉祥寺B1F。"
   },
   {
-    "id": "shopping-3coins-5629676",
+    "id": "shopping-3coins-5723310",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7826,7 +7722,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都世田谷区北沢2丁目25-19ピアザ近江屋ビル１F。"
   },
   {
-    "id": "shopping-3coins-5629675",
+    "id": "shopping-3coins-5723309",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7838,21 +7734,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 橫濱站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "神奈川県横浜市西区南幸1丁目4番ジョイナスB１F",
+    "address": "神奈川県横浜市西区南幸1丁目4番ジョイナスB1F",
     "coordinates": "35.467528, 139.619747",
     "lat": 35.467528,
     "lng": 139.619747,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E6%A8%AA%E6%B5%9C%E3%82%B8%E3%83%A7%E3%82%A4%E3%83%8A%E3%82%B9%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B81%E4%B8%81%E7%9B%AE4%E7%95%AA%E3%82%B8%E3%83%A7%E3%82%A4%E3%83%8A%E3%82%B9B%EF%BC%91F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%E6%A8%AA%E6%B5%9C%E3%82%B8%E3%83%A7%E3%82%A4%E3%83%8A%E3%82%B9%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B81%E4%B8%81%E7%9B%AE4%E7%95%AA%E3%82%B8%E3%83%A7%E3%82%A4%E3%83%8A%E3%82%B9B1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市西区南幸1丁目4番ジョイナスB１F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市西区南幸1丁目4番ジョイナスB1F。"
   },
   {
-    "id": "shopping-3coins-5629673",
+    "id": "shopping-3coins-5723307",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7878,7 +7774,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都小金井市本町5-1-20nonowa武蔵小金井WEST1F。"
   },
   {
-    "id": "shopping-3coins-5629672",
+    "id": "shopping-3coins-5723306",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7904,7 +7800,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県大和市中央林間4-6-3エトモ中央林間2F。"
   },
   {
-    "id": "shopping-3coins-5629671",
+    "id": "shopping-3coins-5723305",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7916,21 +7812,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 名古屋站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "愛知県名古屋市中村区名駅1丁目1-2名古屋ゲートウォーク",
+    "address": "愛知県名古屋市中村区名駅1丁目1-2 名古屋ゲートウォーク内",
     "coordinates": "35.17088791, 136.8838441",
     "lat": 35.17088791,
     "lng": 136.8838441,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20OOOPS!%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851%E4%B8%81%E7%9B%AE1-2%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20OOOPS!%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851%E4%B8%81%E7%9B%AE1-2%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%86%85",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市中村区名駅1丁目1-2名古屋ゲートウォーク。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市中村区名駅1丁目1-2 名古屋ゲートウォーク内。"
   },
   {
-    "id": "shopping-3coins-5629670",
+    "id": "shopping-3coins-5723304",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7956,7 +7852,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県久喜市菖蒲町菖蒲6005番1号 モラージュ菖蒲 1F。"
   },
   {
-    "id": "shopping-3coins-5629668",
+    "id": "shopping-3coins-5723302",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -7982,7 +7878,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都足立区千住旭町42-2ルミネ北千住6F。"
   },
   {
-    "id": "shopping-3coins-5629667",
+    "id": "shopping-3coins-5723301",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8008,7 +7904,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市中京区寺町通り六角下ル式部町250。"
   },
   {
-    "id": "shopping-3coins-5629666",
+    "id": "shopping-3coins-5723300",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8034,7 +7930,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都新宿区新宿3-38-1ルミネエスト新宿3F。"
   },
   {
-    "id": "shopping-3coins-5629665",
+    "id": "shopping-3coins-5723299",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8060,7 +7956,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都中央区八重洲2-1八重洲地下街南1号。"
   },
   {
-    "id": "shopping-3coins-5629664",
+    "id": "shopping-3coins-5723298",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8086,7 +7982,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都豊島区南池袋1-29-1池袋ショッピングパークB1F。"
   },
   {
-    "id": "shopping-3coins-5629663",
+    "id": "shopping-3coins-5723297",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8112,7 +8008,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県柏市若柴175ららぽーと柏の葉1F。"
   },
   {
-    "id": "shopping-3coins-5629662",
+    "id": "shopping-3coins-5723296",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8138,7 +8034,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県福山市三之丸町30-1サンステーションテラス福山第207-1号。"
   },
   {
-    "id": "shopping-3coins-5629661",
+    "id": "shopping-3coins-5723295",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8164,7 +8060,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大分県大分市公園通り西2-1パークプレイス大分1F。"
   },
   {
-    "id": "shopping-3coins-5629660",
+    "id": "shopping-3coins-5723293",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8190,7 +8086,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市下京区鳥丸通り塩小路下ル京都ポルタ315。"
   },
   {
-    "id": "shopping-3coins-5629648",
+    "id": "shopping-3coins-5723281",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8216,7 +8112,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市大宮区吉敷町4丁目コクーンシティ2　3Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629634",
+    "id": "shopping-3coins-5723267",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8242,7 +8138,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岩手県盛岡市本宮7-1-1イオンモール盛岡南1F。"
   },
   {
-    "id": "shopping-3coins-5629618",
+    "id": "shopping-3coins-5723251",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8268,7 +8164,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県尼崎市潮江1丁目1番 尼崎駅構内東改札内。"
   },
   {
-    "id": "shopping-3coins-5629617",
+    "id": "shopping-3coins-5723250",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8294,7 +8190,189 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県姫路市駅前町188番1 ピオレ1 B1F 区画:13。"
   },
   {
-    "id": "shopping-3coins-5629558",
+    "id": "shopping-3coins-5723191",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus イオンモール京都桂川店",
+    "nameJa": "3COINS +plus イオンモール京都桂川店",
+    "region": "關西",
+    "prefecture": "京都府",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "京都府京都市南区久世高田町376番1 イオンモール京都桂川 3F",
+    "coordinates": "34.965179, 135.706496",
+    "lat": 34.965179,
+    "lng": 135.706496,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BA%AC%E9%83%BD%E6%A1%82%E5%B7%9D%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E4%B9%85%E4%B8%96%E9%AB%98%E7%94%B0%E7%94%BA376%E7%95%AA1%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BA%AC%E9%83%BD%E6%A1%82%E5%B7%9D%203F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：京都府京都市南区久世高田町376番1 イオンモール京都桂川 3F。"
+  },
+  {
+    "id": "shopping-3coins-5723190",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus アトレ中野",
+    "nameJa": "3COINS +plus アトレ中野",
+    "region": "關東",
+    "prefecture": "東京都",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "東京都東京都中野区中野4丁目9番26号 アトレ中野4F",
+    "coordinates": "35.70572369631, 139.66502912795",
+    "lat": 35.70572369631,
+    "lng": 139.66502912795,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%83%88%E3%83%AC%E4%B8%AD%E9%87%8E%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E4%B8%AD%E9%87%8E4%E4%B8%81%E7%9B%AE9%E7%95%AA26%E5%8F%B7%20%E3%82%A2%E3%83%88%E3%83%AC%E4%B8%AD%E9%87%8E4F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都東京都中野区中野4丁目9番26号 アトレ中野4F。"
+  },
+  {
+    "id": "shopping-3coins-5723189",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus ジョーシン岸和田",
+    "nameJa": "3COINS +plus ジョーシン岸和田",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "大阪府大阪府岸和田市作才町1-3-12　ジョーシン岸和田１F",
+    "coordinates": "34.454123823073, 135.38494394873",
+    "lat": 34.454123823073,
+    "lng": 135.38494394873,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B8%E3%83%A7%E3%83%BC%E3%82%B7%E3%83%B3%E5%B2%B8%E5%92%8C%E7%94%B0%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%B2%B8%E5%92%8C%E7%94%B0%E5%B8%82%E4%BD%9C%E6%89%8D%E7%94%BA1-3-12%20%E3%82%B8%E3%83%A7%E3%83%BC%E3%82%B7%E3%83%B3%E5%B2%B8%E5%92%8C%E7%94%B0%EF%BC%91F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪府岸和田市作才町1-3-12　ジョーシン岸和田１F。"
+  },
+  {
+    "id": "shopping-3coins-5723188",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus アクアウォーク大垣店",
+    "nameJa": "3COINS +plus アクアウォーク大垣店",
+    "region": "中部",
+    "prefecture": "岐阜県",
+    "nearestStation": "岐阜縣主要車站",
+    "stationLine": "JR / 地鐵",
+    "stationAccess": "鄰近 岐阜縣主要車站 步行約 6 分鐘",
+    "walkMinutes": 6,
+    "address": "岐阜県大垣市林町6丁目80番地21 アクアウォーク大垣 1F",
+    "coordinates": "35.370155, 136.617033",
+    "lat": 35.370155,
+    "lng": 136.617033,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%A4%A7%E5%9E%A3%E5%BA%97%20%E5%B2%90%E9%98%9C%E7%9C%8C%E5%A4%A7%E5%9E%A3%E5%B8%82%E6%9E%97%E7%94%BA6%E4%B8%81%E7%9B%AE80%E7%95%AA%E5%9C%B021%20%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%A4%A7%E5%9E%A3%201F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：岐阜県大垣市林町6丁目80番地21 アクアウォーク大垣 1F。"
+  },
+  {
+    "id": "shopping-3coins-5723187",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus 阪急池田IKEDIA店",
+    "nameJa": "3COINS +plus 阪急池田IKEDIA店",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "大阪府池田市呉服町1-1 阪急池田IKEDIA 2F",
+    "coordinates": "34.82178859052, 135.42478862528",
+    "lat": 34.82178859052,
+    "lng": 135.42478862528,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E9%98%AA%E6%80%A5%E6%B1%A0%E7%94%B0IKEDIA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B1%A0%E7%94%B0%E5%B8%82%E5%91%89%E6%9C%8D%E7%94%BA1-1%20%E9%98%AA%E6%80%A5%E6%B1%A0%E7%94%B0IKEDIA%202F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：大阪府池田市呉服町1-1 阪急池田IKEDIA 2F。"
+  },
+  {
+    "id": "shopping-3coins-5723186",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus イオンモール伊達店",
+    "nameJa": "3COINS +plus イオンモール伊達店",
+    "region": "東北",
+    "prefecture": "福島県",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "福島県伊達市堂ノ内960 イオンモール伊達 3F",
+    "coordinates": "37.82695690672, 140.50725125016",
+    "lat": 37.82695690672,
+    "lng": 140.50725125016,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BC%8A%E9%81%94%E5%BA%97%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BC%8A%E9%81%94%E5%B8%82%E5%A0%82%E3%83%8E%E5%86%85960%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E4%BC%8A%E9%81%94%203F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：福島県伊達市堂ノ内960 イオンモール伊達 3F。"
+  },
+  {
+    "id": "shopping-3coins-5723185",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus イオンモール直方店",
+    "nameJa": "3COINS +plus イオンモール直方店",
+    "region": "九州",
+    "prefecture": "福岡県",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "福岡県直方市湯野原2-1-1イオンモール直方1F",
+    "coordinates": "33.769039, 130.749394",
+    "lat": 33.769039,
+    "lng": 130.749394,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%9B%B4%E6%96%B9%E5%BA%97%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%9B%B4%E6%96%B9%E5%B8%82%E6%B9%AF%E9%87%8E%E5%8E%9F2-1-1%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E7%9B%B4%E6%96%B91F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
+    "notes": "3COINS 日本全國連鎖門市，地址：福岡県直方市湯野原2-1-1イオンモール直方1F。"
+  },
+  {
+    "id": "shopping-3coins-5723184",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8320,12 +8398,12 @@
     "notes": "3COINS 日本全國連鎖門市，地址：岡山県岡山市北区駅元町1-1 さんすて岡山 2F。"
   },
   {
-    "id": "shopping-3coins-5629557",
+    "id": "shopping-3coins-5723183",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
-    "name": "3COINS +plus サンリブ宗像【10/16 OPEN】",
-    "nameJa": "3COINS +plus サンリブ宗像【10/16 OPEN】",
+    "name": "3COINS +plus サンリブ宗像",
+    "nameJa": "3COINS +plus サンリブ宗像",
     "region": "九州",
     "prefecture": "福岡県",
     "nearestStation": "周邊生活圈",
@@ -8337,7 +8415,7 @@
     "lat": 33.81228527211,
     "lng": 130.56408262434,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B5%E3%83%B3%E3%83%AA%E3%83%96%E5%AE%97%E5%83%8F%E3%80%9010%2F16%20OPEN%E3%80%91%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%AE%97%E5%83%8F%E5%B8%82%E3%81%8F%E3%82%8A%E3%81%88%E3%81%84%E3%81%A81-5-1%20%E3%82%B5%E3%83%B3%E3%83%AA%E3%83%96%E3%81%8F%E3%82%8A%E3%81%88%E3%81%84%E3%81%A8%E5%AE%97%E5%83%8F1F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%B5%E3%83%B3%E3%83%AA%E3%83%96%E5%AE%97%E5%83%8F%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%AE%97%E5%83%8F%E5%B8%82%E3%81%8F%E3%82%8A%E3%81%88%E3%81%84%E3%81%A81-5-1%20%E3%82%B5%E3%83%B3%E3%83%AA%E3%83%96%E3%81%8F%E3%82%8A%E3%81%88%E3%81%84%E3%81%A8%E5%AE%97%E5%83%8F1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
@@ -8346,7 +8424,33 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県宗像市くりえいと1-5-1 サンリブくりえいと宗像1F。"
   },
   {
-    "id": "shopping-3coins-5629556",
+    "id": "shopping-3coins-5723182",
+    "category": "購物藥妝",
+    "subcategory": "生活雜貨",
+    "brand": "3COINS",
+    "name": "3COINS +plus アミュプラザ鹿児島店",
+    "nameJa": "3COINS +plus アミュプラザ鹿児島店",
+    "region": "九州",
+    "prefecture": "鹿児島県",
+    "nearestStation": "鹿兒島中央站",
+    "stationLine": "JR / 地鐵",
+    "stationAccess": "鄰近 鹿兒島中央站 步行約 2 分鐘",
+    "walkMinutes": 2,
+    "address": "鹿児島県鹿児島市中央町1-1 アミュプラザ鹿児島本館2F",
+    "coordinates": "31.58415052, 130.5426223",
+    "lat": 31.58415052,
+    "lng": 130.5426223,
+    "phone": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%E6%9C%AC%E9%A4%A82F",
+    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
+    "notes": "3COINS 日本全國連鎖門市，地址：鹿児島県鹿児島市中央町1-1 アミュプラザ鹿児島本館2F。"
+  },
+  {
+    "id": "shopping-3coins-5723181",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8372,7 +8476,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市西区北原1-2-1 イオンモール福岡伊都 2F。"
   },
   {
-    "id": "shopping-3coins-5629555",
+    "id": "shopping-3coins-5723180",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8398,7 +8502,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県福岡市博多区祇園町9-2 キャナルシティ博多 イーストビル 2F。"
   },
   {
-    "id": "shopping-3coins-5629553",
+    "id": "shopping-3coins-5723178",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8424,7 +8528,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山梨県中巨摩郡昭和町飯喰1505-1イオンモール甲府昭和1F。"
   },
   {
-    "id": "shopping-3coins-5629552",
+    "id": "shopping-3coins-5723177",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8450,7 +8554,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道函館市石川町85-1 函館蔦屋書店 2F。"
   },
   {
-    "id": "shopping-3coins-5629551",
+    "id": "shopping-3coins-5723176",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8476,7 +8580,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：香川県高松市丸亀町7-16 丸亀町グリーン西館 1F。"
   },
   {
-    "id": "shopping-3coins-5629550",
+    "id": "shopping-3coins-5723175",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8488,21 +8592,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "山口県山陽小野田市中川６丁目４番１号 おのだサンパーク１F",
+    "address": "山口県山陽小野田市中川6丁目4番1号 おのだサンパーク１F",
     "coordinates": "33.98481500521, 131.17141330164",
     "lat": 33.98481500521,
     "lng": 131.17141330164,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%81%8A%E3%81%AE%E3%81%A0%E3%82%B5%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E5%BA%97%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%B1%B1%E9%99%BD%E5%B0%8F%E9%87%8E%E7%94%B0%E5%B8%82%E4%B8%AD%E5%B7%9D%EF%BC%96%E4%B8%81%E7%9B%AE%EF%BC%94%E7%95%AA%EF%BC%91%E5%8F%B7%20%E3%81%8A%E3%81%AE%E3%81%A0%E3%82%B5%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%EF%BC%91F",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%81%8A%E3%81%AE%E3%81%A0%E3%82%B5%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E5%BA%97%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%B1%B1%E9%99%BD%E5%B0%8F%E9%87%8E%E7%94%B0%E5%B8%82%E4%B8%AD%E5%B7%9D6%E4%B8%81%E7%9B%AE4%E7%95%AA1%E5%8F%B7%20%E3%81%8A%E3%81%AE%E3%81%A0%E3%82%B5%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%EF%BC%91F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：山口県山陽小野田市中川６丁目４番１号 おのだサンパーク１F。"
+    "notes": "3COINS 日本全國連鎖門市，地址：山口県山陽小野田市中川6丁目4番1号 おのだサンパーク１F。"
   },
   {
-    "id": "shopping-3coins-5629549",
+    "id": "shopping-3coins-5723174",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8528,7 +8632,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：島根県島根県松江市東朝日町151 イオンモール松江 2F。"
   },
   {
-    "id": "shopping-3coins-5629548",
+    "id": "shopping-3coins-5723173",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8554,7 +8658,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市磯子区新杉田6 ビーンズ新杉田2F。"
   },
   {
-    "id": "shopping-3coins-5629547",
+    "id": "shopping-3coins-5723172",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8580,7 +8684,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県西尾市高畠町3丁目166-4ヴェルサウォーク西尾1F。"
   },
   {
-    "id": "shopping-3coins-5629546",
+    "id": "shopping-3coins-5723171",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8606,7 +8710,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県筑紫野市立明寺434-1イオンモール筑紫野1Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629545",
+    "id": "shopping-3coins-5723170",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8632,7 +8736,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都東久留米市南沢５丁目17-62 イオンモール東久留米1F。"
   },
   {
-    "id": "shopping-3coins-5629543",
+    "id": "shopping-3coins-5723168",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8658,7 +8762,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市都筑区池辺町4035-1ららぽーと横浜3F。"
   },
   {
-    "id": "shopping-3coins-5629542",
+    "id": "shopping-3coins-5723167",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8684,7 +8788,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市南区菊住1-7-10 イオンモール新瑞橋 1F。"
   },
   {
-    "id": "shopping-3coins-5629541",
+    "id": "shopping-3coins-5723166",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8710,7 +8814,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：和歌山県和歌山市ふじと台23番地 イオンモール和歌山3F。"
   },
   {
-    "id": "shopping-3coins-5629540",
+    "id": "shopping-3coins-5723165",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8736,7 +8840,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：静岡県静岡市駿河区石田1丁目5-1 イオンセントラルスクエア静岡 1F。"
   },
   {
-    "id": "shopping-3coins-5629539",
+    "id": "shopping-3coins-5723164",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8762,7 +8866,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：静岡県浜松市中央区天王町字諏訪1981-3 イオンモール浜松市野2F。"
   },
   {
-    "id": "shopping-3coins-5629538",
+    "id": "shopping-3coins-5723163",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8788,7 +8892,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市中央区本町西5-2-9 イオンモール与野1F。"
   },
   {
-    "id": "shopping-3coins-5629537",
+    "id": "shopping-3coins-5723162",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8814,7 +8918,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：沖縄県中頭郡西原町嘉手苅130 サンエー西原シティ1F。"
   },
   {
-    "id": "shopping-3coins-5629536",
+    "id": "shopping-3coins-5723161",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8840,7 +8944,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：山口県下関市伊倉新町3丁目1-1 ゆめシティ下関1F。"
   },
   {
-    "id": "shopping-3coins-5629535",
+    "id": "shopping-3coins-5723160",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8866,7 +8970,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：栃木県那須塩原市塩野崎184－7。"
   },
   {
-    "id": "shopping-3coins-5629534",
+    "id": "shopping-3coins-5723159",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8892,7 +8996,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市港北区綱島東4丁目3番17号　アピタテラス横浜綱島1F。"
   },
   {
-    "id": "shopping-3coins-5629533",
+    "id": "shopping-3coins-5723158",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8918,7 +9022,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：静岡県沼津市東椎路字東荒301番地3 ららぽーと沼津１F。"
   },
   {
-    "id": "shopping-3coins-5629532",
+    "id": "shopping-3coins-5723157",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8944,7 +9048,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：兵庫県神戸市北区上津台8-1-1イオンモール神戸北1F。"
   },
   {
-    "id": "shopping-3coins-5629531",
+    "id": "shopping-3coins-5723156",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8970,7 +9074,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県市川市妙典5-3-1 2番街 1階。"
   },
   {
-    "id": "shopping-3coins-5629530",
+    "id": "shopping-3coins-5723155",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -8996,7 +9100,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県海老名市扇町13-1 ららぽーと海老名3F。"
   },
   {
-    "id": "shopping-3coins-5629529",
+    "id": "shopping-3coins-5723154",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9022,7 +9126,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長崎県長崎市尾上町1番1号 アミュプラザ長崎 本館2F。"
   },
   {
-    "id": "shopping-3coins-5629528",
+    "id": "shopping-3coins-5723153",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9048,7 +9152,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市阿倍野区阿倍野筋1丁目6番1号 あべのキューズモール B1F。"
   },
   {
-    "id": "shopping-3coins-5629527",
+    "id": "shopping-3coins-5723152",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9060,21 +9164,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "大阪府藤井寺市岡2-10-11　イオン藤井寺ショッピングセンター　1階",
+    "address": "大阪府藤井寺市岡2-10-11 イオン藤井寺ショッピングセンター1F",
     "coordinates": "34.57379631038, 135.59326671016",
     "lat": 34.57379631038,
     "lng": 135.59326671016,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E8%97%A4%E4%BA%95%E5%AF%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%97%A4%E4%BA%95%E5%AF%BA%E5%B8%82%E5%B2%A12-10-11%20%E3%82%A4%E3%82%AA%E3%83%B3%E8%97%A4%E4%BA%95%E5%AF%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%201%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E8%97%A4%E4%BA%95%E5%AF%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%97%A4%E4%BA%95%E5%AF%BA%E5%B8%82%E5%B2%A12-10-11%20%E3%82%A4%E3%82%AA%E3%83%B3%E8%97%A4%E4%BA%95%E5%AF%BA%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：大阪府藤井寺市岡2-10-11　イオン藤井寺ショッピングセンター　1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：大阪府藤井寺市岡2-10-11 イオン藤井寺ショッピングセンター1F。"
   },
   {
-    "id": "shopping-3coins-5629526",
+    "id": "shopping-3coins-5723151",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9100,7 +9204,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道札幌市清田区平岡3条5-3-1 イオンモール札幌平岡1F。"
   },
   {
-    "id": "shopping-3coins-5629525",
+    "id": "shopping-3coins-5723150",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9112,21 +9216,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 佐世保站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "長崎県佐世保市新港町2番1号 させぼ五番街 プロムナード東ゾーン1階",
+    "address": "長崎県佐世保市新港町2番1号 させぼ五番街 プロムナード東ゾーン1F",
     "coordinates": "33.16532149424, 129.72289499376",
     "lat": 33.16532149424,
     "lng": 129.72289499376,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%81%95%E3%81%9B%E3%81%BC%E4%BA%94%E7%95%AA%E8%A1%97%E5%BA%97%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E6%96%B0%E6%B8%AF%E7%94%BA2%E7%95%AA1%E5%8F%B7%20%E3%81%95%E3%81%9B%E3%81%BC%E4%BA%94%E7%95%AA%E8%A1%97%20%E3%83%97%E3%83%AD%E3%83%A0%E3%83%8A%E3%83%BC%E3%83%89%E6%9D%B1%E3%82%BE%E3%83%BC%E3%83%B31%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%81%95%E3%81%9B%E3%81%BC%E4%BA%94%E7%95%AA%E8%A1%97%E5%BA%97%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E6%96%B0%E6%B8%AF%E7%94%BA2%E7%95%AA1%E5%8F%B7%20%E3%81%95%E3%81%9B%E3%81%BC%E4%BA%94%E7%95%AA%E8%A1%97%20%E3%83%97%E3%83%AD%E3%83%A0%E3%83%8A%E3%83%BC%E3%83%89%E6%9D%B1%E3%82%BE%E3%83%BC%E3%83%B31F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：長崎県佐世保市新港町2番1号 させぼ五番街 プロムナード東ゾーン1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：長崎県佐世保市新港町2番1号 させぼ五番街 プロムナード東ゾーン1F。"
   },
   {
-    "id": "shopping-3coins-5629524",
+    "id": "shopping-3coins-5723149",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9138,21 +9242,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "宮崎県延岡市旭町2丁目2-1　イオン延岡ショッピングセンター1階",
+    "address": "宮崎県延岡市旭町2丁目2-1　イオン延岡ショッピングセンター1F",
     "coordinates": "32.5724055583, 131.66966399949",
     "lat": 32.5724055583,
     "lng": 131.66966399949,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E5%BB%B6%E5%B2%A1%E5%BA%97%20%E5%AE%AE%E5%B4%8E%E7%9C%8C%E5%BB%B6%E5%B2%A1%E5%B8%82%E6%97%AD%E7%94%BA2%E4%B8%81%E7%9B%AE2-1%20%E3%82%A4%E3%82%AA%E3%83%B3%E5%BB%B6%E5%B2%A1%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E5%BB%B6%E5%B2%A1%E5%BA%97%20%E5%AE%AE%E5%B4%8E%E7%9C%8C%E5%BB%B6%E5%B2%A1%E5%B8%82%E6%97%AD%E7%94%BA2%E4%B8%81%E7%9B%AE2-1%20%E3%82%A4%E3%82%AA%E3%83%B3%E5%BB%B6%E5%B2%A1%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：宮崎県延岡市旭町2丁目2-1　イオン延岡ショッピングセンター1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：宮崎県延岡市旭町2丁目2-1　イオン延岡ショッピングセンター1F。"
   },
   {
-    "id": "shopping-3coins-5629523",
+    "id": "shopping-3coins-5723148",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9164,21 +9268,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "東京都板橋区徳丸2丁目6-1　イオン板橋ショッピングセンター 4階",
+    "address": "東京都板橋区徳丸2丁目6-1　イオン板橋ショッピングセンター 4F",
     "coordinates": "35.77043548794, 139.66082378272",
     "lat": 35.77043548794,
     "lng": 139.66082378272,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E6%9D%BF%E6%A9%8B%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%BE%B3%E4%B8%B82%E4%B8%81%E7%9B%AE6-1%20%E3%82%A4%E3%82%AA%E3%83%B3%E6%9D%BF%E6%A9%8B%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%204%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E6%9D%BF%E6%A9%8B%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%BE%B3%E4%B8%B82%E4%B8%81%E7%9B%AE6-1%20%E3%82%A4%E3%82%AA%E3%83%B3%E6%9D%BF%E6%A9%8B%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%204F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都板橋区徳丸2丁目6-1　イオン板橋ショッピングセンター 4階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都板橋区徳丸2丁目6-1　イオン板橋ショッピングセンター 4F。"
   },
   {
-    "id": "shopping-3coins-5629522",
+    "id": "shopping-3coins-5723147",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9204,7 +9308,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県三郷市新三郷ららシティ3-1-1ららぽーと新三郷1F。"
   },
   {
-    "id": "shopping-3coins-5629521",
+    "id": "shopping-3coins-5723146",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9230,7 +9334,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：三重県鈴鹿市庄野羽山4-1-2 イオンモール鈴鹿2F。"
   },
   {
-    "id": "shopping-3coins-5629519",
+    "id": "shopping-3coins-5723144",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9256,7 +9360,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道苫小牧市柳町3-1-20 イオンモール苫小牧1F。"
   },
   {
-    "id": "shopping-3coins-5629518",
+    "id": "shopping-3coins-5723143",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9268,21 +9372,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Shin Sakae-machi站 步行約 19 分鐘",
     "walkMinutes": 19,
-    "address": "愛知県名古屋市千種区千種2丁目16-13 イオンタウン千種1階",
+    "address": "愛知県名古屋市千種区千種2丁目16-13 イオンタウン千種1F",
     "coordinates": "35.16141564323, 136.924311897",
     "lat": 35.16141564323,
     "lng": 136.924311897,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%BF%E3%82%A6%E3%83%B3%E5%8D%83%E7%A8%AE%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8D%83%E7%A8%AE%E5%8C%BA%E5%8D%83%E7%A8%AE2%E4%B8%81%E7%9B%AE16-13%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%BF%E3%82%A6%E3%83%B3%E5%8D%83%E7%A8%AE1%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%BF%E3%82%A6%E3%83%B3%E5%8D%83%E7%A8%AE%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8D%83%E7%A8%AE%E5%8C%BA%E5%8D%83%E7%A8%AE2%E4%B8%81%E7%9B%AE16-13%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%BF%E3%82%A6%E3%83%B3%E5%8D%83%E7%A8%AE1F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市千種区千種2丁目16-13 イオンタウン千種1階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県名古屋市千種区千種2丁目16-13 イオンタウン千種1F。"
   },
   {
-    "id": "shopping-3coins-5629517",
+    "id": "shopping-3coins-5723142",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9308,7 +9412,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県仙台市青葉区堤通雨宮町1-1 イオンモール仙台上杉2F。"
   },
   {
-    "id": "shopping-3coins-5629516",
+    "id": "shopping-3coins-5723141",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9334,7 +9438,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：北海道帯広市西4条南20丁目1 イオン帯広1F。"
   },
   {
-    "id": "shopping-3coins-5629515",
+    "id": "shopping-3coins-5723140",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9360,7 +9464,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県仙台市宮城野区榴岡1-3-1 ヨドバシ仙台5F。"
   },
   {
-    "id": "shopping-3coins-5629514",
+    "id": "shopping-3coins-5723139",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9386,7 +9490,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県岡崎市舞木町字金森200 三井アウトレットパーク1F 区画1140。"
   },
   {
-    "id": "shopping-3coins-5629513",
+    "id": "shopping-3coins-5723138",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9412,7 +9516,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県佐倉市西ユーカリが丘6-12-3　イオンユーカリが丘1F。"
   },
   {
-    "id": "shopping-3coins-5629512",
+    "id": "shopping-3coins-5723137",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9438,7 +9542,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：愛知県知多郡東浦町大字緒川字旭13-2 イオンモール東浦 1F。"
   },
   {
-    "id": "shopping-3coins-5629511",
+    "id": "shopping-3coins-5723136",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9464,7 +9568,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：長野県須坂市大字福島386－1 イオンモール須坂３F。"
   },
   {
-    "id": "shopping-3coins-5629510",
+    "id": "shopping-3coins-5723135",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9490,7 +9594,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県守谷市百合ヶ丘3-249-1。"
   },
   {
-    "id": "shopping-3coins-5629509",
+    "id": "shopping-3coins-5723134",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9502,21 +9606,21 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "東京都武蔵村山市榎1丁目1-3",
+    "address": "東京都武蔵村山市榎1丁目1-3 イオンモールむさし村山2F",
     "coordinates": "35.74678100354, 139.38555085615",
     "lat": 35.74678100354,
     "lng": 139.38555085615,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%80%E3%81%95%E3%81%97%E6%9D%91%E5%B1%B1%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E6%9D%91%E5%B1%B1%E5%B8%82%E6%A6%8E1%E4%B8%81%E7%9B%AE1-3",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%80%E3%81%95%E3%81%97%E6%9D%91%E5%B1%B1%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E6%9D%91%E5%B1%B1%E5%B8%82%E6%A6%8E1%E4%B8%81%E7%9B%AE1-3%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%80%E3%81%95%E3%81%97%E6%9D%91%E5%B1%B12F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：東京都武蔵村山市榎1丁目1-3。"
+    "notes": "3COINS 日本全國連鎖門市，地址：東京都武蔵村山市榎1丁目1-3 イオンモールむさし村山2F。"
   },
   {
-    "id": "shopping-3coins-5629508",
+    "id": "shopping-3coins-5723133",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9542,7 +9646,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都三鷹市下連雀3丁目46-4　アトレヴィ三鷹 4F。"
   },
   {
-    "id": "shopping-3coins-5629507",
+    "id": "shopping-3coins-5723132",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9568,7 +9672,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県さいたま市大宮区錦町630 ルミネ2 ルミネ大宮2F西口別館店。"
   },
   {
-    "id": "shopping-3coins-5629506",
+    "id": "shopping-3coins-5723131",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9594,7 +9698,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市青葉区青葉台2-1-1 青葉台東急スクエアSouth-2 2F。"
   },
   {
-    "id": "shopping-3coins-5629505",
+    "id": "shopping-3coins-5723130",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9620,7 +9724,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県相模原市南区古淵2丁目10-1。"
   },
   {
-    "id": "shopping-3coins-5629504",
+    "id": "shopping-3coins-5723129",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9646,7 +9750,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：千葉県成田市赤坂2丁目1-10　そよら成田ニュータウン2F。"
   },
   {
-    "id": "shopping-3coins-5629503",
+    "id": "shopping-3coins-5723128",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9672,7 +9776,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：福岡県北九州市小倉南区上葛原2-14-1 サンリブシティ小倉1F。"
   },
   {
-    "id": "shopping-3coins-5629502",
+    "id": "shopping-3coins-5723127",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9698,7 +9802,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県平塚市天沼10-1ららぽーと湘南平塚1F。"
   },
   {
-    "id": "shopping-3coins-5629501",
+    "id": "shopping-3coins-5723126",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9724,7 +9828,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県川口市栄町3-5-1 三井ショッピングパーク ららテラス川口１F。"
   },
   {
-    "id": "shopping-3coins-5629500",
+    "id": "shopping-3coins-5723125",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9750,7 +9854,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県春日部市南1丁目1‐1。"
   },
   {
-    "id": "shopping-3coins-5629499",
+    "id": "shopping-3coins-5723124",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9776,7 +9880,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県川崎市中原区小杉町3-472武蔵小杉東急スクエア3F。"
   },
   {
-    "id": "shopping-3coins-5629498",
+    "id": "shopping-3coins-5723123",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9802,7 +9906,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府大阪市中央区天満橋京町1-1 京阪シティモール 2Ｆ。"
   },
   {
-    "id": "shopping-3coins-5629497",
+    "id": "shopping-3coins-5723122",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9828,7 +9932,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府東大阪市長堂1丁目1-52  ロンモール布施ぷらっと 2F。"
   },
   {
-    "id": "shopping-3coins-5629496",
+    "id": "shopping-3coins-5723121",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9854,7 +9958,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：東京都町田市原町田6丁目2-6 町田モディ3F。"
   },
   {
-    "id": "shopping-3coins-5629495",
+    "id": "shopping-3coins-5723120",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9880,7 +9984,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：大阪府堺市堺区鉄砲町1番地イオンモール堺鉄砲町1F。"
   },
   {
-    "id": "shopping-3coins-5629494",
+    "id": "shopping-3coins-5723119",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9906,7 +10010,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：奈良県吉野郡下市町善城664-1。"
   },
   {
-    "id": "shopping-3coins-5629493",
+    "id": "shopping-3coins-5723118",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9932,7 +10036,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：宮城県名取市杜せきのした5-3-1 イオンモール名取1F。"
   },
   {
-    "id": "shopping-3coins-5629492",
+    "id": "shopping-3coins-5723117",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9944,21 +10048,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 三河安城站 步行約 29 分鐘",
     "walkMinutes": 29,
-    "address": "愛知県安城市大東町9-30 1階 16900",
+    "address": "愛知県安城市大東町9-30 1F 16900区画",
     "coordinates": "34.966023276878, 137.07956861767",
     "lat": 34.966023276878,
     "lng": 137.07956861767,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%AE%89%E5%9F%8E%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%AE%89%E5%9F%8E%E5%B8%82%E5%A4%A7%E6%9D%B1%E7%94%BA9-30%201%E9%9A%8E%2016900",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%AE%89%E5%9F%8E%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%AE%89%E5%9F%8E%E5%B8%82%E5%A4%A7%E6%9D%B1%E7%94%BA9-30%201F%2016900%E5%8C%BA%E7%94%BB",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店",
-    "notes": "3COINS 日本全國連鎖門市，地址：愛知県安城市大東町9-30 1階 16900。"
+    "notes": "3COINS 日本全國連鎖門市，地址：愛知県安城市大東町9-30 1F 16900区画。"
   },
   {
-    "id": "shopping-3coins-5629491",
+    "id": "shopping-3coins-5723116",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9984,7 +10088,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市安佐南区祇園3丁目2-1　イオンモール広島祇園　1F。"
   },
   {
-    "id": "shopping-3coins-5629490",
+    "id": "shopping-3coins-5723115",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -9996,21 +10100,21 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 廣島站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "広島県広島市南区松原町2番37号 minamoa4階",
+    "address": "広島県広島市南区松原町2番37号 minamoa4F",
     "coordinates": "34.39739734, 132.4752032",
     "lat": 34.39739734,
     "lng": 132.4752032,
     "phone": "",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20minamoa%E5%BA%83%E5%B3%B6%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%BE%E5%8E%9F%E7%94%BA2%E7%95%AA37%E5%8F%B7%20minamoa4%E9%9A%8E",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=3COINS%20%2Bplus%20minamoa%E5%BA%83%E5%B3%B6%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%BE%E5%8E%9F%E7%94%BA2%E7%95%AA37%E5%8F%B7%20minamoa4F",
     "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 平價日雜, 300円均一, 3COINS+plus大型店, 車站步行3分內",
-    "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市南区松原町2番37号 minamoa4階。"
+    "notes": "3COINS 日本全國連鎖門市，地址：広島県広島市南区松原町2番37号 minamoa4F。"
   },
   {
-    "id": "shopping-3coins-5629488",
+    "id": "shopping-3coins-5723113",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -10036,7 +10140,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：佐賀県佐賀市兵庫北5丁目14番1号ゆめタウン佐賀1F。"
   },
   {
-    "id": "shopping-3coins-5629487",
+    "id": "shopping-3coins-5723112",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -10062,7 +10166,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：茨城県ひたちなか市新光町35ニューポートひたちなかファッションクルーズ1F。"
   },
   {
-    "id": "shopping-3coins-5629486",
+    "id": "shopping-3coins-5723111",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -10088,7 +10192,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：埼玉県上尾市愛石3-8-1　イオンモール上尾１F。"
   },
   {
-    "id": "shopping-3coins-5629485",
+    "id": "shopping-3coins-5723110",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",
@@ -10114,7 +10218,7 @@
     "notes": "3COINS 日本全國連鎖門市，地址：神奈川県横浜市緑区長津田みなみ台4丁目7-1 カエデウォーク長津田1F。"
   },
   {
-    "id": "shopping-3coins-5629484",
+    "id": "shopping-3coins-5723109",
     "category": "購物藥妝",
     "subcategory": "生活雜貨",
     "brand": "3COINS",

@@ -265,23 +265,50 @@ export const DAISO_BENCHMARK_STORES = [
 ];
 
 export async function crawlDaisoRaw(options = {}) {
-  console.log('[DAISO Scraper] Step 1: 從 LocationSmart 網格擷取全日本真實門市清單...');
+  console.log('[DAISO Scraper] Step 1: 從 LocationSmart 自適應四叉樹網格擷取全日本真實門市清單...');
   const storeMap = new Map();
+  const SPLIT_THRESHOLD = 100;
+  const MIN_SPAN = 0.04;
+
+  async function queryGrid(s, n, w, e, z) {
+    const midLat = (s + n) / 2;
+    const midLon = (w + e) / 2;
+    const url = `https://daisosangyo.locationsmart.org/map/g2?n=${n}&s=${s}&w=${w}&e=${e}&z=${z}&lat=${midLat}&lon=${midLon}`;
+    try {
+      const res = await fetchWithRetry(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      }, 2, 6000);
+      if (!res.ok) return;
+      const d = await res.json();
+      const shops = Array.isArray(d.shops) ? d.shops : [];
+      if (shops.length >= SPLIT_THRESHOLD && (n - s) > MIN_SPAN) {
+        const nextZ = Math.min(16, z + 2);
+        await Promise.all([
+          queryGrid(midLat, n, w, midLon, nextZ),
+          queryGrid(midLat, n, midLon, e, nextZ),
+          queryGrid(s, midLat, w, midLon, nextZ),
+          queryGrid(s, midLat, midLon, e, nextZ)
+        ]);
+        return;
+      }
+      shops.forEach((shop) => {
+        if (shop && shop.id) storeMap.set(shop.id, shop);
+      });
+    } catch (_) {}
+  }
 
   const step = 2.0;
+  const tasks = [];
   for (let lat = 24; lat < 46; lat += step) {
     for (let lon = 124; lon < 146; lon += step) {
-      const url = `https://daisosangyo.locationsmart.org/map/g2?n=${lat+step}&s=${lat}&w=${lon}&e=${lon+step}&z=10&lat=${lat+step/2}&lon=${lon+step/2}`;
-      try {
-        const res = await fetchWithRetry(url, {
-          headers: { 'User-Agent': 'Mozilla/5.0' }
-        }, 2, 5000);
-        if (res.ok) {
-          const d = await res.json();
-          if (d.shops) d.shops.forEach(s => storeMap.set(s.id, s));
-        }
-      } catch (_) {}
+      tasks.push({ s: lat, n: lat + step, w: lon, e: lon + step, z: 10 });
     }
+  }
+  const GRID_CONCURRENCY = 6;
+  for (let i = 0; i < tasks.length; i += GRID_CONCURRENCY) {
+    await Promise.all(
+      tasks.slice(i, i + GRID_CONCURRENCY).map((t) => queryGrid(t.s, t.n, t.w, t.e, t.z))
+    );
   }
 
   const allShops = Array.from(storeMap.values());
@@ -389,5 +416,8 @@ export async function run() {
 }
 
 if (process.argv[1] && process.argv[1].endsWith('crawl_daiso.js')) {
-  run().catch(console.error);
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }
