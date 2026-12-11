@@ -1,0 +1,31 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/version.json
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/sw.js
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/meta_index.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/data/search_lite.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/data/shards/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=86400

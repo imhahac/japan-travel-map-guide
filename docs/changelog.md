@@ -16,6 +16,9 @@
   - 修復 **DAISO**、**松屋**（1,176 間）與多支全國爬蟲（藏壽司、3COINS、しゃぶ葉、Shake Shack、六厘舎/舎鈴、Bic Camera）之座標、分頁截斷或索引解析問題；全站啟用門市擴充至 **18,321 筆**，測試擴充至 **28 個測試檔共 184 項測試**全數通過。
 
 ### 🚀 重大引擎升級（MapLibre GL + OpenFreeMap 向量地圖）
+- **GitHub Pages + Cloudflare Pages 雙軌部署架構**：
+  - `deploy.yml` 新增平行 `deploy-cloudflare` job，單次建置 `./dist` 後透過 `cloudflare/wrangler-action@v4` 同步發布至 Cloudflare Pages（`japan-travel-map-guide`）；`ci_test.yml` 針對同儲存庫 PR 啟用自動 Preview 預覽網址。
+  - 新增 `public/_headers`，針對 `/`、`/index.html`、`/version.json`、`/sw.js`、`/assets/*` 與 `/data/*` 設定最佳化快取與安全標頭。
 - **全面汰換 Leaflet 1.9，升級為 MapLibre GL JS 5 + OpenFreeMap 免費向量地圖**：
   - **預設底圖**：OpenFreeMap **Liberty**（現代色彩、無級縮放銳利字體與高縮放 **3D 建築立體化**）。
   - **多圖資無縫切換**：保留 **OpenFreeMap Bright（清爽圖）**、**日本官方國土地理院（詳細鐵道與出口）**、**國土地理院 衛星航拍實景（`seamlessphoto`）** 與 **Carto Dark Matter `@2x` 暗夜模式**，切換風格時透過 `style.load` 自動重建並回填所有圖層資料。

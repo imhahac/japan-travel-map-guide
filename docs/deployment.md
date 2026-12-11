@@ -22,7 +22,7 @@
 - **前端核心框架**：React 19 + Vite 8 + MapLibre GL JS + OpenFreeMap 向量地圖 + PWA（`public/manifest.webmanifest`、`public/sw.js`）
 - **運行與打包環境**：Node.js >= 20.x（GitHub Actions 工作流使用 Node 24）
 - **品質檢驗套件**：Vitest 5 + Testing Library + jsdom + Oxlint
-- **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署；亦無縫支援遷移至 Cloudflare Pages）
+- **靜態主機代管**：雙軌同步發布至 **GitHub Pages** 與 **Cloudflare Pages**（`japan-travel-map-guide.pages.dev`，`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑與根網域部署，並透過 `public/_headers` 精準控管 PWA 快取與安全標頭）
 - **雲端試算表與爬蟲**：Google Sheets（GAS Webhook 強制要求 `WEBHOOK_SECRET` Fail-Closed 驗證）與 Cloudflare Worker（`CRAWLER_API_TOKEN` + `GAS_WEBHOOK_URL` + `WEBHOOK_SECRET` 皆設為加密 Secret，並透過 `cloudflare/wrangler-action@v4` 以 Node 24 部署）
 - **資料規模**：內建 **18,321 筆** 全國真實門市、**364 座** 車站索引、**7 大國際機場樞紐**，並支援未收錄日本地點即時線上查詢（OSM Photon + GSI）與自訂私房點儲存/分享
 
@@ -119,18 +119,21 @@ git push origin main
 
 專案於 `.github/workflows/` 目錄內建有高可靠性的自動化工作流：
 
-### 1. `ci_test.yml`（CI 品質驗證閘門）
+### 1. `ci_test.yml`（CI 品質驗證閘門與 PR 預覽）
 - **觸發條件**：任何推送到 `main` 分支的提交，或針對 `main` 分支發起的 Pull Request。
 - **工作內容**：
   1. 簽出程式碼並安裝 Node.js 24；
   2. 執行 `npm ci` 乾淨安裝相依模組；
   3. 執行 `npm test`（Vitest 28 個測試套件、184 項測試全數檢驗通過）；
-  4. 執行 `npm run build` 檢驗靜態產物打包。
-- **目的**：杜絕任何潛在語法錯誤、Schema 欄位缺失或回歸問題被併入主分支。
+  4. 執行 `npm run build` 檢驗靜態產物打包；
+  5. 若為同儲存庫發起的 Pull Request，自動透過 `cloudflare/wrangler-action@v4` 部署 **Cloudflare Pages PR Preview** 預覽網址（含 `continue-on-error: true` 非阻塞保護）。
+- **目的**：杜絕任何潛在語法錯誤、Schema 欄位缺失或回歸問題被併入主分支，並讓 PR 可直接於手機實測。
 
-### 2. `deploy.yml`（GitHub Pages 自動部署）
+### 2. `deploy.yml`（GitHub Pages + Cloudflare Pages 雙軌自動部署）
 - **觸發條件**：推送至 `main` 分支、每日台灣時間早上 08:00（UTC 00:00）定時排程、或手動觸發。
-- **工作內容**：執行 `scripts/datagenerate.js` 彙整資料庫，建置 Vite 生產環境代碼，並透過 `@actions/deploy-pages` 安全發布至 Pages 伺服器。
+- **工作內容**：
+  1. `build` job 執行 `oxlint src/`、`npm test` 與 `npm run build`（含 `scripts/datagenerate.js` 彙整資料庫與 `vite build`）；
+  2. 平行執行 `deploy`（發布至 GitHub Pages）與 `deploy-cloudflare`（透過 `cloudflare/wrangler-action@v4` 發布至 Cloudflare Pages `japan-travel-map-guide`，需 `CLOUDFLARE_API_TOKEN` 具備 `Cloudflare Pages: Edit` 權限與 `CLOUDFLARE_ACCOUNT_ID`）。
 
 ### 3. `crawl_queue.yml`（試算表待爬佇列排程）
 - **觸發條件**：每 6 小時定時執行，或在 Actions 面板手動觸發。
