@@ -67,6 +67,14 @@ export const PRECISE_STATION_COORDS = {
   '東大宮站': { lat: 35.948889, lng: 139.639722, prefecture: '埼玉縣', region: '關東', line: 'JR宇都宮線' },
   '本八幡站': { lat: 35.720833, lng: 139.927222, prefecture: '千葉縣', region: '關東', line: 'JR總武線 / 都營新宿線 / 京成電鐵' },
   '新浦安站': { lat: 35.649944, lng: 139.912556, prefecture: '千葉縣', region: '關東', line: 'JR京葉線' },
+  '新橋站': { lat: 35.666379, lng: 139.758340, prefecture: '東京都', region: '關東', line: 'JR山手線 / 京濱東北線 / 東京地鐵銀座線 / 都營淺草線 / 百合海鷗號' },
+  '銀座站': { lat: 35.671989, lng: 139.765111, prefecture: '東京都', region: '關東', line: '東京地鐵銀座線 / 丸之內線 / 日比谷線' },
+  '有樂町站': { lat: 35.674919, lng: 139.762872, prefecture: '東京都', region: '關東', line: 'JR山手線 / 京濱東北線 / 東京地鐵有樂町線' },
+  '神田站': { lat: 35.691690, lng: 139.770883, prefecture: '東京都', region: '關東', line: 'JR山手線 / 中央線 / 京濱東北線 / 東京地鐵銀座線' },
+  '築地站': { lat: 35.668018, lng: 139.772625, prefecture: '東京都', region: '關東', line: '東京地鐵日比谷線' },
+  '人形町站': { lat: 35.686357, lng: 139.782284, prefecture: '東京都', region: '關東', line: '東京地鐵日比谷線 / 都營淺草線' },
+  '日本橋站': { lat: 35.682479, lng: 139.773634, prefecture: '東京都', region: '關東', line: '東京地鐵銀座線 / 東西線 / 都營淺草線' },
+  '濱松町站': { lat: 35.655391, lng: 139.757135, prefecture: '東京都', region: '關東', line: 'JR山手線 / 京濱東北線 / 東京單軌電車' },
 
   // 北海道 / 東北
   '札幌站': { lat: 43.068661, lng: 141.350755, prefecture: '北海道', region: '北海道', line: 'JR函館本線 / 地鐵南北線 / 東豐線' },

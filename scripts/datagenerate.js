@@ -84,7 +84,7 @@ function getSubcategory(category, brand = '', name = '') {
   return '特色精選';
 }
 
-const OVERSEAS_ADDRESS_REGEX = /(上海市|苏州市|无锡市|无锡|杭州市|杭州|北京市|广州市|深圳市|南京市|成都市|武汉市|重庆市|天津市|青岛市|大连市|厦门市|宁波市|佛山市|东莞市|台北市|新北市|台中市|高雄市|香港|澳門|新加坡|Singapore|Taiwan|China)/i;
+const OVERSEAS_ADDRESS_REGEX = /(上海市|苏州市|无锡市|无锡|杭州市|杭州|北京市|广州市|深圳市|南京市|成都市|武汉市|重庆市|天津市|青岛市|大连市|厦门市|宁波市|佛山市|东莞市|台北市|新北市|台中市|高雄市|香港|澳門|新加坡|Philippines|Indonesia|Thailand|Vietnam|Malaysia|Hong Kong|Kowloon|Manila|Jakarta|Singapore|Taiwan|China)/i;
 
 function normalizeSpot(row, fallbackCategory = '飯店') {
   const latLng = (row.Coordinates || row.coordinates || '').split(',').map(s => parseFloat(s.trim()));

@@ -20,11 +20,11 @@ async function fetchDonkiCoord(shopId) {
     });
     if (!res.ok) return null;
     const text = await res.text();
-    const m = text.match(/q=([0-9.]+),([0-9.]+)/);
+    const m = text.match(/q=(?:loc:)?([0-9.]+),([0-9.]+)/);
     if (m) {
       return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
     }
-  } catch (e) {
+  } catch {
     // Timeout or network error
   }
   return null;
@@ -41,7 +41,7 @@ async function fetchGsiCoord(address) {
       const [lng, lat] = list[0].geometry.coordinates;
       return { lat: parseFloat(lat), lng: parseFloat(lng) };
     }
-  } catch (e) {
+  } catch {
     // Ignore
   }
   return null;
@@ -70,7 +70,7 @@ async function main() {
         coord = await fetchGsiCoord(s.address);
         if (coord) gsiCount++;
       }
-      if (coord && coord.lat && coord.lng) {
+      if (coord && coord.lat >= 24 && coord.lat <= 46 && coord.lng >= 122 && coord.lng <= 146) {
         s.lat = coord.lat;
         s.lng = coord.lng;
         s.coordinates = `${coord.lat.toFixed(6)}, ${coord.lng.toFixed(6)}`;

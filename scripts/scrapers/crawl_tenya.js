@@ -76,6 +76,9 @@ export async function crawlTenya(stationsList = [], options = {}) {
         const storeName = rawName.replace(/^てんや\s*/, '').trim();
         const fullName = `天丼てんや ${storeName}`;
         const address = (item.address_name || '').trim();
+        if (/(Philippines|Indonesia|Hong Kong|Thailand|Vietnam|Malaysia|Singapore|Taiwan|Manila|Jakarta|Kowloon)/i.test(`${fullName} ${address}`)) {
+          continue;
+        }
         const phone = item.phone || '';
         const storeCode = item.code || `${offset}-${allSpots.length}`;
         const detectedPref = detectPrefectureFromAddress(address);
