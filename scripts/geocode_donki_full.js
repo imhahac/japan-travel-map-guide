@@ -11,21 +11,28 @@ import path from 'path';
 const DONKI_SEED_PATH = path.resolve('src/data/donki_full_seed.json');
 
 async function fetchDonkiCoord(shopId) {
-  try {
-    const res = await fetch(`https://www.donki.com/store/map.php?shop_id=${shopId}`, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      },
-      signal: AbortSignal.timeout(6000)
-    });
-    if (!res.ok) return null;
-    const text = await res.text();
-    const m = text.match(/q=(?:loc:)?([0-9.]+),([0-9.]+)/);
-    if (m) {
-      return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`https://www.donki.com/store/map.php?shop_id=${shopId}`, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        },
+        signal: AbortSignal.timeout(8000)
+      });
+      if (res.status === 429 || res.status >= 500) {
+        await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
+        continue;
+      }
+      if (!res.ok) return null;
+      const text = await res.text();
+      const m = text.match(/q=(?:loc:)?([0-9.]+),([0-9.]+)/);
+      if (m) {
+        return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+      }
+      return null;
+    } catch {
+      await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
     }
-  } catch {
-    // Timeout or network error
   }
   return null;
 }
@@ -52,7 +59,7 @@ async function main() {
   const stores = JSON.parse(fs.readFileSync(DONKI_SEED_PATH, 'utf8'));
   console.log(`[Donki Geocoder] 共有 ${stores.length} 間門市，開始分批解析真實經緯度...`);
 
-  const CONCURRENCY = 25;
+  const CONCURRENCY = 5;
   let resolvedCount = 0;
   let gsiCount = 0;
   let unchangedCount = 0;
@@ -78,6 +85,7 @@ async function main() {
         unchangedCount++;
       }
     }));
+    await new Promise(r => setTimeout(r, 200));
 
     if ((i + CONCURRENCY) % 100 < CONCURRENCY || i + CONCURRENCY >= stores.length) {
       console.log(`  進度: ${Math.min(i + CONCURRENCY, stores.length)} / ${stores.length} (官網抓取: ${resolvedCount}, 國土地理院: ${gsiCount})`);
