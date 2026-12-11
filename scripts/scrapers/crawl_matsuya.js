@@ -9,7 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress, tokyoDatumToWgs84 } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpotsBatch } from '../core/validator.js';
 
@@ -32,9 +32,10 @@ export async function crawlMatsuya(stationsList = [], options = {}) {
       if (items.length === 0) break;
 
       for (const item of items) {
-        const lat = item.coord?.lat;
-        const lng = item.coord?.lon;
-        if (!lat || !lng) continue;
+        const rawLat = item.coord?.lat;
+        const rawLng = item.coord?.lon;
+        if (!rawLat || !rawLng) continue;
+        const { lat, lng } = tokyoDatumToWgs84(rawLat, rawLng);
 
         const rawName = item.name || '';
         const storeName = rawName.replace(/^松屋\s*/, '').trim();

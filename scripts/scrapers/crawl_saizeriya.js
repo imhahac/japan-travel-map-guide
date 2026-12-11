@@ -9,7 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress, tokyoDatumToWgs84 } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpotsBatch } from '../core/validator.js';
 
@@ -32,9 +32,10 @@ export async function crawlSaizeriya(stationsList = [], options = {}) {
       if (items.length === 0) break;
 
       for (const item of items) {
-        const lat = item.coord?.lat;
-        const lng = item.coord?.lon;
-        if (!lat || !lng) continue;
+        const rawLat = item.coord?.lat;
+        const rawLng = item.coord?.lon;
+        if (!rawLat || !rawLng) continue;
+        const { lat, lng } = tokyoDatumToWgs84(rawLat, rawLng);
 
         // 僅保留日本國土範圍內門市 (排除海外如上海、廣州、台灣、香港等海外分店)
         if (lat < 24.0 || lat > 46.0 || lng < 122.0 || lng > 154.0) continue;

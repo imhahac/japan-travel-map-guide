@@ -164,3 +164,19 @@ export function formatSpotRecord(raw, stationsList = []) {
     notes: raw.notes || `${raw.brand} 日本全國連鎖門市，地址：${raw.address}。`
   };
 }
+
+/**
+ * 將日本舊測地系 (Tokyo Datum / Bessel) 經緯度轉換為國際標準 WGS84
+ * 用於修正 Navitime Citrus API 回傳座標約向東南偏移 450 公尺之系統性誤差
+ */
+export function tokyoDatumToWgs84(latT, lngT) {
+  const lat = Number(latT);
+  const lng = Number(lngT);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { lat: latT, lng: lngT };
+  const wgsLat = lat - 0.00010695 * lat + 0.000017464 * lng + 0.0046017;
+  const wgsLng = lng - 0.000046038 * lat - 0.000083043 * lng + 0.010040;
+  return {
+    lat: Number(wgsLat.toFixed(6)),
+    lng: Number(wgsLng.toFixed(6))
+  };
+}
