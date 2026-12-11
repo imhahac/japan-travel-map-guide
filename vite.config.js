@@ -50,6 +50,16 @@ function emitVersionJsonPlugin() {
         fileName: 'version.json',
         source: VERSION_PAYLOAD
       })
+    },
+    closeBundle() {
+      const distSwPath = new URL('./dist/sw.js', import.meta.url)
+      if (fs.existsSync(distSwPath)) {
+        const swContent = fs.readFileSync(distSwPath, 'utf8')
+        const updated = swContent
+          .replace(/japan-map-shell-[^']+/, `japan-map-shell-${pkg.version}-${BUILD_HASH}`)
+          .replace(/japan-map-data-[^']+/, `japan-map-data-${pkg.version}-${BUILD_HASH}`)
+        fs.writeFileSync(distSwPath, updated, 'utf8')
+      }
     }
   }
 }
