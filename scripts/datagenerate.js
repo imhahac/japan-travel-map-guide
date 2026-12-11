@@ -3,8 +3,9 @@ import path from 'path';
 import crypto from 'crypto';
 import csv from 'csv-parser';
 import { Readable } from 'stream';
-import { buildAuthoritativeStationMaster, INVALID_STATION_NAMES, PRECISE_STATION_COORDS } from './core/station_anchors.js';
+import { buildAuthoritativeStationMaster, isInvalidStationName, normalizeStationName, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { calculateDistance, calculateWalkingMinutes } from './core/geo.js';
+import { detectCoordinateClusters } from './core/validator.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
 import { extractSpotFeatures } from '../src/utils/features.js';
@@ -236,9 +237,15 @@ async function generate() {
 
   console.log(`Total active spots: ${allSpots.length}`);
 
+  const clusterAlerts = detectCoordinateClusters(allSpots, 5);
+  if (clusterAlerts.length > 0) {
+    console.warn(`⚠️ 偵測到 ${clusterAlerts.length} 組單一品牌同點座標異常聚集 (>= 5 筆):`, clusterAlerts);
+  }
+
   // Build Authoritative Station Master (Fixed physical coordinates, no dynamic averaging!)
   const stationMaster = buildAuthoritativeStationMaster(allSpots);
-  console.log(`🏛️ Built authoritative station master with ${stationMaster.size} physical stations.`);
+  const seedFallbackCount = Array.from(stationMaster.values()).filter(s => String(s.source || '').startsWith('seed_hotel')).length;
+  console.log(`🏛️ Built authoritative station master with ${stationMaster.size} physical stations (seed_hotel fallback: ${seedFallbackCount}).`);
 
   const stationsList = Array.from(stationMaster.values());
   const stationStats = new Map();
@@ -263,11 +270,12 @@ async function generate() {
   let suburbanCount = 0;
 
   allSpots.forEach(spot => {
+    spot.nearestStation = normalizeStationName(spot.nearestStation);
     let matchedStation = null;
 
     // 1. Check if existing nearestStation is valid and physically close (<= 600m)
     let existingDist = Infinity;
-    if (spot.nearestStation && !INVALID_STATION_NAMES.has(spot.nearestStation) && stationStats.has(spot.nearestStation)) {
+    if (spot.nearestStation && !isInvalidStationName(spot.nearestStation) && stationStats.has(spot.nearestStation)) {
       const targetStation = stationStats.get(spot.nearestStation);
       existingDist = calculateDistance(targetStation.lat, targetStation.lng, spot.lat, spot.lng);
       if (existingDist <= 600) {
@@ -287,7 +295,7 @@ async function generate() {
       }
     }
 
-    // 3. If a significantly closer station exists or existing was out of close range (> 600m)
+    // 3. Always recalculate walkMinutes & stationAccess from authoritative station coordinates
     if (closestCandidate && minDistance <= 2500) {
       if (!matchedStation || minDistance < existingDist - 250) {
         matchedStation = stationStats.get(closestCandidate.name);
@@ -295,8 +303,15 @@ async function generate() {
         spot.stationLine = closestCandidate.line;
         spot.walkMinutes = calculateWalkingMinutes(minDistance);
         spot.stationAccess = `鄰近 ${closestCandidate.name} 步行約 ${spot.walkMinutes} 分鐘`;
+      } else {
+        spot.stationLine = matchedStation.line || spot.stationLine;
+        const calcMin = calculateWalkingMinutes(existingDist);
+        if (!spot.walkMinutes || spot.walkMinutes > 8) {
+          spot.walkMinutes = calcMin;
+          spot.stationAccess = `鄰近 ${matchedStation.name} 步行約 ${spot.walkMinutes} 分鐘`;
+        }
       }
-    } else if (!matchedStation) {
+    } else {
       // True suburban or regional location far from major stations
       spot.nearestStation = '周邊生活圈';
       if (spot.walkMinutes > 30 || isNaN(spot.walkMinutes)) {
@@ -320,7 +335,7 @@ async function generate() {
 
   // Only export genuine stations with spots or registered in master
   const stations = Array.from(stationStats.values())
-    .filter(st => !INVALID_STATION_NAMES.has(st.name) && (st.count > 0 || PRECISE_STATION_COORDS[st.name]))
+    .filter(st => !isInvalidStationName(st.name) && (st.count > 0 || PRECISE_STATION_COORDS[st.name]))
     .sort((a, b) => b.count - a.count);
 
   console.log(`Generated ${stations.length} physically verified stations for smart search & radius filtering.`);

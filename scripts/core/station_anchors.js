@@ -8,7 +8,6 @@
 
 import fs from 'fs';
 import path from 'path';
-import { calculateDistance } from './geo.js';
 
 // 日本各大關鍵樞紐、新幹線、特急及熱門觀光車站之官方物理精確經緯度 (WGS84)
 export const PRECISE_STATION_COORDS = {
@@ -135,6 +134,87 @@ export const INVALID_STATION_NAMES = new Set([
   'なんば御堂筋'
 ]);
 
+export function isInvalidStationName(name) {
+  if (!name || typeof name !== 'string') return true;
+  const trimmed = name.trim();
+  if (!trimmed) return true;
+  if (INVALID_STATION_NAMES.has(trimmed)) return true;
+  if (/[都道府県縣]主要車站$/.test(trimmed)) return true;
+  return false;
+}
+
+export const STATION_NAME_ALIASES = {
+  'Susukino站': '薄野站',
+  'Hirosaki站': '弘前站',
+  'Kuramae站': '藏前站',
+  'Korakuen站': '後樂園站',
+  'Ōtorii站': '大鳥居站',
+  'Ootorii站': '大鳥居站',
+  'Kamata站': '蒲田站',
+  'Ōmiya站': '大宮站',
+  'Shijo站': '四條站',
+  'Gojo站': '五條站',
+  'Nakatsu站': '中津站',
+  'Yotsubashi站': '四橋站',
+  'Tanimachiyonchome站': '谷町四丁目站',
+  '大阪JR野田站': '野田站',
+  'Kawachi-eiwa站': '河內永和站',
+  'Shin-yamaguchi站': '新山口站',
+  'Ohashidori站': '大橋通站',
+  'Suidocho站': '水道町站',
+  '沖繩那霸國際通美榮橋站': '美榮橋站',
+  '沖繩那霸Omoromachi站': 'Omoromachi站',
+  'Marunouchi站': '丸之內站',
+  'Nippombashi站': '日本橋站',
+  'Minagawa-koen站': '湊川公園站',
+  'Karashimacho站': '辛島町站',
+  'Tenmonkan-dori站': '天文館通站',
+  'Nishikasai站': '西葛西站',
+  'Bakuro-cho站': '馬喰町站',
+  'Bakurocho站': '馬喰町站',
+  'Higashi-nihonbashi站': '東日本橋站',
+  'Higashi-shinjyuku站': '東新宿站',
+  '京品川青物橫丁站': '青物橫丁站',
+  'Minami-machida Grandberry Park站': '南町田Grandberry Park站',
+  'JR橫濱線相模原站': '相模原站',
+  'Minamimorimachi站': '南森町站',
+  'Tenjimbashisujirokuchome站': '天神橋筋六丁目站',
+  'Dobutsuen-mae Staion站': '動物園前站',
+  'Saitama-shintoshin站': '埼玉新都心站',
+  'Kawaguchi站': '川口站',
+  'Nishi-kawaguchi站': '西川口站',
+  'Hamacho站': '濱町站',
+  'Sakuragicho站': '櫻木町站',
+  'Hisayaodori站': '久屋大通站',
+  'Sakaisuji-hommachi Sta.站': '堺筋本町站',
+  'Sakaisuji honmachi站': '堺筋本町站',
+  'JR和歌山站': '和歌山站',
+  'Ningyocho站': '人形町站',
+  'Ōtemachi站': '大手町站',
+  'Tennouzuairu站': '天王洲島站',
+  'Ōimachi站': '大井町站',
+  '京調布京王線布田站': '布田站',
+  'Kannai站': '關內站',
+  'Chigasaki站': '茅崎站',
+  'Keihan Hamaotsu站': '濱大津站',
+  'Ebisu站': '惠美須町站',
+  'Monzennakacho站': '門前仲町站',
+  'Omori站': '大森站',
+  'Center Minami站': '中心南站',
+  'Shin Sakae-machi站': '新榮町站',
+  'Nijojo-mae站': '二條城前站',
+  'Nanba站': '難波站',
+  'Tenmabashi站': '天滿橋站',
+  'Sakaihigashi Sta.站': '堺東站',
+  'Higo-Ōzu站': '肥後大津站'
+};
+
+export function normalizeStationName(name) {
+  if (!name || typeof name !== 'string') return '';
+  const trimmed = name.trim();
+  return STATION_NAME_ALIASES[trimmed] || trimmed;
+}
+
 /**
  * 建立不可竄改的權威車站主檔字典
  * @param {Array<object>} seedSpots 所有飯店與景點種子資料
@@ -156,10 +236,35 @@ export function buildAuthoritativeStationMaster(seedSpots = []) {
     });
   }
 
-  // 2. 從東橫 INN 與 APA 提取「站前旗艦門市」作為極高精準度基準點（步行 1~5 分鐘 = 50~350m 內）
-  // 篩選出明確以該站為名、步行時間極短的站前飯店
+  // 1.5. 載入全站離線鐵道座標權威檔 (station_coords_master.json)
+  const masterCoordsPath = path.resolve('src/data/station_coords_master.json');
+  if (fs.existsSync(masterCoordsPath)) {
+    try {
+      const coordsDict = JSON.parse(fs.readFileSync(masterCoordsPath, 'utf8'));
+      for (const [rawName, info] of Object.entries(coordsDict)) {
+        const name = normalizeStationName(rawName);
+        if (isInvalidStationName(name) || master.has(name)) continue;
+        if (info && typeof info.lat === 'number' && typeof info.lng === 'number') {
+          master.set(name, {
+            name,
+            lat: info.lat,
+            lng: info.lng,
+            prefecture: info.prefecture || '',
+            region: info.region || '',
+            line: info.line || 'JR / 私鐵',
+            source: info.source || 'railway_master'
+          });
+        }
+      }
+    } catch {
+      // Ignore malformed optional master file
+    }
+  }
+
+  // 2. 兜底：若仍有未收錄之長尾站點，才以鄰近站前飯店作為備援
   const candidateHotels = seedSpots.filter(s => {
-    if (!s.nearestStation || INVALID_STATION_NAMES.has(s.nearestStation)) return false;
+    const stName = normalizeStationName(s.nearestStation);
+    if (!stName || isInvalidStationName(stName)) return false;
     if (s.category !== '飯店') return false;
     const walkMin = s.walkMinutes ?? 10;
     return walkMin <= 6;
@@ -169,7 +274,7 @@ export function buildAuthoritativeStationMaster(seedSpots = []) {
   candidateHotels.sort((a, b) => (a.walkMinutes ?? 5) - (b.walkMinutes ?? 5));
 
   for (const hotel of candidateHotels) {
-    const stName = hotel.nearestStation;
+    const stName = normalizeStationName(hotel.nearestStation);
     if (master.has(stName)) continue; // 若已有權威座標則保留
 
     master.set(stName, {

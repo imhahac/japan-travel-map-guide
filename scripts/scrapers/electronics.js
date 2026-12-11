@@ -6,7 +6,6 @@
  * 涵蓋全日本各大主要車站出口、觀光購物重鎮與旗艦百貨。
  */
 
-import { findNearestStation } from '../core/geo.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 

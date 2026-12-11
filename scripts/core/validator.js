@@ -101,3 +101,31 @@ export function validateSpotsBatch(spots) {
     invalidItems
   };
 }
+
+/**
+ * 偵測單一品牌異常同點座標聚集（防止海外佔位座標或未校準群聚）
+ * @param {Array<object>} spots
+ * @param {number} threshold
+ * @returns {Array<{brand: string, coordKey: string, count: number, sampleNames: string[]}>}
+ */
+export function detectCoordinateClusters(spots, threshold = 5) {
+  if (!Array.isArray(spots)) return [];
+  const clusters = new Map();
+
+  for (const s of spots) {
+    if (!s || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
+    const brand = s.brand || '(unknown)';
+    const coordKey = `${s.lat.toFixed(4)},${s.lng.toFixed(4)}`;
+    const mapKey = `${brand}::${coordKey}`;
+    if (!clusters.has(mapKey)) {
+      clusters.set(mapKey, { brand, coordKey, count: 0, sampleNames: [] });
+    }
+    const entry = clusters.get(mapKey);
+    entry.count++;
+    if (entry.sampleNames.length < 3) {
+      entry.sampleNames.push(s.name || s.id || '');
+    }
+  }
+
+  return Array.from(clusters.values()).filter(c => c.count >= threshold);
+}
