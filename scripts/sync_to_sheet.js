@@ -75,6 +75,21 @@ const TARGET_CONFIGS = {
   negishi: [
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' }
   ],
+  bluebottle: [
+    { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' }
+  ],
+  tenya: [
+    { file: 'src/data/tenya_seed.json', sheetName: '美食餐廳', label: '天丼てんや (Tenya)' }
+  ],
+  nakau: [
+    { file: 'src/data/nakau_seed.json', sheetName: '美食餐廳', label: 'なか卯 (Nakau)' }
+  ],
+  hanamaru: [
+    { file: 'src/data/hanamaru_seed.json', sheetName: '美食餐廳', label: 'はなまるうどん (花丸烏龍麵)' }
+  ],
+  marugame: [
+    { file: 'src/data/marugame_seed.json', sheetName: '美食餐廳', label: '丸亀製麺 (丸龜製麵)' }
+  ],
   new_brands: [
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
     { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' },
@@ -92,7 +107,12 @@ const TARGET_CONFIGS = {
     { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (83門市)' },
     { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' },
     { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' },
-    { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' }
+    { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' },
+    { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' },
+    { file: 'src/data/tenya_seed.json', sheetName: '美食餐廳', label: '天丼てんや (Tenya)' },
+    { file: 'src/data/nakau_seed.json', sheetName: '美食餐廳', label: 'なか卯 (Nakau)' },
+    { file: 'src/data/hanamaru_seed.json', sheetName: '美食餐廳', label: 'はなまるうどん (花丸烏龍麵)' },
+    { file: 'src/data/marugame_seed.json', sheetName: '美食餐廳', label: '丸亀製麺 (丸龜製麵)' }
   ],
   convenience: [
     { file: 'src/data/convenience_seed.json', sheetName: '便利商店', label: '便利商店' }
@@ -111,6 +131,11 @@ const TARGET_CONFIGS = {
     { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' },
     { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' },
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' },
+    { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' },
+    { file: 'src/data/tenya_seed.json', sheetName: '美食餐廳', label: '天丼てんや (Tenya)' },
+    { file: 'src/data/nakau_seed.json', sheetName: '美食餐廳', label: 'なか卯 (Nakau)' },
+    { file: 'src/data/hanamaru_seed.json', sheetName: '美食餐廳', label: 'はなまるうどん (花丸烏龍麵)' },
+    { file: 'src/data/marugame_seed.json', sheetName: '美食餐廳', label: '丸亀製麺 (丸龜製麵)' },
     { file: 'src/data/convenience_seed.json', sheetName: '便利商店', label: '便利商店' }
   ]
 };

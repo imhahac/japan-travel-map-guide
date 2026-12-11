@@ -34,7 +34,9 @@ export const SUBCATEGORIES_MAP = {
     { id: '定食', label: '和風定食' },
     { id: '家庭餐廳', label: '家庭餐廳' },
     { id: '漢堡輕食', label: '漢堡輕食' },
-    { id: '咖啡', label: '喫茶咖啡' }
+    { id: '咖啡', label: '喫茶咖啡' },
+    { id: '烏龍麵', label: '烏龍麵' },
+    { id: '天丼・炸物', label: '天丼・炸物' }
   ],
   便利商店: [
     { id: 'all', label: '全部超商' },
@@ -467,6 +469,66 @@ export const BRANDS_REGISTRY = [
     dotBg: '#eab308',
     activeBg: '#fefce8',
     activeText: '#854d0e'
+  },
+  {
+    id: '藍瓶咖啡',
+    label: '藍瓶咖啡 (Blue Bottle)',
+    shortLabel: '藍瓶咖啡',
+    category: '美食餐廳',
+    subcategory: '咖啡',
+    aliases: ['藍瓶咖啡', 'Blue Bottle', 'Blue Bottle Coffee', 'ブルーボトルコーヒー', 'ブルーボトル'],
+    color: '#0284c7',
+    dotBg: '#0284c7',
+    activeBg: '#e0f2fe',
+    activeText: '#0369a1'
+  },
+  {
+    id: '天丼てんや',
+    label: '天丼てんや (Tenya)',
+    shortLabel: '天丼てんや',
+    category: '美食餐廳',
+    subcategory: '天丼・炸物',
+    aliases: ['天丼てんや', 'てんや', 'Tenya', '天丼', '天屋'],
+    color: '#d97706',
+    dotBg: '#d97706',
+    activeBg: '#fef3c7',
+    activeText: '#b45309'
+  },
+  {
+    id: 'なか卯',
+    label: 'なか卯 (Nakau)',
+    shortLabel: 'なか卯',
+    category: '美食餐廳',
+    subcategory: '牛丼',
+    aliases: ['なか卯', 'Nakau', 'nakau', '親子丼'],
+    color: '#dc2626',
+    dotBg: '#dc2626',
+    activeBg: '#fef2f2',
+    activeText: '#b91c1c'
+  },
+  {
+    id: 'はなまるうどん',
+    label: 'はなまるうどん (花丸烏龍麵)',
+    shortLabel: 'はなまるうどん',
+    category: '美食餐廳',
+    subcategory: '烏龍麵',
+    aliases: ['はなまるうどん', 'はなまる', '花丸烏龍麵', 'Hanamaru', 'hanamaru'],
+    color: '#f97316',
+    dotBg: '#f97316',
+    activeBg: '#ffedd5',
+    activeText: '#c2410c'
+  },
+  {
+    id: '丸亀製麺',
+    label: '丸亀製麺 (丸龜製麵)',
+    shortLabel: '丸亀製麺',
+    category: '美食餐廳',
+    subcategory: '烏龍麵',
+    aliases: ['丸亀製麺', '丸龜製麵', 'Marugame', 'marugame', '丸亀'],
+    color: '#b45309',
+    dotBg: '#b45309',
+    activeBg: '#fef3c7',
+    activeText: '#92400e'
   },
   {
     id: '神座拉麵',

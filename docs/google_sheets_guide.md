@@ -20,17 +20,17 @@
 請在您的 Google 雲端硬碟建立一份全新的 Google 試算表（或使用既有試算表），建議命名為：
 `日本在地生活導覽地圖資料庫`
 
-### 建議建立的 5 個工作表（Tabs，v0.2.0）：
-1. **`美食餐廳`**：收錄全日本 **8,873 間** 連鎖名店（すき家、松屋、薩莉亞、客美多咖啡、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、しゃぶ葉、一蘭、一風堂、どうとんぼり神座、敘敘苑、AFURI、六厘舎、舎鈴、Wendy's、ねぎし、Shake Shack）。
-2. **`購物藥妝`**：收錄全日本 **4,931 間** 生活採買門市（DAISO、UNIQLO、無印良品 MUJI、3COINS、LOFT、松本清、Bic Camera、唐吉訶德、友都八喜等）。
+### 建議建立的 5 個工作表（Tabs，v0.4.1）：
+1. **`美食餐廳`**：收錄全日本 **10,860 間** 連鎖名店（すき家、松屋、薩莉亞、客美多咖啡、丸亀製麺、壽司郎、藏壽司、はま寿司、なか卯、はなまるうどん、大戶屋、やよい軒、しゃぶ葉、天丼てんや、一蘭、一風堂、どうとんぼり神座、敘敘苑、AFURI、六厘舎、舎鈴、Wendy's、ねぎし、藍瓶咖啡、Shake Shack）。
+2. **`購物藥妝`**：收錄全日本 **6,804 間** 生活採買門市（DAISO、UNIQLO、無印良品 MUJI、3COINS、LOFT、松本清、Bic Camera、唐吉訶德、友都八喜等）。
 3. **`飯店`**：收錄全日本 **634 間** 商務連鎖飯店（東橫 INN 347 間、APA 飯店 287 間）。
-4. **`便利商店`**：收錄 500m 車站生活圈精選站前門市（7-Eleven、FamilyMart 全家、Lawson 羅森）。
+4. **`便利商店`**：收錄 500m 車站生活圈精選站前門市（7-Eleven、FamilyMart 全家、Lawson 羅森，共 23 間）。
 5. **`待爬清單`**：選填，用於貼入旅行途中看到的特定日本官網門市網址佇列（僅允許 `http://` / `https://` 公開網址）。
 
 > 🔒 **安全強化提示（v0.4.1+）**：
 > - `gas/Code.gs` 已內建**公式注入過濾**（自動中和含前導空白／換行之 `=`, `+`, `-`, `@` 開頭字串）、**`LockService` 並發寫入鎖**、**`ALLOWED_SHEETS` 分頁白名單**與**整批寫回優化**。
 > - Apps Script「專案設定 → 指令碼屬性」**必須設定 `WEBHOOK_SECRET`**（Fail-Closed 驗證，`doPost` 與 `doGet(getQueue)` 皆受保護），並於 Cloudflare Worker / GitHub Actions 將 `GAS_WEBHOOK_URL` 與 `WEBHOOK_SECRET` 一律設為加密 **Secret**，切勿寫入明文程式碼或 `wrangler.toml`。
-> - 啟用 Google Sheet 同步時，`scripts/datagenerate.js` 採 **ID Upsert 合併模式**（保留全部 14,000+ 筆本地種子並優先套用試算表更新），不再覆蓋清空本地資料。
+> - 啟用 Google Sheet 同步時，`scripts/datagenerate.js` 採 **ID Upsert 合併模式**（保留全部 18,000+ 筆本地種子並優先套用試算表更新），不再覆蓋清空本地資料。
 
 > 💡 **自動防呆提示**：若您一開始尚未建立全部工作表也完全沒關係！當 GAS Webhook 收到新分類的門市資料時，若該工作表分頁不存在，程式會**自動建立分頁並依序寫入標準 18 項標頭**！
 
@@ -133,19 +133,19 @@ https://script.google.com/macros/s/AKfycbyhYIoTgwWrV32qYipfKavQ8cmNDXhtZsO8G94VZ
 ## 五、資料同步執行方式 (CLI 與前端介面)
 
 ### 方式 A：透過終端機 CLI 工具同步 (推薦)
-專案內建 [scripts/sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js)，已配置預設 Webhook URL，並內建逾時中斷（AbortController）與 3 次自動重試：
+專案內建 [scripts/sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js)，需設定 `GAS_WEBHOOK_URL` 與 `WEBHOOK_SECRET` 環境變數，並內建逾時中斷（AbortController）與 3 次自動重試：
 
 ```bash
 # 1. 一鍵同步全部分頁 (美食、購物、飯店、超商)
 node scripts/sync_to_sheet.js --target=all
 
-# 2. 單獨同步全日本「美食餐廳」(7,025 筆，每批 200 筆加速)
+# 2. 單獨同步全日本「美食餐廳」(10,860 筆，每批 200 筆加速)
 node scripts/sync_to_sheet.js --target=dining --batch-size=200
 
-# 3. 單獨同步「購物藥妝」(970 筆)
+# 3. 單獨同步「購物藥妝」(6,804 筆)
 node scripts/sync_to_sheet.js --target=shopping
 
-# 4. 單獨同步「飯店」(東橫 INN 354 間 + APA 324 間)
+# 4. 單獨同步「飯店」(東橫 INN 347 間 + APA 飯店 287 間)
 node scripts/sync_to_sheet.js --target=toyoko
 node scripts/sync_to_sheet.js --target=apa
 ```
@@ -175,10 +175,10 @@ node scripts/sync_to_sheet.js --target=apa
 }
 ```
 
-- **美食餐廳**：已完整同步 **8,549 筆** 全國連鎖名店（包含 しゃぶ葉、薩莉亞、六厘舎、舎鈴、Shake Shack、すき家、松屋、壽司郎、藏壽司、はま寿司、客美多、大戶屋、やよい軒、一蘭、一風堂）。
-- **購物藥妝**：已完整同步 **970 筆** 大型生活採買門市（包含 Bic Camera 45 間大型旗艦店、友都八喜、唐吉訶德、松本清）。
-- **飯店**：已完整同步 **634 間** 連鎖商務飯店（東橫 INN 354 間、APA 飯店 287 間）。
-- **便利商店**：已同步 **23 間** 出站 500m 站前核心種子門市。
+- **美食餐廳**：已收錄 **10,860 筆** 全國連鎖名店（包含 すき家、松屋、薩莉亞、客美多、丸亀製麺、壽司郎、藏壽司、はま寿司、なか卯、はなまるうどん、しゃぶ葉、天丼てんや、六厘舎、舎鈴、大戶屋、やよい軒、一蘭、一風堂、どうとんぼり神座、敘敘苑、藍瓶咖啡、Shake Shack 等）。
+- **購物藥妝**：已收錄 **6,804 筆** 大型生活採買門市（包含 大創百貨 DAISO 1,823 間、UNIQLO、無印良品 MUJI、3COINS、LOFT、Bic Camera 45 間、友都八喜、唐吉訶德、松本清）。
+- **飯店**：已收錄 **634 間** 連鎖商務飯店（東橫 INN 347 間、APA 飯店 287 間）。
+- **便利商店**：已收錄 **23 間** 出站 500m 站前核心種子門市。
 
 ---
 

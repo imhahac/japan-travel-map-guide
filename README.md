@@ -4,13 +4,13 @@
 >
 > **專為赴日旅人量身打造的「車站生活圈 + 旅途實戰 PWA 導覽地圖」**。搭載 **MapLibre GL + OpenFreeMap 60fps 3D 向量地圖引擎**、8 大區按需分片＋字典壓縮極速載入、地圖懸浮全站搜尋、**飯店 500m 生活圈 PK 比較**、**口袋名單當日行程動線與多站點步行路線**、**地圖右鍵／長按手動插針**、未收錄地點即時線上查點與自訂私房點、Tabelog 繁中版合規深連結、全螢幕計程車大字體地址卡、URL 篩選狀態同步與靜態版本即時檢測。
 >
-> 完整收錄 **全日本 14,461 處真實門市與地標**、**364 座樞紐車站**與 **7 大國際機場**，全數通過日本國土邊界盒、地區/都道府縣標準化與 Schema 驗證，拒絕虛構資料！
+> **完整收錄全日本 18,321 處真實門市與地標**、**364 座樞紐車站**與 **7 大國際機場**，全數通過日本國土邊界盒、地區/都道府縣標準化與 Schema 驗證，拒絕虛構資料！
 
 ![Version](https://img.shields.io/badge/Version-v0.4.1-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-14%2C461-orange?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-18%2C321-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-364%20Stations%20%2B%207%20Airports-red?style=flat-square)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-purple?style=flat-square)
 
@@ -25,17 +25,17 @@
 
 ---
 
-## 📊 全國已收錄門市與品牌分佈統計（v0.4.1 真實數據）
+## 📊 全國已收錄門市與品牌分佈統計（v0.4.1 最新真實數據）
 
-全站總計收錄 **14,461 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
+全站總計收錄 **18,321 筆** 通過 Schema、日本國土範圍與 47 都道府縣標準化驗證之實體門市（**0 筆海外誤植、0 筆未分類地區**）：
 
 | 分類維度 | 主要品牌 / 門市類別 | 收錄筆數 | 官方資料來源 / 抓取方式 |
 | :--- | :--- | :---: | :--- |
 | **住宿飯店** | **東橫 INN** (347 間)<br>**APA 飯店** (287 間) | **634 間** | 官方預訂系統 REST API、國土地理院 GSI 座標校準 |
-| **購物藥妝** | **大創百貨 DAISO** (1,823 間)<br>**UNIQLO** (788 間)<br>**無印良品 MUJI** (767 間)<br>**3COINS** (390 間)<br>**LOFT** (193 間)<br>**松本清** (116 間)<br>**Bic Camera** (45 間)<br>**唐吉訶德 / 友都八喜** 等 | **4,931 間** | 各品牌官方 Store Locator / JSON-LD / Mapion LBS API |
-| **美食餐廳** | **すき家**、**松屋**、**薩莉亞**、**客美多咖啡**、**壽司郎**、**はま寿司**、**藏壽司**、**やよい軒**、**大戶屋**、**しゃぶ葉**、**一蘭 / 一風堂**、**どうとんぼり神座** (128 間)、**舎鈴 / 六厘舎** (83 間)、**Wendy's** (75 間)、**敘敘苑** (68 間)、**ねぎし** (52 間)、**Shake Shack** (19 間)、**AFURI** (16 間) | **8,873 間** | 官方門市清單 + 國土地理院 GSI 高精度地理編碼 |
+| **購物藥妝** | **大創百貨 DAISO** (1,823 間)<br>**UNIQLO** (788 間)<br>**無印良品 MUJI** (767 間)<br>**3COINS** (390 間)<br>**LOFT** (193 間)<br>**松本清** (116 間)<br>**Bic Camera** (45 間)<br>**唐吉訶德 / 友都八喜** 等 | **6,804 間** | 各品牌官方 Store Locator / JSON-LD / Mapion LBS API |
+| **美食餐廳** | **すき家**、**松屋** (1,176 間)、**薩莉亞**、**客美多咖啡**、**丸亀製麺** (909 間)、**壽司郎**、**はま寿司**、**藏壽司**、**なか卯** (445 間)、**はなまるうどん** (427 間)、**やよい軒**、**大戶屋**、**しゃぶ葉**、**天丼てんや** (163 間)、**一蘭 / 一風堂**、**どうとんぼり神座** (128 間)、**舎鈴 / 六厘舎** (83 間)、**Wendy's** (75 間)、**敘敘苑** (68 間)、**ねぎし** (52 間)、**藍瓶咖啡** (26 間)、**Shake Shack** (19 間)、**AFURI** (16 間) | **10,860 間** | 官方門市清單 / REST API + 國土地理院 GSI 高精度地理編碼 |
 | **便利商店** | **7-Eleven、FamilyMart 全家、Lawson 羅森** | **23 間** | 500m 車站生活圈站前精選種子店 |
-| **全站總計** | **4 大領域、28+ 指標連鎖品牌、364 車站、7 國際機場** | **14,461 筆** | **8 區域按需分片 + 100% 通過自動化驗證** |
+| **全站總計** | **4 大領域、33+ 指標連鎖品牌、364 車站、7 國際機場** | **18,321 筆** | **8 區域按需分片 + 100% 通過自動化驗證** |
 
 ---
 
@@ -46,7 +46,7 @@
 - **第二層（次分類與品牌晶片）**：
   - 🏨 **住宿飯店**：`商務飯店`（東橫INN、APA飯店）
   - 🛍️ **購物藥妝**：`生活雜貨`（無印良品 MUJI、LOFT、3COINS）、`流行服飾`（UNIQLO）、`平價百貨`（大創百貨 DAISO）、`藥妝量販`（唐吉訶德、松本清）、`3C家電`（Bic Camera、友都八喜）
-  - 🍜 **美食餐廳**：`日式拉麵`（六厘舎、舎鈴、一蘭、一風堂）、`鍋物料理`（しゃぶ葉 / 涮乃葉）、`家庭餐廳`（薩莉亞）、`漢堡輕食`（Shake Shack、Wendy's First Kitchen）、`平價牛丼`（すき家、松屋、吉野家）、`迴轉壽司`（壽司郎、藏壽司、はま寿司）、`和風定食`（大戶屋、やよい軒、ねぎし）、`喫茶咖啡`（客美多咖啡）
+  - 🍜 **美食餐廳**：`日式拉麵`（六厘舎、舎鈴、一蘭、一風堂、どうとんぼり神座、AFURI）、`烏龍麵`（丸亀製麺、はなまるうどん）、`天丼・炸物`（天丼てんや）、`鍋物料理`（しゃぶ葉 / 涮乃葉）、`家庭餐廳`（薩莉亞）、`漢堡輕食`（Shake Shack、Wendy's First Kitchen）、`平價牛丼`（すき家、松屋、吉野家、なか卯）、`迴轉壽司`（壽司郎、藏壽司、はま寿司）、`和風定食`（大戶屋、やよい軒、ねぎし）、`喫茶咖啡`（客美多咖啡、藍瓶咖啡 Blue Bottle）
   - 🏪 **便利商店**：`連鎖超商`（7-Eleven、全家 FamilyMart、羅森 Lawson）
 - **第三層（空間生活圈）**：日本 8 大地區（關東、近畿、中部、九州等） $\rightarrow$ 47 都道府縣 $\rightarrow$ 364 座主要車站。
 
@@ -107,7 +107,7 @@ npm run dev
 
 ### 3. 執行全套品質測試 (Vitest)
 ```bash
-# 執行全部單元測試與端到端篩選整合測試 (27 個測試檔案、179 項測資全部通過)
+# 執行全部單元測試與端到端篩選整合測試 (28 個測試檔案、184 項測資全部通過)
 npm test
 ```
 
@@ -128,6 +128,11 @@ npm run build
 npm run crawl:nationwide
 
 # 2. 單獨執行特定品牌官方爬蟲
+npm run crawl:bluebottle   # 藍瓶咖啡 Blue Bottle (26 間)
+npm run crawl:tenya        # 天丼てんや (166 間)
+npm run crawl:nakau        # なか卯 (445 間)
+npm run crawl:hanamaru     # はなまるうどん (427 間)
+npm run crawl:marugame     # 丸亀製麺 (909 間)
 npm run crawl:wendys       # Wendy's First Kitchen (75 間美式漢堡/義大利麵)
 npm run crawl:negishi      # ねぎし (52 間牛舌/山藥麥飯定食)
 npm run crawl:uniqlo       # UNIQLO (17 間全球旗艦店與生活圈分店)

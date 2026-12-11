@@ -22,9 +22,9 @@
 - **前端核心框架**：React 19 + Vite 8 + MapLibre GL JS + OpenFreeMap 向量地圖 + PWA（`public/manifest.webmanifest`、`public/sw.js`）
 - **運行與打包環境**：Node.js >= 20.x（GitHub Actions 工作流使用 Node 24）
 - **品質檢驗套件**：Vitest 5 + Testing Library + jsdom + Oxlint
-- **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署）
+- **靜態主機代管**：GitHub Pages（`public/data/` 8 分片按需載入，全相對路徑 `./` 相容子路徑部署；亦無縫支援遷移至 Cloudflare Pages）
 - **雲端試算表與爬蟲**：Google Sheets（GAS Webhook 強制要求 `WEBHOOK_SECRET` Fail-Closed 驗證）與 Cloudflare Worker（`CRAWLER_API_TOKEN` + `GAS_WEBHOOK_URL` + `WEBHOOK_SECRET` 皆設為加密 Secret，並透過 `cloudflare/wrangler-action@v4` 以 Node 24 部署）
-- **資料規模**：內建 **14,461 筆** 全國真實門市、**364 座** 車站索引、**7 大國際機場樞紐**，並支援未收錄日本地點即時線上查詢（OSM Photon + GSI）與自訂私房點儲存/分享
+- **資料規模**：內建 **18,321 筆** 全國真實門市、**364 座** 車站索引、**7 大國際機場樞紐**，並支援未收錄日本地點即時線上查詢（OSM Photon + GSI）與自訂私房點儲存/分享
 
 ---
 
@@ -50,7 +50,7 @@ npm run dev
 ### 3. 執行全套品質測試與靜態檢查
 在提交任何程式碼或發起 Pull Request 之前，請務必執行測試：
 ```bash
-# 執行全部 27 個測試檔案與 179 項測資 (單元測試與端到端整合測試全部通過)
+# 執行全部 28 個測試檔案與 184 項測資 (單元測試與端到端整合測試全部通過)
 npm test
 
 # 執行 Oxlint 高效能靜態分析檢查
@@ -98,7 +98,7 @@ git push origin main
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-本系統具備**「雙軌備援容錯機制」**：即使您完全不設定任何 Google Sheet 金鑰或變數，系統在打包與建置時，也會自動載入內建的 8,652 筆全日本真實門市與 340 座車站離線資料庫，保證 100% 順暢運行！
+本系統具備**「雙軌備援容錯機制」**：即使您完全不設定任何 Google Sheet 金鑰或變數，系統在打包與建置時，也會自動載入內建的 **18,321 筆**全日本真實門市與 **364 座**車站離線資料庫，保證 100% 順暢運行！
 
 若您希望在 Actions 中啟用 Google 試算表即時連動或排程同步，請至：  
 **儲存庫頁面 $\rightarrow$ Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions** 進行配置：
@@ -106,10 +106,11 @@ git push origin main
 | 變數名稱 | 存放位置 | 必要性 | 預設值 / 範例 | 說明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `GAS_WEBHOOK_URL` | **Secrets** | 選填 | `https://script.google.com/macros/s/.../exec` | 部署後的 Google Apps Script 網頁應用程式網址，用於自動推送或讀取資料。 |
-| `SHEET_ID` | **Variables** | 選填 | `1AbCdEfGhIjKlMnOpQrStUvWxYz...` | Google 試算表網址列中 `/d/` 與 `/edit` 之間的那串專屬試算表 ID。 |
-| `GID_HOTEL` | **Variables** | 選填 | `0` | 試算表中「飯店」分頁網址末端的 `gid` 參數。 |
-| `GID_SHOPPING` | **Variables** | 選填 | `123456789` | 試算表中「購物藥妝」分頁網址末端的 `gid` 參數。 |
-| `GID_FOOD` | **Variables** | 選填 | `987654321` | 試算表中「美食餐廳」分頁網址末端的 `gid` 參數。 |
+| `WEBHOOK_SECRET` | **Secrets** | 選填 | `your-secret-token` | 與 GAS 指令碼屬性一致的同步驗證密鑰（建議啟用 Fail-Closed）。 |
+| `SHEET_ID` | **Variables** | 選填 | `1MZysaPoc2JjqySXjnr9u6zfNST1hmpSuUX1a6U_kADA` | Google 試算表網址列中 `/d/` 與 `/edit` 之間的那串專屬試算表 ID。 |
+| `GID` / `GID_HOTEL` | **Variables** | 選填 | `893820018` | 試算表中「飯店」分頁網址末端的 `gid` 參數。 |
+| `GID_SHOPPING` | **Variables** | 選填 | `3489711` | 試算表中「購物藥妝」分頁網址末端的 `gid` 參數。 |
+| `GID_FOOD` | **Variables** | 選填 | `1183419011` | 試算表中「美食餐廳」分頁網址末端的 `gid` 參數。 |
 | `GID_CONVENIENCE` | **Variables** | 選填 | `556677889` | 試算表中「便利商店」分頁網址末端的 `gid` 參數。 |
 
 ---
@@ -123,7 +124,7 @@ git push origin main
 - **工作內容**：
   1. 簽出程式碼並安裝 Node.js 24；
   2. 執行 `npm ci` 乾淨安裝相依模組；
-  3. 執行 `npm test`（Vitest 14 個測試套件、95 個測試全數檢驗通過）；
+  3. 執行 `npm test`（Vitest 28 個測試套件、184 項測試全數檢驗通過）；
   4. 執行 `npm run build` 檢驗靜態產物打包。
 - **目的**：杜絕任何潛在語法錯誤、Schema 欄位缺失或回歸問題被併入主分支。
 
@@ -151,16 +152,16 @@ npm run crawl:sukiya        # すき家
 npm run crawl:matsuya       # 松屋
 npm run crawl:nationwide     # 全國連鎖總管線
 
-# 2. 重新產生前端 spots.json (14,461 筆) 與 stations.json (364 站生活圈索引)
+# 2. 重新產生前端 spots.json (18,321 筆) 與 stations.json (364 站生活圈索引)
 npm run generate
 
-# 3. 將資料庫全量同步至 Google 試算表各分頁 (內建 200 筆批次原子寫入與自動重試)
+# 3. 將資料庫全量同步至 Google 試算表各分頁 (預設每批 80 筆原子寫入與自動重試)
 node scripts/sync_to_sheet.js --target=all
 
-# 4. 單獨同步美食餐廳 (8,549 筆) 至試算表
+# 4. 單獨同步美食餐廳 (10,860 筆) 至試算表
 node scripts/sync_to_sheet.js --target=dining --batch-size=200
 
-# 5. 單獨同步購物藥妝 (970 筆) 至試算表
+# 5. 單獨同步購物藥妝 (6,804 筆) 至試算表
 node scripts/sync_to_sheet.js --target=shopping
 ```
 
@@ -179,6 +180,6 @@ node scripts/sync_to_sheet.js --target=shopping
   1. 確認 `vite.config.js` 中的 `base` 參數設為 `'./'`（相對路徑）。
   2. 若設為絕對路徑 `'/'`，在預設二級目錄的 GitHub Pages（`/<repo-name>/`）會造成 JavaScript 與 CSS 資源找不到；本專案已預設採用 `'./'`，請勿改動。
 
-### Q3：資料量高達 8,652 筆，靜態網站建置會不會很久？
+### Q3：資料量高達 18,321 筆，靜態網站建置會不會很久？
 - **說明**：
-  專案經過高效率最佳化，全量 8,652 筆地標與 340 座車站索引的 JSON 檔案在 Vite 打包時，利用了 Node.js Stream 記憶體快取，整個 `npm run build` 建置時間僅需約 **2.5 ~ 3.5 秒**，非常迅速輕盈。
+  專案經過高效率最佳化，全量 18,321 筆地標與 364 座車站索引的 JSON 檔案與 8 區分片在 Vite 打包時，整個 `npm run build` 建置時間僅需數秒（`vite build` 約 **367ms**），非常迅速輕盈。

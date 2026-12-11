@@ -67,13 +67,15 @@ function getSubcategory(category, brand = '', name = '') {
   if (category === '美食餐廳') {
     if (/しゃぶ葉|涮乃葉|syabuyo|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ|温野菜/i.test(brand) || /しゃぶ葉|涮乃葉|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ/i.test(name)) return '鍋物料理';
     if (/敘敘苑|叙々苑|游玄亭|燒肉|焼肉/i.test(brand) || /叙々苑|燒肉|焼肉/i.test(name)) return '燒肉';
-    if (/吉野家|松屋|すき家|牛丼/i.test(brand) || /牛丼/i.test(name)) return '牛丼';
+    if (/吉野家|松屋|すき家|なか卯|牛丼/i.test(brand) || /牛丼|なか卯/i.test(name)) return '牛丼';
+    if (/丸亀製麺|丸龜製麵|はなまるうどん|烏龍麵|うどん/i.test(brand) || /烏龍麵|うどん|丸亀製麺/i.test(name)) return '烏龍麵';
+    if (/てんや|天丼|Tenya/i.test(brand) || /天丼|てんや/i.test(name)) return '天丼・炸物';
     if (/一蘭|一風堂|六厘舎|舎鈴|AFURI|神座|拉麵|ラーメン/i.test(brand) || /拉麵|ラーメン|六厘舎|舎鈴|AFURI|神座/i.test(name)) return '拉麵';
     if (/壽司郎|藏壽司|はま寿司|濱壽司|Hama|スシロー|くら寿司|壽司/i.test(brand) || /壽司|スシ|寿司/i.test(name)) return '壽司';
     if (/やよい軒|大戶屋|定食|彌生軒|ねぎし|牛たん/i.test(brand) || /定食|彌生軒|ねぎし/i.test(name)) return '定食';
     if (/薩莉亞|サイゼリヤ/i.test(brand) || /サイゼリヤ/i.test(name)) return '家庭餐廳';
     if (/Shake\s*Shack|Wendy|First\s*Kitchen|ファーストキッチン|ウェンディーズ/i.test(brand) || /Shake\s*Shack|Wendy|First\s*Kitchen/i.test(name)) return '漢堡輕食';
-    if (/客美多|咖啡|珈琲|コメダ/i.test(brand) || /咖啡|珈琲|コメダ/i.test(name)) return '咖啡';
+    if (/客美多|藍瓶|Blue\s*Bottle|咖啡|珈琲|コメダ/i.test(brand) || /咖啡|珈琲|コメダ|Blue\s*Bottle/i.test(name)) return '咖啡';
     return '平價美食';
   }
   if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson/i.test(brand)) {
@@ -182,6 +184,11 @@ async function generate() {
     ['afuri_seed.json', '美食餐廳', 'AFURI ramen spots'],
     ['jojoen_seed.json', '美食餐廳', 'Jojoen (敘敘苑) yakiniku spots'],
     ['kamukura_seed.json', '美食餐廳', 'Kamukura (神座拉麵) spots'],
+    ['bluebottle_seed.json', '美食餐廳', 'Blue Bottle Coffee spots'],
+    ['tenya_seed.json', '美食餐廳', 'Tenya spots'],
+    ['nakau_seed.json', '美食餐廳', 'Nakau spots'],
+    ['hanamaru_seed.json', '美食餐廳', 'Hanamaru Udon spots'],
+    ['marugame_seed.json', '美食餐廳', 'Marugame Seimen spots'],
     ['convenience_seed.json', '便利商店', 'convenience store spots'],
     ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
     ['muji_seed.json', '購物藥妝', 'MUJI spots'],

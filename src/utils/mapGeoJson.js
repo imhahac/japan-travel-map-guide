@@ -100,6 +100,11 @@ export function getSpotPinColor(spot) {
   if (b === '3COINS') return '#0d9488';
   if (b === 'LOFT') return '#eab308';
   if (b === 'DAISO') return '#ec4899';
+  if (b === '藍瓶咖啡') return '#0284c7';
+  if (b === '天丼てんや') return '#d97706';
+  if (b === 'なか卯') return '#dc2626';
+  if (b === 'はなまるうどん') return '#f97316';
+  if (b === '丸亀製麺') return '#b45309';
   if (spot.category === '美食餐廳') return '#ea580c';
   if (spot.category === '便利商店') return '#16a34a';
   if (spot.category === '購物藥妝') return '#9333ea';
