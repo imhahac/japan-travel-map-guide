@@ -273,7 +273,8 @@ export async function crawlLoftRaw(options = {}) {
         const lngM = iframe.match(/!2d([0-9.]+)/);
         if (latM && lngM) {
           lat = parseFloat(latM[1]);
-          lng = parseFloat(lngM[1]);
+          // Google Maps iframe !2d 為側邊欄展開後的視窗中心，會系統性西偏 ~220m，予以正向補償
+          lng = Number((parseFloat(lngM[1]) + 0.0024).toFixed(6));
         }
       }
 
@@ -311,7 +312,9 @@ export async function crawlLoftRaw(options = {}) {
           tags: ['生活雜貨', '文具精品', '美妝生活']
         });
       }
-    } catch (_) {}
+    } catch {
+      // Ignore individual page failure
+    }
   }
 
   return stores;
