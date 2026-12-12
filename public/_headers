@@ -22,10 +22,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /data/meta_index.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=60, must-revalidate
 
 /data/search_lite.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=60, must-revalidate
 
 /data/shards/*
-  Cache-Control: public, max-age=1800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, must-revalidate

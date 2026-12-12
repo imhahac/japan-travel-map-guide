@@ -45,23 +45,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. 分片資料 JSON (/data/*.json)：Stale-While-Revalidate（離線可讀已瀏覽區域，有網自動背景更新）
+  // 1. 分片資料 JSON (/data/*.json)：Network-First（有網永遠取最新資料避免版本錯位，離線自動回退快取）
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const networkPromise = fetch(request)
-          .then((res) => {
-            if (res && res.ok) {
-              cache.put(request, res.clone());
-            }
+        try {
+          const res = await fetch(request);
+          if (res && res.ok) {
+            cache.put(request, res.clone());
             return res;
-          })
-          .catch(() => cached || new Response(JSON.stringify({ error: 'offline' }), {
+          }
+          const cached = await cache.match(request);
+          return cached || res;
+        } catch {
+          const cached = await cache.match(request);
+          return cached || new Response(JSON.stringify({ error: 'offline' }), {
             status: 503,
             headers: { 'Content-Type': 'application/json' }
-          }));
-        return cached || networkPromise;
+          });
+        }
       })
     );
     return;
