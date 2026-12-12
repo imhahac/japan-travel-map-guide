@@ -5,6 +5,13 @@
 
 import { ALL_SHARD_IDS } from './shards.js';
 
+/* global __BUILD_HASH__ */
+const isTestEnv = typeof import.meta !== 'undefined' && Boolean(import.meta.env?.VITEST);
+const DATA_VERSION_SUFFIX =
+  !isTestEnv && typeof __BUILD_HASH__ === 'string' && __BUILD_HASH__ && __BUILD_HASH__ !== 'local'
+    ? `?v=${encodeURIComponent(__BUILD_HASH__)}`
+    : '';
+
 const memoryCache = {
   meta: null,
   searchLite: null,
@@ -39,7 +46,7 @@ async function fetchJsonOnce(cacheKey, url, onLoaded) {
 
 export async function loadMetaIndex() {
   if (memoryCache.meta) return memoryCache.meta;
-  return fetchJsonOnce('meta', './data/meta_index.json', (data) => {
+  return fetchJsonOnce('meta', `./data/meta_index.json${DATA_VERSION_SUFFIX}`, (data) => {
     memoryCache.meta = data;
   });
 }
@@ -88,7 +95,7 @@ export function hydrateSearchLiteData(raw) {
 
 export async function loadSearchLite() {
   if (memoryCache.searchLite) return memoryCache.searchLite;
-  return fetchJsonOnce('searchLite', './data/search_lite.json', (raw) => {
+  return fetchJsonOnce('searchLite', `./data/search_lite.json${DATA_VERSION_SUFFIX}`, (raw) => {
     memoryCache.searchLite = hydrateSearchLiteData(raw);
   }).then(() => memoryCache.searchLite);
 }
@@ -98,7 +105,7 @@ export async function loadShard(shardId) {
   if (memoryCache.shards.has(shardId)) {
     return memoryCache.shards.get(shardId);
   }
-  return fetchJsonOnce(`shard:${shardId}`, `./data/shards/${shardId}.json`, (spots) => {
+  return fetchJsonOnce(`shard:${shardId}`, `./data/shards/${shardId}.json${DATA_VERSION_SUFFIX}`, (spots) => {
     memoryCache.shards.set(shardId, Array.isArray(spots) ? spots : []);
   });
 }
