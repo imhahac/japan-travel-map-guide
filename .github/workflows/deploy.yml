@@ -50,6 +50,7 @@ jobs:
           GID: ${{ vars.GID || secrets.GID }}
           GID_HOTEL: ${{ vars.GID_HOTEL || secrets.GID_HOTEL }}
           GID_FOOD: ${{ vars.GID_FOOD || secrets.GID_FOOD }}
+          GID_MICHELIN: ${{ vars.GID_MICHELIN || secrets.GID_MICHELIN }}
           GID_CONVENIENCE: ${{ vars.GID_CONVENIENCE || secrets.GID_CONVENIENCE }}
           GID_SHOPPING: ${{ vars.GID_SHOPPING || secrets.GID_SHOPPING }}
 

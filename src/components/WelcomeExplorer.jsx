@@ -1,5 +1,5 @@
 import React from 'react';
-import { BedDouble, Utensils, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
+import { BedDouble, Utensils, Award, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
 
 const QUICK_CATEGORIES = [
   {
@@ -19,6 +19,15 @@ const QUICK_CATEGORIES = [
     color: '#ea580c',
     bg: '#fff7ed',
     border: '#fed7aa'
+  },
+  {
+    id: '米其林餐廳',
+    name: '米其林餐廳',
+    icon: Award,
+    desc: '日本三星、二星、一星、必比登推介',
+    color: '#991b1b',
+    bg: '#fef2f2',
+    border: '#fecaca'
   },
   {
     id: '購物藥妝',

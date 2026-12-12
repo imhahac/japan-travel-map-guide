@@ -28,6 +28,13 @@ function getCategoryPlaceholderMeta(spot) {
       label: spot.brand || '自訂私房點'
     };
   }
+  if (spot.category === '米其林餐廳') {
+    return {
+      gradient: 'linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #b45309 100%)',
+      Icon: Utensils,
+      label: spot.brand || spot.subcategory || '米其林餐廳'
+    };
+  }
   if (spot.category === '美食餐廳') {
     const isRamen = spot.subcategory === '日式拉麵' || /拉麵|ラーメン|神座|一蘭|一風堂|六厘舎|舎鈴|AFURI/.test(spot.brand || spot.name || '');
     return {
@@ -63,7 +70,7 @@ function getCategoryPlaceholderMeta(spot) {
 
 function getBookingButtonLabel(spot) {
   if (spot.category === '飯店') return '官方預約';
-  if (spot.category === '美食餐廳') return '官方資訊';
+  if (spot.category === '美食餐廳' || spot.category === '米其林餐廳') return '官方資訊';
   if (spot.category === '購物藥妝' || spot.category === '便利商店') return '官方門市';
   return '前往官網';
 }

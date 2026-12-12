@@ -15,7 +15,7 @@
  * 6. 將此網址設定至專案的環境變數 `GAS_WEBHOOK_URL` 即可！
  */
 
-const ALLOWED_SHEETS = new Set(['飯店', '購物藥妝', '美食餐廳', '便利商店', '待爬清單']);
+const ALLOWED_SHEETS = new Set(['飯店', '購物藥妝', '美食餐廳', '米其林餐廳', '便利商店', '待爬清單']);
 
 const HEADERS = [
   'ID',

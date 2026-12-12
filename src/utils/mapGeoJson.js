@@ -105,6 +105,12 @@ export function getSpotPinColor(spot) {
   if (b === 'なか卯') return '#dc2626';
   if (b === 'はなまるうどん') return '#f97316';
   if (b === '丸亀製麺') return '#b45309';
+  if (b === '米其林三星') return '#b45309';
+  if (b === '米其林二星') return '#991b1b';
+  if (b === '米其林一星') return '#dc2626';
+  if (b === '必比登推介') return '#be123c';
+  if (b === '米其林入選') return '#7c2d12';
+  if (spot.category === '米其林餐廳') return '#991b1b';
   if (spot.category === '美食餐廳') return '#ea580c';
   if (spot.category === '便利商店') return '#16a34a';
   if (spot.category === '購物藥妝') return '#9333ea';

@@ -7,7 +7,7 @@
 import { SUBCATEGORIES_MAP, BRANDS_REGISTRY } from '../constants/taxonomy.js';
 import { PREFECTURE_CENTERS } from './search.js';
 
-const VALID_CATEGORIES = new Set(['all', '飯店', '購物藥妝', '美食餐廳', '便利商店']);
+const VALID_CATEGORIES = new Set(['all', '飯店', '購物藥妝', '美食餐廳', '米其林餐廳', '便利商店']);
 const VALID_SUBCATEGORIES = new Set(
   Object.values(SUBCATEGORIES_MAP).flat().map((item) => item.id).filter((id) => id !== 'all')
 );

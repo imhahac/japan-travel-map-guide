@@ -83,7 +83,7 @@ export function buildSpotPopupHtml(spot, activeStation) {
   const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
-  const showTabelogBtn = !safeRefUrl && (spot.category === '美食餐廳' || spot.isCustom);
+  const showTabelogBtn = !safeRefUrl && (spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.isCustom);
   const tabelogUrl = showTabelogBtn ? escapeHtml(buildTabelogSpotSearchUrl(spot)) : '';
 
   let brandColor = '#00489d';
@@ -156,6 +156,11 @@ export function buildSpotPopupHtml(spot, activeStation) {
     brandBg = '#f3e8ff';
     brandTextColor = '#7e22ce';
     actionLabel = '🛍️ 查看詳情';
+  } else if (spot.category === '米其林餐廳') {
+    brandColor = '#991b1b';
+    brandBg = '#fee2e2';
+    brandTextColor = '#7f1d1d';
+    actionLabel = '⭐ 米其林指南';
   } else if (spot.category === '美食餐廳') {
     brandColor = '#ea580c';
     brandBg = '#ffedd5';

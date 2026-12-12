@@ -279,7 +279,7 @@ export default function SpotInspector({
                 </a>
               </>
             )
-          ) : spot.category === '美食餐廳' || spot.isExternal || spot.isCustom ? (
+          ) : spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.isExternal || spot.isCustom ? (
             <a
               href={buildTabelogSpotSearchUrl(spot)}
               target="_blank"

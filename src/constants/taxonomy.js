@@ -8,6 +8,7 @@ export const CATEGORIES = [
   { id: '飯店', label: '飯店旅館', iconName: 'BedDouble', color: '#00489d' },
   { id: '購物藥妝', label: '購物藥妝', iconName: 'ShoppingBag', color: '#ca8a04' },
   { id: '美食餐廳', label: '在地美食', iconName: 'Utensils', color: '#ea580c' },
+  { id: '米其林餐廳', label: '米其林餐廳', iconName: 'Award', color: '#991b1b' },
   { id: '便利商店', label: '便利商店', iconName: 'Store', color: '#16a34a' }
 ];
 
@@ -37,6 +38,14 @@ export const SUBCATEGORIES_MAP = {
     { id: '咖啡', label: '喫茶咖啡' },
     { id: '烏龍麵', label: '烏龍麵' },
     { id: '天丼・炸物', label: '天丼・炸物' }
+  ],
+  米其林餐廳: [
+    { id: 'all', label: '全部米其林' },
+    { id: '米其林三星', label: '米其林三星' },
+    { id: '米其林二星', label: '米其林二星' },
+    { id: '米其林一星', label: '米其林一星' },
+    { id: '必比登推介', label: '必比登推介' },
+    { id: '米其林入選', label: '米其林入選' }
   ],
   便利商店: [
     { id: 'all', label: '全部超商' },
@@ -543,6 +552,68 @@ export const BRANDS_REGISTRY = [
     activeText: '#9a3412'
   },
 
+  // ── 米其林餐廳 (依星級) ──
+  {
+    id: '米其林三星',
+    label: '米其林三星',
+    shortLabel: '三星',
+    category: '米其林餐廳',
+    subcategory: '米其林三星',
+    aliases: ['米其林三星', 'THREE_STARS', '3 star'],
+    color: '#b45309',
+    dotBg: '#b45309',
+    activeBg: '#fef3c7',
+    activeText: '#92400e'
+  },
+  {
+    id: '米其林二星',
+    label: '米其林二星',
+    shortLabel: '二星',
+    category: '米其林餐廳',
+    subcategory: '米其林二星',
+    aliases: ['米其林二星', 'TWO_STARS', '2 star'],
+    color: '#991b1b',
+    dotBg: '#991b1b',
+    activeBg: '#fee2e2',
+    activeText: '#7f1d1d'
+  },
+  {
+    id: '米其林一星',
+    label: '米其林一星',
+    shortLabel: '一星',
+    category: '米其林餐廳',
+    subcategory: '米其林一星',
+    aliases: ['米其林一星', 'ONE_STAR', '1 star'],
+    color: '#dc2626',
+    dotBg: '#dc2626',
+    activeBg: '#fee2e2',
+    activeText: '#991b1b'
+  },
+  {
+    id: '必比登推介',
+    label: '必比登推介',
+    shortLabel: '必比登',
+    category: '米其林餐廳',
+    subcategory: '必比登推介',
+    aliases: ['必比登推介', 'BIB_GOURMAND', 'bib gourmand'],
+    color: '#be123c',
+    dotBg: '#be123c',
+    activeBg: '#ffe4e6',
+    activeText: '#9f1239'
+  },
+  {
+    id: '米其林入選',
+    label: '米其林入選',
+    shortLabel: '米其林入選',
+    category: '米其林餐廳',
+    subcategory: '米其林入選',
+    aliases: ['米其林入選', 'selected'],
+    color: '#7c2d12',
+    dotBg: '#7c2d12',
+    activeBg: '#ffedd5',
+    activeText: '#7c2d12'
+  },
+
   // ── 便利商店 (連鎖超商) ──
   {
     id: '7-Eleven',
@@ -673,6 +744,14 @@ export function determineSubcategory(category, brand = '', name = '') {
     if (/Shake\s*Shack|シェイクシャック|昔客來|漢堡/i.test(brand) || /Shake\s*Shack/i.test(name)) return '漢堡輕食';
     if (/客美多|咖啡|珈琲|コメダ/i.test(brand) || /咖啡|珈琲|コメダ/i.test(name)) return '咖啡';
     return '平價美食';
+  }
+
+  if (category === '米其林餐廳') {
+    if (/三星|3\s*star/i.test(brand) || /三星/.test(name)) return '米其林三星';
+    if (/二星|2\s*star/i.test(brand) || /二星/.test(name)) return '米其林二星';
+    if (/一星|1\s*star/i.test(brand) || /一星/.test(name)) return '米其林一星';
+    if (/必比登|bib/i.test(brand) || /必比登/.test(name)) return '必比登推介';
+    return '米其林入選';
   }
 
   if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson|セブン|ファミマ|ローソン/i.test(brand)) {

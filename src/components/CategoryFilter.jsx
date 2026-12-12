@@ -4,6 +4,7 @@ import {
   BedDouble,
   ShoppingBag,
   Utensils,
+  Award,
   Store,
   Layers,
   Sparkles
@@ -20,6 +21,7 @@ const ICON_MAP = {
   BedDouble,
   ShoppingBag,
   Utensils,
+  Award,
   Store
 };
 
@@ -70,6 +72,9 @@ export default function CategoryFilter({
   } else if (currentCategory === '美食餐廳') {
     allBrandLabel = currentSubcategory !== 'all' ? `全部${currentSubcategory}品牌` : '全部美食品牌';
     allBrandCount = currentSubcategory !== 'all' ? (subcategoryCounts[currentSubcategory] || 0) : (categoryCounts['美食餐廳'] || 0);
+  } else if (currentCategory === '米其林餐廳') {
+    allBrandLabel = currentSubcategory !== 'all' ? `全部${currentSubcategory}` : '全部米其林';
+    allBrandCount = currentSubcategory !== 'all' ? (subcategoryCounts[currentSubcategory] || 0) : (categoryCounts['米其林餐廳'] || 0);
   } else if (currentCategory === '便利商店') {
     allBrandLabel = '全部超商品牌';
     allBrandCount = categoryCounts['便利商店'] || 0;

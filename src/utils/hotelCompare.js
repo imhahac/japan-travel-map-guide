@@ -43,9 +43,9 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
   for (let i = 0; i < allSpots.length; i++) {
     const s = allSpots[i];
     if (!s || s.id === hotel.id || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
-    if (s.category !== '美食餐廳' && s.category !== '購物藥妝' && s.category !== '便利商店') continue;
+    if (s.category !== '美食餐廳' && s.category !== '米其林餐廳' && s.category !== '購物藥妝' && s.category !== '便利商店') continue;
     if (calculateDistance(hotel.lat, hotel.lng, s.lat, s.lng) <= radiusMeters) {
-      if (s.category === '美食餐廳') foodCount++;
+      if (s.category === '美食餐廳' || s.category === '米其林餐廳') foodCount++;
       else if (s.category === '購物藥妝') shoppingCount++;
       else if (s.category === '便利商店') convenienceCount++;
     }

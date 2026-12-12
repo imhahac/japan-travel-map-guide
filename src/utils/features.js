@@ -32,6 +32,12 @@ export const TRAVEL_FEATURES = {
     label: '🅿️ 附停車場',
     shortLabel: '附停車場',
     regex: /停車場|駐車場/i
+  },
+  online_booking: {
+    id: 'online_booking',
+    label: '📅 可線上訂位',
+    shortLabel: '可線上訂位',
+    regex: /可線上訂位|オンライン予約|Online Booking/i
   }
 };
 
@@ -39,6 +45,7 @@ export const CONTEXTUAL_FEATURES_BY_CATEGORY = {
   '飯店': ['free_breakfast', 'public_bath', 'parking'],
   '購物藥妝': ['tax_free', '24h', 'parking'],
   '美食餐廳': ['24h'],
+  '米其林餐廳': ['online_booking'],
   '便利商店': ['24h']
 };
 

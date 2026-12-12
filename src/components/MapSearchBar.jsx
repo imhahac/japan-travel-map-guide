@@ -10,6 +10,7 @@ import {
   Sparkles,
   BedDouble,
   Utensils,
+  Award,
   ShoppingBag,
   Store,
   Heart,
@@ -39,6 +40,7 @@ const POPULAR_SUGGESTIONS = [
 const QUICK_MAP_CHIPS = [
   { id: '飯店', label: '飯店旅館', icon: BedDouble, color: '#00489d' },
   { id: '美食餐廳', label: '在地美食', icon: Utensils, color: '#ea580c' },
+  { id: '米其林餐廳', label: '米其林餐廳', icon: Award, color: '#991b1b' },
   { id: '購物藥妝', label: '購物藥妝', icon: ShoppingBag, color: '#ca8a04' },
   { id: '便利商店', label: '便利商店', icon: Store, color: '#16a34a' }
 ];

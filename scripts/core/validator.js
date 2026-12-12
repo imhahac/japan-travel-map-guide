@@ -5,7 +5,7 @@
  * 驗證抓取與匯入之資料是否符合系統規範，防止資料格式缺漏或座標偏離。
  */
 
-export const VALID_CATEGORIES = ['飯店', '購物藥妝', '美食餐廳', '便利商店'];
+export const VALID_CATEGORIES = ['飯店', '購物藥妝', '美食餐廳', '便利商店', '米其林餐廳'];
 
 // 日本國土經緯度邊界盒（含沖繩至北海道）
 export const JAPAN_BOUNDS = {

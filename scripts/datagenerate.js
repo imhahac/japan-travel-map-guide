@@ -15,6 +15,7 @@ const GID = process.env.GID || '0';
 const TAB_GIDS = {
   '飯店': process.env.GID_HOTEL || GID,
   '美食餐廳': process.env.GID_FOOD || '',
+  '米其林餐廳': process.env.GID_MICHELIN || '',
   '便利商店': process.env.GID_CONVENIENCE || '',
   '購物藥妝': process.env.GID_SHOPPING || ''
 };
@@ -78,6 +79,13 @@ function getSubcategory(category, brand = '', name = '') {
     if (/Shake\s*Shack|Wendy|First\s*Kitchen|ファーストキッチン|ウェンディーズ/i.test(brand) || /Shake\s*Shack|Wendy|First\s*Kitchen/i.test(name)) return '漢堡輕食';
     if (/客美多|藍瓶|Blue\s*Bottle|咖啡|珈琲|コメダ/i.test(brand) || /咖啡|珈琲|コメダ|Blue\s*Bottle/i.test(name)) return '咖啡';
     return '平價美食';
+  }
+  if (category === '米其林餐廳') {
+    if (/三星|3\s*star/i.test(brand) || /三星/.test(name)) return '米其林三星';
+    if (/二星|2\s*star/i.test(brand) || /二星/.test(name)) return '米其林二星';
+    if (/一星|1\s*star/i.test(brand) || /一星/.test(name)) return '米其林一星';
+    if (/必比登|bib/i.test(brand) || /必比登/.test(name)) return '必比登推介';
+    return '米其林入選';
   }
   if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson/i.test(brand)) {
     return '連鎖超商';
@@ -190,6 +198,7 @@ async function generate() {
     ['nakau_seed.json', '美食餐廳', 'Nakau spots'],
     ['hanamaru_seed.json', '美食餐廳', 'Hanamaru Udon spots'],
     ['marugame_seed.json', '美食餐廳', 'Marugame Seimen spots'],
+    ['michelin_seed.json', '米其林餐廳', 'MICHELIN Guide Japan restaurants'],
     ['convenience_seed.json', '便利商店', 'convenience store spots'],
     ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
     ['muji_seed.json', '購物藥妝', 'MUJI spots'],
@@ -323,7 +332,7 @@ async function generate() {
     if (matchedStation) {
       matchedStation.count++;
       if (spot.category === '飯店') matchedStation.hotelCount++;
-      if (spot.category === '美食餐廳') matchedStation.foodCount++;
+      if (spot.category === '美食餐廳' || spot.category === '米其林餐廳') matchedStation.foodCount++;
       matchedStation.spotIds.push(spot.id);
       stationLinkedCount++;
     } else {

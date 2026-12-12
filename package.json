@@ -37,6 +37,7 @@
     "crawl:nakau": "node scripts/scrapers/crawl_nakau.js",
     "crawl:hanamaru": "node scripts/scrapers/crawl_hanamaru.js",
     "crawl:marugame": "node scripts/scrapers/crawl_marugame.js",
+    "crawl:michelin": "node scripts/scrapers/crawl_michelin.js",
     "sync:sheet": "node scripts/sync_to_sheet.js",
     "test": "vitest run",
     "test:watch": "vitest",
