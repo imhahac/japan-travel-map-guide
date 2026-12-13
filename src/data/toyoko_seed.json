@@ -3314,8 +3314,8 @@
     "prefecture": "東京都",
     "nearestStation": "京品川青物橫丁站",
     "stationLine": "Keikyu Line",
-    "stationAccess": "Keikyu Line 京品川青物橫丁站 步行約 3 分鐘",
-    "walkMinutes": 3,
+    "stationAccess": "Keikyu Line 京品川青物橫丁站 步行約 0 分鐘",
+    "walkMinutes": 0,
     "address": "〒140-0004 Shinagawa Ward 3-1-20 Minami-Shinagawa",
     "coordinates": "35.609504, 139.742771",
     "lat": 35.609504,
@@ -5594,7 +5594,7 @@
     "imageUrl": "https://toyoko-inn.imagewave.pictures/Svnu3rDcRUtBTRP3rkwwA8",
     "images": [
       "https://toyoko-inn.imagewave.pictures/Svnu3rDcRUtBTRP3rkwwA8",
-      "https://toyoko-inn.imagewave.pictures/gVMc7gYi4wCmt3ByvVzth8"
+      "https://imagedelivery.net/eWIoXELxFsjrCqoBwekbcw/418e44cd-4362-4f70-b378-ce87c1ea5300/public"
     ],
     "tags": "免費早餐, 附停車場, 車站步行3分內, 安心認證",
     "notes": "東橫 INN 連鎖飯店，提供免費自助早餐與便利交通。"
