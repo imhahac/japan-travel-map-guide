@@ -16,6 +16,7 @@ const TAB_GIDS = {
   '飯店': process.env.GID_HOTEL || GID,
   '美食餐廳': process.env.GID_FOOD || '',
   '米其林餐廳': process.env.GID_MICHELIN || '',
+  'Tabelog名店': process.env.GID_TABELOG || '',
   '便利商店': process.env.GID_CONVENIENCE || '',
   '購物藥妝': process.env.GID_SHOPPING || ''
 };
@@ -86,6 +87,12 @@ function getSubcategory(category, brand = '', name = '') {
     if (/一星|1\s*star/i.test(brand) || /一星/.test(name)) return '米其林一星';
     if (/必比登|bib/i.test(brand) || /必比登/.test(name)) return '必比登推介';
     return '米其林入選';
+  }
+  if (category === 'Tabelog名店') {
+    if (/金賞|gold/i.test(brand) || /金賞|gold/i.test(name)) return 'Award 金賞';
+    if (/銀賞|silver/i.test(brand) || /銀賞|silver/i.test(name)) return 'Award 銀賞';
+    if (/銅賞|bronze/i.test(brand) || /銅賞|bronze/i.test(name)) return 'Award 銅賞';
+    return '百名店';
   }
   if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson/i.test(brand)) {
     return '連鎖超商';
@@ -199,6 +206,7 @@ async function generate() {
     ['hanamaru_seed.json', '美食餐廳', 'Hanamaru Udon spots'],
     ['marugame_seed.json', '美食餐廳', 'Marugame Seimen spots'],
     ['michelin_seed.json', '米其林餐廳', 'MICHELIN Guide Japan restaurants'],
+    ['tabelog_seed.json', 'Tabelog名店', 'Tabelog Award & Hyakumeiten restaurants'],
     ['convenience_seed.json', '便利商店', 'convenience store spots'],
     ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
     ['muji_seed.json', '購物藥妝', 'MUJI spots'],
@@ -332,7 +340,7 @@ async function generate() {
     if (matchedStation) {
       matchedStation.count++;
       if (spot.category === '飯店') matchedStation.hotelCount++;
-      if (spot.category === '美食餐廳' || spot.category === '米其林餐廳') matchedStation.foodCount++;
+      if (spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.category === 'Tabelog名店') matchedStation.foodCount++;
       matchedStation.spotIds.push(spot.id);
       stationLinkedCount++;
     } else {

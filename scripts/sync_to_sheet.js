@@ -93,6 +93,9 @@ const TARGET_CONFIGS = {
   michelin: [
     { file: 'src/data/michelin_seed.json', sheetName: '米其林餐廳', label: '米其林餐廳 (日本全區)' }
   ],
+  tabelog: [
+    { file: 'src/data/tabelog_seed.json', sheetName: 'Tabelog名店', label: 'Tabelog 名店 (Award + 百名店)' }
+  ],
   new_brands: [
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
     { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' },
@@ -140,6 +143,7 @@ const TARGET_CONFIGS = {
     { file: 'src/data/hanamaru_seed.json', sheetName: '美食餐廳', label: 'はなまるうどん (花丸烏龍麵)' },
     { file: 'src/data/marugame_seed.json', sheetName: '美食餐廳', label: '丸亀製麺 (丸龜製麵)' },
     { file: 'src/data/michelin_seed.json', sheetName: '米其林餐廳', label: '米其林餐廳 (日本全區)' },
+    { file: 'src/data/tabelog_seed.json', sheetName: 'Tabelog名店', label: 'Tabelog 名店 (Award + 百名店)' },
     { file: 'src/data/convenience_seed.json', sheetName: '便利商店', label: '便利商店' }
   ]
 };

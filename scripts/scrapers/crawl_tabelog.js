@@ -1,0 +1,536 @@
+/**
+ * =========================================================================
+ * Tabelog 名店爬蟲 (The Tabelog Award 2026 + 食べログ百名店 72 分類)
+ * =========================================================================
+ * 來源：
+ *   1. The Tabelog Award: https://award.tabelog.com/restaurants?utf8=%E2%9C%93&genre_id=0&prefecture_id=0
+ *   2. 食べログ 百名店:   https://award.tabelog.com/hyakumeiten
+ *
+ * 技術架構：
+ *   - tabelog.com 單店明細頁回傳 HTTP 403 WAF 阻擋，故以 award.tabelog.com 列表為唯一來源。
+ *   - 依 Tabelog Store ID (tabelogId) 合併 Award 與百名店，並於同一建築物保留多店 (proximityThresholdMeters: 0)。
+ *   - 透過持久化快取 (tabelog_geocode_cache.json) + Google Maps API / GAS Maps 代理分批補齊精準座標，
+ *     僅將已完成精準定位且通過都道府縣一致性檢查的門市寫入 tabelog_seed.json 上架。
+ *
+ * CLI 參數：
+ *   --mode=award|hyakumeiten|all   (預設 all)
+ *   --geocode-limit=300            (每次最多呼叫外部定位 API 的筆數，預設 300)
+ *   --no-geocode                   (僅爬取並更新待定位清單，不呼叫定位 API)
+ */
+
+import fs from 'fs';
+import path from 'path';
+import * as cheerio from 'cheerio';
+import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
+import { normalizePrefecture } from '../../src/utils/search.js';
+import { deduplicateSpots } from '../core/dedupe.js';
+import { validateSpot, validateSpotsBatch, JAPAN_BOUNDS } from '../core/validator.js';
+
+const AWARD_LIST_URL = 'https://award.tabelog.com/restaurants?utf8=%E2%9C%93&genre_id=0&prefecture_id=0';
+const HYAKUMEITEN_INDEX_URL = 'https://award.tabelog.com/hyakumeiten';
+const SITE_ORIGIN = 'https://award.tabelog.com';
+
+const REQUEST_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'ja,zh-TW;q=0.9,en;q=0.8'
+};
+
+const SEED_PATH = path.resolve('src/data/tabelog_seed.json');
+const CACHE_PATH = path.resolve('src/data/tabelog_geocode_cache.json');
+const PENDING_PATH = path.resolve('src/data/tabelog_pending.json');
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function extractTabelogId(url = '') {
+  const m = String(url).match(/\/(\d{6,10})\/?(?:\?.*)?$/);
+  return m ? m[1] : '';
+}
+
+function mapAwardRank(labelText = '', classAttr = '') {
+  const txt = `${labelText} ${classAttr}`.toUpperCase();
+  if (txt.includes('GOLD')) return 'Award 金賞';
+  if (txt.includes('SILVER')) return 'Award 銀賞';
+  if (txt.includes('BRONZE')) return 'Award 銅賞';
+  return 'Award 金賞';
+}
+
+export function parseAwardListHtml(html = '') {
+  const $ = cheerio.load(html);
+  const items = [];
+
+  $('li.award-rstlst__item').each((_, el) => {
+    const $el = $(el);
+    const link = $el.find('a.award-rstlst__target').attr('href') || '';
+    const tabelogId = extractTabelogId(link);
+    if (!tabelogId) return;
+
+    const nameJa = $el.find('.award-rstlst__rst-name').text().replace(/\s+/g, ' ').trim();
+    const nameEn = $el.find('.award-rstlst__en-name').text().replace(/\s+/g, ' ').trim();
+    const labelEl = $el.find('.award-rstlst__award-label');
+    const awardRank = mapAwardRank(labelEl.text(), labelEl.attr('class') || '');
+    const areaGenre = $el.find('.award-rstlst__area-genre').text().replace(/\s+/g, ' ').trim();
+    const parts = areaGenre.split('/').map((s) => s.trim()).filter(Boolean);
+    const genre = parts.length > 1 ? parts.slice(0, -1).join(' / ') : '';
+    const rawPref = parts.length > 0 ? parts[parts.length - 1] : '';
+    const prefecture = normalizePrefecture(rawPref, areaGenre, nameJa);
+
+    const imgEl = $el.find('.award-rstlst__rst-image img');
+    const imageUrl = imgEl.attr('data-src') || imgEl.attr('src') || '';
+
+    items.push({
+      tabelogId,
+      tabelogUrl: link.startsWith('http') ? link : `${SITE_ORIGIN}${link}`,
+      nameJa: nameJa || nameEn,
+      nameEn,
+      awardRank,
+      genre,
+      areaText: rawPref,
+      prefecture,
+      imageUrl: imageUrl.includes('clear-') ? '' : imageUrl
+    });
+  });
+
+  return items;
+}
+
+export function parseHyakumeitenIndexHtml(html = '') {
+  const $ = cheerio.load(html);
+  const categories = new Map();
+
+  $('a[href^="/hyakumeiten/"]').each((_, el) => {
+    const href = ($(el).attr('href') || '').split('?')[0].replace(/\/$/, '');
+    if (!href || href === '/hyakumeiten') return;
+    const slug = href.replace(/^\/hyakumeiten\//, '');
+    if (!slug || slug.includes('/')) return;
+    const rawTitle = $(el).text().replace(/\s+/g, ' ').trim();
+    if (!categories.has(slug)) {
+      categories.set(slug, {
+        slug,
+        url: `${SITE_ORIGIN}${href}`,
+        title: rawTitle || slug
+      });
+    } else if (rawTitle && categories.get(slug).title === slug) {
+      categories.get(slug).title = rawTitle;
+    }
+  });
+
+  return Array.from(categories.values());
+}
+
+const HYAKUMEITEN_GENRE_MAP = {
+  ramen: '拉麵',
+  yakiniku: '燒肉',
+  sushi: '壽司',
+  sweets: '甜點',
+  cafe: '咖啡',
+  kissaten: '喫茶店',
+  wagashi: '和菓子',
+  bread: '烘焙麵包',
+  curry: '咖哩',
+  italian: '義式料理',
+  french: '法式料理',
+  chinese: '中華料理',
+  japanese: '日本料理',
+  izakaya: '居酒屋',
+  yakitori: '燒鳥',
+  tonkatsu: '炸豬排',
+  udon: '烏龍麵',
+  soba: '蕎麥麵',
+  unagi: '鰻魚飯',
+  tempura: '天婦羅',
+  steak: '牛排・鐵板燒',
+  sukiyaki_shabushabu: '壽喜燒・涮涮鍋',
+  yoshoku: '洋食',
+  shokudo: '食堂・定食',
+  okonomiyaki: '大阪燒',
+  gyoza: '餃子',
+  hamburger: '漢堡',
+  pizza: '披薩',
+  spanish: '西班牙料理',
+  asia_ethnic: '亞洲異國料理',
+  creative_innovative: '創新料理',
+  ice_gelato: '冰淇淋',
+  bar: '酒吧',
+  tachinomi: '立飲居酒屋',
+  toriryori: '雞肉料理'
+};
+
+function cleanHyakumeitenGenre(title = '', slug = '') {
+  const s = String(slug || '').toLowerCase();
+  for (const [prefix, label] of Object.entries(HYAKUMEITEN_GENRE_MAP)) {
+    if (s === prefix || s.startsWith(`${prefix}_`)) {
+      return label;
+    }
+  }
+  const cleaned = String(title || '')
+    .replace(/百名店\s*\d*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (cleaned && cleaned.length <= 30) return cleaned;
+  return slug.replace(/_/g, ' ');
+}
+
+export function parseHyakumeitenCategoryHtml(html = '', categoryTitle = '', slug = '') {
+  const $ = cheerio.load(html);
+  const items = [];
+  const hyakuGenre = cleanHyakumeitenGenre(categoryTitle, slug);
+
+  $('.hyakumeiten-shop__item').each((_, el) => {
+    const $el = $(el);
+    const link = $el.find('a.hyakumeiten-shop__target').attr('href') || '';
+    const tabelogId = extractTabelogId(link);
+    if (!tabelogId) return;
+
+    const nameJa = $el.find('.hyakumeiten-shop__name').text().replace(/\s+/g, ' ').trim();
+    const areaText = $el.find('.hyakumeiten-shop__area').text().replace(/\s+/g, ' ').trim();
+    const prefecture = normalizePrefecture('', areaText, nameJa);
+
+    const imgEl = $el.find('.hyakumeiten-shop__img img');
+    const imageUrl = imgEl.attr('data-src') || imgEl.attr('src') || '';
+
+    items.push({
+      tabelogId,
+      tabelogUrl: link.startsWith('http') ? link : `https://tabelog.com${link}`,
+      nameJa,
+      areaText,
+      prefecture,
+      hyakuGenre,
+      imageUrl: imageUrl.includes('clear-') ? '' : imageUrl
+    });
+  });
+
+  return items;
+}
+
+export function mergeAwardAndHyakumeiten(awardItems = [], hyakuItems = []) {
+  const byId = new Map();
+
+  for (const item of awardItems) {
+    if (!item?.tabelogId) continue;
+    const existing = byId.get(item.tabelogId);
+    if (!existing) {
+      byId.set(item.tabelogId, {
+        tabelogId: item.tabelogId,
+        tabelogUrl: item.tabelogUrl,
+        nameJa: item.nameJa,
+        nameEn: item.nameEn || '',
+        subcategory: item.awardRank || 'Award 金賞',
+        brand: item.awardRank || 'Award 金賞',
+        genre: item.genre || '',
+        areaText: item.areaText || '',
+        prefecture: item.prefecture || '其他',
+        imageUrl: item.imageUrl || '',
+        tags: [item.awardRank || 'Award 金賞', item.genre].filter(Boolean),
+        hyakuGenres: []
+      });
+    }
+  }
+
+  for (const item of hyakuItems) {
+    if (!item?.tabelogId) continue;
+    const existing = byId.get(item.tabelogId);
+    const hyakuTag = item.hyakuGenre ? `百名店・${item.hyakuGenre}` : '百名店';
+    if (existing) {
+      if (!existing.hyakuGenres.includes(hyakuTag)) {
+        existing.hyakuGenres.push(hyakuTag);
+      }
+      if (!existing.tags.includes('兼獲百名店')) {
+        existing.tags.push('兼獲百名店');
+      }
+      if (!existing.tags.includes(hyakuTag)) {
+        existing.tags.push(hyakuTag);
+      }
+      if ((!existing.areaText || existing.areaText.length < item.areaText.length) && item.areaText) {
+        existing.areaText = item.areaText;
+      }
+      if (existing.prefecture === '其他' && item.prefecture && item.prefecture !== '其他') {
+        existing.prefecture = item.prefecture;
+      }
+    } else {
+      byId.set(item.tabelogId, {
+        tabelogId: item.tabelogId,
+        tabelogUrl: item.tabelogUrl,
+        nameJa: item.nameJa,
+        nameEn: '',
+        subcategory: '百名店',
+        brand: '百名店',
+        genre: item.hyakuGenre || '',
+        areaText: item.areaText || '',
+        prefecture: item.prefecture || '其他',
+        imageUrl: item.imageUrl || '',
+        tags: ['百名店', hyakuTag].filter(Boolean),
+        hyakuGenres: [hyakuTag]
+      });
+    }
+  }
+
+  return Array.from(byId.values());
+}
+
+export function isPrefectureConsistent(expectedPref = '', resolvedAddress = '') {
+  if (!expectedPref || expectedPref === '其他' || !resolvedAddress) return true;
+  const shortPref = expectedPref.replace(/(都|道|府|県|縣)$/, '');
+  const normalizedAddr = resolvedAddress.replace(/縣/g, '県');
+  const normalizedExp = expectedPref.replace(/縣/g, '県');
+  return normalizedAddr.includes(normalizedExp) || (shortPref.length >= 2 && normalizedAddr.includes(shortPref));
+}
+
+function isInsideJapan(lat, lng) {
+  return (
+    typeof lat === 'number' &&
+    typeof lng === 'number' &&
+    !Number.isNaN(lat) &&
+    !Number.isNaN(lng) &&
+    lat >= JAPAN_BOUNDS.minLat &&
+    lat <= JAPAN_BOUNDS.maxLat &&
+    lng >= JAPAN_BOUNDS.minLng &&
+    lng <= JAPAN_BOUNDS.maxLng
+  );
+}
+
+async function geocodeViaGoogleMapsApi(query, apiKey) {
+  const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(query)}&language=ja&region=jp&key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`Google Maps Geocode HTTP ${res.status}`);
+  const data = await res.json();
+  if (data.status !== 'OK' || !Array.isArray(data.results) || data.results.length === 0) {
+    return null;
+  }
+  const top = data.results[0];
+  return {
+    lat: top.geometry?.location?.lat,
+    lng: top.geometry?.location?.lng,
+    address: top.formatted_address || '',
+    source: 'google_maps_api'
+  };
+}
+
+async function geocodeViaGasProxy(query, prefecture, gasUrl, secret) {
+  const res = await fetch(gasUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'geocode',
+      secret,
+      query,
+      prefecture
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!res.ok) throw new Error(`GAS Geocode HTTP ${res.status}`);
+  const data = await res.json();
+  if (!data || data.error || typeof data.lat !== 'number' || typeof data.lng !== 'number') {
+    return null;
+  }
+  return {
+    lat: data.lat,
+    lng: data.lng,
+    address: data.address || '',
+    source: 'gas_maps'
+  };
+}
+
+export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
+  const cached = cache[record.tabelogId];
+  if (cached && isInsideJapan(cached.lat, cached.lng)) {
+    return { status: 'cached', geo: cached };
+  }
+
+  const googleKey = options.googleMapsApiKey || process.env.GOOGLE_MAPS_API_KEY || '';
+  const gasUrl = options.gasWebhookUrl || process.env.GAS_WEBHOOK_URL || '';
+  const secret = options.webhookSecret || process.env.WEBHOOK_SECRET || '';
+
+  if (!googleKey && !gasUrl) {
+    return { status: 'skipped_no_provider', geo: null };
+  }
+
+  const areaHint = record.areaText || record.prefecture || '';
+  const query = `${record.nameJa} ${areaHint} 日本`.replace(/\s+/g, ' ').trim();
+
+  let geo = null;
+  try {
+    if (googleKey) {
+      geo = await geocodeViaGoogleMapsApi(query, googleKey);
+    } else if (gasUrl) {
+      geo = await geocodeViaGasProxy(query, record.prefecture, gasUrl, secret);
+    }
+  } catch (err) {
+    return { status: 'error', error: err.message, geo: null };
+  }
+
+  if (!geo || !isInsideJapan(geo.lat, geo.lng)) {
+    return { status: 'not_found', geo: null };
+  }
+
+  if (!isPrefectureConsistent(record.prefecture, geo.address)) {
+    return { status: 'prefecture_mismatch', geo: null, address: geo.address };
+  }
+
+  return { status: 'geocoded', geo };
+}
+
+function readJsonSafe(filePath, fallback) {
+  try {
+    if (fs.existsSync(filePath)) {
+      return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    }
+  } catch {
+    // ignore corrupt file
+  }
+  return fallback;
+}
+
+export async function crawlAwardAllPages({ verbose = true } = {}) {
+  const all = [];
+  for (let page = 1; page <= 12; page++) {
+    const url = page === 1 ? AWARD_LIST_URL : `${AWARD_LIST_URL}&page=${page}`;
+    if (verbose) console.log(`  📄 Fetching Award Page ${page}...`);
+    const res = await fetchWithRetry(url, { headers: REQUEST_HEADERS });
+    if (!res || !res.ok) break;
+    const html = await res.text();
+    const parsed = parseAwardListHtml(html);
+    if (parsed.length === 0) break;
+    all.push(...parsed);
+    if (parsed.length < 100) break;
+    await sleep(300);
+  }
+  return all;
+}
+
+export async function crawlHyakumeitenAll({ verbose = true } = {}) {
+  if (verbose) console.log('  📄 Fetching Hyakumeiten index...');
+  const indexRes = await fetchWithRetry(HYAKUMEITEN_INDEX_URL, { headers: REQUEST_HEADERS });
+  if (!indexRes || !indexRes.ok) return [];
+  const indexHtml = await indexRes.text();
+  const categories = parseHyakumeitenIndexHtml(indexHtml);
+  if (verbose) console.log(`  🔍 Found ${categories.length} Hyakumeiten category pages.`);
+
+  const all = [];
+  for (let i = 0; i < categories.length; i++) {
+    const cat = categories[i];
+    if (verbose && (i % 10 === 0 || i === categories.length - 1)) {
+      console.log(`  🍜 Fetching Hyakumeiten [${i + 1}/${categories.length}] ${cat.slug}...`);
+    }
+    try {
+      const res = await fetchWithRetry(cat.url, { headers: REQUEST_HEADERS });
+      if (res && res.ok) {
+        const html = await res.text();
+        const parsed = parseHyakumeitenCategoryHtml(html, cat.title, cat.slug);
+        all.push(...parsed);
+      }
+    } catch (err) {
+      if (verbose) console.warn(`  ⚠️ Failed ${cat.slug}: ${err.message}`);
+    }
+    await sleep(350);
+  }
+  return all;
+}
+
+export async function runTabelogCrawl({
+  mode = 'all',
+  geocodeLimit = 300,
+  noGeocode = false,
+  verbose = true
+} = {}) {
+  if (verbose) console.log(`🏆 [Tabelog 名店] 開始抓取 (mode=${mode}, geocodeLimit=${geocodeLimit}, noGeocode=${noGeocode})...`);
+
+  const awardItems = mode === 'hyakumeiten' ? [] : await crawlAwardAllPages({ verbose });
+  const hyakuItems = mode === 'award' ? [] : await crawlHyakumeitenAll({ verbose });
+  const merged = mergeAwardAndHyakumeiten(awardItems, hyakuItems);
+
+  if (verbose) {
+    console.log(`📊 原始解析：Award ${awardItems.length} 筆、百名店 ${hyakuItems.length} 筆 ➔ ID 合併後共 ${merged.length} 間不重複名店`);
+  }
+
+  const cache = readJsonSafe(CACHE_PATH, {});
+  const seedSpots = [];
+  const pending = [];
+  let apiCalls = 0;
+  let mismatchSkipped = 0;
+
+  for (const rec of merged) {
+    const cached = cache[rec.tabelogId];
+    let geo = cached && isInsideJapan(cached.lat, cached.lng) ? cached : null;
+
+    if (!geo && !noGeocode && apiCalls < geocodeLimit) {
+      apiCalls += 1;
+      const result = await geocodeTabelogRecord(rec, cache);
+      if (result.status === 'geocoded' && result.geo) {
+        geo = result.geo;
+        cache[rec.tabelogId] = geo;
+      } else if (result.status === 'prefecture_mismatch') {
+        mismatchSkipped += 1;
+      } else if (result.status === 'skipped_no_provider') {
+        apiCalls = geocodeLimit; // stop trying without provider
+      }
+      await sleep(120);
+    }
+
+    if (geo && isInsideJapan(geo.lat, geo.lng)) {
+      const displayName = rec.nameEn && rec.nameEn !== rec.nameJa ? `${rec.nameJa} (${rec.nameEn})` : rec.nameJa;
+      seedSpots.push(
+        formatSpotRecord({
+          id: `tabelog-${rec.tabelogId}`,
+          name: displayName,
+          nameJa: rec.nameJa,
+          category: 'Tabelog名店',
+          subcategory: rec.subcategory,
+          brand: rec.brand,
+          prefecture: rec.prefecture,
+          address: geo.address || `${rec.prefecture} ${rec.areaText}`.trim(),
+          lat: geo.lat,
+          lng: geo.lng,
+          bookingUrl: rec.tabelogUrl,
+          officialUrl: rec.tabelogUrl,
+          imageUrl: rec.imageUrl,
+          tags: rec.tags,
+          source: 'tabelog_award'
+        })
+      );
+    } else {
+      pending.push(rec);
+    }
+  }
+
+  const existingSeedSpots = mode !== 'all' ? readJsonSafe(SEED_PATH, []) : [];
+  const mergedSeedInput = [...existingSeedSpots, ...seedSpots];
+
+  // 同棟大樓內常有多家百名店，僅依 tabelogId 去重 (proximityThresholdMeters: 0)
+  const { uniqueSpots } = deduplicateSpots(mergedSeedInput, { proximityThresholdMeters: 0 });
+  const validation = validateSpotsBatch(uniqueSpots);
+  const validSpots = uniqueSpots.filter((s) => validateSpot(s).isValid);
+
+  fs.mkdirSync(path.dirname(SEED_PATH), { recursive: true });
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2), 'utf8');
+  fs.writeFileSync(PENDING_PATH, JSON.stringify(pending, null, 2), 'utf8');
+  fs.writeFileSync(SEED_PATH, JSON.stringify(validSpots, null, 2), 'utf8');
+
+  if (verbose) {
+    console.log(
+      `✅ [Tabelog 名店] 完成：上架精準定位 ${validation.validCount} 間、待補齊定位 ${pending.length} 間、本次 API 查詢 ${apiCalls} 次、行政區不符攔截 ${mismatchSkipped} 筆`
+    );
+  }
+
+  return {
+    totalMerged: merged.length,
+    publishedCount: validation.validCount,
+    pendingCount: pending.length,
+    apiCalls,
+    mismatchSkipped
+  };
+}
+
+if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
+  const args = process.argv.slice(2);
+  const modeArg = args.find((a) => a.startsWith('--mode='));
+  const limitArg = args.find((a) => a.startsWith('--geocode-limit='));
+  const noGeocode = args.includes('--no-geocode');
+  const mode = modeArg ? modeArg.split('=')[1] : 'all';
+  const geocodeLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 300;
+
+  runTabelogCrawl({ mode, geocodeLimit, noGeocode, verbose: true }).catch((err) => {
+    console.error('❌ [Tabelog 名店] 爬取失敗:', err);
+    process.exit(1);
+  });
+}

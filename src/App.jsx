@@ -1796,7 +1796,9 @@ export default function App() {
                   <div className="preview-card-thumb preview-card-thumb-fallback" aria-hidden="true">
                     {selectedSpot.category === '米其林餐廳'
                       ? '🎖️'
-                      : selectedSpot.category === '美食餐廳'
+                      : selectedSpot.category === 'Tabelog名店'
+                        ? '🏆'
+                        : selectedSpot.category === '美食餐廳'
                         ? '🍜'
                         : selectedSpot.category === '購物藥妝'
                           ? '🛍️'

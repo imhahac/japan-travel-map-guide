@@ -15,7 +15,7 @@
  * 6. 將此網址設定至專案的環境變數 `GAS_WEBHOOK_URL` 即可！
  */
 
-const ALLOWED_SHEETS = new Set(['飯店', '購物藥妝', '美食餐廳', '米其林餐廳', '便利商店', '待爬清單']);
+const ALLOWED_SHEETS = new Set(['飯店', '購物藥妝', '美食餐廳', '米其林餐廳', 'Tabelog名店', '便利商店', '待爬清單']);
 
 const HEADERS = [
   'ID',
@@ -127,11 +127,30 @@ function doPost(e) {
       return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
     }
 
+    const action = postData.action || 'upsert';
+
+    if (action === 'geocode') {
+      const query = String(postData.query || '').trim();
+      if (!query) {
+        return jsonResponse({ success: false, error: 'Missing query' });
+      }
+      const res = Maps.newGeocoder().setRegion('jp').setLanguage('ja').geocode(query);
+      if (res && res.status === 'OK' && res.results && res.results.length > 0) {
+        const top = res.results[0];
+        return jsonResponse({
+          success: true,
+          lat: top.geometry.location.lat,
+          lng: top.geometry.location.lng,
+          address: top.formatted_address || ''
+        });
+      }
+      return jsonResponse({ success: false, error: 'Not found', status: res ? res.status : 'NO_RESPONSE' });
+    }
+
     lock.waitLock(30000);
     hasLock = true;
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const action = postData.action || 'upsert';
 
     if (action === 'upsert') {
       const targetSheetName = String(postData.sheetName || postData.category || '飯店').trim();

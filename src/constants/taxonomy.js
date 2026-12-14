@@ -9,6 +9,7 @@ export const CATEGORIES = [
   { id: '購物藥妝', label: '購物藥妝', iconName: 'ShoppingBag', color: '#ca8a04' },
   { id: '美食餐廳', label: '在地美食', iconName: 'Utensils', color: '#ea580c' },
   { id: '米其林餐廳', label: '米其林餐廳', iconName: 'Award', color: '#991b1b' },
+  { id: 'Tabelog名店', label: 'Tabelog 名店', iconName: 'Trophy', color: '#b45309' },
   { id: '便利商店', label: '便利商店', iconName: 'Store', color: '#16a34a' }
 ];
 
@@ -46,6 +47,13 @@ export const SUBCATEGORIES_MAP = {
     { id: '米其林一星', label: '米其林一星' },
     { id: '必比登推介', label: '必比登推介' },
     { id: '米其林入選', label: '米其林入選' }
+  ],
+  Tabelog名店: [
+    { id: 'all', label: '全部 Tabelog' },
+    { id: 'Award 金賞', label: 'Award 金賞 (Gold)' },
+    { id: 'Award 銀賞', label: 'Award 銀賞 (Silver)' },
+    { id: 'Award 銅賞', label: 'Award 銅賞 (Bronze)' },
+    { id: '百名店', label: '食べログ百名店' }
   ],
   便利商店: [
     { id: 'all', label: '全部超商' },
@@ -614,6 +622,56 @@ export const BRANDS_REGISTRY = [
     activeText: '#7c2d12'
   },
 
+  // ── Tabelog 名店 (Award + 百名店) ──
+  {
+    id: 'Award 金賞',
+    label: 'Award 金賞',
+    shortLabel: '金賞',
+    category: 'Tabelog名店',
+    subcategory: 'Award 金賞',
+    aliases: ['Award 金賞', 'Gold', 'GOLD'],
+    color: '#b45309',
+    dotBg: '#b45309',
+    activeBg: '#fef3c7',
+    activeText: '#92400e'
+  },
+  {
+    id: 'Award 銀賞',
+    label: 'Award 銀賞',
+    shortLabel: '銀賞',
+    category: 'Tabelog名店',
+    subcategory: 'Award 銀賞',
+    aliases: ['Award 銀賞', 'Silver', 'SILVER'],
+    color: '#475569',
+    dotBg: '#475569',
+    activeBg: '#f1f5f9',
+    activeText: '#334155'
+  },
+  {
+    id: 'Award 銅賞',
+    label: 'Award 銅賞',
+    shortLabel: '銅賞',
+    category: 'Tabelog名店',
+    subcategory: 'Award 銅賞',
+    aliases: ['Award 銅賞', 'Bronze', 'BRONZE'],
+    color: '#9a3412',
+    dotBg: '#9a3412',
+    activeBg: '#ffedd5',
+    activeText: '#7c2d12'
+  },
+  {
+    id: '百名店',
+    label: '百名店',
+    shortLabel: '百名店',
+    category: 'Tabelog名店',
+    subcategory: '百名店',
+    aliases: ['百名店', 'Hyakumeiten', '食べログ百名店'],
+    color: '#d97706',
+    dotBg: '#d97706',
+    activeBg: '#fef3c7',
+    activeText: '#92400e'
+  },
+
   // ── 便利商店 (連鎖超商) ──
   {
     id: '7-Eleven',
@@ -752,6 +810,13 @@ export function determineSubcategory(category, brand = '', name = '') {
     if (/一星|1\s*star/i.test(brand) || /一星/.test(name)) return '米其林一星';
     if (/必比登|bib/i.test(brand) || /必比登/.test(name)) return '必比登推介';
     return '米其林入選';
+  }
+
+  if (category === 'Tabelog名店') {
+    if (/金賞|gold/i.test(brand) || /金賞|gold/i.test(name)) return 'Award 金賞';
+    if (/銀賞|silver/i.test(brand) || /銀賞|silver/i.test(name)) return 'Award 銀賞';
+    if (/銅賞|bronze/i.test(brand) || /銅賞|bronze/i.test(name)) return 'Award 銅賞';
+    return '百名店';
   }
 
   if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson|セブン|ファミマ|ローソン/i.test(brand)) {

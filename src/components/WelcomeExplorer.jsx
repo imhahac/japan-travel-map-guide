@@ -1,5 +1,5 @@
 import React from 'react';
-import { BedDouble, Utensils, Award, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
+import { BedDouble, Utensils, Award, Trophy, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
 
 const QUICK_CATEGORIES = [
   {
@@ -28,6 +28,15 @@ const QUICK_CATEGORIES = [
     color: '#991b1b',
     bg: '#fef2f2',
     border: '#fecaca'
+  },
+  {
+    id: 'Tabelog名店',
+    name: 'Tabelog 名店',
+    icon: Trophy,
+    desc: 'Award 金銀銅賞與 72 類百名店',
+    color: '#b45309',
+    bg: '#fffbeb',
+    border: '#fde68a'
   },
   {
     id: '購物藥妝',

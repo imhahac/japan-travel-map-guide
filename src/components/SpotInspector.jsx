@@ -308,7 +308,17 @@ export default function SpotInspector({
                 </a>
               </>
             )
-          ) : spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.isExternal || spot.isCustom ? (
+          ) : spot.category === 'Tabelog名店' && safeBookingUrl ? (
+            <a
+              href={safeBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-tabelog"
+            >
+              <Utensils size={13} />
+              <span>Tabelog 原店頁面</span>
+            </a>
+          ) : spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.category === 'Tabelog名店' || spot.isExternal || spot.isCustom ? (
             <a
               href={buildTabelogSpotSearchUrl(spot)}
               target="_blank"
@@ -320,7 +330,7 @@ export default function SpotInspector({
             </a>
           ) : null}
 
-          {safeBookingUrl ? (
+          {spot.category === 'Tabelog名店' && safeBookingUrl ? null : safeBookingUrl ? (
             <a
               href={safeBookingUrl}
               target="_blank"
