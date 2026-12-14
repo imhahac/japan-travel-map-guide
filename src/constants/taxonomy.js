@@ -825,3 +825,58 @@ export function determineSubcategory(category, brand = '', name = '') {
 
   return '特色精選';
 }
+
+export const CUISINE_TYPES = [
+  { id: '日本料理', label: '日本料理' },
+  { id: '壽司', label: '壽司' },
+  { id: '法式料理', label: '法式料理' },
+  { id: '義式料理', label: '義式料理' },
+  { id: '燒肉・肉料理', label: '燒肉・肉料理' },
+  { id: '拉麵', label: '拉麵' },
+  { id: '中華料理', label: '中華料理' },
+  { id: '天婦羅', label: '天婦羅' },
+  { id: '燒鳥・串燒', label: '燒鳥・串燒' },
+  { id: '創新料理', label: '創新料理' },
+  { id: '海鮮・鰻魚', label: '海鮮・鰻魚' },
+  { id: '麵食・定食', label: '麵食・定食' },
+  { id: '居酒屋・酒吧', label: '居酒屋・酒吧' },
+  { id: '甜點・咖啡', label: '甜點・咖啡' },
+  { id: '異國・其他料理', label: '異國・其他料理' }
+];
+
+const CUISINE_RULES = [
+  { id: '壽司', pattern: /(壽司|寿司)/i },
+  { id: '拉麵', pattern: /(拉麵|ラーメン|つけめん|沾麵)/i },
+  { id: '天婦羅', pattern: /(天婦羅|天ぷら|天丼)/i },
+  { id: '燒鳥・串燒', pattern: /(燒鳥|焼鳥|焼き鳥|鳥料理|雞肉串燒|串揚げ|串かつ|串炸|雞肉料理)/i },
+  { id: '燒肉・肉料理', pattern: /(燒肉|焼肉|肉料理|ステーキ|牛排|鉄板焼|鐵板燒|壽喜燒|涮涮鍋|すき焼き|しゃぶしゃぶ|もつ焼|ホルモン)/i },
+  { id: '法式料理', pattern: /(法式|法國菜|フレンチ|フランス料理|ビストロ|bistro)/i },
+  { id: '義式料理', pattern: /(義式|義大利|イタリアン|イタリア料理|ピザ|pizza)/i },
+  { id: '中華料理', pattern: /(中華|中菜|中国料理|餃子|飲茶|點心|四川|広東|上海|北京)/i },
+  { id: '創新料理', pattern: /(創新|時尚菜|現代風|イノベーティブ|創意料理|フュージョン|creative|innovative)/i },
+  { id: '海鮮・鰻魚', pattern: /(海鮮|魚介|うなぎ|鰻魚|河鰻|蟹|かに|河豚|ふぐ|牡蠣)/i },
+  { id: '甜點・咖啡', pattern: /(甜點|スイーツ|和菓子|咖啡|カフェ|珈琲|喫茶|麵包|パン|bakery|冰淇淋|ice|gelato)/i },
+  { id: '居酒屋・酒吧', pattern: /(居酒屋|酒吧|バー|bar|立飲|立ち飲み|焼酎)/i },
+  { id: '麵食・定食', pattern: /(蕎麥|そば|烏龍麵|うどん|定食|食堂|洋食|吉列豬排|炸豬排|とんかつ|咖哩|カレー|漢堡|お好み焼き|大阪燒)/i },
+  { id: '日本料理', pattern: /(日本料理|日本菜|懐石|懷石|割烹|精進料理|京料理|おでん|関東煮|郷土料理|鍋|しゃぶ)/i }
+];
+
+export function normalizeCuisineType(rawTags = [], rawGenre = '') {
+  const tagText = Array.isArray(rawTags) ? rawTags.join(' ') : String(rawTags || '');
+  const combined = `${tagText} ${rawGenre || ''}`
+    .replace(/Award\s*(金賞|銀賞|銅賞)/gi, '')
+    .replace(/兼獲百名店/g, '')
+    .replace(/百名店・?/g, '')
+    .replace(/米其林(三星|二星|一星|入選)|必比登推介/g, '')
+    .trim();
+
+  if (!combined) return '異國・其他料理';
+  for (const rule of CUISINE_RULES) {
+    if (rule.pattern.test(combined)) return rule.id;
+  }
+  return '異國・其他料理';
+}
+
+export function usesCuisineTier3(category = '') {
+  return category === 'Tabelog名店' || category === '米其林餐廳';
+}

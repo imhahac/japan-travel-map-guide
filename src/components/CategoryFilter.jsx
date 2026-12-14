@@ -14,6 +14,8 @@ import {
   CATEGORIES,
   SUBCATEGORIES_MAP,
   BRANDS_REGISTRY,
+  CUISINE_TYPES,
+  usesCuisineTier3,
   isBrandMatch
 } from '../constants/taxonomy.js';
 
@@ -36,7 +38,10 @@ export default function CategoryFilter({
   subcategoryCounts = {},
   currentBrand = 'all',
   onSelectBrand = () => {},
-  brandCounts = {}
+  brandCounts = {},
+  currentCuisine = 'all',
+  onSelectCuisine = () => {},
+  cuisineCounts = {}
 }) {
   // 1. 動態計算當前可選的 Tier 2 子分類清單
   const availableSubcategories = SUBCATEGORIES_MAP[currentCategory] || [
@@ -97,6 +102,26 @@ export default function CategoryFilter({
     return total;
   };
 
+  const isCuisineMode = usesCuisineTier3(currentCategory);
+
+  const displayCuisineChips = isCuisineMode
+    ? [
+        { id: 'all', label: '全部類型', isAll: true, totalCount: allBrandCount },
+        ...CUISINE_TYPES
+          .map((c) => ({
+            id: c.id,
+            label: c.label,
+            totalCount: cuisineCounts[c.id] || 0,
+            color: '#b45309',
+            dotBg: '#d97706',
+            activeBg: '#fef3c7',
+            activeText: '#92400e'
+          }))
+          .filter((c) => c.totalCount > 0)
+          .sort((a, b) => b.totalCount - a.totalCount)
+      ]
+    : [];
+
   const displayBrandChips = [
     { id: 'all', label: allBrandLabel, isAll: true, totalCount: allBrandCount },
     ...matchedBrands.map(b => ({
@@ -104,6 +129,8 @@ export default function CategoryFilter({
       totalCount: getBrandTotal(b)
     }))
   ];
+
+  const activeTier3Chips = isCuisineMode ? displayCuisineChips : displayBrandChips;
 
   return (
     <div className="filter-system-redesign" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.25rem' }}>
@@ -131,6 +158,7 @@ export default function CategoryFilter({
                 onSelectCategory(cat.id);
                 onSelectSubcategory('all');
                 onSelectBrand('all');
+                onSelectCuisine('all');
               }}
               style={{
                 flexShrink: 0,
@@ -214,6 +242,7 @@ export default function CategoryFilter({
                   onClick={() => {
                     onSelectSubcategory(sub.id);
                     onSelectBrand('all');
+                    onSelectCuisine('all');
                   }}
                   style={{
                     background: isSubActive ? 'var(--primary, #00489d)' : 'var(--bg-card, #ffffff)',
@@ -279,22 +308,33 @@ export default function CategoryFilter({
           borderRight: '1px solid var(--border-color, #e2e8f0)',
           flexShrink: 0
         }}>
-          <Sparkles size={13} color="var(--primary, #00489d)" />
-          <span>品牌</span>
+          {isCuisineMode ? (
+            <>
+              <Utensils size={13} color="#b45309" />
+              <span>類型</span>
+            </>
+          ) : (
+            <>
+              <Sparkles size={13} color="var(--primary, #00489d)" />
+              <span>品牌</span>
+            </>
+          )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-          {displayBrandChips.map(brand => {
-            const isChipActive = brand.isAll
-              ? currentBrand === 'all'
-              : (currentBrand === brand.id || isBrandMatch(currentBrand, brand.id));
+        <div className="tier3-chips-scroll" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          {activeTier3Chips.map(brand => {
+            const isChipActive = isCuisineMode
+              ? currentCuisine === brand.id
+              : brand.isAll
+                ? currentBrand === 'all'
+                : (currentBrand === brand.id || isBrandMatch(currentBrand, brand.id));
 
             return (
               <button
                 key={brand.id}
                 type="button"
                 className={`brand-chip-btn ${isChipActive ? 'active' : ''}`}
-                onClick={() => onSelectBrand(brand.id)}
+                onClick={() => (isCuisineMode ? onSelectCuisine(brand.id) : onSelectBrand(brand.id))}
                 style={{
                   background: isChipActive
                     ? (brand.activeBg || 'var(--primary-light, #eff6ff)')

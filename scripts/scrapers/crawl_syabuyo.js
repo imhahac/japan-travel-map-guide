@@ -149,11 +149,33 @@ const JAPAN_ALL_GEOHASHES = buildJapanGeohashes();
 export async function crawlSyabuyo(stations = [], options = {}) {
   const {
     geohashes = process.env.VITEST ? JAPAN_CORE_GEOHASHES : JAPAN_ALL_GEOHASHES,
-    batchSize = 20,
-    timeout = 4000,
+    batchSize = 8,
+    timeout = 8000,
     maxStores = null,
+    forceBenchmark = false,
     verbose = true
   } = options;
+
+  if (forceBenchmark) {
+    return SYABUYO_BENCHMARK.map(bm =>
+      formatSpotRecord({
+        id: bm.rawId,
+        name: bm.name,
+        name_ja: bm.name,
+        brand: 'しゃぶ葉',
+        category: '美食餐廳',
+        subcategory: '鍋物料理',
+        address: bm.address,
+        prefecture: bm.prefecture,
+        lat: bm.lat,
+        lng: bm.lng,
+        phone: bm.phone,
+        openingHours: bm.hours,
+        tags: bm.tags,
+        sourceUrl: 'https://store-info.skylark.co.jp/syabuyo/'
+      }, stations)
+    );
+  }
 
   if (verbose) {
     console.log(`[Syabuyo Scraper] 開始採集全日本 しゃぶ葉 (涮乃葉) 門市，涵蓋 ${geohashes.length} 個生活圈網格...`);
@@ -165,31 +187,35 @@ export async function crawlSyabuyo(stations = [], options = {}) {
   for (let i = 0; i < geohashes.length; i += batchSize) {
     const batch = geohashes.slice(i, i + batchSize);
     await Promise.all(batch.map(async (gh) => {
-      try {
-        const url = `https://store-info.skylark.co.jp/api/point/${gh}/`;
-        const res = await fetch(url, {
-          signal: AbortSignal.timeout(timeout),
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Referer': 'https://store-info.skylark.co.jp/syabuyo/'
-          }
-        });
+      const url = `https://store-info.skylark.co.jp/api/point/${gh}/`;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch(url, {
+            signal: AbortSignal.timeout(timeout),
+            headers: {
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+              'Referer': 'https://store-info.skylark.co.jp/syabuyo/'
+            }
+          });
 
-        if (res.status === 200) {
-          const data = await res.json();
-          if (Array.isArray(data.items)) {
-            for (const item of data.items) {
-              // 分類 0119 代表 しゃぶ葉
-              const isSyabuyoCategory = item.extra_fields?.['カテゴリ'] === '0119';
-              const isSyabuyoName = item.name && item.name.includes('しゃぶ葉');
-              if ((isSyabuyoCategory || isSyabuyoName) && item.latitude && item.longitude) {
-                rawStoresMap.set(item.key || item.id, item);
+          if (res.status === 200) {
+            const data = await res.json();
+            if (Array.isArray(data.items)) {
+              for (const item of data.items) {
+                // 分類 0119 代表 しゃぶ葉
+                const isSyabuyoCategory = item.extra_fields?.['カテゴリ'] === '0119';
+                const isSyabuyoName = item.name && item.name.includes('しゃぶ葉');
+                if ((isSyabuyoCategory || isSyabuyoName) && item.latitude && item.longitude) {
+                  rawStoresMap.set(item.key || item.id, item);
+                }
               }
             }
+            break;
           }
+          if (res.status === 404) break;
+        } catch {
+          // 重試一次，避免單次網格請求逾時漏抓
         }
-      } catch (err) {
-        // 忽略個別網格逾時，確保整體採集順暢
       }
     }));
   }

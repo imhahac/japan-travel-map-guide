@@ -77,6 +77,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
+  const [selectedCuisine, setSelectedCuisine] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('全部地區');
   const [selectedPrefecture, setSelectedPrefecture] = useState('全部都道府縣');
   const [walkFilter, setWalkFilter] = useState('all');
@@ -179,6 +180,7 @@ export default function App() {
     if (selectedCategory !== 'all') c++;
     if (selectedSubcategory !== 'all') c++;
     if (selectedBrand !== 'all') c++;
+    if (selectedCuisine !== 'all') c++;
     if (selectedRegion !== '全部地區') c++;
     if (selectedPrefecture !== '全部都道府縣') c++;
     if (walkFilter !== 'all') c++;
@@ -193,6 +195,7 @@ export default function App() {
     selectedCategory,
     selectedSubcategory,
     selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     walkFilter,
@@ -206,7 +209,7 @@ export default function App() {
   ]);
 
   // Reset pagination cleanly when filter scope changes (avoids set-state-in-effect)
-  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`;
+  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedCuisine}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`;
   const [limitState, setLimitState] = useState({ key: filterScopeKey, limit: 100 });
   const visibleLimit = limitState.key === filterScopeKey ? limitState.limit : 100;
 
@@ -348,6 +351,7 @@ export default function App() {
       if (urlState.category) setSelectedCategory(urlState.category);
       if (urlState.subcategory) setSelectedSubcategory(urlState.subcategory);
       if (urlState.brand) setSelectedBrand(urlState.brand);
+      if (urlState.cuisine) setSelectedCuisine(urlState.cuisine);
       if (urlState.region) {
         setSelectedRegion(urlState.region);
       } else if (urlState.prefecture) {
@@ -419,6 +423,7 @@ export default function App() {
       selectedCategory,
       selectedSubcategory,
       selectedBrand,
+      selectedCuisine,
       selectedRegion,
       selectedPrefecture,
       walkFilter,
@@ -434,6 +439,7 @@ export default function App() {
     selectedCategory,
     selectedSubcategory,
     selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     walkFilter,
@@ -540,6 +546,19 @@ export default function App() {
     return counts;
   }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
 
+  const cuisineCounts = useMemo(() => {
+    if (metaIndex?.cuisineCountsByScope) {
+      return metaIndex.cuisineCountsByScope[`${selectedCategory}::${selectedSubcategory}`] || {};
+    }
+    const counts = {};
+    spots.forEach((s) => {
+      if (s.cuisine && (selectedCategory === 'all' || s.category === selectedCategory) && (selectedSubcategory === 'all' || s.subcategory === selectedSubcategory)) {
+        counts[s.cuisine] = (counts[s.cuisine] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
+
   const combinedSpots = useMemo(() => {
     const customList = Object.values(collectionsState.customSpots || {});
     const sharedCustomList = Object.values(sharedPreview?.customSpots || {});
@@ -564,6 +583,7 @@ export default function App() {
     selectedCategory === 'all' &&
     selectedSubcategory === 'all' &&
     selectedBrand === 'all' &&
+    selectedCuisine === 'all' &&
     selectedRegion === '全部地區' &&
     selectedPrefecture === '全部都道府縣' &&
     walkFilter === 'all' &&
@@ -608,6 +628,7 @@ export default function App() {
         if (selectedCategory !== 'all' && spot.category !== selectedCategory) return false;
         if (selectedSubcategory !== 'all' && spot.subcategory !== selectedSubcategory) return false;
         if (selectedBrand !== 'all' && !isBrandMatch(spot.brand, selectedBrand)) return false;
+        if (selectedCuisine !== 'all' && spot.cuisine !== selectedCuisine) return false;
         if (selectedRegion !== '全部地區' && normalizeRegion(spot.region, spot.prefecture) !== selectedRegion) return false;
         if (selectedPrefecture !== '全部都道府縣' && normalizePrefecture(spot.prefecture, spot.address, spot.name) !== selectedPrefecture) return false;
         if (walkFilter !== 'all' && spot.walkMinutes > parseInt(walkFilter, 10)) return false;
@@ -640,6 +661,7 @@ export default function App() {
     selectedCategory,
     selectedSubcategory,
     selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     walkFilter,
@@ -985,6 +1007,7 @@ export default function App() {
         selectedCategory !== 'all' ||
         selectedSubcategory !== 'all' ||
         selectedBrand !== 'all' ||
+        selectedCuisine !== 'all' ||
         selectedRegion !== '全部地區' ||
         selectedPrefecture !== '全部都道府縣' ||
         walkFilter !== 'all' ||
@@ -1008,6 +1031,7 @@ export default function App() {
     selectedCategory,
     selectedSubcategory,
     selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     walkFilter,
@@ -1020,6 +1044,7 @@ export default function App() {
     setSelectedCategory('all');
     setSelectedSubcategory('all');
     setSelectedBrand('all');
+    setSelectedCuisine('all');
     setSelectedRegion('全部地區');
     setSelectedPrefecture('全部都道府縣');
     setWalkFilter('all');
@@ -1172,6 +1197,7 @@ export default function App() {
                         setSelectedCategory(cat);
                         setSelectedSubcategory('all');
                         setSelectedBrand('all');
+                        setSelectedCuisine('all');
                         setSelectedFeatures([]);
                         setHasUserInteracted(true);
                       }}
@@ -1180,6 +1206,7 @@ export default function App() {
                       onSelectSubcategory={(sub) => {
                         setSelectedSubcategory(sub);
                         setSelectedBrand('all');
+                        setSelectedCuisine('all');
                         setHasUserInteracted(true);
                       }}
                       subcategoryCounts={subcategoryCounts}
@@ -1192,6 +1219,15 @@ export default function App() {
                         }
                       }}
                       brandCounts={brandCounts}
+                      currentCuisine={selectedCuisine}
+                      onSelectCuisine={(cu) => {
+                        setSelectedCuisine(cu);
+                        setHasUserInteracted(true);
+                        if (cu !== 'all' && typeof window !== 'undefined' && window.innerWidth <= 860) {
+                          setIsFiltersExpanded(false);
+                        }
+                      }}
+                      cuisineCounts={cuisineCounts}
                     />
 
                     <RegionHierarchyFilter
@@ -1443,6 +1479,7 @@ export default function App() {
                   selectedCategory={selectedCategory}
                   selectedSubcategory={selectedSubcategory}
                   selectedBrand={selectedBrand}
+                  selectedCuisine={selectedCuisine}
                   selectedRegion={selectedRegion}
                   selectedPrefecture={selectedPrefecture}
                   walkFilter={walkFilter}
@@ -1453,14 +1490,16 @@ export default function App() {
                     if (activeFilterCount <= 1) { setSelectedSpot(null); setHasUserInteracted(false); }
                   }}
                   onClearCategory={() => {
-                    const removing = 1 + (selectedSubcategory !== 'all' ? 1 : 0) + (selectedBrand !== 'all' ? 1 : 0);
+                    const removing = 1 + (selectedSubcategory !== 'all' ? 1 : 0) + (selectedBrand !== 'all' ? 1 : 0) + (selectedCuisine !== 'all' ? 1 : 0);
                     setSelectedCategory('all');
                     setSelectedSubcategory('all');
                     setSelectedBrand('all');
+                    setSelectedCuisine('all');
                     if (activeFilterCount <= removing) { setSelectedSpot(null); setHasUserInteracted(false); }
                   }}
-                  onClearSubcategory={() => { setSelectedSubcategory('all'); setSelectedBrand('all'); }}
+                  onClearSubcategory={() => { setSelectedSubcategory('all'); setSelectedBrand('all'); setSelectedCuisine('all'); }}
                   onClearBrand={() => setSelectedBrand('all')}
+                  onClearCuisine={() => setSelectedCuisine('all')}
                   onClearRegion={() => {
                     const removing = 1 + (selectedPrefecture !== '全部都道府縣' ? 1 : 0);
                     setSelectedRegion('全部地區');
@@ -1606,6 +1645,7 @@ export default function App() {
                     walkFilter={walkFilter}
                     selectedPrefecture={selectedPrefecture}
                     selectedBrand={selectedBrand}
+                    selectedCuisine={selectedCuisine}
                     selectedSubcategory={selectedSubcategory}
                     selectedCategory={selectedCategory}
                     selectedStation={selectedStation}
@@ -1624,6 +1664,7 @@ export default function App() {
                       setSelectedPrefecture('全部都道府縣');
                     }}
                     onResetBrand={() => setSelectedBrand('all')}
+                    onResetCuisine={() => setSelectedCuisine('all')}
                     onClearStation={() => setSelectedStation(null)}
                     onResetAllFilters={handleResetAllFilters}
                   />

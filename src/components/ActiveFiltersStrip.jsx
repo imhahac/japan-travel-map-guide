@@ -9,6 +9,7 @@ export default function ActiveFiltersStrip({
   selectedCategory,
   selectedSubcategory,
   selectedBrand,
+  selectedCuisine = 'all',
   selectedRegion,
   selectedPrefecture,
   walkFilter,
@@ -18,6 +19,7 @@ export default function ActiveFiltersStrip({
   onClearCategory,
   onClearSubcategory,
   onClearBrand,
+  onClearCuisine,
   onClearRegion,
   onClearPrefecture,
   onClearWalkFilter,
@@ -64,6 +66,14 @@ export default function ActiveFiltersStrip({
         <span className="filter-pill-tag brand-tag">
           <span>{selectedBrand}</span>
           <button type="button" onClick={onClearBrand}>
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {selectedCuisine !== 'all' && (
+        <span className="filter-pill-tag brand-tag">
+          <span>🍽️ {selectedCuisine}</span>
+          <button type="button" onClick={onClearCuisine} aria-label="清除料理類型">
             <X size={11} />
           </button>
         </span>

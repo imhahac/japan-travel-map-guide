@@ -75,6 +75,12 @@ export default function SpotInspector({
               <>
                 <span style={{ opacity: 0.75 }}>•</span>
                 <span>{spot.brand || spot.category}</span>
+                {spot.cuisine && (
+                  <>
+                    <span style={{ opacity: 0.75 }}>•</span>
+                    <span>🍽️ {spot.cuisine}</span>
+                  </>
+                )}
               </>
             )}
           </span>

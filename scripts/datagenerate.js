@@ -9,6 +9,7 @@ import { detectCoordinateClusters } from './core/validator.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
 import { extractSpotFeatures } from '../src/utils/features.js';
+import { normalizeCuisineType, usesCuisineTier3 } from '../src/constants/taxonomy.js';
 
 const SHEET_ID = process.env.SHEET_ID || '';
 const GID = process.env.GID || '0';
@@ -357,6 +358,12 @@ async function generate() {
 
   console.log(`Generated ${stations.length} physically verified stations for smart search & radius filtering.`);
 
+  allSpots.forEach((spot) => {
+    if (usesCuisineTier3(spot.category) && !spot.cuisine) {
+      spot.cuisine = normalizeCuisineType(spot.tags, spot.genre);
+    }
+  });
+
   // Write compact JSON for src/data (used by Vitest test suites & legacy imports)
   const spotsOut = path.join(outputDir, 'spots.json');
   fs.writeFileSync(spotsOut, JSON.stringify(allSpots), 'utf8');
@@ -380,6 +387,7 @@ async function generate() {
   const categoryCounts = { all: allSpots.length };
   const subcategoryCountsByCategory = { all: {} };
   const brandCountsByScope = { 'all::all': {} };
+  const cuisineCountsByScope = {};
   const searchLite = [];
 
   // Build search_lite.json v2 with string interning dictionaries (cuts size by ~50%+)
@@ -388,7 +396,8 @@ async function generate() {
     c: { map: new Map(), list: [] },
     p: { map: new Map(), list: [] },
     st: { map: new Map(), list: [] },
-    sh: { map: new Map(), list: [] }
+    sh: { map: new Map(), list: [] },
+    cu: { map: new Map(), list: [] }
   };
   const internStr = (bucket, val) => {
     const str = val || '';
@@ -409,6 +418,7 @@ async function generate() {
     if (!slimSpot.phone) delete slimSpot.phone;
     if (!slimSpot.bookingUrl) delete slimSpot.bookingUrl;
     if (!slimSpot.stationAccess) delete slimSpot.stationAccess;
+    if (!slimSpot.cuisine) delete slimSpot.cuisine;
     if (!slimSpot.nameJa || slimSpot.nameJa === slimSpot.name) delete slimSpot.nameJa;
     if (Array.isArray(slimSpot.tags) && slimSpot.tags.length === 0) delete slimSpot.tags;
     shardsMap[shardId].push(slimSpot);
@@ -439,8 +449,19 @@ async function generate() {
       }
     }
 
+    if (spot.cuisine) {
+      const cScopes = [
+        `${spot.category}::all`,
+        `${spot.category}::${spot.subcategory || 'all'}`
+      ];
+      for (const sc of cScopes) {
+        if (!cuisineCountsByScope[sc]) cuisineCountsByScope[sc] = {};
+        cuisineCountsByScope[sc][spot.cuisine] = (cuisineCountsByScope[sc][spot.cuisine] || 0) + 1;
+      }
+    }
+
     // Compact v2 dictionary-indexed tuple for fast cross-shard search:
-    // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx]
+    // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx, cuisineIdx]
     searchLite.push([
       spot.id,
       spot.name,
@@ -452,7 +473,8 @@ async function generate() {
       spot.walkMinutes || 0,
       Number(spot.lat.toFixed(5)),
       Number(spot.lng.toFixed(5)),
-      internStr(dictBuilders.sh, shardId)
+      internStr(dictBuilders.sh, shardId),
+      internStr(dictBuilders.cu, spot.cuisine || '')
     ]);
   }
 
@@ -473,6 +495,7 @@ async function generate() {
     categoryCounts,
     subcategoryCountsByCategory,
     brandCountsByScope,
+    cuisineCountsByScope,
     shardCounts,
     stations: leanStations
   };
@@ -487,7 +510,8 @@ async function generate() {
       c: dictBuilders.c.list,
       p: dictBuilders.p.list,
       st: dictBuilders.st.list,
-      sh: dictBuilders.sh.list
+      sh: dictBuilders.sh.list,
+      cu: dictBuilders.cu.list
     },
     r: searchLite
   };

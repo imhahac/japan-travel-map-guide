@@ -9,6 +9,7 @@ export default function EmptyStateRescue({
   walkFilter,
   selectedPrefecture,
   selectedBrand,
+  selectedCuisine = 'all',
   selectedSubcategory,
   selectedCategory,
   selectedStation,
@@ -24,6 +25,7 @@ export default function EmptyStateRescue({
   onResetWalkFilter,
   onResetPrefecture,
   onResetBrand,
+  onResetCuisine,
   onClearStation,
   onResetAllFilters
 }) {
@@ -180,6 +182,15 @@ export default function EmptyStateRescue({
             className="rescue-suggestion-btn"
           >
             <span>🏷️ 查看 {selectedSubcategory !== 'all' ? selectedSubcategory : selectedCategory} 的所有品牌</span>
+          </button>
+        )}
+        {selectedCuisine !== 'all' && (
+          <button
+            type="button"
+            onClick={onResetCuisine}
+            className="rescue-suggestion-btn"
+          >
+            <span>🍽️ 查看 {selectedSubcategory !== 'all' ? selectedSubcategory : selectedCategory} 的所有料理類型</span>
           </button>
         )}
         {selectedStation && (

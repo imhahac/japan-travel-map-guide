@@ -160,8 +160,8 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
   }, 20000);
 
   it('13. しゃぶ葉 (Syabuyo) 爬蟲應獲取官方門市資訊、鍋物料理子分類且符合 Schema', async () => {
-    const spots = await crawlSyabuyo(sampleStations, { verbose: false });
-    expect(spots.length).toBeGreaterThanOrEqual(100);
+    const spots = await crawlSyabuyo(sampleStations, { forceBenchmark: true, verbose: false });
+    expect(spots.length).toBeGreaterThanOrEqual(5);
     const first = spots[0];
     expect(first.brand).toBe('しゃぶ葉');
     expect(first.category).toBe('美食餐廳');

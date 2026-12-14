@@ -274,7 +274,7 @@ function getSpotSearchHaystack(spot) {
   if (spot.__searchHaystack !== undefined) return spot.__searchHaystack;
   const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : (spot.tags || '');
   const haystack = normalizeSearchText(
-    `${spot.name || ''} ${spot.nameJa || ''} ${spot.brand || ''} ${spot.category || ''} ${spot.subcategory || ''} ${spot.nearestStation || ''} ${spot.prefecture || ''} ${spot.region || ''} ${spot.address || ''} ${tagsStr}`
+    `${spot.name || ''} ${spot.nameJa || ''} ${spot.brand || ''} ${spot.category || ''} ${spot.subcategory || ''} ${spot.cuisine || ''} ${spot.nearestStation || ''} ${spot.prefecture || ''} ${spot.region || ''} ${spot.address || ''} ${tagsStr}`
   );
   // Cache non-enumerably if extensible, otherwise just return
   try {

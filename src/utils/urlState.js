@@ -4,7 +4,7 @@
  * - 若網址帶有 #share= 旅伴分享連結，一律由 #share= 優先，不套用 ?query 篩選
  */
 
-import { SUBCATEGORIES_MAP, BRANDS_REGISTRY } from '../constants/taxonomy.js';
+import { SUBCATEGORIES_MAP, BRANDS_REGISTRY, CUISINE_TYPES } from '../constants/taxonomy.js';
 import { PREFECTURE_CENTERS } from './search.js';
 
 const VALID_CATEGORIES = new Set(['all', '飯店', '購物藥妝', '美食餐廳', '米其林餐廳', 'Tabelog名店', '便利商店']);
@@ -12,6 +12,7 @@ const VALID_SUBCATEGORIES = new Set(
   Object.values(SUBCATEGORIES_MAP).flat().map((item) => item.id).filter((id) => id !== 'all')
 );
 const VALID_BRANDS = new Set(BRANDS_REGISTRY.map((b) => b.id));
+const VALID_CUISINES = new Set(CUISINE_TYPES.map((c) => c.id));
 const VALID_PREFECTURES = new Set(Object.keys(PREFECTURE_CENTERS));
 const VALID_REGIONS = new Set([
   '全部地區',
@@ -66,6 +67,12 @@ export function parseFilterUrlParams(searchStr = '', hashStr = '') {
     hasAny = true;
   }
 
+  const cuisine = cleanParam(params.get('cuisine') || '', 30);
+  if (cuisine && cuisine !== 'all' && VALID_CUISINES.has(cuisine)) {
+    parsed.cuisine = cuisine;
+    hasAny = true;
+  }
+
   const region = cleanParam(params.get('region') || '', 30);
   if (region && region !== '全部地區' && VALID_REGIONS.has(region)) {
     parsed.region = region;
@@ -112,6 +119,7 @@ export function buildFilterUrlSearch({
   selectedCategory = 'all',
   selectedSubcategory = 'all',
   selectedBrand = 'all',
+  selectedCuisine = 'all',
   selectedRegion = '全部地區',
   selectedPrefecture = '全部都道府縣',
   walkFilter = 'all',
@@ -129,6 +137,9 @@ export function buildFilterUrlSearch({
   }
   if (selectedBrand && selectedBrand !== 'all') {
     params.set('brand', cleanParam(selectedBrand, 40));
+  }
+  if (selectedCuisine && selectedCuisine !== 'all' && VALID_CUISINES.has(selectedCuisine)) {
+    params.set('cuisine', selectedCuisine);
   }
   if (selectedRegion && selectedRegion !== '全部地區' && VALID_REGIONS.has(selectedRegion)) {
     params.set('region', selectedRegion);

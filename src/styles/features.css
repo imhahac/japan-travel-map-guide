@@ -1308,3 +1308,55 @@
 [data-theme='dark'] .maplibregl-popup-anchor-right .maplibregl-popup-tip {
   border-left-color: #1e293b;
 }
+
+/* === v0.4.3 Cuisine Taxonomy Tier 3 & Card Badges === */
+.badge-cuisine {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 251, 235, 0.94);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  white-space: nowrap;
+}
+
+.badge-price {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(241, 245, 249, 0.94);
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .brand-chips-container {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .tier3-chips-scroll {
+    flex-wrap: nowrap;
+  }
+  .brand-chip-btn {
+    scroll-snap-align: start;
+  }
+}
+
+[data-theme='dark'] .badge-cuisine {
+  background: rgba(180, 83, 9, 0.25);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+[data-theme='dark'] .badge-price {
+  background: rgba(51, 65, 85, 0.85);
+  color: #e2e8f0;
+  border-color: #475569;
+}

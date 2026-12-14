@@ -59,7 +59,7 @@ export async function loadMetaIndex() {
  */
 export function hydrateSearchLiteData(raw) {
   if (raw && !Array.isArray(raw) && raw.v === 2 && raw.d && Array.isArray(raw.r)) {
-    const { b = [], c = [], p = [], st = [], sh = [] } = raw.d;
+    const { b = [], c = [], p = [], st = [], sh = [], cu = [] } = raw.d;
     return raw.r.map((t) => ({
       id: t[0],
       name: t[1],
@@ -72,6 +72,7 @@ export function hydrateSearchLiteData(raw) {
       lat: t[8],
       lng: t[9],
       shard: sh[t[10]] ?? '',
+      cuisine: t[11] !== undefined ? (cu[t[11]] ?? '') : '',
       _isLite: true
     }));
   }
