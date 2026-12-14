@@ -155,6 +155,7 @@ export function formatSpotRecord(raw, stationsList = []) {
     lat,
     lng,
     phone: raw.phone || '',
+    bookingUrl: raw.bookingUrl || raw.officialUrl || '',
     googleMapUrl: (() => {
       if (raw.googleMapUrl && !/^https?:\/\/(www\.)?google\.com\/maps\/search\/\?api=1&query=[0-9.-]+,[0-9.-]+$/i.test(raw.googleMapUrl)) {
         return raw.googleMapUrl;

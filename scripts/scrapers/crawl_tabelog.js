@@ -39,6 +39,8 @@ const REQUEST_HEADERS = {
 const SEED_PATH = path.resolve('src/data/tabelog_seed.json');
 const CACHE_PATH = path.resolve('src/data/tabelog_geocode_cache.json');
 const PENDING_PATH = path.resolve('src/data/tabelog_pending.json');
+const STATION_MASTER_PATH = path.resolve('src/data/station_master.json');
+const STATIONS_PATH = path.resolve('src/data/stations.json');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -276,6 +278,12 @@ export function isPrefectureConsistent(expectedPref = '', resolvedAddress = '') 
   return normalizedAddr.includes(normalizedExp) || (shortPref.length >= 2 && normalizedAddr.includes(shortPref));
 }
 
+export function isPreciseJapaneseAddress(resolvedAddress = '') {
+  if (!resolvedAddress || !/\d{3}-\d{4}/.test(resolvedAddress)) return false;
+  const body = resolvedAddress.replace(/〒?\s*\d{3}-\d{4}/g, '');
+  return /[0-9０-９丁目番地号−-]|上る|下る|東入|西入/.test(body);
+}
+
 function isInsideJapan(lat, lng) {
   return (
     typeof lat === 'number' &&
@@ -333,7 +341,7 @@ async function geocodeViaGasProxy(query, prefecture, gasUrl, secret) {
 
 export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
   const cached = cache[record.tabelogId];
-  if (cached && isInsideJapan(cached.lat, cached.lng)) {
+  if (cached && isInsideJapan(cached.lat, cached.lng) && isPreciseJapaneseAddress(cached.address)) {
     return { status: 'cached', geo: cached };
   }
 
@@ -365,6 +373,10 @@ export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
 
   if (!isPrefectureConsistent(record.prefecture, geo.address)) {
     return { status: 'prefecture_mismatch', geo: null, address: geo.address };
+  }
+
+  if (!isPreciseJapaneseAddress(geo.address)) {
+    return { status: 'imprecise_address', geo: null, address: geo.address };
   }
 
   return { status: 'geocoded', geo };
@@ -444,6 +456,8 @@ export async function runTabelogCrawl({
   }
 
   const cache = readJsonSafe(CACHE_PATH, {});
+  const rawStations = readJsonSafe(STATION_MASTER_PATH, null) || readJsonSafe(STATIONS_PATH, []);
+  const stationsList = Array.isArray(rawStations) ? rawStations : Object.values(rawStations || {});
   const seedSpots = [];
   const pending = [];
   let apiCalls = 0;
@@ -451,7 +465,13 @@ export async function runTabelogCrawl({
 
   for (const rec of merged) {
     const cached = cache[rec.tabelogId];
-    let geo = cached && isInsideJapan(cached.lat, cached.lng) ? cached : null;
+    let geo =
+      cached && isInsideJapan(cached.lat, cached.lng) && isPreciseJapaneseAddress(cached.address)
+        ? cached
+        : null;
+    if (cached && !geo) {
+      delete cache[rec.tabelogId];
+    }
 
     if (!geo && !noGeocode && apiCalls < geocodeLimit) {
       apiCalls += 1;
@@ -470,23 +490,27 @@ export async function runTabelogCrawl({
     if (geo && isInsideJapan(geo.lat, geo.lng)) {
       const displayName = rec.nameEn && rec.nameEn !== rec.nameJa ? `${rec.nameJa} (${rec.nameEn})` : rec.nameJa;
       seedSpots.push(
-        formatSpotRecord({
-          id: `tabelog-${rec.tabelogId}`,
-          name: displayName,
-          nameJa: rec.nameJa,
-          category: 'Tabelog名店',
-          subcategory: rec.subcategory,
-          brand: rec.brand,
-          prefecture: rec.prefecture,
-          address: geo.address || `${rec.prefecture} ${rec.areaText}`.trim(),
-          lat: geo.lat,
-          lng: geo.lng,
-          bookingUrl: rec.tabelogUrl,
-          officialUrl: rec.tabelogUrl,
-          imageUrl: rec.imageUrl,
-          tags: rec.tags,
-          source: 'tabelog_award'
-        })
+        formatSpotRecord(
+          {
+            id: `tabelog-${rec.tabelogId}`,
+            name: displayName,
+            nameJa: rec.nameJa,
+            category: 'Tabelog名店',
+            subcategory: rec.subcategory,
+            brand: rec.brand,
+            prefecture: rec.prefecture,
+            address: geo.address || `${rec.prefecture} ${rec.areaText}`.trim(),
+            lat: geo.lat,
+            lng: geo.lng,
+            bookingUrl: rec.tabelogUrl,
+            officialUrl: rec.tabelogUrl,
+            imageUrl: rec.imageUrl,
+            tags: rec.tags,
+            notes: `${rec.brand}${rec.genre ? `（${rec.genre}）` : ''}，${rec.areaText || rec.prefecture}。`,
+            source: 'tabelog_award'
+          },
+          stationsList
+        )
       );
     } else {
       pending.push(rec);

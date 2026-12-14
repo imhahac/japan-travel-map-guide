@@ -6,6 +6,7 @@ import {
   parseHyakumeitenCategoryHtml,
   mergeAwardAndHyakumeiten,
   isPrefectureConsistent,
+  isPreciseJapaneseAddress,
   geocodeTabelogRecord
 } from '../../scripts/scrapers/crawl_tabelog.js';
 import { deduplicateSpots } from '../../scripts/core/dedupe.js';
@@ -114,12 +115,16 @@ describe('Tabelog Award & Hyakumeiten Scraper', () => {
     expect(merged[1].subcategory).toBe('百名店');
   });
 
-  it('validates prefecture consistency and uses cache cleanly', async () => {
+  it('validates prefecture consistency, address precision, and uses cache cleanly', async () => {
     expect(isPrefectureConsistent('東京都', '日本、〒106-0032 東京都港区六本木')).toBe(true);
     expect(isPrefectureConsistent('東京都', '日本、〒530-0001 大阪府大阪市北区')).toBe(false);
+    expect(isPreciseJapaneseAddress('日本、愛知県')).toBe(false);
+    expect(isPreciseJapaneseAddress('日本、〒110-0002 東京都台東区上野桜木')).toBe(false);
+    expect(isPreciseJapaneseAddress('日本、〒106-0031 東京都港区西麻布３丁目２１−３')).toBe(true);
+    expect(isPreciseJapaneseAddress('麻布台ヒルズ ガーデンプラザA, 2F, ５丁目-８-1 虎ノ門 港区 東京都 105-0001 日本')).toBe(true);
 
     const cache = {
-      '13243463': { lat: 35.664, lng: 139.729, address: '東京都港区六本木' }
+      '13243463': { lat: 35.664, lng: 139.729, address: '日本、〒106-0031 東京都港区西麻布３丁目２１−３' }
     };
     const res = await geocodeTabelogRecord({ tabelogId: '13243463', nameJa: '蒼', prefecture: '東京都' }, cache);
     expect(res.status).toBe('cached');
