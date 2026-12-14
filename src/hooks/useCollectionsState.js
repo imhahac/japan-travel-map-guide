@@ -11,7 +11,9 @@ import {
   setCustomSpotUrl,
   reorderSpotInGroup,
   addManualPinToGroup,
-  mergeImportedCollectionsJson
+  mergeImportedCollectionsJson,
+  toggleVisitedSpot,
+  optimizeGroupRouteOrder
 } from '../utils/collections.js';
 
 export function useCollectionsState(showToast) {
@@ -30,6 +32,7 @@ export function useCollectionsState(showToast) {
   );
 
   const favoriteSet = useMemo(() => getAllSavedSpotIds(collectionsState), [collectionsState]);
+  const visitedSet = useMemo(() => new Set(collectionsState.visitedIds || []), [collectionsState.visitedIds]);
   const activeGroupSpotSet = useMemo(() => new Set(activeGroup?.spotIds || []), [activeGroup]);
   const sharedSpotSet = useMemo(
     () => (sharedPreview ? new Set(sharedPreview.spotIds) : null),
@@ -125,6 +128,19 @@ export function useCollectionsState(showToast) {
     return res.spot;
   }, [collectionsState, activeGroup, showToast]);
 
+  const handleToggleVisited = useCallback((spot) => {
+    if (!spot?.id) return;
+    const wasVisited = visitedSet.has(spot.id);
+    setCollectionsState((prev) => toggleVisitedSpot(prev, spot.id));
+    showToast?.(wasVisited ? `已取消「已去過」標記：${spot.name}` : `已標記為「✅ 已去過」：${spot.name}`);
+  }, [visitedSet, showToast]);
+
+  const handleOptimizeRoute = useCallback((spotsById, startPoint = null) => {
+    if (!activeGroup) return;
+    setCollectionsState((prev) => optimizeGroupRouteOrder(prev, activeGroup.id, spotsById, startPoint));
+    showToast?.('已依步行距離為您完成順路最佳化排序');
+  }, [activeGroup, showToast]);
+
   return {
     collectionsState,
     setCollectionsState,
@@ -132,6 +148,7 @@ export function useCollectionsState(showToast) {
     setSharedPreview,
     activeGroup,
     favoriteSet,
+    visitedSet,
     activeGroupSpotSet,
     sharedSpotSet,
     totalFavoritesCount: favoriteSet.size,
@@ -139,6 +156,8 @@ export function useCollectionsState(showToast) {
     renameGroup: (id, name) => setCollectionsState((prev) => renameGroup(prev, id, name)),
     deleteGroup: (id) => setCollectionsState((prev) => deleteGroup(prev, id)),
     handleToggleFavorite,
+    handleToggleVisited,
+    handleOptimizeRoute,
     handleImportSharedPreview,
     handleCloseSharedPreview,
     handleImportJson,

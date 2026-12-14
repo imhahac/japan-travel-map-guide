@@ -7,7 +7,8 @@
 
 import { ALL_SHARD_IDS, getShardIdForSpot } from './shards.js';
 import { normalizePrefecture, normalizeRegion } from './search.js';
-import { cleanReferenceUrl } from './sanitize.js';
+import { cleanReferenceUrl, escapeHtml } from './sanitize.js';
+import { calculateDistance } from './geo.js';
 
 export const COLLECTIONS_STORAGE_KEY = 'japan_guide_collections_v2';
 export const LEGACY_FAVORITES_KEY = 'japan_guide_favorites_v1';
@@ -90,6 +91,7 @@ function createDefaultState(initialIds = []) {
     version: 2,
     activeGroupId: 'default',
     customSpots: {},
+    visitedIds: [],
     groups: [
       {
         id: 'default',
@@ -131,6 +133,9 @@ export function loadCollectionsState() {
           version: 2,
           activeGroupId: activeValid ? parsed.activeGroupId : sanitizedGroups[0].id,
           customSpots: sanitizedCustom,
+          visitedIds: Array.isArray(parsed.visitedIds)
+            ? [...new Set(parsed.visitedIds.filter((id) => typeof id === 'string' && id.length > 0))]
+            : [],
           groups: sanitizedGroups
         });
       }
@@ -544,6 +549,7 @@ export function exportCollectionsJson(state) {
       version: 3,
       exportedAt: new Date().toISOString(),
       customSpots: state.customSpots || {},
+      visitedIds: state.visitedIds || [],
       groups: state.groups.map((g) => ({
         name: g.name,
         spotIds: g.spotIds,
@@ -617,12 +623,144 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
     throw new Error('沒有可匯入的有效群組資料');
   }
 
+  const mergedVisited = [
+    ...new Set([
+      ...(Array.isArray(currentState.visitedIds) ? currentState.visitedIds : []),
+      ...(Array.isArray(parsed.visitedIds) ? parsed.visitedIds.filter((id) => typeof id === 'string' && id.length > 0 && id.length <= 80) : [])
+    ])
+  ];
+
   return {
     state: gcCustomSpots({
       ...currentState,
       customSpots: nextCustomSpots,
+      visitedIds: mergedVisited,
       groups: nextGroups
     }),
     importedGroupCount
   };
+}
+
+export function toggleVisitedSpot(state, spotId) {
+  if (!spotId || typeof spotId !== 'string') return state;
+  const current = Array.isArray(state.visitedIds) ? state.visitedIds : [];
+  const exists = current.includes(spotId);
+  return {
+    ...state,
+    visitedIds: exists ? current.filter((id) => id !== spotId) : [...current, spotId]
+  };
+}
+
+/**
+ * 路線模式一鍵順路排序 (Nearest-Neighbor)
+ */
+export function optimizeGroupRouteOrder(state, groupId, spotsById, startPoint = null) {
+  const group = state.groups.find((g) => g.id === groupId);
+  if (!group || group.spotIds.length <= 2) return state;
+
+  const remaining = [];
+  const unresolved = [];
+  for (const id of group.spotIds) {
+    const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
+    if (s && typeof s.lat === 'number' && typeof s.lng === 'number') {
+      remaining.push(s);
+    } else {
+      unresolved.push(id);
+    }
+  }
+  if (remaining.length <= 2) return state;
+
+  const ordered = [];
+  let cursor = startPoint && typeof startPoint.lat === 'number' && typeof startPoint.lng === 'number'
+    ? startPoint
+    : remaining.shift();
+  if (cursor && cursor.id && !ordered.some((o) => o.id === cursor.id)) {
+    ordered.push(cursor);
+  }
+
+  while (remaining.length > 0) {
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < remaining.length; i++) {
+      const d = calculateDistance(cursor.lat, cursor.lng, remaining[i].lat, remaining[i].lng);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    const next = remaining.splice(bestIdx, 1)[0];
+    ordered.push(next);
+    cursor = next;
+  }
+
+  const nextSpotIds = [...ordered.map((s) => s.id), ...unresolved];
+  return {
+    ...state,
+    groups: state.groups.map((g) => (g.id === groupId ? { ...g, spotIds: nextSpotIds } : g))
+  };
+}
+
+function neutralizeCsvCell(val) {
+  const str = String(val ?? '');
+  let idx = 0;
+  while (idx < str.length && str.charCodeAt(idx) <= 32) {
+    idx += 1;
+  }
+  const firstNonCtrl = str[idx] || '';
+  const safe = firstNonCtrl && '=+-@'.includes(firstNonCtrl) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+export function exportGroupToCsv(group, spotsById) {
+  if (!group) return '';
+  const headers = ['順序', '名稱', '日文店名', '分類', '品牌', '都道府縣', '最近車站', '步行分鐘', '地址', '緯度', '經度', '個人備註'];
+  const rows = [headers.map(neutralizeCsvCell).join(',')];
+
+  group.spotIds.forEach((id, idx) => {
+    const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
+    if (!s) return;
+    const note = group.notes?.[id] || '';
+    rows.push(
+      [
+        idx + 1,
+        s.name || '',
+        s.nameJa || '',
+        s.category || '',
+        s.brand || '',
+        s.prefecture || '',
+        s.nearestStation || '',
+        s.walkMinutes ?? '',
+        s.address || '',
+        s.lat ?? '',
+        s.lng ?? '',
+        note
+      ].map(neutralizeCsvCell).join(',')
+    );
+  });
+
+  return `\uFEFF${rows.join('\n')}`;
+}
+
+export function exportGroupToKml(group, spotsById) {
+  if (!group) return '';
+  const docName = escapeHtml(group.name || '日本導覽收藏清單');
+  const placemarks = [];
+
+  group.spotIds.forEach((id, idx) => {
+    const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
+    if (!s || typeof s.lat !== 'number' || typeof s.lng !== 'number') return;
+    const note = group.notes?.[id] || '';
+    const descParts = [s.brand || s.category, s.address, s.nearestStation ? `${s.nearestStation} (步行約 ${s.walkMinutes ?? '-'} 分)` : '', note]
+      .filter(Boolean)
+      .join(' | ');
+    placemarks.push(
+      `    <Placemark>\n` +
+      `      <name>${escapeHtml(`${idx + 1}. ${s.name}`)}</name>\n` +
+      `      <description>${escapeHtml(descParts)}</description>\n` +
+      `      <Point><coordinates>${s.lng},${s.lat},0</coordinates></Point>\n` +
+      `    </Placemark>`
+    );
+  });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>${docName}</name>\n${placemarks.join('\n')}\n  </Document>\n</kml>`;
 }

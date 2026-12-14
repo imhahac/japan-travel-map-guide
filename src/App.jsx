@@ -35,7 +35,10 @@ import {
   Plane,
   Utensils,
   Route,
-  X
+  X,
+  ArrowUp,
+  Crosshair,
+  Wand2
 } from 'lucide-react';
 import { isBrandMatch } from './constants/taxonomy.js';
 import {
@@ -111,6 +114,10 @@ export default function App() {
   const isMobileDrawerPeek = mobileDrawerSnap === 'peek';
   const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState(false);
   const [isFiltersExpanded, setIsFiltersExpanded] = useState(true);
+  const [sortMode, setSortMode] = useState('center');
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [gpsLocationState, setGpsLocationState] = useState(null);
+  const [gpsRadiusState, setGpsRadiusState] = useState(1000);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [mapViewport, setMapViewport] = useState(null);
   const [syncWithMapBounds, setSyncWithMapBounds] = useState(true);
@@ -138,6 +145,7 @@ export default function App() {
     setSharedPreview,
     activeGroup,
     favoriteSet,
+    visitedSet,
     activeGroupSpotSet,
     sharedSpotSet,
     totalFavoritesCount,
@@ -145,6 +153,8 @@ export default function App() {
     renameGroup,
     deleteGroup,
     handleToggleFavorite,
+    handleToggleVisited,
+    handleOptimizeRoute,
     handleImportSharedPreview,
     handleCloseSharedPreview,
     handleImportJson,
@@ -218,8 +228,8 @@ export default function App() {
   } = useShardData({
     isExploreMode,
     isNearbyMode: gpsActive,
-    userLocation: null,
-    nearbyRadius: 1000,
+    userLocation: gpsLocationState,
+    nearbyRadius: gpsRadiusState,
     selectedRegion,
     selectedPrefecture,
     selectedStation,
@@ -263,6 +273,14 @@ export default function App() {
       }
     }
   });
+
+  useEffect(() => {
+    setGpsLocationState(userLocation);
+  }, [userLocation]);
+
+  useEffect(() => {
+    setGpsRadiusState(nearbyRadius);
+  }, [nearbyRadius]);
 
   // Ensure nearby shards load when nearbyRadius increases
   useEffect(() => {
@@ -345,7 +363,32 @@ export default function App() {
           stations.find((s) => s.name === urlState.station) ||
           AIRPORTS_DATA.find((a) => a.name === urlState.station || a.code === urlState.station);
         if (found) setSelectedStation(found);
-      } else if (urlState.searchQuery) {
+      }
+
+      if (urlState.spotId) {
+        const customMatch = collectionsState.customSpots?.[urlState.spotId];
+        if (customMatch) {
+          setSelectedSpot(customMatch);
+          if (customMatch.lat && customMatch.lng) {
+            mapControlsRef.current?.flyTo?.(customMatch.lat, customMatch.lng, 16);
+          }
+        } else {
+          ensureSearchLiteLoaded().then(async (lite) => {
+            const target = lite?.find((s) => s.id === urlState.spotId);
+            if (!target) {
+              showToast('找不到指定的地標，可能已下架或連結有誤');
+              return;
+            }
+            const shardId = target.shard || getShardIdForSpot(target);
+            const merged = await ensureShardsLoaded([shardId]);
+            const fullSpot = merged.find((s) => s.id === urlState.spotId) || target;
+            setSelectedSpot(fullSpot);
+            if (fullSpot.lat && fullSpot.lng) {
+              mapControlsRef.current?.flyTo?.(fullSpot.lat, fullSpot.lng, 16);
+            }
+          });
+        }
+      } else if (!urlState.station && urlState.searchQuery) {
         ensureSearchLiteLoaded().then(async (lite) => {
           if (!lite || lite.length === 0) return;
           const matches = lite.filter((s) => matchesSpotQuery(s, urlState.searchQuery));
@@ -356,16 +399,16 @@ export default function App() {
             mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : matches);
           }
         });
-      } else if (urlState.prefecture && PREFECTURE_CENTERS[urlState.prefecture]) {
+      } else if (!urlState.station && urlState.prefecture && PREFECTURE_CENTERS[urlState.prefecture]) {
         const c = PREFECTURE_CENTERS[urlState.prefecture];
         mapControlsRef.current?.flyTo?.(c[0], c[1], c[2]);
-      } else if (urlState.region && REGION_CENTERS[urlState.region]) {
+      } else if (!urlState.station && urlState.region && REGION_CENTERS[urlState.region]) {
         const c = REGION_CENTERS[urlState.region];
         mapControlsRef.current?.flyTo?.(c[0], c[1], c[2]);
       }
       setHasUserInteracted(true);
     });
-  }, [stations, ensureSearchLiteLoaded, ensureShardsLoaded]);
+  }, [stations, ensureSearchLiteLoaded, ensureShardsLoaded, showToast, collectionsState.customSpots]);
 
   // Sync filter state back to URL query bar via replaceState
   useEffect(() => {
@@ -380,7 +423,8 @@ export default function App() {
       selectedPrefecture,
       walkFilter,
       selectedStation,
-      searchQuery
+      searchQuery,
+      selectedSpotId: selectedSpot && !selectedSpot.isExternal ? selectedSpot.id : ''
     });
     if (nextSearch !== window.location.search) {
       window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}${window.location.hash}`);
@@ -394,8 +438,24 @@ export default function App() {
     selectedPrefecture,
     walkFilter,
     selectedStation,
-    searchQuery
+    searchQuery,
+    selectedSpot
   ]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      if (taxiCardSpot || manualPinCoords || isCollectionsModalOpen || isCompareModalOpen) return;
+      if (selectedSpot) {
+        if (selectedSpot.isExternal) setExternalPin(null);
+        setSelectedSpot(null);
+      } else if (externalPin) {
+        setExternalPin(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedSpot, externalPin, taxiCardSpot, manualPinCoords, isCollectionsModalOpen, isCompareModalOpen]);
 
   useEffect(() => {
     mapControlsRef.current?.invalidateSize?.();
@@ -413,6 +473,35 @@ export default function App() {
       copyTimerRef.current = setTimeout(() => setCopiedAddress(false), 1800);
     }).catch(() => {
       showToast('無法複製地址，請手動選取');
+    });
+  }, [showToast]);
+
+  const handleShareSpot = useCallback((spot) => {
+    if (!spot?.id) return;
+    if (!navigator.clipboard?.writeText) {
+      showToast('此瀏覽器環境不支援自動複製，請手動複製網址列');
+      return;
+    }
+    if (spot.isExternal || spot.isCustom) {
+      const gmapsUrl = typeof spot.lat === 'number' && typeof spot.lng === 'number'
+        ? `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`
+        : spot.officialUrl || '';
+      if (!gmapsUrl) {
+        showToast('自訂私房點請使用「管理 / 分享 QR」整組分享');
+        return;
+      }
+      navigator.clipboard.writeText(gmapsUrl).then(() => {
+        showToast(`已複製「${spot.name}」Google Maps 座標連結`);
+      }).catch(() => {
+        showToast('無法複製連結，請手動複製網址列');
+      });
+      return;
+    }
+    const url = `${window.location.origin}${window.location.pathname}?spot=${encodeURIComponent(spot.id)}`;
+    navigator.clipboard.writeText(url).then(() => {
+      showToast(`已複製「${spot.name}」直達分享連結`);
+    }).catch(() => {
+      showToast('無法複製連結，請手動複製網址列');
     });
   }, [showToast]);
 
@@ -581,13 +670,13 @@ export default function App() {
       })
       .sort((a, b) => {
         if (isExternalPinRadiusMode) return a.distanceToExternal - b.distanceToExternal;
-        if (selectedStation) return a.currentDistance - b.currentDistance;
-        if (mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
+        if (selectedStation && sortMode === 'station') return a.currentDistance - b.currentDistance;
+        if (sortMode === 'center' && mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
           return a.distanceToCenter - b.distanceToCenter;
         }
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
-  }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, isRouteMode, showFavoritesOnly, isExternalPinRadiusMode, selectedStation]);
+  }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, isRouteMode, showFavoritesOnly, isExternalPinRadiusMode, selectedStation, sortMode]);
 
   const activeRouteSpots = useMemo(() => {
     if (!isRouteMode || !showFavoritesOnly || sharedPreview) return [];
@@ -1098,6 +1187,9 @@ export default function App() {
                       onSelectBrand={(b) => {
                         setSelectedBrand(b);
                         setHasUserInteracted(true);
+                        if (b !== 'all' && typeof window !== 'undefined' && window.innerWidth <= 860) {
+                          setIsFiltersExpanded(false);
+                        }
                       }}
                       brandCounts={brandCounts}
                     />
@@ -1221,15 +1313,29 @@ export default function App() {
                         </button>
 
                         {isRouteMode && multiStopRouteData && (
-                          <a
-                            href={multiStopRouteData.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="route-gmaps-multi-btn"
-                          >
-                            <Navigation size={11} />
-                            <span>Google Maps 多站點導航 ({multiStopRouteData.usedCount})</span>
-                          </a>
+                          <>
+                            <button
+                              type="button"
+                              className="route-optimize-btn"
+                              onClick={() => {
+                                const map = new Map(combinedSpots.map((s) => [s.id, s]));
+                                handleOptimizeRoute(map, selectedStation);
+                              }}
+                              title="依步行距離自動排列最順路線"
+                            >
+                              <Wand2 size={11} />
+                              <span>順路最佳化</span>
+                            </button>
+                            <a
+                              href={multiStopRouteData.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="route-gmaps-multi-btn"
+                            >
+                              <Navigation size={11} />
+                              <span>Google Maps 多站點導航 ({multiStopRouteData.usedCount})</span>
+                            </a>
+                          </>
                         )}
 
                         {isRouteMode && multiStopRouteData?.isTruncated && (
@@ -1397,6 +1503,29 @@ export default function App() {
                   </div>
 
                   <div className="stats-action-group">
+                    {!isNearbyMode && !(isRouteMode && showFavoritesOnly) && (
+                      <button
+                        type="button"
+                        onClick={() => setSortMode((prev) => (prev === 'center' ? 'station' : 'center'))}
+                        className="sort-mode-toggle-btn"
+                        title={sortMode === 'center' ? '目前依地圖中心距離排序，點擊改為依車站距離排序' : '目前依車站步行距離排序，點擊改為依畫面中心排序'}
+                      >
+                        <span>{sortMode === 'center' ? '⌖ 畫面中心近' : '🚉 車站近'}</span>
+                      </button>
+                    )}
+
+                    {filteredSpots.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => mapControlsRef.current?.fitSpotsBounds?.(filteredSpots)}
+                        className="fit-bounds-inline-btn"
+                        title="縮放地圖以顯示全部篩選結果"
+                      >
+                        <Crosshair size={12} />
+                        <span>全覽</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => setSyncWithMapBounds((prev) => !prev)}
@@ -1425,8 +1554,11 @@ export default function App() {
                 sharedPreview={sharedPreview}
                 isFavorited={Boolean(activeSelectedSpot && favoriteSet.has(activeSelectedSpot.id))}
                 isInActiveGroup={Boolean(activeSelectedSpot && activeGroupSpotSet.has(activeSelectedSpot.id))}
+                isVisited={Boolean(activeSelectedSpot && visitedSet.has(activeSelectedSpot.id))}
                 copiedAddress={copiedAddress}
                 onToggleFavorite={handleToggleFavorite}
+                onToggleVisited={handleToggleVisited}
+                onShareSpot={handleShareSpot}
                 onClose={() => {
                   if (activeSelectedSpot?.isExternal) setExternalPin(null);
                   setSelectedSpot(null);
@@ -1439,7 +1571,14 @@ export default function App() {
                 onToggleCompare={handleToggleCompareHotel}
               />
 
-              <div className="cards-scroll-container" ref={cardListRef}>
+              <div
+                className="cards-scroll-container"
+                ref={cardListRef}
+                onScroll={(e) => {
+                  const top = e.currentTarget.scrollTop;
+                  setShowScrollTop(top > 400);
+                }}
+              >
                 {externalPins.length > 0 && inBoundsSpots.length === 0 && !externalPin ? (
                   <div className="empty-state-external-list">
                     {externalPins.map((place, idx) => (
@@ -1512,6 +1651,9 @@ export default function App() {
                             onHover={setHoveredSpotId}
                             isFavorite={favoriteSet.has(spot.id)}
                             onToggleFavorite={handleToggleFavorite}
+                            isVisited={visitedSet.has(spot.id)}
+                            onToggleVisited={handleToggleVisited}
+                            onShareSpot={handleShareSpot}
                             isCompared={compareIdSet.has(spot.id)}
                             onToggleCompare={handleToggleCompareHotel}
                             routeIndex={isRouteMode && showFavoritesOnly ? idx : null}
@@ -1545,6 +1687,18 @@ export default function App() {
                   </>
                 )}
               </div>
+              {showScrollTop && (
+                <button
+                  type="button"
+                  className="sidebar-scroll-top-btn"
+                  onClick={() => cardListRef.current?.scrollTo?.({ top: 0, behavior: 'smooth' })}
+                  title="回到列表頂部"
+                  aria-label="回到列表頂部"
+                >
+                  <ArrowUp size={14} />
+                  <span>頂部</span>
+                </button>
+              )}
             </>
           )}
         </aside>
@@ -1748,7 +1902,9 @@ export default function App() {
             isOpen={isCollectionsModalOpen}
             onClose={() => setIsCollectionsModalOpen(false)}
             collectionsState={collectionsState}
+            spotsById={new Map(combinedSpots.map((s) => [s.id, s]))}
             resolveShardsForSpotIds={resolveShardsForSpotIds}
+            ensureShardsLoaded={ensureShardsLoaded}
             onSelectGroup={async (groupId) => {
               setCollectionsState((prev) => ({ ...prev, activeGroupId: groupId }));
               setShowFavoritesOnly(true);

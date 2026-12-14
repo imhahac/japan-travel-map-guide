@@ -96,6 +96,12 @@ export function parseFilterUrlParams(searchStr = '', hashStr = '') {
     hasAny = true;
   }
 
+  const spotId = cleanParam(params.get('spot') || '', 80);
+  if (spotId && /^[a-z0-9_-]{2,80}$/i.test(spotId)) {
+    parsed.spotId = spotId;
+    hasAny = true;
+  }
+
   return hasAny ? parsed : null;
 }
 
@@ -110,7 +116,8 @@ export function buildFilterUrlSearch({
   selectedPrefecture = '全部都道府縣',
   walkFilter = 'all',
   selectedStation = null,
-  searchQuery = ''
+  searchQuery = '',
+  selectedSpotId = ''
 } = {}) {
   const params = new URLSearchParams();
 
@@ -138,6 +145,10 @@ export function buildFilterUrlSearch({
   const cleanQ = cleanParam(searchQuery, 60);
   if (cleanQ) {
     params.set('q', cleanQ);
+  }
+  const cleanSpotId = cleanParam(selectedSpotId, 80);
+  if (cleanSpotId && /^[a-z0-9_-]{2,80}$/i.test(cleanSpotId)) {
+    params.set('spot', cleanSpotId);
   }
 
   const qs = params.toString();

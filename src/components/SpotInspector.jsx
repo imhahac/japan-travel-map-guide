@@ -14,7 +14,9 @@ import {
   Utensils,
   Link2,
   CarFront,
-  Scale
+  Scale,
+  CheckCircle2,
+  Share2
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -32,8 +34,11 @@ export default function SpotInspector({
   sharedPreview,
   isFavorited,
   isInActiveGroup,
+  isVisited = false,
   copiedAddress,
   onToggleFavorite,
+  onToggleVisited,
+  onShareSpot,
   onClose,
   onCopyAddress,
   onUpdateNote,
@@ -243,6 +248,30 @@ export default function SpotInspector({
             >
               <CarFront size={13} />
               <span>計程車卡</span>
+            </button>
+          )}
+
+          {onToggleVisited && (
+            <button
+              type="button"
+              className={`btn-action ${isVisited ? 'btn-visited-active' : 'btn-secondary'}`}
+              onClick={() => onToggleVisited(spot)}
+              title={isVisited ? '取消已去過標記' : '標記為已去過'}
+            >
+              <CheckCircle2 size={13} />
+              <span>{isVisited ? '已去過' : '標記去過'}</span>
+            </button>
+          )}
+
+          {onShareSpot && !spot.isExternal && (
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={() => onShareSpot(spot)}
+              title="複製此地標直達分享連結"
+            >
+              <Share2 size={13} />
+              <span>分享此店</span>
             </button>
           )}
 

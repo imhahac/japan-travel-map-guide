@@ -13,7 +13,9 @@ import {
   Star,
   Scale,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  CheckCircle2,
+  Share2
 } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
@@ -85,6 +87,9 @@ export default function SpotCard({
   onHover,
   isFavorite = false,
   onToggleFavorite,
+  isVisited = false,
+  onToggleVisited,
+  onShareSpot,
   isCompared = false,
   onToggleCompare,
   routeIndex = null,
@@ -160,9 +165,42 @@ export default function SpotCard({
               步行 {spot.walkMinutes} 分
             </span>
           )}
+          {isVisited && (
+            <span className="badge-visited" title="已標記去過">
+              ✓ 已去過
+            </span>
+          )}
         </div>
 
         <div className="card-top-right-btns">
+          {onToggleVisited && (
+            <button
+              type="button"
+              className={`card-visited-btn ${isVisited ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleVisited(spot);
+              }}
+              title={isVisited ? '取消已去過標記' : '標記為已去過'}
+              aria-label={isVisited ? '取消已去過標記' : '標記為已去過'}
+            >
+              <CheckCircle2 size={13} />
+            </button>
+          )}
+          {onShareSpot && !spot.isExternal && (
+            <button
+              type="button"
+              className="card-share-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                onShareSpot(spot);
+              }}
+              title="複製此地標分享連結"
+              aria-label="複製此地標分享連結"
+            >
+              <Share2 size={13} />
+            </button>
+          )}
           {spot.category === '飯店' && onToggleCompare && (
             <button
               type="button"

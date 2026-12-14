@@ -16,6 +16,8 @@ import {
 import {
   encodeSharedCollection,
   exportCollectionsJson,
+  exportGroupToCsv,
+  exportGroupToKml,
   MAX_QR_URL_LENGTH,
   MAX_GROUP_NAME_LEN
 } from '../utils/collections.js';
@@ -24,7 +26,9 @@ export default function CollectionsModal({
   isOpen,
   onClose,
   collectionsState,
+  spotsById,
   resolveShardsForSpotIds,
+  ensureShardsLoaded,
   onSelectGroup,
   onCreateGroup,
   onRenameGroup,
@@ -125,18 +129,52 @@ export default function CollectionsModal({
     });
   };
 
-  const handleExportJson = () => {
-    const content = exportCollectionsJson(collectionsState);
-    const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+  const triggerDownload = (content, filename, mimeType) => {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `japan-map-collections-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = () => {
+    const content = exportCollectionsJson(collectionsState);
+    triggerDownload(content, `japan-map-collections-${new Date().toISOString().slice(0, 10)}.json`, 'application/json;charset=utf-8');
     onNotify?.('已下載口袋名單 JSON 備份檔');
+  };
+
+  const buildExportSpotsMap = async () => {
+    const nextMap = new Map(spotsById || []);
+    if (activeGroup?.spotIds?.length > 0 && resolveShardsForSpotIds && ensureShardsLoaded) {
+      const shards = await resolveShardsForSpotIds(activeGroup.spotIds);
+      const loaded = await ensureShardsLoaded(shards);
+      loaded.forEach((s) => nextMap.set(s.id, s));
+    }
+    Object.values(collectionsState?.customSpots || {}).forEach((s) => nextMap.set(s.id, s));
+    return nextMap;
+  };
+
+  const sanitizeFilename = (name) =>
+    String(name || 'japan-map').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'japan-map';
+
+  const handleExportKml = async () => {
+    if (!hasSpotsInActive) return;
+    const map = await buildExportSpotsMap();
+    const kml = exportGroupToKml(activeGroup, map);
+    triggerDownload(kml, `${sanitizeFilename(activeGroup.name)}.kml`, 'application/vnd.google-earth.kml+xml;charset=utf-8');
+    onNotify?.('已匯出 KML（可直接匯入 Google 我的地圖）');
+  };
+
+  const handleExportCsv = async () => {
+    if (!hasSpotsInActive) return;
+    const map = await buildExportSpotsMap();
+    const csv = exportGroupToCsv(activeGroup, map);
+    triggerDownload(csv, `${sanitizeFilename(activeGroup.name)}.csv`, 'text/csv;charset=utf-8');
+    onNotify?.('已匯出 CSV 清單（支援 Excel / Notion）');
   };
 
   const handleFileChange = (e) => {
@@ -294,6 +332,26 @@ export default function CollectionsModal({
               <button type="button" className="btn-action btn-secondary" onClick={handleExportJson}>
                 <Download size={14} />
                 <span>匯出 JSON 備份</span>
+              </button>
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                disabled={!hasSpotsInActive}
+                onClick={handleExportKml}
+                title="可匯入 Google My Maps 建立個人旅遊地圖"
+              >
+                <Download size={14} />
+                <span>匯出 KML</span>
+              </button>
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                disabled={!hasSpotsInActive}
+                onClick={handleExportCsv}
+                title="匯出 UTF-8 CSV 表格供 Excel / Notion 使用"
+              >
+                <Download size={14} />
+                <span>匯出 CSV</span>
               </button>
               <button
                 type="button"
