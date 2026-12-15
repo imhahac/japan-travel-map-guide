@@ -53,27 +53,36 @@ const TARGET_CONFIGS = {
     { file: 'src/data/loft_seed.json', sheetName: '購物藥妝', label: 'LOFT 生活雜貨 (193門市)' }
   ],
   daiso: [
-    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (1,823門市)' }
+    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (3,661門市)' }
   ],
   shopping: [
     { file: 'src/data/shopping_seed.json', sheetName: '購物藥妝', label: '購物藥妝基礎 (Bic Camera/唐吉訶德/松本清)' },
     { file: 'src/data/uniqlo_seed.json', sheetName: '購物藥妝', label: 'UNIQLO 優衣庫 (788門市)' },
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
-    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' },
+    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (394門市)' },
     { file: 'src/data/loft_seed.json', sheetName: '購物藥妝', label: 'LOFT 生活雜貨 (193門市)' },
-    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (1,823門市)' }
+    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (3,661門市)' }
   ],
   matsufuji: [
-    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (83門市)' }
+    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (84門市)' }
   ],
   syabuyo: [
-    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' }
+    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (342門市)' }
   ],
   wendys: [
     { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' }
   ],
   negishi: [
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' }
+  ],
+  afuri: [
+    { file: 'src/data/afuri_seed.json', sheetName: '美食餐廳', label: 'AFURI 阿夫利拉麵 (16門市)' }
+  ],
+  jojoen: [
+    { file: 'src/data/jojoen_seed.json', sheetName: '美食餐廳', label: '敘敘苑 燒肉 (69門市)' }
+  ],
+  kamukura: [
+    { file: 'src/data/kamukura_seed.json', sheetName: '美食餐廳', label: '神座拉麵 (128門市)' }
   ],
   bluebottle: [
     { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' }
@@ -110,10 +119,13 @@ const TARGET_CONFIGS = {
   ],
   dining: [
     { file: 'src/data/dining_seed.json', sheetName: '美食餐廳', label: '美食餐廳 (全國連鎖名店 8,000+門市)' },
-    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (83門市)' },
-    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' },
+    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (84門市)' },
+    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (342門市)' },
     { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' },
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' },
+    { file: 'src/data/afuri_seed.json', sheetName: '美食餐廳', label: 'AFURI 阿夫利拉麵 (16門市)' },
+    { file: 'src/data/jojoen_seed.json', sheetName: '美食餐廳', label: '敘敘苑 燒肉 (69門市)' },
+    { file: 'src/data/kamukura_seed.json', sheetName: '美食餐廳', label: '神座拉麵 (128門市)' },
     { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' },
     { file: 'src/data/tenya_seed.json', sheetName: '美食餐廳', label: '天丼てんや (Tenya)' },
     { file: 'src/data/nakau_seed.json', sheetName: '美食餐廳', label: 'なか卯 (Nakau)' },
@@ -129,14 +141,17 @@ const TARGET_CONFIGS = {
     { file: 'src/data/shopping_seed.json', sheetName: '購物藥妝', label: '購物藥妝基礎 (Bic Camera/唐吉訶德/松本清)' },
     { file: 'src/data/uniqlo_seed.json', sheetName: '購物藥妝', label: 'UNIQLO 優衣庫 (788門市)' },
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
-    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' },
+    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (394門市)' },
     { file: 'src/data/loft_seed.json', sheetName: '購物藥妝', label: 'LOFT 生活雜貨 (193門市)' },
-    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (1,823門市)' },
+    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (3,661門市)' },
     { file: 'src/data/dining_seed.json', sheetName: '美食餐廳', label: '美食餐廳 (全國連鎖名店)' },
-    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (83門市)' },
-    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' },
+    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (84門市)' },
+    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (342門市)' },
     { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' },
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' },
+    { file: 'src/data/afuri_seed.json', sheetName: '美食餐廳', label: 'AFURI 阿夫利拉麵 (16門市)' },
+    { file: 'src/data/jojoen_seed.json', sheetName: '美食餐廳', label: '敘敘苑 燒肉 (69門市)' },
+    { file: 'src/data/kamukura_seed.json', sheetName: '美食餐廳', label: '神座拉麵 (128門市)' },
     { file: 'src/data/bluebottle_seed.json', sheetName: '美食餐廳', label: '藍瓶咖啡 Blue Bottle' },
     { file: 'src/data/tenya_seed.json', sheetName: '美食餐廳', label: '天丼てんや (Tenya)' },
     { file: 'src/data/nakau_seed.json', sheetName: '美食餐廳', label: 'なか卯 (Nakau)' },
@@ -175,7 +190,7 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
       attempts++;
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 45000);
+        const timeout = setTimeout(() => controller.abort(), 75000);
         let res;
         try {
           res = await fetch(webhookUrl, {
@@ -210,10 +225,11 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
           synced = true;
         } else {
           console.warn(`  ⚠️ [${progress}] GAS 回傳非成功 (重試 ${attempts}/3):`, result.message || result);
+          await new Promise(r => setTimeout(r, 2000 * attempts));
         }
       } catch (err) {
         console.warn(`  ⚠️ [${progress}] 傳輸異常 (${err.message})，重試中 (${attempts}/3)...`);
-        await new Promise(r => setTimeout(r, 1000 * attempts));
+        await new Promise(r => setTimeout(r, 2000 * attempts));
       }
     }
 

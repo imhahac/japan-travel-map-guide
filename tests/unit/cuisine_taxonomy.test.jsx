@@ -24,6 +24,15 @@ describe('Cuisine Taxonomy Normalization & Tier 3 Upgrade', () => {
     expect(normalizeCuisineType(['米其林二星', '天ぷら'])).toBe('天婦羅');
     expect(normalizeCuisineType(['Award 銅賞', '焼き鳥・鳥料理'])).toBe('燒鳥・串燒');
     expect(normalizeCuisineType(['米其林一星', 'イノベーティブ'])).toBe('創新料理');
+    expect(normalizeCuisineType(['百名店', '百名店・咖哩'])).toBe('咖哩');
+    expect(normalizeCuisineType(['百名店', '百名店・漢堡'])).toBe('漢堡');
+    expect(normalizeCuisineType(['百名店', '百名店・炸豬排'])).toBe('炸豬排');
+    expect(normalizeCuisineType(['百名店', '百名店・和菓子・甘味'])).toBe('和菓子・甘味');
+    expect(normalizeCuisineType(['百名店', '百名店・烘焙麵包'])).toBe('烘焙麵包');
+    expect(normalizeCuisineType(['百名店', '百名店・鰻魚'])).toBe('鰻魚');
+    expect(normalizeCuisineType(['百名店', '百名店・壽喜燒・涮涮鍋'])).toBe('壽喜燒・涮涮鍋');
+    expect(normalizeCuisineType(['百名店', '百名店・西班牙料理'])).toBe('西班牙料理');
+    expect(normalizeCuisineType(['百名店', '百名店・亞洲料理'])).toBe('亞洲料理');
     expect(normalizeCuisineType(['米其林入選', '秘魯菜'])).toBe('異國・其他料理');
 
     expect(usesCuisineTier3('Tabelog名店')).toBe(true);

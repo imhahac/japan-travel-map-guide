@@ -7,7 +7,10 @@ import {
   mergeAwardAndHyakumeiten,
   isPrefectureConsistent,
   isPreciseJapaneseAddress,
-  geocodeTabelogRecord
+  geocodeTabelogRecord,
+  PRIORITY_HYAKUMEITEN_SLUGS,
+  resolveTargetHyakumeitenSlugs,
+  mergeSeedSpotsPreservingAward
 } from '../../scripts/scrapers/crawl_tabelog.js';
 import { deduplicateSpots } from '../../scripts/core/dedupe.js';
 
@@ -129,6 +132,23 @@ describe('Tabelog Award & Hyakumeiten Scraper', () => {
     const res = await geocodeTabelogRecord({ tabelogId: '13243463', nameJa: '蒼', prefecture: '東京都' }, cache);
     expect(res.status).toBe('cached');
     expect(res.geo.lat).toBe(35.664);
+
+    // Quota error detection should return quota_exceeded without poisoning cache
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({ success: false, error: 'Exception: 單日叫用下列服務的次數過多：geocode。' })
+    });
+    try {
+      const qRes = await geocodeTabelogRecord(
+        { tabelogId: '99999999', nameJa: 'テスト', prefecture: '東京都' },
+        {},
+        { gasWebhookUrl: 'https://example.com/gas', webhookSecret: 'sec' }
+      );
+      expect(qRes.status).toBe('quota_exceeded');
+    } finally {
+      globalThis.fetch = origFetch;
+    }
   });
 
   it('keeps multiple Tabelog spots in the same building when proximityThresholdMeters is 0', () => {
@@ -138,5 +158,30 @@ describe('Tabelog Award & Hyakumeiten Scraper', () => {
     ];
     const { uniqueSpots } = deduplicateSpots(spots, { proximityThresholdMeters: 0 });
     expect(uniqueSpots).toHaveLength(2);
+  });
+
+  it('resolves priority preset (33 pages) and group prefixes cleanly', () => {
+    expect(PRIORITY_HYAKUMEITEN_SLUGS).toHaveLength(33);
+    const presetSlugs = resolveTargetHyakumeitenSlugs({ preset: 'selected' });
+    expect(presetSlugs).toHaveLength(33);
+    expect(presetSlugs).toContain('yakitori_east');
+    expect(presetSlugs).toContain('tonkatsu');
+
+    const groupSlugs = resolveTargetHyakumeitenSlugs({ groups: 'yakitori,unagi', slugs: 'kissaten' });
+    expect(groupSlugs).toEqual(['yakitori_east', 'yakitori_west', 'unagi', 'kissaten']);
+  });
+
+  it('preserves existing Award rank when incoming partial Hyakumeiten run overlaps same store', () => {
+    const existing = [
+      { id: 'tabelog-13243463', subcategory: 'Award 金賞', brand: 'Award 金賞', tags: 'Award 金賞, イノベーティブ' }
+    ];
+    const incoming = [
+      { id: 'tabelog-13243463', subcategory: '百名店', brand: '百名店', tags: '百名店, 百名店・燒肉・肉料理' }
+    ];
+    const merged = mergeSeedSpotsPreservingAward(existing, incoming);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].subcategory).toBe('Award 金賞');
+    expect(merged[0].tags).toContain('兼獲百名店');
+    expect(merged[0].tags).toContain('百名店・燒肉・肉料理');
   });
 });
