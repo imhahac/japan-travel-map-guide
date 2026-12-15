@@ -38,7 +38,8 @@ export function useNearbyGps({
 
         mapControlsRef?.current?.flyTo?.(latitude, longitude, 15);
         const nearbyShards = getShardsForViewport(getViewportForPoint(latitude, longitude, 2500));
-        await ensureShardsLoaded?.(nearbyShards);
+        const loader = typeof ensureShardsLoaded === 'function' ? ensureShardsLoaded : ensureShardsLoaded?.current;
+        await loader?.(nearbyShards);
 
         if (isLowAccuracy(accuracy)) {
           showToast?.(`已定位，但室內誤差約 ±${Math.round(accuracy)}m，距離僅供參考`);

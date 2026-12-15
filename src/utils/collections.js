@@ -22,6 +22,44 @@ export const MAX_CUSTOM_NAME_LEN = 40;
 export const MAX_CUSTOM_ADDR_LEN = 80;
 export const MAX_CUSTOM_URL_LEN = 300;
 export const MAX_QR_URL_LENGTH = 900;
+export const MAX_SCHEDULE_DAY = 14;
+export const SCHEDULE_SLOTS = ['morning', 'lunch', 'afternoon', 'dinner', 'night'];
+export const SCHEDULE_SLOT_LABELS = {
+  morning: '上午',
+  lunch: '午餐',
+  afternoon: '下午',
+  dinner: '晚餐',
+  night: '宵夜'
+};
+
+const VALID_SCHEDULE_SLOTS = new Set(SCHEDULE_SLOTS);
+const SCHEDULE_SLOT_TEST_MINUTES = {
+  morning: 10 * 60,
+  lunch: 12 * 60 + 30,
+  afternoon: 15 * 60,
+  dinner: 19 * 60,
+  night: 22 * 60 + 30
+};
+
+function sanitizeScheduleEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const rawDay = Number(raw.day);
+  const day = Number.isInteger(rawDay) && rawDay >= 1 && rawDay <= MAX_SCHEDULE_DAY ? rawDay : null;
+  const slot = typeof raw.slot === 'string' && VALID_SCHEDULE_SLOTS.has(raw.slot) ? raw.slot : '';
+  if (!day && !slot) return null;
+  return { day, slot };
+}
+
+function sanitizeScheduleMap(rawSchedule, allowedSpotIds = null) {
+  const out = {};
+  if (!rawSchedule || typeof rawSchedule !== 'object') return out;
+  for (const [id, entry] of Object.entries(rawSchedule)) {
+    if (allowedSpotIds && !allowedSpotIds.has(id)) continue;
+    const clean = sanitizeScheduleEntry(entry);
+    if (clean) out[id] = clean;
+  }
+  return out;
+}
 
 const VALID_SHARD_SET = new Set(ALL_SHARD_IDS);
 
@@ -98,6 +136,7 @@ function createDefaultState(initialIds = []) {
         name: '我的收藏',
         spotIds: cleanIds,
         notes: {},
+        schedule: {},
         createdAt: new Date().toISOString()
       }
     ]
@@ -112,15 +151,19 @@ export function loadCollectionsState() {
       if (parsed && Array.isArray(parsed.groups) && parsed.groups.length > 0) {
         const sanitizedGroups = parsed.groups
           .slice(0, MAX_GROUPS)
-          .map((g, idx) => ({
-            id: typeof g.id === 'string' && g.id ? g.id : `group-${idx}`,
-            name: sanitizeShortText(g.name, MAX_GROUP_NAME_LEN) || '未命名清單',
-            spotIds: Array.isArray(g.spotIds)
+          .map((g, idx) => {
+            const spotIds = Array.isArray(g.spotIds)
               ? [...new Set(g.spotIds.filter((id) => typeof id === 'string' && id.length > 0))]
-              : [],
-            notes: g.notes && typeof g.notes === 'object' ? g.notes : {},
-            createdAt: g.createdAt || new Date().toISOString()
-          }));
+              : [];
+            return {
+              id: typeof g.id === 'string' && g.id ? g.id : `group-${idx}`,
+              name: sanitizeShortText(g.name, MAX_GROUP_NAME_LEN) || '未命名清單',
+              spotIds,
+              notes: g.notes && typeof g.notes === 'object' ? g.notes : {},
+              schedule: sanitizeScheduleMap(g.schedule, new Set(spotIds)),
+              createdAt: g.createdAt || new Date().toISOString()
+            };
+          });
         const activeValid = sanitizedGroups.some((g) => g.id === parsed.activeGroupId);
         const sanitizedCustom = {};
         if (parsed.customSpots && typeof parsed.customSpots === 'object') {
@@ -185,6 +228,7 @@ export function createGroup(state, rawName) {
     name,
     spotIds: [],
     notes: {},
+    schedule: {},
     createdAt: new Date().toISOString()
   };
   return {
@@ -222,10 +266,13 @@ export function toggleSpotInGroup(state, groupId, spotId, customSpotData = null)
     if (exists) {
       const nextNotes = { ...(g.notes || {}) };
       delete nextNotes[spotId];
+      const nextSchedule = { ...(g.schedule || {}) };
+      delete nextSchedule[spotId];
       return {
         ...g,
         spotIds: g.spotIds.filter((id) => id !== spotId),
-        notes: nextNotes
+        notes: nextNotes,
+        schedule: nextSchedule
       };
     }
     return {
@@ -264,6 +311,57 @@ export function setSpotNoteInGroup(state, groupId, spotId, rawNote) {
       return { ...g, notes: nextNotes };
     })
   };
+}
+
+/**
+ * 設定或清除景點在分組內的行程排程（Day 1~14 / 時段）
+ */
+export function setSpotScheduleInGroup(state, groupId, spotId, slotInput) {
+  if (!spotId) return state;
+  const clean = sanitizeScheduleEntry(slotInput);
+  return {
+    ...state,
+    groups: state.groups.map((g) => {
+      if (g.id !== groupId) return g;
+      const nextSchedule = { ...(g.schedule || {}) };
+      if (!clean) {
+        delete nextSchedule[spotId];
+      } else {
+        nextSchedule[spotId] = clean;
+      }
+      return { ...g, schedule: nextSchedule };
+    })
+  };
+}
+
+/**
+ * 保守比對「排定時段」是否與店家已知明確營業時間明顯衝突（避免誤報，有疑慮不亂跳警告）
+ */
+export function checkScheduleConflict(spot, scheduleEntry) {
+  if (!spot || !scheduleEntry?.slot || !spot.openingHours) return null;
+  const targetMins = SCHEDULE_SLOT_TEST_MINUTES[scheduleEntry.slot];
+  if (typeof targetMins !== 'number') return null;
+
+  const raw = String(spot.openingHours).trim();
+  if (!raw || /24小時|24時間|24\/7/.test(raw)) return null;
+  // 含例外條款或複雜混雜敘述則不誤判
+  if (/[※註注]|不定休|賣完|售完|L\.?O\.?/i.test(raw)) return null;
+
+  const rangeMatches = [...raw.matchAll(/(\d{1,2}):(\d{2})\s*[～~-]\s*(\d{1,2}):(\d{2})/g)];
+  if (rangeMatches.length === 0) return null;
+
+  const isInsideAny = rangeMatches.some((m) => {
+    const startMins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    let endMins = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (startMins > 24 * 60 || endMins > 30 * 60) return true;
+    if (endMins <= startMins) endMins += 24 * 60;
+    const probe = targetMins < startMins && endMins > 24 * 60 ? targetMins + 24 * 60 : targetMins;
+    return probe >= startMins && probe < endMins;
+  });
+
+  if (isInsideAny) return null;
+  const slotName = SCHEDULE_SLOT_LABELS[scheduleEntry.slot] || scheduleEntry.slot;
+  return `${slotName}時段可能與營業時間（${raw}）衝突`;
 }
 
 /**
@@ -597,13 +695,16 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
       }
     }
 
+    const schedule = sanitizeScheduleMap(rawGroup.schedule, new Set(spotIds));
+
     const existingIdx = nextGroups.findIndex((g) => g.name === name);
     if (existingIdx >= 0) {
       const existing = nextGroups[existingIdx];
       nextGroups[existingIdx] = {
         ...existing,
         spotIds: [...new Set([...existing.spotIds, ...spotIds])],
-        notes: { ...notes, ...(existing.notes || {}) }
+        notes: { ...notes, ...(existing.notes || {}) },
+        schedule: { ...schedule, ...(existing.schedule || {}) }
       };
       importedGroupCount++;
     } else {
@@ -613,6 +714,7 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
         name,
         spotIds,
         notes,
+        schedule,
         createdAt: new Date().toISOString()
       });
       importedGroupCount++;
@@ -713,16 +815,19 @@ function neutralizeCsvCell(val) {
 
 export function exportGroupToCsv(group, spotsById) {
   if (!group) return '';
-  const headers = ['順序', '名稱', '日文店名', '分類', '品牌', '都道府縣', '最近車站', '步行分鐘', '地址', '緯度', '經度', '個人備註'];
+  const headers = ['順序', '天數', '時段', '名稱', '日文店名', '分類', '品牌', '都道府縣', '最近車站', '步行分鐘', '地址', '緯度', '經度', '個人備註'];
   const rows = [headers.map(neutralizeCsvCell).join(',')];
 
   group.spotIds.forEach((id, idx) => {
     const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
     if (!s) return;
     const note = group.notes?.[id] || '';
+    const sched = group.schedule?.[id] || {};
     rows.push(
       [
         idx + 1,
+        sched.day ? `Day ${sched.day}` : '',
+        sched.slot ? (SCHEDULE_SLOT_LABELS[sched.slot] || sched.slot) : '',
         s.name || '',
         s.nameJa || '',
         s.category || '',

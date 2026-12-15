@@ -1,0 +1,257 @@
+import React from 'react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+
+import { evaluateJapanOpenStatus } from '../../src/utils/features.js';
+import { spotMatchesContextScene } from '../../src/utils/contextModes.js';
+import { parseFilterUrlParams, buildFilterUrlSearch } from '../../src/utils/urlState.js';
+import { matchesSpotQuery, searchMapEntities } from '../../src/utils/search.js';
+import { compareHotelsSurrounding } from '../../src/utils/hotelCompare.js';
+import {
+  loadCollectionsState,
+  saveCollectionsState,
+  setSpotScheduleInGroup,
+  toggleSpotInGroup,
+  checkScheduleConflict,
+  exportGroupToCsv
+} from '../../src/utils/collections.js';
+import { computeTravelAchievements, renderAchievementCardDataUrl } from '../../src/utils/achievementCard.js';
+import HotelCompareModal from '../../src/components/HotelCompareModal.jsx';
+import PhrasebookModal from '../../src/components/PhrasebookModal.jsx';
+import SpotInspector from '../../src/components/SpotInspector.jsx';
+import SpotCard from '../../src/components/SpotCard.jsx';
+import MapSearchBar from '../../src/components/MapSearchBar.jsx';
+
+describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+  });
+
+  it('1. evaluateJapanOpenStatus 應依日本時間 (JST) 保守判斷營業狀態', () => {
+    // 2026-12-14T05:00:00Z === 2026-12-14 14:00 JST (Mon)
+    const mon1400Jst = new Date('2026-12-14T05:00:00Z');
+    // 2026-12-14T14:30:00Z === 2026-12-14 23:30 JST (Mon)
+    const mon2330Jst = new Date('2026-12-14T14:30:00Z');
+    // 2026-12-14T16:00:00Z === 2026-12-15 01:00 JST (Tue)
+    const tue0100Jst = new Date('2026-12-14T16:00:00Z');
+
+    expect(evaluateJapanOpenStatus('24小時營業', mon2330Jst).status).toBe('open_24h');
+    expect(evaluateJapanOpenStatus('11:00～22:00', mon1400Jst).status).toBe('open');
+    expect(evaluateJapanOpenStatus('11:00～22:00', mon2330Jst).status).toBe('closed');
+    expect(evaluateJapanOpenStatus('18:00～02:00', tue0100Jst).status).toBe('open');
+
+    // 不確定/例外交給 unknown，避免誤導
+    expect(evaluateJapanOpenStatus('不定休', mon1400Jst).status).toBe('unknown');
+    expect(evaluateJapanOpenStatus('11:00～22:00 ※售完為止', mon1400Jst).status).toBe('unknown');
+    expect(evaluateJapanOpenStatus('11:00～22:00 (L.O. 21:30)', mon1400Jst).status).toBe('unknown');
+  });
+
+  it('2. contextModes 與 urlState 應精準過濾深夜／雨天／機場快線並往返同步網址參數', () => {
+    const donki = { category: '購物藥妝', brand: '唐吉訶德', openingHours: '24小時營業', walkMinutes: 4, nearestStation: '新宿站' };
+    const streetCafe = { category: '美食餐廳', brand: 'Blue Bottle', name: '藍瓶清澄白河', openingHours: '08:00～17:00', walkMinutes: 9, nearestStation: '清澄白河站' };
+    const chikaShop = { category: '購物藥妝', brand: 'UNIQLO', name: 'UNIQLO 新宿地下街店', address: '東京都新宿区西新宿1 小田急エース', walkMinutes: 2, nearestStation: '新宿站' };
+
+    expect(spotMatchesContextScene(donki, 'late_night')).toBe(true);
+    expect(spotMatchesContextScene(streetCafe, 'late_night')).toBe(false);
+    expect(spotMatchesContextScene(chikaShop, 'rainy_indoor')).toBe(true);
+    expect(spotMatchesContextScene({ ...chikaShop, walkMinutes: 6 }, 'rainy_indoor')).toBe(false);
+    expect(spotMatchesContextScene(donki, 'airport_arrival')).toBe(true);
+    expect(spotMatchesContextScene(streetCafe, 'airport_arrival')).toBe(false);
+
+    const parsed = parseFilterUrlParams('?cat=美食餐廳&scene=late_night&open=1');
+    expect(parsed.contextScene).toBe('late_night');
+    expect(parsed.openNowOnly).toBe(true);
+    expect(parseFilterUrlParams('?scene=invalid')).toBeNull();
+
+    const qs = buildFilterUrlSearch({
+      selectedCategory: '美食餐廳',
+      contextScene: 'rainy_indoor',
+      openNowOnly: true
+    });
+    expect(qs).toContain('scene=rainy_indoor');
+    expect(qs).toContain('open=1');
+  });
+
+  it('3. 羅馬拼音與英文關鍵字應可搜尋中文店名與車站', () => {
+    const ichiran = { id: 's1', name: '一蘭 新宿中央東口店', brand: '一蘭', category: '美食餐廳', nearestStation: '新宿站', address: '東京都新宿区新宿3' };
+    const donki = { id: 's2', name: '唐吉訶德 銀座本館', brand: '唐吉訶德', category: '購物藥妝', nearestStation: '新橋站', address: '東京都中央区銀座8' };
+
+    expect(matchesSpotQuery(ichiran, 'ichiran')).toBe(true);
+    expect(matchesSpotQuery(ichiran, 'shinjuku')).toBe(true);
+    expect(matchesSpotQuery(donki, 'donki')).toBe(true);
+
+    const hits = searchMapEntities('shinjuku', {
+      stations: [{ name: '新宿站', pref: '東京都', lat: 35.69, lng: 139.7 }],
+      airports: [],
+      spots: [ichiran, donki]
+    });
+    expect(hits.stations.some((h) => h.name === '新宿站')).toBe(true);
+    expect(hits.spots.some((h) => h.id === 's1')).toBe(true);
+  });
+
+  it('4. 飯店黃金三角 4 維度應計入 Tabelog 名店、深夜、米其林與購物品牌並繪製 PK 視窗', () => {
+    const hotelA = {
+      id: 'h-a',
+      name: '東橫INN 東京站新大橋前',
+      brand: '東橫INN',
+      category: '飯店',
+      prefecture: '東京都',
+      nearestStation: '東京站',
+      walkMinutes: 4,
+      lat: 35.6812,
+      lng: 139.7671
+    };
+    const hotelB = {
+      id: 'h-b',
+      name: '郊區飯店',
+      brand: 'APA飯店',
+      category: '飯店',
+      prefecture: '千葉縣',
+      nearestStation: '稻毛站',
+      walkMinutes: 9,
+      lat: 35.637,
+      lng: 140.092
+    };
+    const nearbySpots = [
+      { id: 't1', category: 'Tabelog名店', brand: '百名店', lat: 35.6815, lng: 139.7675 },
+      { id: 'm1', category: '米其林餐廳', brand: '米其林一星', lat: 35.6820, lng: 139.7680 },
+      { id: 'd1', category: '購物藥妝', brand: '唐吉訶德', openingHours: '24小時營業', lat: 35.6814, lng: 139.7674 },
+      { id: 'u1', category: '購物藥妝', brand: 'UNIQLO', lat: 35.6818, lng: 139.7678 },
+      { id: 'c1', category: '便利商店', brand: '7-ELEVEN', lat: 35.6813, lng: 139.7672 }
+    ];
+
+    const res = compareHotelsSurrounding([hotelA, hotelB], nearbySpots, [], 500);
+    expect(res.items[0].foodCount).toBe(2); // Tabelog名店 + 米其林餐廳
+    expect(res.items[0].lateNightCount).toBe(2); // Donki + 7-11
+    expect(res.items[0].gourmetPrestigeCount).toBe(2);
+    expect(res.items[0].shoppingBrandCount).toBe(2); // Donki + UNIQLO
+    expect(res.items[0].isAirportHub).toBe(true);
+    expect(res.items[0].goldenScore).toBeGreaterThan(res.items[1].goldenScore);
+    expect(res.winners.goldenScore.has('h-a')).toBe(true);
+
+    render(
+      <HotelCompareModal
+        isOpen
+        hotels={[hotelA, hotelB]}
+        allSpots={nearbySpots}
+        stations={[]}
+        onClose={() => {}}
+      />
+    );
+    expect(screen.getByText('黃金三角總評分')).toBeInTheDocument();
+    expect(screen.getByText(/1km 米其林\/Tabelog/)).toBeInTheDocument();
+  });
+
+  it('5. 行程 Day/時段排程應支援衝突偵測、持久化、移除清理與 CSV 匯出', () => {
+    let state = loadCollectionsState();
+    state = toggleSpotInGroup(state, 'default', 'spot-lunch');
+    state = setSpotScheduleInGroup(state, 'default', 'spot-lunch', { day: 2, slot: 'dinner' });
+    saveCollectionsState(state);
+
+    const reloaded = loadCollectionsState();
+    expect(reloaded.groups[0].schedule['spot-lunch']).toEqual({ day: 2, slot: 'dinner' });
+
+    const conflict = checkScheduleConflict({ openingHours: '11:00～15:00' }, { day: 2, slot: 'dinner' });
+    expect(conflict).toContain('晚餐時段可能與營業時間');
+    expect(checkScheduleConflict({ openingHours: '11:00～15:00' }, { day: 2, slot: 'lunch' })).toBeNull();
+    expect(checkScheduleConflict({ openingHours: '24小時營業' }, { day: 2, slot: 'night' })).toBeNull();
+
+    const csv = exportGroupToCsv(
+      reloaded.groups[0],
+      new Map([['spot-lunch', { id: 'spot-lunch', name: '午餐名店', prefecture: '東京都' }]])
+    );
+    expect(csv).toContain('Day 2');
+    expect(csv).toContain('晚餐');
+
+    const afterRemove = toggleSpotInGroup(reloaded, 'default', 'spot-lunch');
+    expect(afterRemove.groups[0].schedule['spot-lunch']).toBeUndefined();
+  });
+
+  it('6. 旅途成就統計、純向量 Canvas 匯出、指差溝通卡與 UI 按鈕整合', () => {
+    const spots = [
+      { id: '1', category: 'Tabelog名店', name: 'A', prefecture: '東京都', openingHours: '11:00～15:00' },
+      { id: '2', category: '米其林餐廳', name: 'B', prefecture: '京都府' },
+      { id: '3', category: '飯店', name: 'C', prefecture: '大阪府' }
+    ];
+    const ach = computeTravelAchievements(spots, ['1', '3']);
+    expect(ach.totalVisited).toBe(2);
+    expect(ach.milestones.find((m) => m.key === 'tabelog')?.visited).toBe(1);
+    expect(ach.milestones.find((m) => m.key === 'hotel')?.visited).toBe(1);
+
+    // Canvas fallback test under jsdom without throwing
+    expect(() => renderAchievementCardDataUrl(ach, '東京行')).not.toThrow();
+
+    // PhrasebookModal defaults tab to hotel & opens focus card
+    const onClosePhrase = vi.fn();
+    render(<PhrasebookModal isOpen spot={{ id: 'h1', category: '飯店', name: 'APA' }} onClose={onClosePhrase} />);
+    expect(screen.getByRole('tab', { name: /飯店寄放與交通/ })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(screen.getByText('我今天要入住，可以先寄放行李嗎？'));
+    expect(screen.getByText('本日チェックイン予定です。荷物を預かっていただけますか？')).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByText('返回清單')).not.toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onClosePhrase).toHaveBeenCalledTimes(1);
+
+    cleanup();
+
+    // SpotInspector navigation + Phrasebook button + SpotCard schedule select
+    const onNav = vi.fn();
+    const onOpenPhrase = vi.fn();
+    render(
+      <SpotInspector
+        spot={spots[0]}
+        canNavigatePrev={false}
+        canNavigateNext
+        onNavigateSpot={onNav}
+        onOpenPhrasebook={onOpenPhrase}
+        onClose={() => {}}
+      />
+    );
+    expect(screen.getByLabelText('上一間地標')).toBeDisabled();
+    fireEvent.click(screen.getByLabelText('下一間地標'));
+    expect(onNav).toHaveBeenCalledWith(1);
+    fireEvent.click(screen.getByRole('button', { name: /日語溝通卡/ }));
+    expect(onOpenPhrase).toHaveBeenCalledWith(spots[0]);
+
+    cleanup();
+    const onUpdateSchedule = vi.fn();
+    render(
+      <SpotCard
+        spot={spots[0]}
+        onSelect={() => {}}
+        routeIndex={0}
+        totalRouteCount={1}
+        scheduleEntry={{ day: 1, slot: 'dinner' }}
+        onUpdateSchedule={onUpdateSchedule}
+      />
+    );
+    expect(screen.getByText(/晚餐時段可能與營業時間/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('選擇行程天數'), { target: { value: '3' } });
+    expect(onUpdateSchedule).toHaveBeenCalledWith('1', { day: 3, slot: 'dinner' });
+  });
+
+  it('7. MapSearchBar 應包含 Tabelog 名店快捷膠囊並避開彈窗快捷鍵衝突', () => {
+    render(
+      <>
+        <div className="phrasebook-modal-backdrop" />
+        <MapSearchBar
+          stations={[]}
+          airports={[]}
+          spots={[]}
+          onQuickCategory={vi.fn()}
+          onSelectStation={vi.fn()}
+          onSelectEntityFilter={vi.fn()}
+          onSelectSpot={vi.fn()}
+          onSubmitKeyword={vi.fn()}
+          onToggleFavoritesOnly={vi.fn()}
+          onToggleNearby={vi.fn()}
+        />
+      </>
+    );
+    expect(screen.getByRole('button', { name: /Tabelog 名店/ })).toBeInTheDocument();
+    const input = screen.getByLabelText('搜尋地圖地標、車站、品牌或地區');
+    fireEvent.keyDown(window, { key: '/' });
+    expect(document.activeElement).not.toBe(input);
+  });
+});

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import QRCode from 'qrcode';
 import {
   X,
@@ -11,7 +11,9 @@ import {
   Upload,
   FolderHeart,
   QrCode,
-  Edit3
+  Edit3,
+  Trophy,
+  Image as ImageIcon
 } from 'lucide-react';
 import {
   encodeSharedCollection,
@@ -21,11 +23,16 @@ import {
   MAX_QR_URL_LENGTH,
   MAX_GROUP_NAME_LEN
 } from '../utils/collections.js';
+import {
+  computeTravelAchievements,
+  renderAchievementCardDataUrl
+} from '../utils/achievementCard.js';
 
 export default function CollectionsModal({
   isOpen,
   onClose,
   collectionsState,
+  allSpots = [],
   spotsById,
   resolveShardsForSpotIds,
   ensureShardsLoaded,
@@ -43,7 +50,13 @@ export default function CollectionsModal({
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [qrTooLong, setQrTooLong] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [achievementPreviewUrl, setAchievementPreviewUrl] = useState('');
   const fileInputRef = useRef(null);
+
+  const achievements = useMemo(
+    () => computeTravelAchievements(allSpots, collectionsState?.visitedIds || []),
+    [allSpots, collectionsState?.visitedIds]
+  );
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -175,6 +188,24 @@ export default function CollectionsModal({
     const csv = exportGroupToCsv(activeGroup, map);
     triggerDownload(csv, `${sanitizeFilename(activeGroup.name)}.csv`, 'text/csv;charset=utf-8');
     onNotify?.('已匯出 CSV 清單（支援 Excel / Notion）');
+  };
+
+  const handleGenerateAchievementCard = (downloadImmediately = false) => {
+    const dataUrl = renderAchievementCardDataUrl(achievements, activeGroup?.name || '我的日本足跡');
+    if (!dataUrl) {
+      onNotify?.('目前環境不支援生成圖卡');
+      return;
+    }
+    setAchievementPreviewUrl(dataUrl);
+    if (downloadImmediately) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${sanitizeFilename(activeGroup?.name || 'japan-achievements')}-badge.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      onNotify?.('已下載旅途成就分享圖卡 (PNG)');
+    }
   };
 
   const handleFileChange = (e) => {
@@ -325,7 +356,48 @@ export default function CollectionsModal({
             )}
           </div>
 
-          {/* 3. JSON Backup Export / Import */}
+          {/* 3. Travel Achievements & PNG Export Card */}
+          <div className="collections-section">
+            <div className="collections-section-title">
+              <Trophy size={13} />
+              <span>旅途制霸成就卡（已打卡 {achievements.totalVisited} 處）</span>
+            </div>
+            <div className="achievements-grid">
+              {achievements.milestones.map((m) => (
+                <div key={m.key} className="achievement-stat-pill">
+                  <span className="achievement-stat-label">{m.label}</span>
+                  <strong className="achievement-stat-count">
+                    {m.visited} / {m.total}
+                  </strong>
+                </div>
+              ))}
+            </div>
+            <div className="achievements-actions-row">
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => handleGenerateAchievementCard(false)}
+              >
+                <ImageIcon size={14} />
+                <span>預覽成就圖卡</span>
+              </button>
+              <button
+                type="button"
+                className="btn-action btn-primary"
+                onClick={() => handleGenerateAchievementCard(true)}
+              >
+                <Download size={14} />
+                <span>下載成就 PNG</span>
+              </button>
+            </div>
+            {achievementPreviewUrl && (
+              <div className="achievement-preview-box">
+                <img src={achievementPreviewUrl} alt="旅途制霸成就圖卡預覽" />
+              </div>
+            )}
+          </div>
+
+          {/* 4. JSON Backup Export / Import */}
           <div className="collections-section">
             <div className="collections-section-title">跨裝置備份與還原</div>
             <div className="collections-backup-actions">

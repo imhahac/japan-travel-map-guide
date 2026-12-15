@@ -19,7 +19,10 @@ import {
   Share2,
   Clock,
   Phone,
-  Eye
+  Eye,
+  ChevronLeft,
+  ChevronRight,
+  Languages
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -27,8 +30,9 @@ import {
   buildTabelogSpotSearchUrl,
   isTabelogUrl
 } from '../utils/navigation.js';
-import { sanitizeHttpUrl, cleanReferenceUrl } from '../utils/sanitize.js';
+import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
+import { evaluateJapanOpenStatus } from '../utils/features.js';
 
 export default function SpotInspector({
   spot,
@@ -48,6 +52,10 @@ export default function SpotInspector({
   onUpdateCustomUrl,
   onOpenTaxiCard,
   onOpenEmbedPreview,
+  onOpenPhrasebook,
+  canNavigatePrev = false,
+  canNavigateNext = false,
+  onNavigateSpot,
   isCompared = false,
   onToggleCompare
 }) {
@@ -58,6 +66,8 @@ export default function SpotInspector({
 
   const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
+  const safeTelHref = sanitizeTelHref(spot.phone);
+  const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
 
   return (
     <div className="selected-spot-inspector">
@@ -89,6 +99,30 @@ export default function SpotInspector({
             )}
           </span>
           <div className="inspector-header-actions">
+            {onNavigateSpot && (
+              <div className="inspector-nav-pair">
+                <button
+                  type="button"
+                  className="inspector-icon-btn"
+                  disabled={!canNavigatePrev}
+                  onClick={() => onNavigateSpot(-1)}
+                  title="上一間地標"
+                  aria-label="上一間地標"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="inspector-icon-btn"
+                  disabled={!canNavigateNext}
+                  onClick={() => onNavigateSpot(1)}
+                  title="下一間地標"
+                  aria-label="下一間地標"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
             <button
               type="button"
               className={`inspector-icon-btn ${isFavorited ? 'favorited' : ''}`}
@@ -159,14 +193,24 @@ export default function SpotInspector({
               >
                 <Clock size={13} className="inspector-meta-icon" />
                 <span>營業時間：{spot.openingHours}</span>
+                {openStatusMeta.label && (
+                  <span className={`jst-open-badge status-${openStatusMeta.status}`}>
+                    {openStatusMeta.label}
+                  </span>
+                )}
               </div>
             )}
-            {spot.phone && (
-              <a href={`tel:${spot.phone}`} className="inspector-phone-link" title="撥打門市電話">
+            {safeTelHref ? (
+              <a href={safeTelHref} className="inspector-phone-link" title="撥打門市電話">
                 <Phone size={13} className="inspector-meta-icon" />
                 <span>{spot.phone}</span>
               </a>
-            )}
+            ) : spot.phone ? (
+              <span className="inspector-phone-link">
+                <Phone size={13} className="inspector-meta-icon" />
+                <span>{spot.phone}</span>
+              </span>
+            ) : null}
           </div>
         )}
 
@@ -280,6 +324,18 @@ export default function SpotInspector({
             >
               <CarFront size={13} />
               <span>計程車卡</span>
+            </button>
+          )}
+
+          {onOpenPhrasebook && (
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={() => onOpenPhrasebook(spot)}
+              title="100% 離線日語指差溝通卡（點餐／退稅／寄放行李）"
+            >
+              <Languages size={13} />
+              <span>日語溝通卡</span>
             </button>
           )}
 

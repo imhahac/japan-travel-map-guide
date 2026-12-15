@@ -1,5 +1,7 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
+> **適用版本**：`v0.5.0`（對應全站 20,297 筆驗證資料與 20 欄標準結構）
+>
 > **目標**：完整說明 Google Sheets 與 `gas/Code.gs` 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**Fail-Closed 密鑰防護**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 
 ---

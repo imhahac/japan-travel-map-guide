@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle } from 'lucide-react';
+import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle, Languages } from 'lucide-react';
 import { checkStaticVersion, applyStaticUpdate } from '../utils/versionCheck.js';
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.0';
@@ -13,7 +13,8 @@ export default function Navbar({
   onToggleTheme,
   favoritesCount = 0,
   showFavoritesOnly = false,
-  onToggleFavoritesOnly
+  onToggleFavoritesOnly,
+  onOpenPhrasebook
 }) {
   const [versionState, setVersionState] = useState({
     status: 'idle', // 'idle' | 'checking' | 'latest' | 'update_available' | 'error'
@@ -122,6 +123,19 @@ export default function Navbar({
               <Sparkles size={13} color="var(--primary)" />
               <span>{totalSpots.toLocaleString()} 處地標</span>
             </div>
+          )}
+
+          {onOpenPhrasebook && (
+            <button
+              type="button"
+              onClick={onOpenPhrasebook}
+              className="nav-phrase-btn"
+              title="100% 離線日語指差溝通卡（點餐／退稅／飯店寄放）"
+              aria-label="開啟日語溝通卡"
+            >
+              <Languages size={15} />
+              <span className="desktop-only">日語卡</span>
+            </button>
           )}
 
           {onToggleFavoritesOnly && (

@@ -6,12 +6,24 @@
 
 import { calculateDistance } from './geo.js';
 import { extractSpotFeatures } from './features.js';
+import { AIRPORT_EXPRESS_HUB_STATIONS, spotMatchesContextScene } from './contextModes.js';
 
 export const MAX_COMPARE_HOTELS = 3;
 export const COMPARE_RADIUS_METERS = 500;
+export const SHOPPING_DIVERSITY_RADIUS_METERS = 800;
+export const PRESTIGE_RADIUS_METERS = 1000;
+
+function determineHotelBestForLabel({ walkMinutes, isAirportHub, gourmetPrestigeCount, lateNightCount, shoppingBrandCount }) {
+  if (isAirportHub && walkMinutes !== null && walkMinutes <= 5) return '✈️ 機場直達首選';
+  if (gourmetPrestigeCount >= 3) return '🏆 美食名店探索';
+  if (lateNightCount >= 4 && shoppingBrandCount >= 3) return '🌙 夜貓掃貨勝地';
+  if (shoppingBrandCount >= 4) return '🛍️ 採買機能最強';
+  if (walkMinutes !== null && walkMinutes <= 3) return '🚇 交通極近便利';
+  return '✨ 綜合均衡機能';
+}
 
 /**
- * 針對單一飯店計算 500m 生活圈周邊真實統計
+ * 針對單一飯店計算 500m 生活圈與黃金三角 4 維度真實統計
  */
 export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = [], radiusMeters = COMPARE_RADIUS_METERS) {
   if (!hotel || typeof hotel.lat !== 'number' || typeof hotel.lng !== 'number') {
@@ -23,42 +35,105 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
       shoppingCount: 0,
       convenienceCount: 0,
       totalAmenities: 0,
+      lateNightCount: 0,
+      gourmetPrestigeCount: 0,
+      shoppingBrandCount: 0,
+      isAirportHub: false,
+      goldenScore: 0,
+      bestForLabel: '—',
       features: []
     };
   }
 
   let nearbyStationsCount = 0;
+  let nearbyAirportHubStation = AIRPORT_EXPRESS_HUB_STATIONS.has(hotel.nearestStation || '');
   for (let i = 0; i < stations.length; i++) {
     const st = stations[i];
     if (typeof st.lat !== 'number' || typeof st.lng !== 'number') continue;
-    if (calculateDistance(hotel.lat, hotel.lng, st.lat, st.lng) <= radiusMeters) {
+    const dSt = calculateDistance(hotel.lat, hotel.lng, st.lat, st.lng);
+    if (dSt <= radiusMeters) {
       nearbyStationsCount++;
+    }
+    if (!nearbyAirportHubStation && dSt <= 650 && AIRPORT_EXPRESS_HUB_STATIONS.has(st.name || '')) {
+      nearbyAirportHubStation = true;
     }
   }
 
   let foodCount = 0;
   let shoppingCount = 0;
   let convenienceCount = 0;
+  let lateNightCount = 0;
+  let gourmetPrestigeCount = 0;
+  const nearbyShoppingBrands = new Set();
+  const maxCheckRadius = Math.max(radiusMeters, SHOPPING_DIVERSITY_RADIUS_METERS, PRESTIGE_RADIUS_METERS);
 
   for (let i = 0; i < allSpots.length; i++) {
     const s = allSpots[i];
     if (!s || s.id === hotel.id || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
-    if (s.category !== '美食餐廳' && s.category !== '米其林餐廳' && s.category !== '購物藥妝' && s.category !== '便利商店') continue;
-    if (calculateDistance(hotel.lat, hotel.lng, s.lat, s.lng) <= radiusMeters) {
-      if (s.category === '美食餐廳' || s.category === '米其林餐廳') foodCount++;
+    if (
+      s.category !== '美食餐廳' &&
+      s.category !== '米其林餐廳' &&
+      s.category !== 'Tabelog名店' &&
+      s.category !== '購物藥妝' &&
+      s.category !== '便利商店'
+    ) {
+      continue;
+    }
+    const dist = calculateDistance(hotel.lat, hotel.lng, s.lat, s.lng);
+    if (dist > maxCheckRadius) continue;
+
+    if (dist <= radiusMeters) {
+      if (s.category === '美食餐廳' || s.category === '米其林餐廳' || s.category === 'Tabelog名店') foodCount++;
       else if (s.category === '購物藥妝') shoppingCount++;
       else if (s.category === '便利商店') convenienceCount++;
+
+      if (spotMatchesContextScene(s, 'late_night')) {
+        lateNightCount++;
+      }
+    }
+
+    if (dist <= SHOPPING_DIVERSITY_RADIUS_METERS && s.category === '購物藥妝' && s.brand) {
+      nearbyShoppingBrands.add(s.brand);
+    }
+
+    if (dist <= PRESTIGE_RADIUS_METERS && (s.category === '米其林餐廳' || s.category === 'Tabelog名店')) {
+      gourmetPrestigeCount++;
     }
   }
 
+  const walkMinutes = typeof hotel.walkMinutes === 'number' ? hotel.walkMinutes : null;
+  const shoppingBrandCount = nearbyShoppingBrands.size;
+
+  const trafficPts =
+    Math.min(15, Math.max(0, walkMinutes !== null ? (10 - walkMinutes) * 1.5 : 6)) +
+    (nearbyAirportHubStation ? 10 : 0);
+  const gourmetPts = Math.min(15, foodCount * 1.5) + Math.min(10, gourmetPrestigeCount * 2.5);
+  const lateNightPts = Math.min(15, lateNightCount * 2) + Math.min(10, convenienceCount * 3);
+  const shoppingPts = Math.min(15, shoppingCount * 2) + Math.min(10, shoppingBrandCount * 2.5);
+  const goldenScore = Math.max(0, Math.min(100, Math.round(trafficPts + gourmetPts + lateNightPts + shoppingPts)));
+
+  const bestForLabel = determineHotelBestForLabel({
+    walkMinutes,
+    isAirportHub: nearbyAirportHubStation,
+    gourmetPrestigeCount,
+    lateNightCount,
+    shoppingBrandCount
+  });
+
   return {
     hotel,
-    walkMinutes: typeof hotel.walkMinutes === 'number' ? hotel.walkMinutes : null,
+    walkMinutes,
     nearbyStationsCount,
     foodCount,
     shoppingCount,
     convenienceCount,
     totalAmenities: foodCount + shoppingCount + convenienceCount,
+    lateNightCount,
+    gourmetPrestigeCount,
+    shoppingBrandCount,
+    isAirportHub: nearbyAirportHubStation,
+    goldenScore,
+    bestForLabel,
     features: extractSpotFeatures(hotel)
   };
 }
@@ -96,7 +171,11 @@ export function compareHotelsSurrounding(hotels = [], allSpots = [], stations = 
       foodCount: findMaxWinnerIds((r) => r.foodCount),
       shoppingCount: findMaxWinnerIds((r) => r.shoppingCount),
       convenienceCount: findMaxWinnerIds((r) => r.convenienceCount),
-      totalAmenities: findMaxWinnerIds((r) => r.totalAmenities)
+      totalAmenities: findMaxWinnerIds((r) => r.totalAmenities),
+      lateNightCount: findMaxWinnerIds((r) => r.lateNightCount),
+      gourmetPrestigeCount: findMaxWinnerIds((r) => r.gourmetPrestigeCount),
+      shoppingBrandCount: findMaxWinnerIds((r) => r.shoppingBrandCount),
+      goldenScore: findMaxWinnerIds((r) => r.goldenScore)
     }
   };
 }

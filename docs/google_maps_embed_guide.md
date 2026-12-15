@@ -1,5 +1,7 @@
 # Google Maps 雙無上限免費整合與安全隔離設定指南 ($0 Embed + Place ID)
 
+> **適用版本**：`v0.5.0`（於詳情面板及模組化 [AppModals.jsx](file:///workspaces/japan-travel-map-guide/src/components/AppModals.jsx) 中按需掛載）
+>
 > **核心原則**：前端底圖永久維持 **`MapLibre GL 6 + OpenFreeMap 3D + 日本國土地理院 (GSI)`**；透過 Google Maps Platform 中兩項 **No-Cost / Unlimited（$0 無次數上限）** 服務補強站內 360° 街景預覽與精準商家卡：
 > 1. **`Maps Embed API`**：無限免費嵌入 `360° 街頭實景 (streetview)` 與 `官方商家卡 (place)`。
 > 2. **`Places API (New) Text Search (IDs Only)`**：嚴格限定 `X-Goog-FieldMask: places.id`，無限免費批次取得並依 ToS §3.2.3 永久合法儲存 `googlePlaceId`。

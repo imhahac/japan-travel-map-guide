@@ -37,6 +37,81 @@ export function readJsonCacheSafe(filePath, fallback = {}) {
   return fallback;
 }
 
+const DAY_ORDER = ['一', '二', '三', '四', '五', '六', '日'];
+
+function formatDayGroup(indices = []) {
+  if (indices.length === 7) return '每日';
+  const sorted = [...new Set(indices)].sort((a, b) => a - b);
+  const ranges = [];
+  let start = sorted[0];
+  let prev = sorted[0];
+  for (let i = 1; i <= sorted.length; i++) {
+    const cur = sorted[i];
+    if (cur === prev + 1) {
+      prev = cur;
+    } else {
+      ranges.push(start === prev ? DAY_ORDER[start] : prev === start + 1 ? `${DAY_ORDER[start]}・${DAY_ORDER[prev]}` : `${DAY_ORDER[start]}～${DAY_ORDER[prev]}`);
+      start = cur;
+      prev = cur;
+    }
+  }
+  return ranges.join('、');
+}
+
+function collapsePerDaySchedule(text = '') {
+  // Match Schema.org comma-separated weekday entries (both EN abbreviations & normalized ZH days)
+  const parts = text
+    .split(/\s*(?:;|,(?=\s*(?:Mo|Tu|We|Th|Fr|Sa|Su|[一二三四五六日])\b))\s*/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length < 2) return '';
+
+  const dayToHours = new Map();
+  let extraParts = [];
+
+  for (const part of parts) {
+    let p = part;
+    for (const [re, label] of JA_WEEKDAY_MAP) {
+      p = p.replace(re, label);
+    }
+    const m = p.match(/^([一二三四五六日])\s+(.+)$/);
+    if (m) {
+      const idx = DAY_ORDER.indexOf(m[1]);
+      if (idx !== -1) {
+        const hrs = m[2]
+          .replace(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/g, '$1～$2')
+          .replace(/\boff\b|\bclosed\b/gi, '公休')
+          .trim();
+        dayToHours.set(idx, hrs);
+        continue;
+      }
+    }
+    extraParts.push(p.replace(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/g, '$1～$2'));
+  }
+
+  if (dayToHours.size < 2) return '';
+
+  // Group days by identical hours string
+  const byHours = new Map();
+  for (const [idx, hrs] of dayToHours.entries()) {
+    if (!byHours.has(hrs)) byHours.set(hrs, []);
+    byHours.get(hrs).push(idx);
+  }
+
+  // All 7 days identical -> single concise hours string!
+  if (dayToHours.size === 7 && byHours.size === 1 && extraParts.length === 0) {
+    const [onlyHours] = byHours.keys();
+    return /^00:00～24:00$/.test(onlyHours) ? '24小時營業' : onlyHours;
+  }
+
+  const orderedGroups = Array.from(byHours.entries())
+    .sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]))
+    .map(([hrs, idxs]) => `${formatDayGroup(idxs)} ${hrs}`);
+
+  return [...orderedGroups, ...extraParts].join(' / ');
+}
+
 /**
  * 將 OSM opening_hours 或常見日文營業時段正規化為簡潔易讀字串
  * @param {string} raw
@@ -56,6 +131,11 @@ export function normalizeOpeningHoursText(raw = '') {
 
   if (/^(24\/7|24時間営業|24時間|24小時)$/i.test(text)) {
     return '24小時營業';
+  }
+
+  const collapsed = collapsePerDaySchedule(text);
+  if (collapsed) {
+    return collapsed.slice(0, 220).trim();
   }
 
   // Convert OSM syntax e.g. "Mo-Fr 11:00-14:30, 17:30-22:00; Sa,Su 11:00-22:00; PH off"
@@ -89,7 +169,7 @@ export function normalizeOpeningHoursText(raw = '') {
       .replace(/24時間営業|24時間/g, '24小時營業');
   }
 
-  return text.slice(0, 160).trim();
+  return text.slice(0, 220).trim();
 }
 
 /**

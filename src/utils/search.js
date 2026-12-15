@@ -55,6 +55,74 @@ export function normalizeSearchText(str) {
     .trim();
 }
 
+const ROMAJI_TO_JA_ALIASES = {
+  shinjuku: '新宿',
+  shibuya: '澀谷',
+  ikebukuro: '池袋',
+  ueno: '上野',
+  akihabara: '秋葉原',
+  asakusa: '淺草',
+  ginza: '銀座',
+  tokyo: '東京',
+  shinagawa: '品川',
+  yokohama: '橫濱',
+  kyoto: '京都',
+  osaka: '大阪',
+  namba: '難波',
+  umeda: '梅田',
+  shinsaibashi: '心斎橋',
+  dotonbori: '道頓堀',
+  tennoji: '天王寺',
+  kobe: '神戶',
+  nara: '奈良',
+  nagoya: '名古屋',
+  fukuoka: '福岡',
+  hakata: '博多',
+  tenjin: '天神',
+  sapporo: '札幌',
+  sendai: '仙台',
+  hiroshima: '廣島',
+  okinawa: '沖繩',
+  naha: '那覇',
+  toyoko: '東橫inn',
+  apa: 'apa飯店',
+  ichiran: '一蘭',
+  ippudo: '一風堂',
+  sukiya: 'すき家',
+  matsuya: '松屋',
+  yoshinoya: '吉野家',
+  nakau: 'なか卯',
+  sushiro: '壽司郎',
+  kurazushi: '藏壽司',
+  hamazushi: 'はま寿司',
+  ootoya: '大戶屋',
+  yayoiken: 'やよい軒',
+  komeda: '客美多',
+  saizeriya: '薩莉亞',
+  marugame: '丸亀製麺',
+  hanamaru: 'はなまるうどん',
+  tenya: 'てんや',
+  donki: '唐吉訶德',
+  donquijote: '唐吉訶德',
+  matsukiyo: '松本清',
+  yodobashi: '友都八喜',
+  daiso: 'daiso',
+  ramen: '拉麵',
+  sushi: '壽司',
+  udon: '烏龍麵',
+  yakiniku: '燒肉',
+  yakitori: '燒鳥',
+  tonkatsu: '炸豬排',
+  curry: '咖哩',
+  unagi: '鰻魚'
+};
+
+function matchesTokenOrRomaji(text, token) {
+  if (text.includes(token)) return true;
+  const jaAlias = ROMAJI_TO_JA_ALIASES[token];
+  return jaAlias ? text.includes(jaAlias) : false;
+}
+
 export const REGION_PREFECTURE_MAP = {
   '北海道': ['北海道'],
   '東北': ['青森縣', '岩手縣', '宮城縣', '秋田縣', '山形縣', '福島縣'],
@@ -296,7 +364,7 @@ export function matchesSpotQuery(spot, rawQuery) {
 
   const haystack = getSpotSearchHaystack(spot);
   for (let i = 0; i < tokens.length; i++) {
-    if (!haystack.includes(tokens[i])) return false;
+    if (!matchesTokenOrRomaji(haystack, tokens[i])) return false;
   }
   return true;
 }
@@ -344,7 +412,7 @@ export function searchMapEntities(
     const combined = normalizeSearchText(
       `${ap.code} ${ap.name} ${ap.nameJa || ''} ${ap.prefecture || ''} ${ap.line || ''} ${ap.transitSummary || ''} 機場 空港 airport`
     );
-    if (tokens.every((t) => combined.includes(t))) {
+    if (tokens.every((t) => matchesTokenOrRomaji(combined, t))) {
       let score = 40;
       if (normalizeSearchText(ap.code) === normQuery) score = 120;
       else if (normalizeSearchText(ap.name).includes(normQuery)) score = 95;
@@ -362,7 +430,7 @@ export function searchMapEntities(
     const normLine = normalizeSearchText(st.line);
     const combined = `${normName} ${normPref} ${normLine}`;
 
-    if (tokens.every((t) => combined.includes(t))) {
+    if (tokens.every((t) => matchesTokenOrRomaji(combined, t))) {
       let score = 0;
       if (normName === normQuery || normName === `${normQuery}站`) score += 100;
       else if (normName.startsWith(normQuery)) score += 60;
@@ -381,7 +449,7 @@ export function searchMapEntities(
     const aliases = [b.id, b.label, b.shortLabel, ...(b.aliases || [])]
       .map(normalizeSearchText)
       .filter(Boolean);
-    const hit = tokens.every((t) => aliases.some((a) => a.includes(t)));
+    const hit = tokens.every((t) => aliases.some((a) => matchesTokenOrRomaji(a, t)));
     if (hit) {
       let score = 40;
       if (aliases.some((a) => a === normQuery)) score = 100;
@@ -402,7 +470,7 @@ export function searchMapEntities(
   CATEGORIES.forEach((cat) => {
     if (cat.id === 'all') return;
     const normLabel = normalizeSearchText(`${cat.id} ${cat.label}`);
-    if (tokens.every((t) => normLabel.includes(t))) {
+    if (tokens.every((t) => matchesTokenOrRomaji(normLabel, t))) {
       matchedBrands.push({
         type: 'category',
         id: cat.id,
@@ -418,7 +486,7 @@ export function searchMapEntities(
     subs.forEach((sub) => {
       if (sub.id === 'all') return;
       const normSub = normalizeSearchText(`${sub.id} ${sub.label}`);
-      if (tokens.every((t) => normSub.includes(t))) {
+      if (tokens.every((t) => matchesTokenOrRomaji(normSub, t))) {
         matchedBrands.push({
           type: 'subcategory',
           id: sub.id,
@@ -439,7 +507,7 @@ export function searchMapEntities(
   for (let i = 0; i < ALL_PREFECTURES.length; i++) {
     const p = ALL_PREFECTURES[i];
     const combined = `${p.normName} ${p.normRegion}`;
-    if (tokens.every((t) => combined.includes(t))) {
+    if (tokens.every((t) => matchesTokenOrRomaji(combined, t))) {
       const score = p.normName.startsWith(normQuery) ? 90 : (p.normName.includes(normQuery) ? 60 : 30);
       matchedPrefectures.push({ item: p, score });
     }
@@ -456,7 +524,7 @@ export function searchMapEntities(
     const haystack = getSpotSearchHaystack(spot);
     let matched = true;
     for (let t = 0; t < tokens.length; t++) {
-      if (!haystack.includes(tokens[t])) {
+      if (!matchesTokenOrRomaji(haystack, tokens[t])) {
         matched = false;
         break;
       }

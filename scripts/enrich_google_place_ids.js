@@ -220,8 +220,10 @@ if (process.argv[1] && process.argv[1].endsWith('enrich_google_place_ids.js')) {
   const verifyPro = args.includes('--verify-pro');
   const retryFailed = args.includes('--retry-failed');
 
-  const limit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 1000;
-  const qps = qpsArg ? parseInt(qpsArg.split('=')[1], 10) : 5;
+  const parsedLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : NaN;
+  const parsedQps = qpsArg ? parseInt(qpsArg.split('=')[1], 10) : NaN;
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 1000;
+  const qps = Number.isFinite(parsedQps) && parsedQps > 0 ? parsedQps : 5;
   const categories = catsArg
     ? catsArg
         .split('=')[1]

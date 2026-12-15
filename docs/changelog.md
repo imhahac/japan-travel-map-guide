@@ -4,7 +4,48 @@
 
 ---
 
-## [v0.4.1+] - 2026-12-12 ~ 2026-12-15
+## [v0.5.0] - 2026-12-15
+
+### 🛡️ 系統穩定性與手機端關鍵修復
+- **MapLibre GL 3D 向量地圖防崩潰強化 (`src/components/InteractiveMap.jsx`)**：
+  - 新增 `webglcontextlost` / `webglcontextrestored` 事件監聽與一鍵「重新恢復地圖」覆蓋層（解決手機切換瀏覽器分頁後背景回收白畫面問題）。
+  - 預設遠端底圖樣式請求逾時或失敗時，透過 `hasFallenBackStyleRef` 執行單次不可循環切換至日本國土地理院官方備援圖資（`gsi_pale`）。
+  - 加入 `ResizeObserver`（90ms 防抖）自動觸發 `map.resize()`，並於樣式切換重建後回復 `hoveredSpotIdRef` 高亮圓環。
+- **手機端三段式抽屜與觸控版面修正 (`src/styles/mobile_drawer.css`、`src/styles/layout.css`、`src/App.jsx`)**：
+  - 根治點擊卡片時 `el.scrollIntoView()` 把外層 `.main-content` 整體向上拉動導致抽屜與導覽按鈕錯位的隱患：改為直接捲動 `cardListRef.current` 並於 `.app-container` / `.main-content` 套用 `overflow: clip`。
+  - `.sidebar` 高度調整為 `86dvh`、修正 `snap-half` 捲動底部留白與 `.mobile-floating-controls` 隨抽屜狀態自動定位（`snap-full` 隱藏冗餘按鈕）；調整手機版右上地圖控制列為雙欄往下避開快速分類膠囊；窄螢幕進階篩選預設收合以保留更大結果瀏覽空間。
+- **跨分類遺漏與快捷鍵衝突修補**：
+  - `MapSearchBar.jsx` 補齊 `Tabelog 名店` 地圖快速膠囊；全域 `/` 搜尋快捷鍵新增阻擋 `.embed-modal-backdrop` 與 `.modal-backdrop`。
+  - `hotelCompare.js` 500m 周邊餐飲統計納入 `Tabelog名店`。
+
+### ✨ v0.5.0 UI/UX 優化與高價值新功能
+- **三態保守型日本時間 (JST) 即時營業狀態與過濾 (`src/utils/features.js`)**：
+  - 依 `Asia/Tokyo` 時區支援 `24H`、星期範圍、平日／週末與跨午夜時段判讀，對含 `※`、不定休、`L.O.` 等例外語句保守回傳 `unknown`；主欄支援一鍵過濾 `🟢 現在營業中 (JST)`（同步 `?open=1`）。
+- **旅途情境一鍵快篩 (`src/utils/contextModes.js`)**：
+  - 新增 `🌙 深夜急救`、`☔ 雨天地下直結`（嚴格地下街／車站共構且步行 ≤ 3 分）與 `✈️ 機場快線樞紐`（機場快線直達樞紐站步行 ≤ 8 分）三種情境，並整合 `?scene=` URL 狀態保存。
+- **英文／羅馬拼音跨實體模糊搜尋 (`src/utils/search.js`)**：
+  - 擴充 `ROMAJI_TO_JA_ALIASES` 與 `matchesTokenOrRomaji`，支援以 `shinjuku`、`ichiran`、`donki`、`toyoko`、`ramen` 等檢索車站、機場、品牌、分類與兩萬餘筆地標。
+- **飯店「黃金三角 4 維度」評分與 PK 比較 (`src/utils/hotelCompare.js`、`src/components/HotelCompareModal.jsx`)**：
+  - 新增 500m 深夜宵夜密度、1km 米其林/Tabelog 名店數、800m 連鎖購物品牌數與機場快線直達評級，即時計算 0～100 黃金三角綜合評分與最適合標籤。
+- **100% 離線日語指差溝通大字卡 (`src/constants/phrasebook.js`、`src/components/PhrasebookModal.jsx`)**：
+  - 收錄餐廳入座／點餐、購物退稅與飯店寄放／叫車實戰日語，支援依地標分類自動對應分頁及全螢幕高對比大字模式。
+- **多日行程 Day 1～14 / 時段排程、衝突提醒與純向量 PNG 成就圖卡 (`src/utils/collections.js`、`src/utils/achievementCard.js`)**：
+  - 路線模式支援指定每站 `Day 1～14` 與時段並隨 CSV 匯出、`checkScheduleConflict` 自動警告明確營業時間衝突；收藏管理彈窗新增五大類制霸統計與零 CORS 風險純向量 900×520 PNG 成就圖卡預覽下載。
+- **詳情面板上／下筆切換 (`src/components/SpotInspector.jsx`)**：
+  - 支援直接切換清單中上／下一間地標並同步移動地圖視野。
+
+### 🧱 全端技術債清理與模組化重構
+- **消除 Hooks 循環依賴與重複過濾邏輯**：
+  - 將 `App.jsx`（原 2,158 行）重構精簡至 **994 行**，抽離 `useMapFilters.js`（統一 `clearConditionFilters()` 徹底修正搜尋／定位切換漏清 `cuisine` / `contextScene` / `openNowOnly` 之盲區）、`useUrlShareSync.js`、`ResultsSidebar.jsx`、`SidebarBanners.jsx`、`MobileOverlayControls.jsx` 與 `AppModals.jsx`；透過 `ensureShardsLoadedRef` 移除 `App.jsx` 內的 GPS 同步 `setState` effect。
+- **地圖與樣式表領域拆解**：
+  - `InteractiveMap.jsx`（原 1,001 行）拆分出 `useMapOverlays.js` 與 `MapFloatingControls.jsx`（補齊圖層選單外部點擊／Esc 關閉）。
+  - 將 `components.css` 與 `features.css` 依載入順序拆分為 `components.css`、`mobile_drawer.css`、`map_search.css`、`collections.css`、`features_explore.css`、`features_ux.css`。
+- **完整品質與實機驗證**：
+  - `Oxlint` 達成 **0 errors、0 warnings**（50 檔案）；Vitest 擴充至 **35 份測試檔、228 項測試全數通過**；於 Debian ARM64 本機安裝 `Chromium 156` 透過 CDP 實測桌面（1280×800）與手機（390×844）WebGL 畫布與互動零錯誤通過。
+
+---
+
+## [v0.4.2] - 2026-12-12 ~ 2026-12-14
 
 ### 🏆 Tabelog 名店整合、百名店定向爬蟲與料理類型篩選升級
 - **新增「`Tabelog名店`」大類與全量／定向爬蟲（`scripts/scrapers/crawl_tabelog.js`）**：

@@ -10,6 +10,7 @@ import {
   setSpotNoteInGroup,
   setCustomSpotUrl,
   reorderSpotInGroup,
+  setSpotScheduleInGroup,
   addManualPinToGroup,
   mergeImportedCollectionsJson,
   toggleVisitedSpot,
@@ -120,6 +121,11 @@ export function useCollectionsState(showToast) {
     setCollectionsState((prev) => reorderSpotInGroup(prev, activeGroup.id, spotId, direction));
   }, [activeGroup]);
 
+  const handleUpdateSchedule = useCallback((spotId, slotInput) => {
+    if (!activeGroup) return;
+    setCollectionsState((prev) => setSpotScheduleInGroup(prev, activeGroup.id, spotId, slotInput));
+  }, [activeGroup]);
+
   const handleAddManualPin = useCallback((groupId, pinInput) => {
     const res = addManualPinToGroup(collectionsState, groupId || activeGroup?.id, pinInput);
     if (!res || !res.spot) return null;
@@ -164,6 +170,7 @@ export function useCollectionsState(showToast) {
     handleUpdateNote,
     handleUpdateCustomUrl,
     handleReorderSpot,
+    handleUpdateSchedule,
     handleAddManualPin
   };
 }

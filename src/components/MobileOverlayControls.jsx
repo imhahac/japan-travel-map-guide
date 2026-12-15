@@ -1,0 +1,115 @@
+import React from 'react';
+import { Navigation, X, List, Map as MapIcon } from 'lucide-react';
+import { buildWalkingNavUrl } from '../utils/navigation.js';
+import { sanitizeHttpUrl } from '../utils/sanitize.js';
+
+function getPreviewFallbackEmoji(spot) {
+  if (spot.category === '米其林餐廳') return '🎖️';
+  if (spot.category === 'Tabelog名店') return '🏆';
+  if (spot.category === '美食餐廳') return '🍜';
+  if (spot.category === '購物藥妝') return '🛍️';
+  if (spot.category === '便利商店') return '🏪';
+  if (spot.isCustom) return '⭐';
+  return '🏨';
+}
+
+export default function MobileOverlayControls({
+  selectedSpot,
+  selectedStation,
+  mobileDrawerSnap,
+  isMobileDrawerPeek,
+  inBoundsCount,
+  onSetDrawerSnap,
+  onClearSelectedSpot
+}) {
+  const safeImageUrl = selectedSpot ? sanitizeHttpUrl(selectedSpot.imageUrl) : '';
+
+  return (
+    <>
+      {selectedSpot && isMobileDrawerPeek && (
+        <div
+          className="mobile-spot-preview-card"
+          onClick={() => onSetDrawerSnap('half')}
+          role="button"
+          tabIndex={0}
+        >
+          <div className="preview-card-inner">
+            {safeImageUrl ? (
+              <img
+                src={safeImageUrl}
+                alt={selectedSpot.name}
+                className="preview-card-thumb"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
+            ) : (
+              <div className="preview-card-thumb preview-card-thumb-fallback" aria-hidden="true">
+                {getPreviewFallbackEmoji(selectedSpot)}
+              </div>
+            )}
+            <div className="preview-card-info">
+              <div className="preview-card-tags">
+                <span className="preview-badge-brand">{selectedSpot.brand || selectedSpot.category}</span>
+                {selectedSpot.walkMinutes && (
+                  <span className="preview-badge-walk">步行 {selectedSpot.walkMinutes} 分</span>
+                )}
+              </div>
+              <h4 className="preview-card-title">{selectedSpot.name}</h4>
+              <p className="preview-card-sub">
+                {selectedSpot.nearestStation ? `最鄰近：${selectedSpot.nearestStation}` : selectedSpot.address}
+              </p>
+            </div>
+          </div>
+          <div className="preview-card-actions">
+            <a
+              href={buildWalkingNavUrl(selectedSpot, selectedStation)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="preview-nav-btn"
+              title="開啟 Google 步行導航"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Navigation size={13} />
+              <span>導航</span>
+            </a>
+            <button
+              type="button"
+              className="preview-close-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClearSelectedSpot();
+              }}
+              aria-label="關閉預覽"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!(selectedSpot && isMobileDrawerPeek) && (
+        <div className={`mobile-floating-controls snap-${mobileDrawerSnap}`}>
+          <button
+            type="button"
+            className="mobile-view-switch-btn"
+            onClick={() => onSetDrawerSnap((prev) => (prev === 'peek' ? 'half' : 'peek'))}
+            aria-label={isMobileDrawerPeek ? '查看列表' : '查看地圖'}
+          >
+            {isMobileDrawerPeek ? (
+              <>
+                <List size={16} />
+                <span>查看列表 ({inBoundsCount})</span>
+              </>
+            ) : (
+              <>
+                <MapIcon size={16} />
+                <span>查看地圖</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}

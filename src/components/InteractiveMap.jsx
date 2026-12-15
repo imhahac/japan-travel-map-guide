@@ -6,20 +6,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 if (typeof maplibregl.setWorkerUrl === 'function' && maplibreWorkerUrl) {
   maplibregl.setWorkerUrl(maplibreWorkerUrl);
 }
-import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, MapPinPlus, Compass } from 'lucide-react';
-import { escapeHtml } from '../utils/sanitize.js';
-import {
-  MAPLIBRE_STYLE_PROVIDERS,
-  spotsToGeoJson,
-  createGeoJsonCircle
-} from '../utils/mapGeoJson.js';
-import {
-  createStationPinElement,
-  createExternalPinElement,
-  createRouteWaypointElement,
-  createUserGpsElement,
-  buildSpotPopupHtml
-} from '../utils/mapMarkers.js';
+import MapFloatingControls from './MapFloatingControls.jsx';
+import { useMapOverlays } from '../hooks/useMapOverlays.js';
+import { MAPLIBRE_STYLE_PROVIDERS } from '../utils/mapGeoJson.js';
 
 const EMPTY_FC = { type: 'FeatureCollection', features: [] };
 
@@ -95,6 +84,11 @@ export default function InteractiveMap({
     onViewportChangeRef.current = onViewportChange;
   }, [onViewportChange]);
 
+  const onNotifyRef = useRef(onNotify);
+  useEffect(() => {
+    onNotifyRef.current = onNotify;
+  }, [onNotify]);
+
   const selectedStationRef = useRef(selectedStation);
   useEffect(() => {
     selectedStationRef.current = selectedStation;
@@ -104,6 +98,10 @@ export default function InteractiveMap({
   useEffect(() => {
     hoveredSpotIdRef.current = hoveredSpotId;
   }, [hoveredSpotId]);
+
+  const hasFallenBackStyleRef = useRef(false);
+  const [mapRetryCount, setMapRetryCount] = useState(0);
+  const [contextLost, setContextLost] = useState(false);
 
   // 統一於 style.load 或初始化完成時掛載所有自訂 WebGL GeoJSON 圖層
   const attachCustomLayers = (map) => {
@@ -226,6 +224,12 @@ export default function InteractiveMap({
           'circle-stroke-color': '#ffffff'
         }
       });
+    } else if (map.getLayer('unclustered-hover-ring')) {
+      map.setFilter('unclustered-hover-ring', [
+        'all',
+        ['!', ['has', 'point_count']],
+        ['==', ['get', 'id'], hoveredSpotIdRef.current || '']
+      ]);
     }
   };
 
@@ -302,6 +306,57 @@ export default function InteractiveMap({
       isStyleReadyRef.current = true;
       attachCustomLayers(map);
     });
+
+    // 若初始遠端向量圖資樣式請求失敗（如弱網／機場），單次自動切換至國土地理院備援圖資，防止離線死循環
+    map.on('error', (ev) => {
+      if (!isStyleReadyRef.current && !hasFallenBackStyleRef.current && appliedStyleKeyRef.current !== 'gsi_pale') {
+        const msg = String(ev?.error?.message || ev?.message || '');
+        if (/style|failed to fetch|network|timeout|load/i.test(msg) || ev?.sourceId === undefined) {
+          hasFallenBackStyleRef.current = true;
+          const fallbackId = 'gsi_pale';
+          appliedStyleKeyRef.current = fallbackId;
+          setUserSelectedStyle(fallbackId);
+          map.setStyle(MAPLIBRE_STYLE_PROVIDERS[fallbackId].style);
+          onNotifyRef.current?.('預設 3D 圖資連線逾時，已自動切換為日本官方國土地理院備援圖資');
+        }
+      }
+    });
+
+    // WebGL 記憶體回收保護（手機切回瀏覽器分頁常見 context lost）
+    const canvasEl = typeof map.getCanvas === 'function' ? map.getCanvas() : null;
+    const handleContextLost = (ev) => {
+      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      setContextLost(true);
+    };
+    const handleContextRestored = () => {
+      setContextLost(false);
+      isStyleReadyRef.current = false;
+      const curProvider = MAPLIBRE_STYLE_PROVIDERS[appliedStyleKeyRef.current] || MAPLIBRE_STYLE_PROVIDERS.gsi_pale;
+      try {
+        map.setStyle(curProvider.style);
+        map.resize();
+      } catch {
+        setWebglError(true);
+      }
+    };
+    if (canvasEl) {
+      canvasEl.addEventListener('webglcontextlost', handleContextLost);
+      canvasEl.addEventListener('webglcontextrestored', handleContextRestored);
+    }
+
+    // 監聽容器實際尺寸變化（解決手機網址列伸縮、旋轉與抽屜切換造成地圖裁切空白）
+    const containerNode = mapContainerRef.current;
+    let resizeObserver = null;
+    let resizeTimer = null;
+    if (typeof ResizeObserver !== 'undefined' && containerNode) {
+      resizeObserver = new ResizeObserver(() => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          mapRef.current?.resize();
+        }, 90);
+      });
+      resizeObserver.observe(containerNode);
+    }
 
     // Cluster click: zoom in or show scrollable list Popup if maxZoom / overlapping
     map.on('click', 'clusters', async (e) => {
@@ -487,6 +542,12 @@ export default function InteractiveMap({
 
     return () => {
       if (moveTimer) clearTimeout(moveTimer);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeObserver?.disconnect();
+      if (canvasEl) {
+        canvasEl.removeEventListener('webglcontextlost', handleContextLost);
+        canvasEl.removeEventListener('webglcontextrestored', handleContextRestored);
+      }
       cancelLongPress();
       containerEl.removeEventListener('mousedown', handleMouseDown);
       containerEl.removeEventListener('touchstart', handleTouchStart);
@@ -498,7 +559,7 @@ export default function InteractiveMap({
       mapRef.current = null;
       isStyleReadyRef.current = false;
     };
-  }, []);
+  }, [mapRetryCount]);
 
   // 2. Switch Style Dynamically (skip initial mount duplicate setStyle)
   useEffect(() => {
@@ -510,212 +571,33 @@ export default function InteractiveMap({
     map.setStyle(provider.style);
   }, [effectiveStyleKey]);
 
-  // 3. Update Spots WebGL Supercluster Source
-  useEffect(() => {
-    const map = mapRef.current;
-    const byId = new Map();
-    spots.forEach((s) => {
-      if (s?.id) byId.set(s.id, s);
-    });
-    spotsByIdRef.current = byId;
-
-    const fc = spotsToGeoJson(spots);
-    spotsGeoJsonRef.current = fc;
-    if (spots.length === 0) popupRef.current?.remove();
-
-    if (map && isStyleReadyRef.current) {
-      map.getSource('spots-source')?.setData(fc);
-    }
-  }, [spots]);
-
-  // 4. Update Hover Highlight Filter on GPU
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !isStyleReadyRef.current || !map.getLayer('unclustered-hover-ring')) return;
-    map.setFilter('unclustered-hover-ring', [
-      'all',
-      ['!', ['has', 'point_count']],
-      ['==', ['get', 'id'], hoveredSpotId || '']
-    ]);
-  }, [hoveredSpotId]);
-
-  // 5. Update Walking Circles (Station + External + Nearby GPS)
-  useEffect(() => {
-    const map = mapRef.current;
-    const features = [];
-
-    if (selectedStation && typeof selectedStation.lat === 'number' && typeof selectedStation.lng === 'number') {
-      const c500 = createGeoJsonCircle(selectedStation.lng, selectedStation.lat, 500);
-      c500.properties = { ...c500.properties, fillColor: '#10b981', fillOpacity: 0.12, strokeColor: '#10b981' };
-      const c1000 = createGeoJsonCircle(selectedStation.lng, selectedStation.lat, 1000);
-      c1000.properties = { ...c1000.properties, fillColor: '#f59e0b', fillOpacity: 0.06, strokeColor: '#f59e0b' };
-      features.push(c1000, c500);
-    }
-
-    if (externalPin && typeof externalPin.lat === 'number' && typeof externalPin.lng === 'number') {
-      const c500 = createGeoJsonCircle(externalPin.lng, externalPin.lat, 500);
-      c500.properties = { ...c500.properties, fillColor: '#7c3aed', fillOpacity: 0.1, strokeColor: '#7c3aed' };
-      const c1000 = createGeoJsonCircle(externalPin.lng, externalPin.lat, 1000);
-      c1000.properties = { ...c1000.properties, fillColor: '#a855f7', fillOpacity: 0.05, strokeColor: '#a855f7' };
-      features.push(c1000, c500);
-    }
-
-    if (isNearbyMode && userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number') {
-      const c500 = createGeoJsonCircle(userLocation.lng, userLocation.lat, 500);
-      c500.properties = { ...c500.properties, fillColor: '#10b981', fillOpacity: 0.1, strokeColor: '#10b981' };
-      features.push(c500);
-      if (nearbyRadius >= 1000) {
-        const c1000 = createGeoJsonCircle(userLocation.lng, userLocation.lat, 1000);
-        c1000.properties = { ...c1000.properties, fillColor: '#f59e0b', fillOpacity: 0.05, strokeColor: '#f59e0b' };
-        features.push(c1000);
-      }
-      if (nearbyRadius > 1000) {
-        const cOuter = createGeoJsonCircle(userLocation.lng, userLocation.lat, nearbyRadius);
-        cOuter.properties = { ...cOuter.properties, fillColor: '#3b82f6', fillOpacity: 0.03, strokeColor: '#2563eb' };
-        features.push(cOuter);
-      }
-    }
-
-    const fc = { type: 'FeatureCollection', features };
-    walkingCirclesRef.current = fc;
-    if (map && isStyleReadyRef.current) {
-      map.getSource('walking-circles-source')?.setData(fc);
-    }
-  }, [selectedStation, externalPin, isNearbyMode, userLocation, nearbyRadius]);
-
-  // 6. Station DOM Marker & FlyTo
-  useEffect(() => {
-    const map = mapRef.current;
-    stationMarkerRef.current?.remove();
-    stationMarkerRef.current = null;
-    if (!map || !selectedStation || typeof selectedStation.lat !== 'number' || typeof selectedStation.lng !== 'number') return;
-
-    const popup = new maplibregl.Popup({ offset: 22 }).setHTML(`
-      <div style="font-family: inherit; padding: 6px; text-align: center;">
-        <div style="font-size: 11px; color: #b45309; font-weight: 700;">主要樞紐車站</div>
-        <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${escapeHtml(selectedStation.name)}</div>
-        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">生活圈內有 ${Number(selectedStation.count) || 0} 間周邊飯店 / 店家</div>
-      </div>
-    `);
-
-    stationMarkerRef.current = new maplibregl.Marker({ element: createStationPinElement() })
-      .setLngLat([selectedStation.lng, selectedStation.lat])
-      .setPopup(popup)
-      .addTo(map);
-
-    map.flyTo({ center: [selectedStation.lng, selectedStation.lat], zoom: 15, duration: 1100 });
-  }, [selectedStation]);
-
-  // 7. External Place DOM Markers (Multi-pin + Single Focused)
-  useEffect(() => {
-    const map = mapRef.current;
-    externalMarkersRef.current.forEach((m) => m.remove());
-    externalMarkersRef.current = [];
-    if (!map) return;
-
-    const pinsToRender = [];
-    const seenIds = new Set();
-    if (Array.isArray(externalPins)) {
-      externalPins.forEach((p) => {
-        if (p && typeof p.lat === 'number' && typeof p.lng === 'number' && !seenIds.has(p.id)) {
-          seenIds.add(p.id);
-          pinsToRender.push(p);
-        }
-      });
-    }
-    if (externalPin && typeof externalPin.lat === 'number' && typeof externalPin.lng === 'number' && !seenIds.has(externalPin.id)) {
-      pinsToRender.push(externalPin);
-    }
-
-    const isMulti = pinsToRender.length > 1;
-    pinsToRender.forEach((place, idx) => {
-      const isFocused = Boolean(externalPin && externalPin.id === place.id) || !isMulti;
-      const el = createExternalPinElement(isMulti ? idx + 1 : null, isFocused);
-      el.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        onSelectExternalPinRef.current?.(place);
-      });
-
-      const marker = new maplibregl.Marker({ element: el })
-        .setLngLat([place.lng, place.lat])
-        .addTo(map);
-      externalMarkersRef.current.push(marker);
-    });
-  }, [externalPin, externalPins]);
-
-  // 8. User GPS DOM Marker
-  useEffect(() => {
-    const map = mapRef.current;
-    userMarkerRef.current?.remove();
-    userMarkerRef.current = null;
-    if (!map || !userLocation || typeof userLocation.lat !== 'number' || typeof userLocation.lng !== 'number') return;
-
-    userMarkerRef.current = new maplibregl.Marker({ element: createUserGpsElement() })
-      .setLngLat([userLocation.lng, userLocation.lat])
-      .addTo(map);
-  }, [userLocation]);
-
-  // 9. Route Polyline & Numbered Waypoint DOM Markers
-  useEffect(() => {
-    const map = mapRef.current;
-    routeMarkersRef.current.forEach((m) => m.remove());
-    routeMarkersRef.current = [];
-
-    const valid = (routeSpots || []).filter((s) => s && typeof s.lat === 'number' && typeof s.lng === 'number');
-    const fc =
-      valid.length >= 2
-        ? {
-            type: 'FeatureCollection',
-            features: [
-              {
-                type: 'Feature',
-                geometry: { type: 'LineString', coordinates: valid.map((s) => [s.lng, s.lat]) },
-                properties: {}
-              }
-            ]
-          }
-        : EMPTY_FC;
-
-    routeLineRef.current = fc;
-    if (map && isStyleReadyRef.current) {
-      map.getSource('route-line-source')?.setData(fc);
-    }
-
-    if (map && valid.length >= 2) {
-      valid.forEach((s, idx) => {
-        const el = createRouteWaypointElement(idx + 1);
-        el.title = `${idx + 1}. ${s.name}`;
-        el.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          onSelectSpotRef.current?.(s);
-        });
-        const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([s.lng, s.lat])
-          .addTo(map);
-        routeMarkersRef.current.push(marker);
-      });
-    }
-  }, [routeSpots]);
-
-  // 10. Focus Selected Spot & Open Popup (or close Popup when deselected)
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    if (!selectedSpot) {
-      popupRef.current?.remove();
-      return;
-    }
-    if (typeof selectedSpot.lat !== 'number' || typeof selectedSpot.lng !== 'number') return;
-
-    if (!selectedSpot.isExternal) {
-      map.flyTo({ center: [selectedSpot.lng, selectedSpot.lat], zoom: 16, duration: 950 });
-    }
-    if (popupRef.current) popupRef.current.remove();
-    popupRef.current = new maplibregl.Popup({ maxWidth: '295px', offset: 14 })
-      .setLngLat([selectedSpot.lng, selectedSpot.lat])
-      .setHTML(buildSpotPopupHtml(selectedSpot, selectedStationRef.current))
-      .addTo(map);
-  }, [selectedSpot]);
+  // 3-10. Sync MapLibre sources, markers, route polyline & selected popup
+  useMapOverlays({
+    mapRef,
+    popupRef,
+    isStyleReadyRef,
+    spotsByIdRef,
+    spotsGeoJsonRef,
+    walkingCirclesRef,
+    routeLineRef,
+    stationMarkerRef,
+    externalMarkersRef,
+    routeMarkersRef,
+    userMarkerRef,
+    onSelectSpotRef,
+    onSelectExternalPinRef,
+    selectedStationRef,
+    spots,
+    selectedSpot,
+    selectedStation,
+    externalPin,
+    externalPins,
+    routeSpots,
+    hoveredSpotId,
+    userLocation,
+    isNearbyMode,
+    nearbyRadius
+  });
 
   const handleZoomIn = () => mapRef.current?.zoomIn({ duration: 250 });
   const handleZoomOut = () => mapRef.current?.zoomOut({ duration: 250 });
@@ -772,7 +654,33 @@ export default function InteractiveMap({
           <p>您的裝置或瀏覽器目前停用了 WebGL，仍可透過左側清單與搜尋功能查看日本地標與步行導航。</p>
         </div>
       ) : (
-        <div id="maplibre-map" ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+        <>
+          <div id="maplibre-map" ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+          {contextLost && (
+            <div className="map-webgl-fallback" style={{ position: 'absolute', inset: 0, zIndex: 1050 }}>
+              <h4>地圖畫面已因背景省電暫停</h4>
+              <p>手機切換分頁或記憶體釋放後暫時休眠，點擊下方按鈕即可立即恢復地圖顯示。</p>
+              <button
+                type="button"
+                className="btn-action btn-primary"
+                onClick={() => {
+                  setContextLost(false);
+                  if (mapRef.current) {
+                    try {
+                      mapRef.current.remove();
+                    } catch {
+                      // ignore
+                    }
+                    mapRef.current = null;
+                  }
+                  setMapRetryCount((c) => c + 1);
+                }}
+              >
+                重新恢復地圖
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {isPinDropMode && (
@@ -791,113 +699,27 @@ export default function InteractiveMap({
         </div>
       )}
 
-      <div className="map-floating-panel">
-        <div style={{ position: 'relative' }}>
-          <button
-            className="map-control-btn"
-            onClick={() => setShowLayerMenu((prev) => !prev)}
-            title="切換地圖圖層風格"
-            aria-label="切換地圖圖層風格"
-          >
-            <Layers size={18} color="#00489d" />
-          </button>
-
-          {showLayerMenu && (
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              right: '48px',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              borderRadius: '12px',
-              boxShadow: 'var(--shadow-lg)',
-              padding: '0.4rem',
-              width: '235px',
-              zIndex: 1100,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.3rem'
-            }}>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, padding: '0.2rem 0.5rem' }}>
-                選擇向量 / 官方地圖圖資
-              </div>
-              {Object.values(MAPLIBRE_STYLE_PROVIDERS).map((p) => (
-                <button
-                  key={p.id}
-                  onClick={() => {
-                    setUserSelectedStyle(p.id);
-                    setShowLayerMenu(false);
-                  }}
-                  style={{
-                    background: effectiveStyleKey === p.id ? 'var(--primary-light)' : 'transparent',
-                    color: effectiveStyleKey === p.id ? 'var(--primary)' : 'var(--text-main)',
-                    border: 'none',
-                    textAlign: 'left',
-                    padding: '0.45rem 0.6rem',
-                    borderRadius: '6px',
-                    fontSize: '0.78rem',
-                    fontWeight: effectiveStyleKey === p.id ? 700 : 500,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between'
-                  }}
-                >
-                  <span>{p.name}</span>
-                  {effectiveStyleKey === p.id && <span style={{ fontSize: '0.75rem' }}>✓</span>}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <button
-          className={`map-control-btn map-3d-btn ${is3DMode ? 'active-3d' : ''}`}
-          onClick={handleToggle3D}
-          title={is3DMode ? '切換回 2D 平面視角' : '切換為 3D 立體建築視角'}
-          aria-label="切換 2D / 3D 視角"
-        >
-          <span>{is3DMode ? '2D' : '3D'}</span>
-        </button>
-
-        <button
-          className="map-control-btn"
-          onClick={handleResetNorth}
-          title="指北針歸零（重設旋轉與傾角）"
-          aria-label="重設正北方向"
-        >
-          <Compass size={17} />
-        </button>
-
-        {onRequestManualPin && (
-          <button
-            className={`map-control-btn ${isPinDropMode ? 'active-pin-drop' : ''}`}
-            onClick={() => setIsPinDropMode((prev) => !prev)}
-            title="在地圖手動插針建立自訂私房點（或桌機右鍵／手機長按地圖）"
-            aria-label="手動插針建立私房點"
-          >
-            <MapPinPlus size={18} color={isPinDropMode ? '#ffffff' : '#7c3aed'} />
-          </button>
-        )}
-
-        <button
-          className={`map-control-btn ${isLocating ? 'locating' : ''}`}
-          onClick={handleLocateMe}
-          title="定位我的目前位置"
-          aria-label="定位我的目前位置"
-        >
-          <Locate size={18} color="var(--primary)" />
-        </button>
-        <button className="map-control-btn" onClick={handleResetJapan} title="重設地圖檢視全日本">
-          <RotateCcw size={16} />
-        </button>
-        <button className="map-control-btn map-zoom-btn" onClick={handleZoomIn} title="放大">
-          <ZoomIn size={18} />
-        </button>
-        <button className="map-control-btn map-zoom-btn" onClick={handleZoomOut} title="縮小">
-          <ZoomOut size={18} />
-        </button>
-      </div>
+      <MapFloatingControls
+        showLayerMenu={showLayerMenu}
+        onToggleLayerMenu={() => setShowLayerMenu((prev) => !prev)}
+        onCloseLayerMenu={() => setShowLayerMenu(false)}
+        effectiveStyleKey={effectiveStyleKey}
+        onSelectStyle={(styleId) => {
+          setUserSelectedStyle(styleId);
+          setShowLayerMenu(false);
+        }}
+        is3DMode={is3DMode}
+        onToggle3D={handleToggle3D}
+        onResetNorth={handleResetNorth}
+        isPinDropMode={isPinDropMode}
+        onTogglePinDrop={() => setIsPinDropMode((prev) => !prev)}
+        hasManualPinHandler={Boolean(onRequestManualPin)}
+        isLocating={isLocating}
+        onLocateMe={handleLocateMe}
+        onResetJapan={handleResetJapan}
+        onZoomIn={handleZoomIn}
+        onZoomOut={handleZoomOut}
+      />
     </div>
   );
 }

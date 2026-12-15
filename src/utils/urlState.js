@@ -25,6 +25,7 @@ const VALID_REGIONS = new Set([
   '九州・沖繩'
 ]);
 const VALID_WALK = new Set(['all', '3', '5', '10']);
+const VALID_SCENES = new Set(['all', 'late_night', 'rainy_indoor', 'airport_arrival']);
 
 function cleanParam(raw, maxLen = 60) {
   if (typeof raw !== 'string') return '';
@@ -91,6 +92,18 @@ export function parseFilterUrlParams(searchStr = '', hashStr = '') {
     hasAny = true;
   }
 
+  const scene = cleanParam(params.get('scene') || '', 30);
+  if (scene && scene !== 'all' && VALID_SCENES.has(scene)) {
+    parsed.contextScene = scene;
+    hasAny = true;
+  }
+
+  const openNow = cleanParam(params.get('open') || '', 6);
+  if (openNow === '1' || openNow === 'true') {
+    parsed.openNowOnly = true;
+    hasAny = true;
+  }
+
   const station = cleanParam(params.get('station') || '', 40);
   if (station) {
     parsed.station = station;
@@ -123,6 +136,8 @@ export function buildFilterUrlSearch({
   selectedRegion = '全部地區',
   selectedPrefecture = '全部都道府縣',
   walkFilter = 'all',
+  contextScene = 'all',
+  openNowOnly = false,
   selectedStation = null,
   searchQuery = '',
   selectedSpotId = ''
@@ -149,6 +164,12 @@ export function buildFilterUrlSearch({
   }
   if (walkFilter && walkFilter !== 'all' && VALID_WALK.has(String(walkFilter))) {
     params.set('walk', String(walkFilter));
+  }
+  if (contextScene && contextScene !== 'all' && VALID_SCENES.has(contextScene)) {
+    params.set('scene', contextScene);
+  }
+  if (openNowOnly) {
+    params.set('open', '1');
   }
   if (selectedStation?.name) {
     params.set('station', cleanParam(selectedStation.name, 40));

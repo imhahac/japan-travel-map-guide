@@ -6,6 +6,7 @@
   height: 100dvh;
   width: 100vw;
   position: relative;
+  overflow: clip;
 }
 
 /* Top Navigation Bar */
@@ -125,7 +126,7 @@
   flex: 1;
   display: flex;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Sidebar */

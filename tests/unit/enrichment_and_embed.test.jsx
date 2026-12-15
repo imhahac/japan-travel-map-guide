@@ -15,6 +15,7 @@ import {
   buildGoogleEmbedStreetViewUrl,
   buildGoogleEmbedPlaceUrl
 } from '../../src/utils/navigation.js';
+import { sanitizeTelHref } from '../../src/utils/sanitize.js';
 import SpotEmbedModal from '../../src/components/SpotEmbedModal.jsx';
 import SpotInspector from '../../src/components/SpotInspector.jsx';
 
@@ -30,8 +31,27 @@ describe('Phase 1 & 2 資料補遺與 Google Embed 免費整合測試', () => {
     expect(normalizeOpeningHoursText('Mo-Fr 11:00-14:30; Sa,Su 11:00-22:00; PH off')).toBe(
       '一～五 11:00～14:30 / 六,日 11:00～22:00 / 國定假日 公休'
     );
+    expect(
+      normalizeOpeningHoursText(
+        'Fr 10:00-21:00, Mo 10:00-21:00, Sa 10:00-21:00, Su 10:00-21:00, Th 10:00-21:00, Tu 10:00-21:00, We 10:00-21:00'
+      )
+    ).toBe('10:00～21:00');
+    expect(
+      normalizeOpeningHoursText(
+        'Fr 10:30-16:00, 17:00-23:00, Mo 10:30-16:00, 17:00-22:00, Sa 10:00-16:00, 17:00-23:00, Su 10:00-16:00, 17:00-22:00, Th 10:30-16:00, 17:00-22:00, Tu 10:30-16:00, 17:00-22:00, We 10:30-16:00, 17:00-22:00'
+      )
+    ).toBe(
+      '一～四 10:30～16:00, 17:00～22:00 / 五 10:30～16:00, 17:00～23:00 / 六 10:00～16:00, 17:00～23:00 / 日 10:00～16:00, 17:00～22:00'
+    );
     expect(normalizeOpeningHoursText('24時間営業')).toBe('24小時營業');
     expect(normalizeOpeningHoursText('-')).toBe('');
+  });
+
+  it('sanitizeTelHref 過濾非法字元並阻擋異常協定注入', () => {
+    expect(sanitizeTelHref('03-1234-5678')).toBe('tel:03-1234-5678');
+    expect(sanitizeTelHref('+81 3-1234-5678 (內線)')).toBe('tel:+813-1234-5678');
+    expect(sanitizeTelHref('javascript:alert(1)')).toBe('');
+    expect(sanitizeTelHref('123')).toBe('');
   });
 
   it('extractHoursFromLegacyNotes 僅萃取真實營業時段，不採信「以門市公告為準」', () => {

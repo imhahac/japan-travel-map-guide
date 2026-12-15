@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Search } from 'lucide-react';
 import { TRAVEL_FEATURES } from '../utils/features.js';
+import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
 
 export default function ActiveFiltersStrip({
   activeFilterCount,
@@ -14,6 +15,8 @@ export default function ActiveFiltersStrip({
   selectedPrefecture,
   walkFilter,
   selectedFeatures = [],
+  contextScene = 'all',
+  openNowOnly = false,
   onToggleFavoritesOnly,
   onClearSearchQuery,
   onClearCategory,
@@ -23,7 +26,9 @@ export default function ActiveFiltersStrip({
   onClearRegion,
   onClearPrefecture,
   onClearWalkFilter,
-  onRemoveFeature
+  onRemoveFeature,
+  onClearContextScene,
+  onClearOpenNow
 }) {
   if (activeFilterCount <= 0) return null;
 
@@ -110,6 +115,22 @@ export default function ActiveFiltersStrip({
           </button>
         </span>
       ))}
+      {contextScene !== 'all' && (
+        <span className="filter-pill-tag scene-tag">
+          <span>{CONTEXT_SCENE_MODES.find((m) => m.id === contextScene)?.label || contextScene}</span>
+          <button type="button" onClick={onClearContextScene} aria-label="清除情境模式">
+            <X size={11} />
+          </button>
+        </span>
+      )}
+      {openNowOnly && (
+        <span className="filter-pill-tag open-tag">
+          <span>🟢 營業中 (JST)</span>
+          <button type="button" onClick={onClearOpenNow} aria-label="清除營業中篩選">
+            <X size={11} />
+          </button>
+        </span>
+      )}
     </div>
   );
 }

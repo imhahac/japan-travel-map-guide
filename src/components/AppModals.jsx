@@ -1,0 +1,138 @@
+import React, { lazy, Suspense } from 'react';
+import TaxiAddressModal from './TaxiAddressModal.jsx';
+import SpotEmbedModal from './SpotEmbedModal.jsx';
+import ManualPinModal from './ManualPinModal.jsx';
+import { MAX_COMPARE_HOTELS } from '../utils/hotelCompare.js';
+
+const CollectionsModal = lazy(() => import('./CollectionsModal.jsx'));
+const HotelCompareModal = lazy(() => import('./HotelCompareModal.jsx'));
+const PhrasebookModal = lazy(() => import('./PhrasebookModal.jsx'));
+
+export default function AppModals({
+  compareHotels,
+  onOpenCompareModal,
+  onClearCompareHotels,
+  onRemoveCompareHotel,
+  isCompareModalOpen,
+  onCloseCompareModal,
+  combinedSpots,
+  stations,
+  onFocusHotel,
+  isCollectionsModalOpen,
+  onCloseCollectionsModal,
+  collectionsState,
+  resolveShardsForSpotIds,
+  ensureShardsLoaded,
+  onSelectCollectionGroup,
+  onCreateGroup,
+  onRenameGroup,
+  onDeleteGroup,
+  onImportJson,
+  activeGroupId,
+  manualPinCoords,
+  onSaveManualPin,
+  onCloseManualPin,
+  taxiCardSpot,
+  onCloseTaxiCard,
+  embedPreview,
+  onCloseEmbedPreview,
+  phrasebookModal,
+  onClosePhrasebook,
+  showToast
+}) {
+  return (
+    <>
+      {compareHotels.length > 0 && (
+        <div className="floating-compare-tray" role="region" aria-label="飯店 PK 比較托盤">
+          <span className="compare-tray-text">
+            ⚖️ 已選 <strong>{compareHotels.length}</strong>/{MAX_COMPARE_HOTELS} 間飯店
+          </span>
+          <button
+            type="button"
+            className="compare-tray-go"
+            disabled={compareHotels.length < 2}
+            onClick={onOpenCompareModal}
+          >
+            {compareHotels.length < 2 ? '再選 1 間即可 PK' : '開始 PK 比較'}
+          </button>
+          <button type="button" className="banner-reset-btn" onClick={onClearCompareHotels}>
+            清空
+          </button>
+        </div>
+      )}
+
+      {isCollectionsModalOpen && (
+        <Suspense fallback={null}>
+          <CollectionsModal
+            isOpen={isCollectionsModalOpen}
+            onClose={onCloseCollectionsModal}
+            collectionsState={collectionsState}
+            allSpots={combinedSpots}
+            spotsById={new Map(combinedSpots.map((s) => [s.id, s]))}
+            resolveShardsForSpotIds={resolveShardsForSpotIds}
+            ensureShardsLoaded={ensureShardsLoaded}
+            onSelectGroup={onSelectCollectionGroup}
+            onCreateGroup={(name) => {
+              onCreateGroup(name);
+              showToast(`已建立分組「${name}」`);
+            }}
+            onRenameGroup={(groupId, name) => {
+              onRenameGroup(groupId, name);
+              showToast(`已重新命名為「${name}」`);
+            }}
+            onDeleteGroup={(groupId) => {
+              onDeleteGroup(groupId);
+              showToast('已刪除該分組');
+            }}
+            onImportJson={onImportJson}
+            onNotify={showToast}
+          />
+        </Suspense>
+      )}
+
+      {isCompareModalOpen && (
+        <Suspense fallback={null}>
+          <HotelCompareModal
+            isOpen={isCompareModalOpen}
+            hotels={compareHotels}
+            allSpots={combinedSpots}
+            stations={stations}
+            onRemoveHotel={onRemoveCompareHotel}
+            onClearAll={onClearCompareHotels}
+            onFocusHotel={onFocusHotel}
+            onClose={onCloseCompareModal}
+          />
+        </Suspense>
+      )}
+
+      {manualPinCoords && (
+        <ManualPinModal
+          key={`${manualPinCoords.lat},${manualPinCoords.lng}`}
+          coords={manualPinCoords}
+          groups={collectionsState.groups}
+          activeGroupId={activeGroupId}
+          onSave={onSaveManualPin}
+          onClose={onCloseManualPin}
+        />
+      )}
+
+      <TaxiAddressModal spot={taxiCardSpot} onClose={onCloseTaxiCard} />
+
+      <SpotEmbedModal
+        spot={embedPreview?.spot || null}
+        initialMode={embedPreview?.mode || 'streetview'}
+        onClose={onCloseEmbedPreview}
+      />
+
+      {phrasebookModal && (
+        <Suspense fallback={null}>
+          <PhrasebookModal
+            isOpen={Boolean(phrasebookModal)}
+            spot={phrasebookModal.spot || null}
+            onClose={onClosePhrasebook}
+          />
+        </Suspense>
+      )}
+    </>
+  );
+}

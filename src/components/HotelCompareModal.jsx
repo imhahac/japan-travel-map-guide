@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { X, Trophy, Train, Utensils, ShoppingBag, Store, ExternalLink, MapPin } from 'lucide-react';
+import { X, Trophy, Train, Utensils, ShoppingBag, Store, ExternalLink, MapPin, Moon, Sparkles, Plane } from 'lucide-react';
 import { compareHotelsSurrounding } from '../utils/hotelCompare.js';
 import { TRAVEL_FEATURES } from '../utils/features.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
@@ -84,6 +84,30 @@ export default function HotelCompareModal({
               </tr>
             </thead>
             <tbody>
+              <tr className="compare-golden-row">
+                <td className="compare-metric-label">
+                  <Sparkles size={13} />
+                  <span>黃金三角總評分</span>
+                </td>
+                {items.map(({ hotel, goldenScore, bestForLabel, isAirportHub }) => (
+                  <td key={hotel.id} className={winners.goldenScore.has(hotel.id) ? 'is-winner' : ''}>
+                    <div className="compare-cell-val compare-golden-val">
+                      <strong className="compare-score-num">{goldenScore}</strong>
+                      <span className="compare-sub-val">/ 100 分</span>
+                      {renderWinBadge(winners.goldenScore, hotel.id)}
+                    </div>
+                    <div className="compare-best-for-row">
+                      <span className="compare-best-for-pill">{bestForLabel}</span>
+                      {isAirportHub && (
+                        <span className="compare-airport-badge" title="鄰近機場快線直達樞紐">
+                          <Plane size={10} /> 機場快線
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+
               <tr>
                 <td className="compare-metric-label">
                   <Train size={13} />
@@ -171,6 +195,51 @@ export default function HotelCompareModal({
                     <div className="compare-cell-val">
                       <strong>{totalAmenities}</strong> 處
                       {renderWinBadge(winners.totalAmenities, hotel.id)}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="compare-metric-label">
+                  <Moon size={13} />
+                  <span>500m 深夜宵夜/24H</span>
+                </td>
+                {items.map(({ hotel, lateNightCount }) => (
+                  <td key={hotel.id} className={winners.lateNightCount.has(hotel.id) ? 'is-winner' : ''}>
+                    <div className="compare-cell-val">
+                      <strong>{lateNightCount}</strong> 處
+                      {renderWinBadge(winners.lateNightCount, hotel.id)}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="compare-metric-label">
+                  <Trophy size={13} />
+                  <span>1km 米其林/Tabelog</span>
+                </td>
+                {items.map(({ hotel, gourmetPrestigeCount }) => (
+                  <td key={hotel.id} className={winners.gourmetPrestigeCount.has(hotel.id) ? 'is-winner' : ''}>
+                    <div className="compare-cell-val">
+                      <strong>{gourmetPrestigeCount}</strong> 家
+                      {renderWinBadge(winners.gourmetPrestigeCount, hotel.id)}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="compare-metric-label">
+                  <ShoppingBag size={13} />
+                  <span>800m 連鎖購物品牌</span>
+                </td>
+                {items.map(({ hotel, shoppingBrandCount }) => (
+                  <td key={hotel.id} className={winners.shoppingBrandCount.has(hotel.id) ? 'is-winner' : ''}>
+                    <div className="compare-cell-val">
+                      <strong>{shoppingBrandCount}</strong> 品牌
+                      {renderWinBadge(winners.shoppingBrandCount, hotel.id)}
                     </div>
                   </td>
                 ))}

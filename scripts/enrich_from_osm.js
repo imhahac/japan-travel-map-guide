@@ -266,7 +266,8 @@ if (process.argv[1] && process.argv[1].endsWith('enrich_from_osm.js')) {
   const allFlag = args.includes('--all');
   const dryRun = args.includes('--dry-run');
 
-  const limitTiles = allFlag ? 0 : limitArg ? parseInt(limitArg.split('=')[1], 10) : 50;
+  const parsedLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : NaN;
+  const limitTiles = allFlag ? 0 : Number.isFinite(parsedLimit) && parsedLimit >= 0 ? parsedLimit : 50;
   const categories = catsArg
     ? catsArg
         .split('=')[1]

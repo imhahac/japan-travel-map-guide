@@ -16,12 +16,20 @@ import {
   ArrowDown,
   CheckCircle2,
   Share2,
-  Clock
+  Clock,
+  AlertTriangle
 } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
-import { sanitizeHttpUrl } from '../utils/sanitize.js';
+import { sanitizeHttpUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { formatDistanceWalk } from '../utils/nearby.js';
+import { evaluateJapanOpenStatus } from '../utils/features.js';
+import {
+  SCHEDULE_SLOTS,
+  SCHEDULE_SLOT_LABELS,
+  MAX_SCHEDULE_DAY,
+  checkScheduleConflict
+} from '../utils/collections.js';
 
 function getCategoryPlaceholderMeta(spot) {
   if (spot.isCustom || spot.category === '自訂私房點') {
@@ -104,9 +112,13 @@ export default function SpotCard({
   routeIndex = null,
   totalRouteCount = 0,
   legInfo = null,
-  onMoveRoute
+  onMoveRoute,
+  scheduleEntry = null,
+  onUpdateSchedule
 }) {
   const [failedImgUrl, setFailedImgUrl] = useState('');
+  const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
+  const scheduleConflict = routeIndex !== null ? checkScheduleConflict(spot, scheduleEntry) : null;
 
   // Calculate distance from GPS location (Nearby Mode) or selected station
   let distText = '';
@@ -126,6 +138,7 @@ export default function SpotCard({
   const showRealImage = Boolean(safeImageUrl) && failedImgUrl !== safeImageUrl;
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeGoogleMapUrl = sanitizeHttpUrl(spot.googleMapUrl) || buildGoogleMapSearchUrl(spot);
+  const safeTelHref = sanitizeTelHref(spot.phone);
   const placeholder = getCategoryPlaceholderMeta(spot);
   const PlaceholderIcon = placeholder.Icon;
   const bookingLabel = getBookingButtonLabel(spot);
@@ -285,6 +298,11 @@ export default function SpotCard({
           <div className="card-hours-row" title={`營業時間：${spot.openingHours}`}>
             <Clock size={12} style={{ flexShrink: 0 }} />
             <span className="card-hours-text">{spot.openingHours}</span>
+            {openStatusMeta.label && (
+              <span className={`jst-open-badge status-${openStatusMeta.status}`}>
+                {openStatusMeta.label}
+              </span>
+            )}
           </div>
         )}
 
@@ -327,6 +345,50 @@ export default function SpotCard({
                 ↓ 距下一站 {legInfo.distText}（步行約 {legInfo.walkMins} 分）
               </span>
             )}
+            {onUpdateSchedule && (
+              <div className="route-schedule-row">
+                <select
+                  aria-label="選擇行程天數"
+                  className="route-schedule-select"
+                  value={scheduleEntry?.day || ''}
+                  onChange={(e) =>
+                    onUpdateSchedule(spot.id, {
+                      day: e.target.value ? Number(e.target.value) : null,
+                      slot: scheduleEntry?.slot || ''
+                    })
+                  }
+                >
+                  <option value="">不限天數</option>
+                  {Array.from({ length: MAX_SCHEDULE_DAY }, (_, i) => i + 1).map((d) => (
+                    <option key={d} value={d}>Day {d}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label="選擇行程時段"
+                  className="route-schedule-select"
+                  value={scheduleEntry?.slot || ''}
+                  onChange={(e) =>
+                    onUpdateSchedule(spot.id, {
+                      day: scheduleEntry?.day || null,
+                      slot: e.target.value
+                    })
+                  }
+                >
+                  <option value="">不限時段</option>
+                  {SCHEDULE_SLOTS.map((slotKey) => (
+                    <option key={slotKey} value={slotKey}>
+                      {SCHEDULE_SLOT_LABELS[slotKey]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            {scheduleConflict && (
+              <div className="route-schedule-conflict" title={scheduleConflict}>
+                <AlertTriangle size={12} />
+                <span>{scheduleConflict}</span>
+              </div>
+            )}
           </div>
         )}
 
@@ -353,9 +415,9 @@ export default function SpotCard({
               <span>{bookingLabel}</span>
               <ExternalLink size={13} />
             </a>
-          ) : spot.phone ? (
+          ) : safeTelHref ? (
             <a
-              href={`tel:${spot.phone}`}
+              href={safeTelHref}
               className="btn-action btn-primary"
               title="撥打電話"
             >

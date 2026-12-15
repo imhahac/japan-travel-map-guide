@@ -91,7 +91,7 @@ function extractRestaurantJsonLd(html) {
 async function fetchPhotonReverseAddress(lat, lng) {
   try {
     const res = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}`, {
-      headers: { 'User-Agent': 'JapanTravelMapGuide/0.4.1' },
+      headers: { 'User-Agent': 'JapanTravelMapGuide/0.5.0' },
       signal: AbortSignal.timeout(5000)
     });
     if (!res.ok) return null;

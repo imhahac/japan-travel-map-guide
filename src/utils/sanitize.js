@@ -34,6 +34,19 @@ export function sanitizeHttpUrl(rawUrl) {
   return '';
 }
 
+/**
+ * 過濾並正規化 tel: 撥號連結，僅允許數字、+ 與 -，避免非電話字元注入 href
+ */
+export function sanitizeTelHref(rawPhone) {
+  if (!rawPhone || typeof rawPhone !== 'string') return '';
+  const normalized = rawPhone
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[^0-9+-]/g, '');
+  const digits = normalized.replace(/[^0-9]/g, '');
+  if (digits.length < 6 || digits.length > 20) return '';
+  return `tel:${normalized}`;
+}
+
 const TRACKING_QUERY_PARAMS = [
   'fbclid',
   'igshid',

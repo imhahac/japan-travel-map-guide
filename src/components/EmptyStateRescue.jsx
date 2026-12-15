@@ -13,6 +13,8 @@ export default function EmptyStateRescue({
   selectedSubcategory,
   selectedCategory,
   selectedStation,
+  contextScene = 'all',
+  openNowOnly = false,
   isSidebarSearchingExternal,
   sidebarExternalResults = [],
   sidebarExternalError = '',
@@ -27,6 +29,8 @@ export default function EmptyStateRescue({
   onResetBrand,
   onResetCuisine,
   onClearStation,
+  onResetContextScene,
+  onResetOpenNow,
   onResetAllFilters
 }) {
   const trimmedQuery = (searchQuery || '').trim();
@@ -200,6 +204,24 @@ export default function EmptyStateRescue({
             className="rescue-suggestion-btn"
           >
             <span>🚉 解除 {selectedStation.name} 聚焦範圍</span>
+          </button>
+        )}
+        {contextScene !== 'all' && onResetContextScene && (
+          <button
+            type="button"
+            onClick={onResetContextScene}
+            className="rescue-suggestion-btn"
+          >
+            <span>✨ 關閉情境快篩模式</span>
+          </button>
+        )}
+        {openNowOnly && onResetOpenNow && (
+          <button
+            type="button"
+            onClick={onResetOpenNow}
+            className="rescue-suggestion-btn"
+          >
+            <span>🕒 顯示含非當前時段之所有門市</span>
           </button>
         )}
       </div>

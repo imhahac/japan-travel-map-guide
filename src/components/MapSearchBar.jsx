@@ -11,6 +11,7 @@ import {
   BedDouble,
   Utensils,
   Award,
+  Trophy,
   ShoppingBag,
   Store,
   Heart,
@@ -41,6 +42,7 @@ const QUICK_MAP_CHIPS = [
   { id: '飯店', label: '飯店旅館', icon: BedDouble, color: '#00489d' },
   { id: '美食餐廳', label: '在地美食', icon: Utensils, color: '#ea580c' },
   { id: '米其林餐廳', label: '米其林餐廳', icon: Award, color: '#991b1b' },
+  { id: 'Tabelog名店', label: 'Tabelog 名店', icon: Trophy, color: '#b45309' },
   { id: '購物藥妝', label: '購物藥妝', icon: ShoppingBag, color: '#ca8a04' },
   { id: '便利商店', label: '便利商店', icon: Store, color: '#16a34a' }
 ];
@@ -132,7 +134,9 @@ export default function MapSearchBar({
     const handleGlobalKeyDown = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
       const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
-      const hasOpenModal = Boolean(document.querySelector('.collections-modal-backdrop, .taxi-modal-backdrop'));
+      const hasOpenModal = Boolean(
+        document.querySelector('.collections-modal-backdrop, .taxi-modal-backdrop, .embed-modal-backdrop, .modal-backdrop')
+      );
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

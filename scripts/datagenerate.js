@@ -40,7 +40,12 @@ async function fetchSheetCsv(sheetId, gid) {
     signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching gid ${gid}`);
-  return await res.text();
+  const contentType = res.headers.get('content-type') || '';
+  const body = await res.text();
+  if (/text\/html/i.test(contentType) || body.trimStart().startsWith('<')) {
+    throw new Error(`Google Sheet gid ${gid} returned HTML instead of CSV (check sharing visibility)`);
+  }
+  return body;
 }
 
 function parseCsv(csvText) {

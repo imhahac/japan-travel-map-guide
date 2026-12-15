@@ -17,14 +17,14 @@
 
 ## 一、系統架構與環境需求
 
-- **目前版本**：`v0.4.1+`（`vite.config.js` 建置時自動注入版本號、Git Build Hash 與台北建置時間，產出不快取之 `dist/version.json` 與對應版號之 `public/sw.js` 快取命名空間）
+- **目前版本**：`v0.5.0`（`vite.config.js` 自 `package.json` 讀取版本號並於建置時注入版本號、Git Build Hash 與台北建置時間，產出不快取之 `dist/version.json` 與對應版號之 `public/sw.js` 快取命名空間）
 - **前端核心**：React 19 + Vite 8 + MapLibre GL 6 + OpenFreeMap 3D 向量地圖 + PWA
 - **運行環境**：Node.js >= 20.x（GitHub Actions 全面使用 Node 24）
-- **品質檢驗**：Vitest 5（**33 份測試檔、211 項測試**）+ Testing Library + jsdom + Oxlint
+- **品質檢驗**：Vitest 5（**35 份測試檔、228 項測試**）+ Testing Library + jsdom + Oxlint（`0 errors / 0 warnings`）+ 本機 Chromium Remote Debugging（桌面 1280×800／手機 390×844 WebGL 實機驗證）
 - **雙軌主機代管**：
   - **GitHub Pages**（`imhahac.github.io/japan-travel-map-guide/`）
   - **Cloudflare Pages**（`japan-travel-map-guide.pages.dev`，透過 `cloudflare/wrangler-action@v4` 部署，搭配 `public/_headers` 管理快取與安全標頭）
-- **資料規模**：**20,292 筆**日本全國精準地標（飯店 634、在地美食 10,844、米其林餐廳 1,068、Tabelog 名店 919、購物藥妝 6,804、便利商店 23）、**332 座**權威物理車站、**7 大國際機場**，切分為 **8 區按需分片 JSON**
+- **資料規模**：**20,297 筆**日本全國精準地標（飯店 634、在地美食 10,849、米其林餐廳 1,068、Tabelog 名店 919、購物藥妝 6,804、便利商店 23）、**332 座**權威物理車站、**7 大國際機場**，切分為 **8 區按需分片 JSON**
 
 ---
 
@@ -40,9 +40,15 @@ npm install
 npm run dev
 
 # 3. 執行靜態檢查、全部測試與建置
-npm run lint    # Oxlint 靜態分析 (0 errors)
-npm test        # Vitest 33 份測試檔、211 項測試全數通過
+npx oxlint src/ # Oxlint 靜態分析 (0 errors, 0 warnings)
+npm test        # Vitest 35 份測試檔、228 項測試全數通過
 npm run build   # 執行 scripts/datagenerate.js 重產分片並打包 dist/
+
+# 4. 本機 Chromium Remote Debugging 實機雙端 QA（需先安裝 chromium）
+chromium --headless=new --no-sandbox --disable-dev-shm-usage \
+  --use-gl=angle --use-angle=swiftshader --enable-webgl \
+  --remote-debugging-port=9222 --user-data-dir="$HOME/.config/google-chrome" about:blank &
+npx vite preview --port 4173 --strictPort --host 127.0.0.1
 ```
 
 ---
@@ -62,7 +68,7 @@ npm run build   # 執行 scripts/datagenerate.js 重產分片並打包 dist/
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **20,292 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
+即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **20,297 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
 
 | 變數名稱 | 存放位置 | 必要性 | 說明與範例 |
 | :--- | :---: | :---: | :--- |
@@ -85,7 +91,7 @@ npm run build   # 執行 scripts/datagenerate.js 重產分片並打包 dist/
 
 | 工作流檔案 | 觸發條件 | 主要工作內容 |
 | :--- | :--- | :--- |
-| `ci_test.yml` | Push / PR to `main` | Node 24 執行 `npm ci`、`npm test`（33 檔 / 211 項）、`npm run build` 與同庫 PR Cloudflare Pages Preview |
+| `ci_test.yml` | Push / PR to `main` | Node 24 執行 `npm ci`、`npm test`（35 檔 / 228 項）、`npm run build` 與同庫 PR Cloudflare Pages Preview |
 | `deploy.yml` | Push to `main` / 每日 UTC 00:00 / 手動 | 執行 `oxlint`、`npm test`、`npm run build`，並平行發布至 GitHub Pages 與 Cloudflare Pages |
 | `crawl_toyoko.yml` | 排程／手動 | 執行東橫 INN 官網全量爬蟲與更新種子庫 |
 | `crawl_queue.yml` | 每 6 小時／手動 | 讀取試算表「待爬清單」分頁，經 SSRF 驗證與解析後寫入正式分頁 |
