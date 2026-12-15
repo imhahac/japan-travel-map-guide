@@ -782,10 +782,13 @@
   z-index: 2;
 }
 
-.compare-metric-label {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+.compare-metric-label svg {
+  vertical-align: -2px;
+  margin-right: 0.35rem;
+}
+
+.mobile-visited-inline-badge {
+  display: none;
 }
 
 .compare-hotel-col {

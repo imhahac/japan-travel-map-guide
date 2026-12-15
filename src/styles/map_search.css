@@ -751,13 +751,11 @@
     min-height: 38px;
   }
 
-  .card-fav-btn,
-  .card-visited-btn,
-  .card-share-btn {
-    min-width: 30px;
-    min-height: 30px;
-    width: 30px;
-    height: 30px;
+  .card-fav-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
   }
 
   .mobile-drawer-header-bar {

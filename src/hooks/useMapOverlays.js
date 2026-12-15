@@ -239,7 +239,8 @@ export function useMapOverlays({
     if (typeof selectedSpot.lat !== 'number' || typeof selectedSpot.lng !== 'number') return;
 
     if (!selectedSpot.isExternal) {
-      map.flyTo({ center: [selectedSpot.lng, selectedSpot.lat], zoom: 16, duration: 950 });
+      const targetZoom = typeof map.getZoom === 'function' ? Math.max(map.getZoom(), 16) : 16;
+      map.flyTo({ center: [selectedSpot.lng, selectedSpot.lat], zoom: targetZoom, duration: 950 });
     }
     if (popupRef.current) popupRef.current.remove();
     popupRef.current = new maplibregl.Popup({ maxWidth: '295px', offset: 14 })

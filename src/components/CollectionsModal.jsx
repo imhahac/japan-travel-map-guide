@@ -64,8 +64,12 @@ export default function CollectionsModal({
       if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', onKeyDown);
+    const visitedIds = collectionsState?.visitedIds || [];
+    if (visitedIds.length > 0 && resolveShardsForSpotIds && ensureShardsLoaded) {
+      resolveShardsForSpotIds(visitedIds).then((shards) => ensureShardsLoaded(shards)).catch(() => {});
+    }
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, collectionsState?.visitedIds, resolveShardsForSpotIds, ensureShardsLoaded]);
 
   const activeGroup = collectionsState?.groups?.find(
     (g) => g.id === collectionsState.activeGroupId

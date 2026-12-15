@@ -219,6 +219,8 @@ describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
     render(
       <SpotCard
         spot={spots[0]}
+        isVisited
+        onToggleVisited={vi.fn()}
         onSelect={() => {}}
         routeIndex={0}
         totalRouteCount={1}
@@ -226,6 +228,7 @@ describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
         onUpdateSchedule={onUpdateSchedule}
       />
     );
+    expect(screen.getByLabelText('取消已去過標記').className).toContain('is-visited');
     expect(screen.getByText(/晚餐時段可能與營業時間/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('選擇行程天數'), { target: { value: '3' } });
     expect(onUpdateSchedule).toHaveBeenCalledWith('1', { day: 3, slot: 'dinner' });

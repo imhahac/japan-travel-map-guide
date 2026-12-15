@@ -235,6 +235,7 @@
 
 /* Dark mode overrides for v0.4.2 elements & MapLibre popup */
 [data-theme='dark'] .badge-visited,
+[data-theme='dark'] .mobile-visited-inline-badge,
 [data-theme='dark'] .card-visited-btn.is-visited,
 [data-theme='dark'] .btn-visited-active {
   background: rgba(22, 163, 74, 0.22) !important;

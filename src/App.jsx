@@ -182,7 +182,7 @@ export default function App() {
     searchQuery, setSearchQuery,
     selectedStation, setSelectedStation,
     showFavoritesOnly, setShowFavoritesOnly,
-    setIsRouteMode,
+    isRouteMode, setIsRouteMode,
     setHasUserInteracted,
     syncWithMapBounds, setSyncWithMapBounds,
     isExploreMode,
@@ -265,8 +265,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedSpot, externalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, isCollectionsModalOpen, isCompareModalOpen]);
 
+  const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
-    mapControlsRef.current?.invalidateSize?.();
+    if (prevCollapsedRef.current !== isDesktopSidebarCollapsed) {
+      prevCollapsedRef.current = isDesktopSidebarCollapsed;
+      mapControlsRef.current?.invalidateSize?.();
+    }
   }, [isDesktopSidebarCollapsed]);
 
   const handleCopyAddress = useCallback((address) => {

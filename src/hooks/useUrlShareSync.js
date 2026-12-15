@@ -23,6 +23,7 @@ export function useUrlShareSync({
   showToast
 }) {
   const hasAppliedUrlParamsRef = useRef(false);
+  const pendingUrlSpotIdRef = useRef('');
 
   const {
     selectedCategory, setSelectedCategory,
@@ -87,13 +88,20 @@ export function useUrlShareSync({
   // 2. Restore URL query params once stations are loaded (#share= takes precedence)
   useEffect(() => {
     if (hasAppliedUrlParamsRef.current || stations.length === 0) return;
-    hasAppliedUrlParamsRef.current = true;
-    if (window.location.hash.startsWith('#share=')) return;
+    if (window.location.hash.startsWith('#share=')) {
+      hasAppliedUrlParamsRef.current = true;
+      return;
+    }
 
     const urlState = parseFilterUrlParams(window.location.search);
-    if (!urlState) return;
+    if (!urlState) {
+      hasAppliedUrlParamsRef.current = true;
+      return;
+    }
 
+    pendingUrlSpotIdRef.current = urlState.spotId || '';
     Promise.resolve().then(() => {
+      hasAppliedUrlParamsRef.current = true;
       if (urlState.category) setSelectedCategory(urlState.category);
       if (urlState.subcategory) setSelectedSubcategory(urlState.subcategory);
       if (urlState.brand) setSelectedBrand(urlState.brand);
@@ -120,16 +128,19 @@ export function useUrlShareSync({
       if (urlState.spotId) {
         const customMatch = customSpots?.[urlState.spotId];
         if (customMatch) {
+          pendingUrlSpotIdRef.current = '';
           setSelectedSpot(customMatch);
           if (customMatch.lat && customMatch.lng) mapControlsRef.current?.flyTo?.(customMatch.lat, customMatch.lng, 16);
         } else {
           ensureSearchLiteLoaded().then(async (lite) => {
             const target = lite?.find((s) => s.id === urlState.spotId);
             if (!target) {
+              pendingUrlSpotIdRef.current = '';
               showToast('找不到指定的地標，可能已下架或連結有誤');
               return;
             }
             const merged = await ensureShardsLoaded([target.shard || getShardIdForSpot(target)]);
+            pendingUrlSpotIdRef.current = '';
             const fullSpot = merged.find((s) => s.id === urlState.spotId) || target;
             setSelectedSpot(fullSpot);
             if (fullSpot.lat && fullSpot.lng) mapControlsRef.current?.flyTo?.(fullSpot.lat, fullSpot.lng, 16);
@@ -192,7 +203,9 @@ export function useUrlShareSync({
       openNowOnly,
       selectedStation,
       searchQuery,
-      selectedSpotId: selectedSpot && !selectedSpot.isExternal ? selectedSpot.id : ''
+      selectedSpotId:
+        (selectedSpot && !selectedSpot.isExternal ? selectedSpot.id : '') ||
+        pendingUrlSpotIdRef.current
     });
     if (nextSearch !== window.location.search) {
       window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}${window.location.hash}`);

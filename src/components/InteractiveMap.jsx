@@ -9,6 +9,8 @@ if (typeof maplibregl.setWorkerUrl === 'function' && maplibreWorkerUrl) {
 import MapFloatingControls from './MapFloatingControls.jsx';
 import { useMapOverlays } from '../hooks/useMapOverlays.js';
 import { MAPLIBRE_STYLE_PROVIDERS } from '../utils/mapGeoJson.js';
+import { escapeHtml } from '../utils/sanitize.js';
+import { buildSpotPopupHtml } from '../utils/mapMarkers.js';
 
 const EMPTY_FC = { type: 'FeatureCollection', features: [] };
 
@@ -358,13 +360,11 @@ export default function InteractiveMap({
       resizeObserver.observe(containerNode);
     }
 
-    // Cluster click: zoom in or show scrollable list Popup if maxZoom / overlapping
-    map.on('click', 'clusters', async (e) => {
-      const feature = e.features?.[0];
+    const handleClusterFeatureClick = async (feature) => {
       if (!feature) return;
-      const clusterId = feature.properties.cluster_id;
+      const clusterId = feature.properties?.cluster_id;
       const source = map.getSource('spots-source');
-      if (!source) return;
+      if (!source || clusterId === undefined) return;
 
       try {
         const zoom = await source.getClusterExpansionZoom(clusterId);
@@ -415,17 +415,15 @@ export default function InteractiveMap({
       } catch {
         // Ignore transient cluster query errors
       }
-    });
+    };
 
-    // Unclustered spot click
-    map.on('click', 'unclustered-point', (e) => {
-      const feature = e.features?.[0];
+    const handleUnclusteredFeatureClick = (feature) => {
       if (!feature) return;
       const spot = spotsByIdRef.current.get(feature.properties?.id);
       if (!spot) return;
       openPopupAt(spot.lng, spot.lat, buildSpotPopupHtml(spot, selectedStationRef.current));
       onSelectSpotRef.current?.(spot);
-    });
+    };
 
     const setCursor = (c) => {
       const canvas = map.getCanvas();
@@ -436,12 +434,35 @@ export default function InteractiveMap({
     map.on('mouseenter', 'unclustered-point', () => setCursor('pointer'));
     map.on('mouseleave', 'unclustered-point', () => setCursor(''));
 
-    // Map click (layer menu close + pin-drop mode)
+    // 統一地圖點擊分派（含 ±7px 觸控容錯，防止觸控／滑鼠微偏點擊無反應）
     map.on('click', (e) => {
       setShowLayerMenu(false);
       if (isPinDropModeRef.current && e?.lngLat) {
         setIsPinDropMode(false);
         onRequestManualPinRef.current?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
+        return;
+      }
+      if (!e?.point) return;
+      const queryLayers = ['clusters', 'unclustered-point'].filter((id) => map.getLayer(id));
+      if (queryLayers.length === 0) return;
+
+      let hits = map.queryRenderedFeatures(e.point, { layers: queryLayers });
+      if (!hits || hits.length === 0) {
+        const tol = 7;
+        hits = map.queryRenderedFeatures(
+          [
+            [e.point.x - tol, e.point.y - tol],
+            [e.point.x + tol, e.point.y + tol]
+          ],
+          { layers: queryLayers }
+        );
+      }
+      const target = hits?.[0];
+      if (!target) return;
+      if (target.layer?.id === 'clusters' || target.properties?.point_count !== undefined) {
+        void handleClusterFeatureClick(target);
+      } else {
+        handleUnclusteredFeatureClick(target);
       }
     });
 

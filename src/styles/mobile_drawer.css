@@ -65,19 +65,21 @@
     overflow: hidden;
   }
 
-  /* 收合狀態：固定露出 64px 底部條，保持全螢幕大地圖 */
+  /* 收合狀態：固定露出 68px 底部條，保持全螢幕大地圖 */
   .sidebar.collapsed {
-    transform: translateY(calc(100% - 64px));
+    transform: translateY(calc(100% - 68px));
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
   }
 
-  /* Mobile Drawer Header Bar (把手 + 即時狀態條) */
+  /* Mobile Drawer Header Bar (把手 + 即時狀態條，填滿 68px Peek 高度避免裁切下方按鈕) */
   .mobile-drawer-header-bar {
     width: 100%;
-    padding: 0.45rem 1rem 0.45rem 1rem;
+    min-height: 68px;
+    padding: 0.5rem 1rem 0.6rem 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
     user-select: none;
     background: var(--bg-card);
@@ -327,8 +329,34 @@
     display: none;
   }
 
+  .card-top-right-btns {
+    top: 4px;
+    right: 4px;
+    gap: 3px;
+  }
+
+  .card-image-box .card-visited-btn,
+  .card-image-box .card-share-btn {
+    display: none;
+  }
+
+  .mobile-visited-inline-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.35rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    vertical-align: middle;
+  }
+
   .card-compare-btn {
-    padding: 0.14rem 0.28rem !important;
+    height: 24px !important;
+    padding: 0 0.28rem !important;
   }
 
   .card-compare-btn span {

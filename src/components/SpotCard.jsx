@@ -210,7 +210,7 @@ export default function SpotCard({
           {onToggleVisited && (
             <button
               type="button"
-              className={`card-visited-btn ${isVisited ? 'active' : ''}`}
+              className={`card-visited-btn ${isVisited ? 'is-visited' : ''}`}
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleVisited(spot);
@@ -276,7 +276,10 @@ export default function SpotCard({
 
       <div className="card-body">
         <div>
-          <h3 className="card-title">{spot.name}</h3>
+          <h3 className="card-title">
+            <span>{spot.name}</span>
+            {isVisited && <span className="mobile-visited-inline-badge">✓ 已去過</span>}
+          </h3>
           {spot.nameJa && spot.nameJa !== spot.name && (
             <p className="card-subtext">{spot.nameJa}</p>
           )}
