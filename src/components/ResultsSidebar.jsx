@@ -79,6 +79,7 @@ export default function ResultsSidebar({
   onOpenTaxiCard,
   onOpenEmbedPreview,
   onOpenPhrasebook,
+  onFocusNearestFiltered,
   onResetAllFilters
 }) {
   const {
@@ -463,7 +464,9 @@ export default function ResultsSidebar({
             isSidebarSearchingExternal={isSidebarSearchingExternal}
             sidebarExternalResults={sidebarExternalResults}
             sidebarExternalError={sidebarExternalError}
-            onFitFilteredBounds={() => mapControlsRef.current?.fitSpotsBounds?.(filteredSpots)}
+            onFitFilteredBounds={
+              onFocusNearestFiltered || (() => mapControlsRef.current?.fitSpotsBounds?.(filteredSpots))
+            }
             onDisableBoundsSync={() => setSyncWithMapBounds(false)}
             onSelectExternalSpot={onSelectExternalSpot}
             onShowAllExternalSpots={onShowAllExternalSpots}

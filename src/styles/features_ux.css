@@ -1030,3 +1030,71 @@
     border-radius: 18px 18px 0 0;
   }
 }
+
+/* On-map empty viewport rescue banner when filter matches exist outside current zoomed area */
+.map-empty-rescue-banner {
+  position: absolute;
+  bottom: 3.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1025;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.65rem;
+  max-width: min(92%, 520px);
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(10px);
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+[data-theme='dark'] .map-empty-rescue-banner {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: #60a5fa;
+}
+
+.map-empty-rescue-text {
+  white-space: nowrap;
+}
+
+.map-empty-rescue-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.map-rescue-primary-btn,
+.map-rescue-secondary-btn {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.map-rescue-primary-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+}
+
+.map-rescue-secondary-btn {
+  background: var(--bg-page);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+  .map-empty-rescue-banner {
+    bottom: 8.1rem;
+    font-size: 0.75rem;
+    padding: 0.48rem 0.7rem;
+  }
+}

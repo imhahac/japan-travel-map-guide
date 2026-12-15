@@ -13,6 +13,7 @@ import { searchExternalJapanPlaces } from './utils/externalSearch.js';
 import { matchesSpotQuery, PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
 import AIRPORTS_DATA from './data/airports.json';
 import { getShardIdForSpot, getShardsForViewport } from './utils/shards.js';
+import { calculateDistance } from './utils/geo.js';
 import { resolveDrawerSnap, cycleDrawerSnapOnTap, getViewportForPoint } from './utils/nearby.js';
 import { MAX_COMPARE_HOTELS } from './utils/hotelCompare.js';
 import { useShardData } from './hooks/useShardData.js';
@@ -174,8 +175,8 @@ export default function App() {
   const {
     selectedCategory, setSelectedCategory,
     selectedSubcategory, setSelectedSubcategory,
-    setSelectedBrand,
-    setSelectedCuisine,
+    selectedBrand, setSelectedBrand,
+    selectedCuisine, setSelectedCuisine,
     selectedRegion, setSelectedRegion,
     selectedPrefecture, setSelectedPrefecture,
     setSelectedFeatures,
@@ -207,6 +208,9 @@ export default function App() {
     isNearbyMode,
     userLocation,
     nearbyRadius,
+    selectedCategory,
+    selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     selectedStation,
@@ -682,6 +686,23 @@ export default function App() {
     resetAllFilters();
   }, [setIsNearbyMode, resetAllFilters]);
 
+  const handleFocusNearestFiltered = useCallback(() => {
+    const valid = filteredSpots.filter((s) => typeof s.lat === 'number' && typeof s.lng === 'number');
+    if (valid.length === 0) return;
+    if (valid.length <= 12) {
+      mapControlsRef.current?.fitSpotsBounds?.(valid);
+      return;
+    }
+    const center = mapViewport?.center || { lat: 35.6812, lng: 139.7671 };
+    const nearest = [...valid]
+      .sort((a, b) =>
+        calculateDistance(center.lat, center.lng, a.lat, a.lng) -
+        calculateDistance(center.lat, center.lng, b.lat, b.lng)
+      )
+      .slice(0, 12);
+    mapControlsRef.current?.fitSpotsBounds?.(nearest);
+  }, [filteredSpots, mapViewport]);
+
   const handleDrawerTouchStart = (e) => {
   touchStartYRef.current = e.touches?.[0]?.clientY ?? null;
 };
@@ -851,6 +872,7 @@ return (
               onOpenTaxiCard={(sp) => setTaxiCardSpot(sp)}
               onOpenEmbedPreview={(sp, mode) => setEmbedPreview({ spot: sp, mode: mode || 'streetview' })}
               onOpenPhrasebook={(sp) => setPhrasebookModal({ spot: sp })}
+              onFocusNearestFiltered={handleFocusNearestFiltered}
               onResetAllFilters={handleResetAllFilters}
             />
           )}
@@ -914,6 +936,34 @@ return (
             theme={theme}
             onNotify={showToast}
           />
+
+          {!isExploreMode &&
+            !isLoadingData &&
+            syncWithMapBounds &&
+            inBoundsSpots.length === 0 &&
+            filteredSpots.length > 0 && (
+              <div className="map-empty-rescue-banner" role="region" aria-label="視野外地標導引">
+                <span className="map-empty-rescue-text">
+                  📍 此視野暫無符合門市（共收錄 <strong>{filteredSpots.length}</strong> 處）
+                </span>
+                <div className="map-empty-rescue-actions">
+                  <button
+                    type="button"
+                    className="map-rescue-primary-btn"
+                    onClick={handleFocusNearestFiltered}
+                  >
+                    🎯 移至最近門市
+                  </button>
+                  <button
+                    type="button"
+                    className="map-rescue-secondary-btn"
+                    onClick={() => setSyncWithMapBounds(false)}
+                  >
+                    🌐 顯示全區
+                  </button>
+                </div>
+              </div>
+            )}
 
           {(toastMessage || loadingShardText) && (
             <div className="map-toast" role="status" aria-live="polite">

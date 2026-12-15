@@ -8,6 +8,9 @@ export function useShardData({
   isNearbyMode,
   userLocation,
   nearbyRadius,
+  selectedCategory = 'all',
+  selectedBrand = 'all',
+  selectedCuisine = 'all',
   selectedRegion,
   selectedPrefecture,
   selectedStation,
@@ -113,6 +116,15 @@ export function useShardData({
       needed = getShardsForViewport(getViewportForPoint(userLocation.lat, userLocation.lng, nearbyRadius));
     } else if (selectedPrefecture !== '全部都道府縣' || selectedRegion !== '全部地區') {
       needed = getShardsForFilter({ region: selectedRegion, prefecture: selectedPrefecture });
+    } else if (
+      !selectedStation &&
+      (selectedCategory === 'Tabelog名店' ||
+        selectedCategory === '米其林餐廳' ||
+        selectedBrand !== 'all' ||
+        selectedCuisine !== 'all')
+    ) {
+      // 稀疏跨區分類／品牌／料理類型載入全部分片，避免因單一區域為 0 筆而誤判無門市
+      needed = ALL_SHARD_IDS;
     } else if (syncWithMapBounds && mapViewport) {
       needed = getShardsForViewport(mapViewport);
       if (selectedStation) {
@@ -156,6 +168,9 @@ export function useShardData({
     isNearbyMode,
     userLocation,
     nearbyRadius,
+    selectedCategory,
+    selectedBrand,
+    selectedCuisine,
     selectedRegion,
     selectedPrefecture,
     selectedStation,
