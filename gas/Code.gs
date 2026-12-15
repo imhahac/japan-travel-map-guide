@@ -35,7 +35,9 @@ const HEADERS = [
   'GoogleMapUrl',
   'ImageUrl',
   'Tags',
-  'Notes'
+  'Notes',
+  'OpeningHours',
+  'GooglePlaceId'
 ];
 
 const QUEUE_HEADERS = [
@@ -166,6 +168,10 @@ function doPost(e) {
 
       const rows = Array.isArray(postData.rows) ? postData.rows : [postData.row || postData];
       const existingData = sheet.getDataRange().getValues();
+      const headerRow = existingData[0] || [];
+      if (headerRow.length < HEADERS.length || !headerRow[18] || !headerRow[19]) {
+        sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#f3f4f6');
+      }
       const idMap = new Map();
 
       for (let r = 1; r < existingData.length; r++) {
@@ -200,7 +206,9 @@ function doPost(e) {
           item.googleMapUrl || item.GoogleMapUrl || '',
           item.imageUrl || item.ImageUrl || '',
           item.tags || item.Tags || '',
-          item.notes || item.Notes || ''
+          item.notes || item.Notes || '',
+          item.openingHours || item.OpeningHours || item.hours || '',
+          item.googlePlaceId || item.GooglePlaceId || ''
         ].map(sanitizeCellValue);
 
         const id = String(rowValues[0]);
@@ -209,6 +217,13 @@ function doPost(e) {
           // Preserve existing user custom notes if new item has empty notes
           if (!rowValues[17] && existing.data[17]) {
             rowValues[17] = existing.data[17];
+          }
+          // Preserve existing OpeningHours / GooglePlaceId if incoming item has empty values
+          if (!rowValues[18] && existing.data[18]) {
+            rowValues[18] = existing.data[18];
+          }
+          if (!rowValues[19] && existing.data[19]) {
+            rowValues[19] = existing.data[19];
           }
           existingData[existing.rowIndex] = rowValues;
           existing.data = rowValues;

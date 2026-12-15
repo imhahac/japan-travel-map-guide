@@ -161,6 +161,7 @@ export async function crawlBlueBottle(stationsList = [], options = {}) {
           address: item.address,
           lat: coord.lat,
           lng: coord.lng,
+          openingHours: item.hours || '',
           bookingUrl: 'https://store.bluebottlecoffee.jp/pages/cafes',
           tags: ['精品咖啡', '手沖咖啡', '設計空間'],
           notes: `藍瓶咖啡 ${item.title}，地址：${item.address}${item.hours ? `，營業時間：${item.hours}` : ''}。`

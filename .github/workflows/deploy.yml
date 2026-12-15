@@ -53,6 +53,7 @@ jobs:
           GID_MICHELIN: ${{ vars.GID_MICHELIN || secrets.GID_MICHELIN }}
           GID_CONVENIENCE: ${{ vars.GID_CONVENIENCE || secrets.GID_CONVENIENCE }}
           GID_SHOPPING: ${{ vars.GID_SHOPPING || secrets.GID_SHOPPING }}
+          VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY || '' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

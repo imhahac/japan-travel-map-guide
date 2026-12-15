@@ -328,11 +328,13 @@ export async function crawlDaisoRaw(options = {}) {
 
         let address = '';
         let tel = '';
+        let hoursText = '';
         if (res.ok) {
           const html = await res.text();
           const $ = cheerio.load(html);
           address = $('th:contains("住所") + td, dt:contains("住所") + dd').text().trim();
           tel = $('th:contains("電話番号") + td, dt:contains("電話番号") + dd').text().trim();
+          hoursText = $('th:contains("営業時間") + td, dt:contains("営業時間") + dd').text().replace(/\s+/g, ' ').trim();
         }
 
         if (!address) {
@@ -358,7 +360,7 @@ export async function crawlDaisoRaw(options = {}) {
           lat: s.lat,
           lng: s.lon,
           phone: tel && tel !== '－' ? tel : '',
-          hours: s.hours || '10:00～20:00',
+          openingHours: hoursText && hoursText !== '－' ? hoursText : (s.hours || ''),
           tags
         });
       } catch (err) {}

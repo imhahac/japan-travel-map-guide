@@ -102,6 +102,12 @@ export async function crawlMarugame(stationsList = [], options = {}) {
           const realPref = detectPrefectureFromAddress(fullAddress) || addr.addressRegion || '其他';
           const rawName = (data.name || '').trim();
           const storeCode = storeUrl.match(/\/(\d+)$/)?.[1] || `${Date.now()}`;
+          let openingHours = '';
+          if (Array.isArray(data.openingHours)) {
+            openingHours = data.openingHours[0] || '';
+          } else if (typeof data.openingHours === 'string') {
+            openingHours = data.openingHours;
+          }
 
           const spot = formatSpotRecord({
             id: `dining-marugame-${storeCode}`,
@@ -115,6 +121,7 @@ export async function crawlMarugame(stationsList = [], options = {}) {
             lat: Number(lat.toFixed(6)),
             lng: Number(lng.toFixed(6)),
             phone: data.telephone || '',
+            openingHours,
             bookingUrl: storeUrl,
             tags: ['讚岐烏龍麵', '現打烏龍麵', '平價美食'],
             notes: `丸亀製麺 日本現打讚岐烏龍麵專賣店，地址：${fullAddress}。`

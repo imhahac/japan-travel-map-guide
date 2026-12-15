@@ -15,7 +15,8 @@ import {
   ArrowUp,
   ArrowDown,
   CheckCircle2,
-  Share2
+  Share2,
+  Clock
 } from 'lucide-react';
 import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation.js';
 import { calculateDistance } from '../utils/geo.js';
@@ -279,6 +280,13 @@ export default function SpotCard({
             {spot.address || spot.prefecture}
           </span>
         </div>
+
+        {spot.openingHours && (
+          <div className="card-hours-row" title={`營業時間：${spot.openingHours}`}>
+            <Clock size={12} style={{ flexShrink: 0 }} />
+            <span className="card-hours-text">{spot.openingHours}</span>
+          </div>
+        )}
 
         {spot.tags && (
           <div className="card-tags">

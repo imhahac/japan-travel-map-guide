@@ -75,6 +75,7 @@ export async function crawlKomeda(stationsList = [], options = {}) {
           lat,
           lng,
           phone,
+          openingHours: hours,
           bookingUrl: `https://www.komeda.co.jp/shop/detail.html?id=${item.id}`,
           hasWifi: shop.has_wifi,
           hasPower: shop.has_power_supply,

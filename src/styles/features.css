@@ -1360,3 +1360,207 @@
   color: #e2e8f0;
   border-color: #475569;
 }
+
+/* Google Maps Embed Modal (On-Demand 360 Street View & Place Card) */
+.embed-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem;
+}
+
+.embed-modal-card {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90dvh;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.embed-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.embed-modal-title-group {
+  min-width: 0;
+}
+
+.embed-modal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.embed-modal-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.embed-modal-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.embed-modal-close:hover {
+  color: var(--text-main);
+  border-color: var(--primary);
+}
+
+.embed-modal-tabs {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.embed-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.embed-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.embed-modal-viewport {
+  position: relative;
+  width: 100%;
+  height: min(56vh, 440px);
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.embed-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-fallback-box {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.embed-fallback-icon {
+  color: var(--primary);
+}
+
+.embed-fallback-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.embed-fallback-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.embed-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.embed-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem 0.9rem;
+  padding: 0.65rem 1.05rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.embed-footer-switch-btn,
+.embed-footer-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: none;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.embed-footer-switch-btn:hover,
+.embed-footer-ext-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .embed-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .embed-modal-card {
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .embed-modal-viewport {
+    height: min(52vh, 380px);
+  }
+}

@@ -284,11 +284,22 @@ export async function crawlLoftRaw(options = {}) {
         }
       });
 
-      let hours = '10:00～21:00';
-      $d('dd, p').each((_, el) => {
+      let hours = '';
+      $d('dd, p, td').each((_, el) => {
         const txt = $d(el).text().trim();
-        if (/([0-9]{1,2}:[0-9]{2}～[0-9]{1,2}:[0-9]{2}|午前|午後)/.test(txt) && txt.includes('時')) {
-          hours = txt.slice(0, 40).replace(/\s+/g, ' ');
+        if (/([0-9]{1,2}:[0-9]{2}\s*[～~-]\s*[0-9]{1,2}:[0-9]{2}|午前|午後)/.test(txt) && txt.length <= 80) {
+          hours = txt.slice(0, 60).replace(/\s+/g, ' ');
+          return false;
+        }
+      });
+
+      let phone = '';
+      $d('dd, p, td').each((_, el) => {
+        const txt = $d(el).text().trim();
+        const pm = txt.match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
+        if (pm && txt.length <= 40) {
+          phone = pm[0];
+          return false;
         }
       });
 
@@ -306,7 +317,8 @@ export async function crawlLoftRaw(options = {}) {
           address,
           lat,
           lng,
-          hours,
+          phone,
+          openingHours: hours,
           tags: ['生活雜貨', '文具精品', '美妝生活']
         });
       }

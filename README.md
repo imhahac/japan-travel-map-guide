@@ -4,40 +4,41 @@
 >
 > **專為赴日自由行旅人打造的高精度「車站生活圈 + 美食評選 + 旅途實戰 PWA 導覽地圖」**。搭載 **MapLibre GL + OpenFreeMap 60fps 3D 向量地圖引擎**、8 大區按需分片＋`search_lite.json` v2 字典壓縮極速載入、全站統一搜尋、未收錄日本地點即時線上查詢（OSM Photon / GSI）與自訂私房點、**飯店 500m 生活圈 PK 比較**、**口袋名單「🧭 路線模式 + 🪄 順路最佳化」**、**「✅ 已去過」打卡標記**、**KML（Google My Maps）／CSV（Excel / Notion）安全匯出**、**`?spot=` 單店／`?cuisine=` 料理類型深度分享連結**、全螢幕計程車日文地址卡與雙軌靜態部署（GitHub Pages + Cloudflare Pages）。
 >
-> **完整收錄全日本 20,292 處通過日本國土範圍與門牌驗證的真實地標、332 座權威物理車站與 7 大國際機場**。
+> **完整收錄全日本 20,297 處通過日本國土範圍與門牌驗證的真實地標、332 座權威物理車站與 7 大國際機場**（其中 7,610 筆已含結構化營業時間、11,180 筆已含電話）。
 
 ![Version](https://img.shields.io/badge/Version-v0.4.1%2B-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-20%2C292-orange?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-20%2C297-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-332%20Stations%20%2B%207%20Airports-red?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-33%20Files%20%2F%20211%20Passed-brightgreen?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-34%20Files%20%2F%20220%20Passed-brightgreen?style=flat-square)
 
 ---
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → 最新 UX/UI、米其林餐廳、Tabelog 名店、料理類型篩選升級）。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → 最新 UX/UI、米其林餐廳、Tabelog 名店、料理類型與實景體驗升級）。
 - 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：8 分片按需載入與 `search_lite.json` v2、27 類統一料理類型正規化、1.25x 街廓步行模型、WebGL Supercluster 與資安防護規格。
 - 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：GitHub Pages ＋ Cloudflare Pages 雙軌部署、Node 24 GitHub Actions、Secrets 設定與爬蟲執行維運。
-- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：`gas/Code.gs` 批次原子寫入、`action: 'geocode'` 地理編碼代理、`WEBHOOK_SECRET` Fail-Closed 驗證與 7 大分頁實測驗證統計。
+- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：`gas/Code.gs` 20 欄批次原子寫入、`action: 'geocode'` 地理編碼代理、`WEBHOOK_SECRET` Fail-Closed 驗證與 7 大分頁實測驗證統計。
+- 📍 **[Google Maps 雙無上限免費整合指南 (docs/google_maps_embed_guide.md)](docs/google_maps_embed_guide.md)**：雙金鑰安全隔離設定、`Places API (New) IDs Only` 永久綁定 `googlePlaceId` 與 `Maps Embed API` 360° 街景預覽。
 
 ---
 
 ## 📊 全國已收錄地標與分類統計（最新實測數據）
 
-全站總計 **20,292 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區**）：
+全站總計 **20,297 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區**）：
 
 | Tier 1 大類 | 收錄筆數 | 主要內容與來源 |
 | :--- | :---: | :--- |
 | **飯店旅館 (`飯店`)** | **634 間** | 東橫 INN (347 間)、APA 飯店 (287 間) |
-| **在地美食 (`美食餐廳`)** | **10,844 間** | すき家、松屋、薩莉亞、客美多咖啡、丸亀製麺 (909)、なか卯 (445)、はなまるうどん (427)、しゃぶ葉 (342)、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、天丼てんや (147)、神座拉麵 (128)、六厘舎/舎鈴 (84)、Wendy's (75)、敘敘苑 (69)、ねぎし (52)、藍瓶咖啡 (26)、Shake Shack (19)、AFURI (16) 等 *(13 份種子合併去重)* |
+| **在地美食 (`美食餐廳`)** | **10,849 間** | すき家、松屋、薩莉亞、客美多咖啡、丸亀製麺 (912)、なか卯 (445)、はなまるうどん (427)、しゃぶ葉 (342)、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、天丼てんや (147)、神座拉麵 (128)、六厘舎/舎鈴 (84)、Wendy's (77)、敘敘苑 (69)、ねぎし (52)、藍瓶咖啡 (26)、Shake Shack (19)、AFURI (16) 等 *(13 份種子合併去重)* |
 | **米其林餐廳 (`米其林餐廳`)** | **1,068 間** | 日本米其林指南官方三星 / 二星 / 一星 / 必比登推介 / 米其林入選（含 Tier 3 料理類型與 `¥` 價位） |
 | **Tabelog 名店 (`Tabelog名店`)** | **919 間** | The Tabelog Award 2026（金/銀/銅賞）與 食べログ百名店 72 分類精準地址門市（支援分批定位擴充中） |
 | **購物藥妝 (`購物藥妝`)** | **6,804 間** | 大創百貨 DAISO (3,661)、購物基礎（唐吉訶德/松本清/Bic Camera/友都八喜 1,001）、UNIQLO (788)、無印良品 MUJI (767)、3COINS (394)、LOFT (193) |
 | **便利商店 (`便利商店`)** | **23 間** | 7-Eleven、FamilyMart 全家、Lawson 羅森（500m 車站生活圈站前精選） |
-| **全站總計** | **20,292 筆** | **6 大領域、332 座權威物理車站、7 大國際機場、8 區按需分片** |
+| **全站總計** | **20,297 筆** | **6 大領域、332 座權威物理車站、7 大國際機場、8 區按需分片** |
 
 ---
 

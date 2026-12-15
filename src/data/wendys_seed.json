@@ -17,13 +17,16 @@
     "lat": 35.6447009,
     "lng": 139.6989648,
     "phone": "03-6712-2922",
+    "openingHours": "10:00～21:00 土日祝日は一部メニューの販売を休止しております。",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E7%9B%AE%E9%BB%92%E9%A7%85%E5%89%8D%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%8A%E7%9B%AE%E9%BB%921-20-7%E5%B1%B1%E5%8F%A3%E3%83%93%E3%83%AB%EF%BC%91F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都目黒区上目黒1-20-7山口ビル１F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都目黒区上目黒1-20-7山口ビル１F。"
   },
   {
     "id": "dining-wendys-213",
@@ -43,13 +46,16 @@
     "lat": 35.62222939503083,
     "lng": 139.42540337953767,
     "phone": "042-372-8039",
+    "openingHours": "10:00～20:00 ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B3%E3%83%AA%E3%82%A2%E5%A4%9A%E6%91%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%9A%E6%91%A9%E5%B8%82%E8%90%BD%E5%90%88%EF%BC%91%EF%BC%8D%EF%BC%94%EF%BC%96%EF%BC%8D%EF%BC%91%E3%82%B3%E3%82%B3%E3%83%AA%E3%82%A2%E5%A4%9A%E6%91%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%9C%B0%E4%B8%8B%EF%BC%91%E9%9A%8E",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都多摩市落合１－４６－１ココリア多摩センター地下１階。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都多摩市落合１－４６－１ココリア多摩センター地下１階。"
   },
   {
     "id": "dining-wendys-25",
@@ -69,13 +75,16 @@
     "lat": 35.7041528,
     "lng": 139.5789985,
     "phone": "0422-29-7685",
+    "openingHours": "9:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E7%A5%A5%E5%AF%BA%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA1-8-3%20%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都武蔵野市吉祥寺本町1-8-3 コスモビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都武蔵野市吉祥寺本町1-8-3 コスモビル1F。"
   },
   {
     "id": "dining-wendys-20",
@@ -95,13 +104,16 @@
     "lat": 35.6908766,
     "lng": 139.70527149999998,
     "phone": "03-3341-1096",
+    "openingHours": "7:00～22:00 日祝7:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E7%8E%8B%E3%83%95%E3%83%AC%E3%83%B3%E3%83%86%E6%96%B0%E5%AE%BF3%E4%B8%81%E7%9B%AE%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-4-8%E4%BA%AC%E7%8E%8B%E3%83%95%E3%83%AC%E3%83%B3%E3%83%86%E6%96%B0%E5%AE%BF3%E4%B8%81%E7%9B%AEB1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都新宿区新宿3-4-8京王フレンテ新宿3丁目B1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都新宿区新宿3-4-8京王フレンテ新宿3丁目B1。"
   },
   {
     "id": "dining-wendys-28",
@@ -112,22 +124,25 @@
     "nameJa": "ぷらりと京王府中【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "京王線東府中站",
+    "nearestStation": "府中站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 京王線東府中站 步行約 21 分鐘",
-    "walkMinutes": 21,
+    "stationAccess": "鄰近 府中站 步行約 1 分鐘",
+    "walkMinutes": 1,
     "address": "東京都府中市府中町1-2-1ぷらりと京王府中西1階",
     "coordinates": "35.6724509, 139.47964449999995",
     "lat": 35.6724509,
     "lng": 139.47964449999995,
     "phone": "042-358-3858",
+    "openingHours": "7:00～22:00（ラストオーダー21:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%B7%E3%82%89%E3%82%8A%E3%81%A8%E4%BA%AC%E7%8E%8B%E5%BA%9C%E4%B8%AD%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%B8%AD%E5%B8%82%E5%BA%9C%E4%B8%AD%E7%94%BA1-2-1%E3%81%B7%E3%82%89%E3%82%8A%E3%81%A8%E4%BA%AC%E7%8E%8B%E5%BA%9C%E4%B8%AD%E8%A5%BF1%E9%9A%8E",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都府中市府中町1-2-1ぷらりと京王府中西1階。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都府中市府中町1-2-1ぷらりと京王府中西1階。"
   },
   {
     "id": "dining-wendys-207",
@@ -140,20 +155,23 @@
     "prefecture": "東京都",
     "nearestStation": "天王洲島站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 天王洲島站 步行約 37 分鐘",
-    "walkMinutes": 37,
+    "stationAccess": "鄰近 天王洲島站 步行約 35 分鐘",
+    "walkMinutes": 35,
     "address": "東京都港区台場1-7-1　 アクアシティお台場フードコート1F",
     "coordinates": "35.6277422, 139.77352229999997",
     "lat": 35.6277422,
     "lng": 139.77352229999997,
     "phone": "03-6426-0557",
+    "openingHours": "11:00～19:00（ラストオーダー18:30） 土日祝11:00～20:00（ラストオーダー19:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%8F%B0%E5%A0%B41-7-1%20%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%881F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都港区台場1-7-1　 アクアシティお台場フードコート1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都港区台場1-7-1　 アクアシティお台場フードコート1F。"
   },
   {
     "id": "dining-wendys-7",
@@ -173,13 +191,16 @@
     "lat": 35.6964931,
     "lng": 139.81578549999995,
     "phone": "03-3634-1647",
+    "openingHours": "7:00～22:00(ラストオーダー21:30) ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%8C%A6%E7%B3%B8%E7%94%BA%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E6%B1%9F%E6%9D%B1%E6%A9%8B4-27-14%20%E6%A5%BD%E5%A4%A9%E5%9C%B0%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都墨田区江東橋4-27-14 楽天地ビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都墨田区江東橋4-27-14 楽天地ビル1F。"
   },
   {
     "id": "dining-wendys-202",
@@ -199,13 +220,16 @@
     "lat": 35.6998138,
     "lng": 139.46571649999998,
     "phone": "042-300-0427",
+    "openingHours": "7:00～22:30（ラストオーダー22:00）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=nonowa%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%9B%BD%E5%88%86%E5%AF%BA%E5%B8%82%E8%A5%BF%E6%81%8B%E3%83%B6%E7%AA%AA2-1-18%20nonowa%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA2F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都国分寺市西恋ヶ窪2-1-18 nonowa西国分寺2F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都国分寺市西恋ヶ窪2-1-18 nonowa西国分寺2F。"
   },
   {
     "id": "dining-wendys-101",
@@ -225,13 +249,16 @@
     "lat": 35.65215091813533,
     "lng": 139.44700181349185,
     "phone": "",
+    "openingHours": "10:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E7%8E%8B%E8%81%96%E8%B9%9F%E6%A1%9C%E3%83%B6%E4%B8%98%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%9A%E6%91%A9%E5%B8%82%E9%96%A2%E6%88%B81-7-5%E4%BA%AC%E7%8E%8B%E8%81%96%E8%B9%9F%E6%A1%9C%E3%83%B6%E4%B8%98%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%EF%BC%A3%E9%A4%A82%EF%BC%A6TEL%3A%EF%BC%9A042-",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都多摩市関戸1-7-5京王聖蹟桜ヶ丘ショッピングセンターＣ館2ＦTEL:：042-337-2719。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都多摩市関戸1-7-5京王聖蹟桜ヶ丘ショッピングセンターＣ館2ＦTEL:：042-337-2719。"
   },
   {
     "id": "dining-wendys-15",
@@ -251,13 +278,16 @@
     "lat": 35.6826581,
     "lng": 139.70206940000003,
     "phone": "03-3379-7136",
+    "openingHours": "7:00～21:00 土日祝10:00～20:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BB%A3%E3%80%85%E6%9C%A8%E9%A7%85%E5%89%8D%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E3%80%85%E6%9C%A81-32-12",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都渋谷区代々木1-32-12。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都渋谷区代々木1-32-12。"
   },
   {
     "id": "dining-wendys-16",
@@ -277,13 +307,16 @@
     "lat": 35.6737498,
     "lng": 139.66904780000004,
     "phone": "03-3485-0177",
+    "openingHours": "7:30～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%AC%B9%E5%A1%9A%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%AC%B9%E5%A1%9A1-48-14%20%E7%AC%B9%E5%A1%9A%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%83%A2%E3%83%BC%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都渋谷区笹塚1-48-14 笹塚ショッピングモール1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都渋谷区笹塚1-48-14 笹塚ショッピングモール1F。"
   },
   {
     "id": "dining-wendys-10",
@@ -303,13 +336,16 @@
     "lat": 35.62682539219536,
     "lng": 139.72443893551826,
     "phone": "03-5449-4875",
+    "openingHours": "7:00～22:00 日祝 8:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%94%E5%8F%8D%E7%94%B0%E6%9D%B1%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E6%9D%B1%E4%BA%94%E5%8F%8D%E7%94%B01-13-12%E5%96%B6%E5%92%8C%E4%BA%94%E5%8F%8D%E7%94%B0%E3%83%93%E3%83%AB",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都品川区東五反田1-13-12営和五反田ビル。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都品川区東五反田1-13-12営和五反田ビル。"
   },
   {
     "id": "dining-wendys-22",
@@ -329,13 +365,16 @@
     "lat": 35.6886967,
     "lng": 139.69862609999996,
     "phone": "03-3348-5389",
+    "openingHours": "5:00～25:00 ※パスタ・Jr.バーガー未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BF%E5%8D%97%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-18-3%20%E6%9D%91%E4%B8%8A%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都新宿区西新宿1-18-3 村上ビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都新宿区西新宿1-18-3 村上ビル1F。"
   },
   {
     "id": "dining-wendys-30",
@@ -346,22 +385,25 @@
     "nameJa": "立川フロム中武【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "立川站",
+    "nearestStation": "京立川站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 立川站 步行約 8 分鐘",
-    "walkMinutes": 8,
+    "stationAccess": "鄰近 京立川站 步行約 4 分鐘",
+    "walkMinutes": 4,
     "address": "東京都立川市曙町2-11-2",
     "coordinates": "35.6997897, 139.41491410000003",
     "lat": 35.6997897,
     "lng": 139.41491410000003,
     "phone": "042-523-8530",
+    "openingHours": "7:00～22:00（ラストオーダー21:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%AB%8B%E5%B7%9D%E3%83%95%E3%83%AD%E3%83%A0%E4%B8%AD%E6%AD%A6%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%9D%E5%B8%82%E6%9B%99%E7%94%BA2-11-2",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都立川市曙町2-11-2。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都立川市曙町2-11-2。"
   },
   {
     "id": "dining-wendys-18",
@@ -381,13 +423,16 @@
     "lat": 35.660943,
     "lng": 139.6689205,
     "phone": "03-3487-2557",
+    "openingHours": "8:00～22:00（ラストオーダー21:40）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%8C%97%E6%B2%A2%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E5%8C%97%E6%B2%A22-5-2%E3%83%93%E3%83%83%E3%82%B0%E3%83%99%E3%83%B3%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都世田谷区北沢2-5-2ビッグベンビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都世田谷区北沢2-5-2ビッグベンビル1F。"
   },
   {
     "id": "dining-wendys-33",
@@ -407,13 +452,16 @@
     "lat": 35.5431481,
     "lng": 139.44611529999997,
     "phone": "042-732-2281",
+    "openingHours": "8:00～22:00（ラストオーダー21:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%BA%E7%94%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%99%E3%83%8B%E3%83%A5%E3%83%BC%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%8E%9F%E7%94%BA%E7%94%B06-3-11",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都町田市原町田6-3-11。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都町田市原町田6-3-11。"
   },
   {
     "id": "dining-wendys-19",
@@ -433,13 +481,16 @@
     "lat": 35.6267441,
     "lng": 139.63293320000002,
     "phone": "03-5717-2074",
+    "openingHours": "月〜金7:00～22:00（ラストオーダー21:30） 土7:30～22:00（ラストオーダー21:30） 日祝7:30～21:30（ラストオーダー21:00）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%A8%E8%B3%80%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E7%94%A8%E8%B3%804-10-1%20%E4%B8%96%E7%94%B0%E8%B0%B7%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E3%83%BCB1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都世田谷区用賀4-10-1 世田谷ビジネススクエアーB1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都世田谷区用賀4-10-1 世田谷ビジネススクエアーB1。"
   },
   {
     "id": "dining-wendys-23",
@@ -452,20 +503,23 @@
     "prefecture": "東京都",
     "nearestStation": "飯田橋站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 飯田橋站 步行約 6 分鐘",
-    "walkMinutes": 6,
+    "stationAccess": "鄰近 飯田橋站 步行約 3 分鐘",
+    "walkMinutes": 3,
     "address": "東京都新宿区神楽河岸1-1",
     "coordinates": "35.7009516, 139.7435789",
     "lat": 35.7009516,
     "lng": 139.7435789,
     "phone": "03-3268-5856",
+    "openingHours": "平日7:00～22:00 土8:00～22:00 日祝8:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A3%AF%E7%94%B0%E6%A9%8B%E3%83%A9%E3%83%A0%E3%83%A9%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E7%A5%9E%E6%A5%BD%E6%B2%B3%E5%B2%B81-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都新宿区神楽河岸1-1。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都新宿区神楽河岸1-1。"
   },
   {
     "id": "dining-wendys-24",
@@ -485,13 +539,16 @@
     "lat": 35.731578,
     "lng": 139.71032479999997,
     "phone": "03-5911-7721",
+    "openingHours": "月〜木 7:30～22:00 金 7:30～25:00 土 4:00～25:00 日 4:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E8%A2%8B%E5%8C%97%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-26-4",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都豊島区西池袋1-26-4。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都豊島区西池袋1-26-4。"
   },
   {
     "id": "dining-wendys-5",
@@ -502,22 +559,25 @@
     "nameJa": "外苑前【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "六本木站",
+    "nearestStation": "京溜池山王站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 六本木站 步行約 25 分鐘",
-    "walkMinutes": 25,
+    "stationAccess": "鄰近 京溜池山王站 步行約 21 分鐘",
+    "walkMinutes": 21,
     "address": "東京都港区北青山2-7-17 青山鈴越ビル",
     "coordinates": "35.6704886, 139.7171573",
     "lat": 35.6704886,
     "lng": 139.7171573,
     "phone": "03-3478-6648",
+    "openingHours": "月～土7:00～21:00 日祝8:00～20:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%96%E8%8B%91%E5%89%8D%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%8C%97%E9%9D%92%E5%B1%B12-7-17%20%E9%9D%92%E5%B1%B1%E9%88%B4%E8%B6%8A%E3%83%93%E3%83%AB",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都港区北青山2-7-17 青山鈴越ビル。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都港区北青山2-7-17 青山鈴越ビル。"
   },
   {
     "id": "dining-wendys-165",
@@ -528,22 +588,25 @@
     "nameJa": "曙橋【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "新宿御苑前站",
+    "nearestStation": "東新宿站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 新宿御苑前站 步行約 16 分鐘",
-    "walkMinutes": 16,
+    "stationAccess": "鄰近 東新宿站 步行約 22 分鐘",
+    "walkMinutes": 22,
     "address": "東京都新宿区住吉町8-24プラティーク新宿曙橋ビル１F",
     "coordinates": "35.69356100605631, 139.72110629081726",
     "lat": 35.69356100605631,
     "lng": 139.72110629081726,
     "phone": "03-5312-7240",
+    "openingHours": "8:00～21:00（ラストオーダー20:50）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9B%99%E6%A9%8B%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E4%BD%8F%E5%90%89%E7%94%BA8-24%E3%83%97%E3%83%A9%E3%83%86%E3%82%A3%E3%83%BC%E3%82%AF%E6%96%B0%E5%AE%BF%E6%9B%99%E6%A9%8B%E3%83%93%E3%83%AB%EF%BC%91F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都新宿区住吉町8-24プラティーク新宿曙橋ビル１F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都新宿区住吉町8-24プラティーク新宿曙橋ビル１F。"
   },
   {
     "id": "dining-wendys-1",
@@ -554,22 +617,25 @@
     "nameJa": "日比谷シャンテ前【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "東京站",
+    "nearestStation": "有樂町站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 東京站 步行約 16 分鐘",
-    "walkMinutes": 16,
+    "stationAccess": "鄰近 有樂町站 步行約 4 分鐘",
+    "walkMinutes": 4,
     "address": "東京都千代田区有楽町1-6-1",
     "coordinates": "35.6738081, 139.76046199999996",
     "lat": 35.6738081,
     "lng": 139.76046199999996,
     "phone": "03-5510-3151",
+    "openingHours": "7:30～22:00 ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%AF%94%E8%B0%B7%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%86%E5%89%8D%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%9C%89%E6%A5%BD%E7%94%BA1-6-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都千代田区有楽町1-6-1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都千代田区有楽町1-6-1。"
   },
   {
     "id": "dining-wendys-4",
@@ -580,22 +646,25 @@
     "nameJa": "赤坂見附【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "赤坂站",
+    "nearestStation": "永田町站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 赤坂站 步行約 3 分鐘",
-    "walkMinutes": 3,
+    "stationAccess": "鄰近 永田町站 步行約 7 分鐘",
+    "walkMinutes": 7,
     "address": "東京都港区赤坂3-9-18 BIC赤坂ビルディング",
     "coordinates": "35.6775569, 139.73613879999994",
     "lat": 35.6775569,
     "lng": 139.73613879999994,
     "phone": "03-3585-6977",
+    "openingHours": "平日6:30～22:00 土8:00～21:00 日祝8:00～20:00 (ラストオーダーは閉店30分前となります。)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E5%9D%82%E8%A6%8B%E9%99%84%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%823-9-18%20BIC%E8%B5%A4%E5%9D%82%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都港区赤坂3-9-18 BIC赤坂ビルディング。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都港区赤坂3-9-18 BIC赤坂ビルディング。"
   },
   {
     "id": "dining-wendys-3",
@@ -608,20 +677,23 @@
     "prefecture": "東京都",
     "nearestStation": "六本木站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 六本木站 步行約 16 分鐘",
-    "walkMinutes": 16,
+    "stationAccess": "鄰近 六本木站 步行約 1 分鐘",
+    "walkMinutes": 1,
     "address": "東京都港区六本木7-14-11 NO,12ニイクラビル",
     "coordinates": "35.6632583, 139.73173310000004",
     "lat": 35.6632583,
     "lng": 139.73173310000004,
     "phone": "03-3478-1850",
+    "openingHours": "4:00～25:00 ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E6%9C%AC%E6%9C%A8%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A87-14-11%20NO%2C12%E3%83%8B%E3%82%A4%E3%82%AF%E3%83%A9%E3%83%93%E3%83%AB",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都港区六本木7-14-11 NO,12ニイクラビル。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都港区六本木7-14-11 NO,12ニイクラビル。"
   },
   {
     "id": "dining-wendys-6",
@@ -641,13 +713,16 @@
     "lat": 35.7125256757108,
     "lng": 139.77731734514236,
     "phone": "03-5828-0797",
+    "openingHours": "5:00～25:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E6%B5%85%E8%8D%89%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E7-2-2",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都台東区上野7-2-2。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都台東区上野7-2-2。"
   },
   {
     "id": "dining-wendys-17",
@@ -667,13 +742,16 @@
     "lat": 35.6078216,
     "lng": 139.66810550000002,
     "phone": "03-3723-2322",
+    "openingHours": "7:30～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%982-11-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都目黒区自由が丘2-11-1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都目黒区自由が丘2-11-1。"
   },
   {
     "id": "dining-wendys-34",
@@ -684,22 +762,25 @@
     "nameJa": "東陽町西友【WFK】",
     "region": "關東",
     "prefecture": "東京都",
-    "nearestStation": "東西線木場站",
+    "nearestStation": "線木場站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 東西線木場站 步行約 19 分鐘",
+    "stationAccess": "鄰近 線木場站 步行約 19 分鐘",
     "walkMinutes": 19,
     "address": "東京都江東区東陽4-12-30東陽町西友店1Fフードコート内",
     "coordinates": "35.6723258, 139.81932340000003",
     "lat": 35.6723258,
     "lng": 139.81932340000003,
     "phone": "03-5617-5550",
+    "openingHours": "9:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E9%99%BD%E7%94%BA%E8%A5%BF%E5%8F%8B%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E6%9D%B1%E9%99%BD4-12-30%E6%9D%B1%E9%99%BD%E7%94%BA%E8%A5%BF%E5%8F%8B%E5%BA%971F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都江東区東陽4-12-30東陽町西友店1Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都江東区東陽4-12-30東陽町西友店1Fフードコート内。"
   },
   {
     "id": "dining-wendys-36",
@@ -712,20 +793,23 @@
     "prefecture": "東京都",
     "nearestStation": "京王線橋本站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 京王線橋本站 步行約 21 分鐘",
-    "walkMinutes": 21,
+    "stationAccess": "鄰近 京王線橋本站 步行約 20 分鐘",
+    "walkMinutes": 20,
     "address": "東京都町田市小山ヶ丘6-1-10ミスターマックス町田多摩境ショッピングセンター1Fフードコート内",
     "coordinates": "35.6059229, 139.3488304",
     "lat": 35.6059229,
     "lng": 139.3488304,
     "phone": "042-775-7141",
+    "openingHours": "10:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%BA%E7%94%B0%E5%A4%9A%E6%91%A9%E5%A2%83%E3%83%9F%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%B0%8F%E5%B1%B1%E3%83%B6%E4%B8%986-1-10%E3%83%9F%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E7%94%BA%E7%94%B0%E5%A4%9A%E6%91%A9%E5%A2%83%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都町田市小山ヶ丘6-1-10ミスターマックス町田多摩境ショッピングセンター1Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都町田市小山ヶ丘6-1-10ミスターマックス町田多摩境ショッピングセンター1Fフードコート内。"
   },
   {
     "id": "dining-wendys-37",
@@ -745,13 +829,16 @@
     "lat": 35.6358249,
     "lng": 139.515447,
     "phone": "042-370-7755",
+    "openingHours": "10:00～21:00 （ラストオーダー20:30） ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A8%B2%E5%9F%8E%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%A2%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%90WFK%E3%80%91%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%A8%B2%E5%9F%8E%E5%B8%82%E7%9F%A2%E9%87%8E%E5%8F%A32284-1%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%A2%E7%A8%B2%E5%9F%8E%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC1F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：東京都稲城市矢野口2284-1アメリア稲城ショッピングセンター1Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：東京都稲城市矢野口2284-1アメリア稲城ショッピングセンター1Fフードコート内。"
   },
   {
     "id": "dining-wendys-39",
@@ -764,20 +851,23 @@
     "prefecture": "神奈川県",
     "nearestStation": "川崎站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 川崎站 步行約 7 分鐘",
-    "walkMinutes": 7,
+    "stationAccess": "鄰近 川崎站 步行約 5 分鐘",
+    "walkMinutes": 5,
     "address": "神奈川県川崎市川崎区砂子2-4-1",
     "coordinates": "35.530225335, 139.70012911389995",
     "lat": 35.530225335,
     "lng": 139.70012911389995,
     "phone": "044-211-1371",
+    "openingHours": "7:30～21:30 土日祝8:00～21:30",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E5%B4%8E%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA%E7%A0%82%E5%AD%902-4-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県川崎市川崎区砂子2-4-1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県川崎市川崎区砂子2-4-1。"
   },
   {
     "id": "dining-wendys-211",
@@ -797,13 +887,16 @@
     "lat": 35.3754143,
     "lng": 139.3610315,
     "phone": "0463",
+    "openingHours": "10:00～22:00 （店内ラストオーダー21:30 ※ドライブスルーは22:00まで受付）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=129%E5%B9%B3%E5%A1%9A%E7%94%B0%E6%9D%91%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B9%B3%E5%A1%9A%E5%B8%82%E7%94%B0%E6%9D%913-6-1%EF%BC%88%E5%9B%BD%E9%81%93129%E5%8F%B7%E7%B7%9A%E6%B2%BF%E3%81%84%EF%BC%89TEL%3A%200463%EF%BC%8D54%EF%BC%8D0331",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県平塚市田村3-6-1（国道129号線沿い）TEL: 0463－54－0331。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県平塚市田村3-6-1（国道129号線沿い）TEL: 0463－54－0331。"
   },
   {
     "id": "dining-wendys-46",
@@ -823,13 +916,16 @@
     "lat": 35.4014234,
     "lng": 139.53461570000002,
     "phone": "045-864-1459",
+    "openingHours": "8:00～21:00(ラストオーダー20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%88%B8%E5%A1%9A%E3%81%BE%E3%82%8B%E3%81%84%E9%A3%9F%E9%81%8A%E9%A4%A8%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%88%B8%E5%A1%9A%E5%8C%BA%E6%88%B8%E5%A1%9A%E7%94%BA10%E4%B8%B8%E4%BA%95%E6%88%B8%E5%A1%9A%E5%BA%97B1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市戸塚区戸塚町10丸井戸塚店B1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市戸塚区戸塚町10丸井戸塚店B1。"
   },
   {
     "id": "dining-wendys-42",
@@ -849,13 +945,16 @@
     "lat": 35.5085736,
     "lng": 139.61831470000004,
     "phone": "045-474-1105",
+    "openingHours": "7:00～22:00 土日祝 7:30～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%A8%AA%E6%B5%9C%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8C%97%E5%8C%BA%E6%96%B0%E6%A8%AA%E6%B5%9C3-6-2%E6%96%B0%E6%A8%AA%E6%B5%9C%E8%A5%BF%E6%AD%A6%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市港北区新横浜3-6-2新横浜西武ビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市港北区新横浜3-6-2新横浜西武ビル1F。"
   },
   {
     "id": "dining-wendys-62",
@@ -875,13 +974,16 @@
     "lat": 35.43045590000001,
     "lng": 139.55897170000003,
     "phone": "045-828-2437",
+    "openingHours": "10:00～21:00(ラストオーダー 20:50)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%AD%A6%E6%9D%B1%E6%88%B8%E5%A1%9AS.C.%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%88%B8%E5%A1%9A%E5%8C%BA%E5%93%81%E6%BF%83%E7%94%BA537-1%E8%A5%BF%E6%AD%A6%E3%82%AA%E3%83%BC%E3%83%AD%E3%83%A9%E3%83%A2%E3%83%BC%E3%83%AB%E6%A3%9F%207F%20%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市戸塚区品濃町537-1西武オーロラモール棟 7F フードコート。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市戸塚区品濃町537-1西武オーロラモール棟 7F フードコート。"
   },
   {
     "id": "dining-wendys-57",
@@ -892,22 +994,25 @@
     "nameJa": "港北ノースポート・モール【WFK】",
     "region": "關東",
     "prefecture": "神奈川県",
-    "nearestStation": "市營地鐵中心南站",
+    "nearestStation": "中心南站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 市營地鐵中心南站 步行約 19 分鐘",
-    "walkMinutes": 19,
+    "stationAccess": "鄰近 中心南站 步行約 13 分鐘",
+    "walkMinutes": 13,
     "address": "神奈川県横浜市都筑区中川中央1-25-1ノースポート・モール3Fフードコート内",
     "coordinates": "35.5516442, 139.57945700000005",
     "lat": 35.5516442,
     "lng": 139.57945700000005,
     "phone": "045-914-7135",
+    "openingHours": "10:00～21:00(ラストオーダー20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E5%8C%97%E3%83%8E%E3%83%BC%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%AB%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%83%BD%E7%AD%91%E5%8C%BA%E4%B8%AD%E5%B7%9D%E4%B8%AD%E5%A4%AE1-25-1%E3%83%8E%E3%83%BC%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%AB3F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市都筑区中川中央1-25-1ノースポート・モール3Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市都筑区中川中央1-25-1ノースポート・モール3Fフードコート内。"
   },
   {
     "id": "dining-wendys-52",
@@ -918,22 +1023,25 @@
     "nameJa": "平塚【WFK】",
     "region": "關東",
     "prefecture": "神奈川県",
-    "nearestStation": "湘南平塚站",
+    "nearestStation": "平塚站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 湘南平塚站 步行約 2 分鐘",
-    "walkMinutes": 2,
+    "stationAccess": "鄰近 平塚站 步行約 3 分鐘",
+    "walkMinutes": 3,
     "address": "神奈川県平塚市紅谷町1-9",
     "coordinates": "35.3287682, 139.3498684",
     "lat": 35.3287682,
     "lng": 139.3498684,
     "phone": "0463-22-1582",
+    "openingHours": "6:00～23:00 金土 6:00～25:00 ※祝前日は〜23:00まで",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E5%A1%9A%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B9%B3%E5%A1%9A%E5%B8%82%E7%B4%85%E8%B0%B7%E7%94%BA1-9",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県平塚市紅谷町1-9。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県平塚市紅谷町1-9。"
   },
   {
     "id": "dining-wendys-47",
@@ -953,13 +1061,16 @@
     "lat": 35.3531326,
     "lng": 139.5318936,
     "phone": "0467-44-6581",
+    "openingHours": "7:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%88%B9%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%8E%8C%E5%80%89%E5%B8%82%E5%A4%A7%E8%88%B91-9-3",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県鎌倉市大船1-9-3。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県鎌倉市大船1-9-3。"
   },
   {
     "id": "dining-wendys-43",
@@ -970,22 +1081,25 @@
     "nameJa": "鶴見ミナール【WFK】",
     "region": "關東",
     "prefecture": "神奈川県",
-    "nearestStation": "鶴見站",
+    "nearestStation": "橫濱鶴見站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 鶴見站 步行約 5 分鐘",
-    "walkMinutes": 5,
+    "stationAccess": "鄰近 橫濱鶴見站 步行約 2 分鐘",
+    "walkMinutes": 2,
     "address": "神奈川県横浜市鶴見区豊岡町18-1ミナール3F",
     "coordinates": "35.5090016648734, 139.67603981494904",
     "lat": 35.5090016648734,
     "lng": 139.67603981494904,
     "phone": "045-571-2482",
+    "openingHours": "7:00～22:00(ラストオーダー21:45)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B6%B4%E8%A6%8B%E3%83%9F%E3%83%8A%E3%83%BC%E3%83%AB%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E8%B1%8A%E5%B2%A1%E7%94%BA18-1%E3%83%9F%E3%83%8A%E3%83%BC%E3%83%AB3F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市鶴見区豊岡町18-1ミナール3F。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市鶴見区豊岡町18-1ミナール3F。"
   },
   {
     "id": "dining-wendys-41",
@@ -1005,13 +1119,16 @@
     "lat": 35.4647525,
     "lng": 139.61877359999994,
     "phone": "045-323-0125",
+    "openingHours": "8:00～22:00(ラストオーダー21:50）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A8%AA%E6%B5%9C%E3%83%91%E3%83%AB%E3%83%8A%E3%83%BC%E3%83%89%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B8%EF%BC%92%EF%BC%8D%EF%BC%91%EF%BC%95%EF%BC%8D%EF%BC%91%E3%83%86%E3%82%A3%E3%83%8E%E3%83%93%E3%83%AB%EF%BC%91F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市西区南幸２－１５－１ティノビル１F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市西区南幸２－１５－１ティノビル１F。"
   },
   {
     "id": "dining-wendys-40",
@@ -1031,13 +1148,16 @@
     "lat": 35.5537834,
     "lng": 139.64612490000002,
     "phone": "045-562-9399",
+    "openingHours": "8:00～22:00 3/12(木)10:00〜リニューアルオープン",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%90%89%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8C%97%E5%8C%BA%E6%97%A5%E5%90%89%E6%9C%AC%E7%94%BA1-1-6HIKARU%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市港北区日吉本町1-1-6HIKARUビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市港北区日吉本町1-1-6HIKARUビル1F。"
   },
   {
     "id": "dining-wendys-45",
@@ -1057,13 +1177,16 @@
     "lat": 35.3747105,
     "lng": 139.57754019999993,
     "phone": "045-831-1620",
+    "openingHours": "8:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E5%8D%97%E5%8F%B0%E3%83%90%E3%83%BC%E3%82%BA%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8D%97%E5%8C%BA%E6%B8%AF%E5%8D%97%E5%8F%B03-1-3%20%E6%B8%AF%E5%8D%97%E5%8F%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%90%E3%83%BC%E3%82%BA1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市港南区港南台3-1-3 港南台センターバーズ1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市港南区港南台3-1-3 港南台センターバーズ1F。"
   },
   {
     "id": "dining-wendys-53",
@@ -1083,13 +1206,16 @@
     "lat": 35.3951362,
     "lng": 139.31485369999996,
     "phone": "0463-96-5263",
+    "openingHours": "10:00～21:00(ラストオーダー 20:40) イトーヨーカドーの営業時間による変動あり",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E5%8B%A2%E5%8E%9F%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E6%A1%9C%E5%8F%B01-8-1%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%BA%971F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県伊勢原市桜台1-8-1イトーヨーカドー伊勢原店1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県伊勢原市桜台1-8-1イトーヨーカドー伊勢原店1F。"
   },
   {
     "id": "dining-wendys-160",
@@ -1109,13 +1235,16 @@
     "lat": 35.5434086,
     "lng": 139.52878669999996,
     "phone": "045-973-0455",
+    "openingHours": "9:00～22:00(ラストオーダー21:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%97%A4%E3%81%8C%E4%B8%98%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E8%97%A4%E3%81%8C%E4%B8%981-36-2%20%E6%9D%B1%E6%80%A5%E3%82%B9%E3%83%88%E3%82%A2%E8%97%A4%E3%81%8C%E4%B8%981F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市青葉区藤が丘1-36-2 東急ストア藤が丘1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市青葉区藤が丘1-36-2 東急ストア藤が丘1F。"
   },
   {
     "id": "dining-wendys-58",
@@ -1126,22 +1255,25 @@
     "nameJa": "スーパービバホーム長津田【WFK】",
     "region": "關東",
     "prefecture": "神奈川県",
-    "nearestStation": "南町田站",
+    "nearestStation": "南町田Grandberry Park站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 南町田站 步行約 46 分鐘",
-    "walkMinutes": 46,
+    "stationAccess": "鄰近 南町田Grandberry Park站 步行約 47 分鐘",
+    "walkMinutes": 47,
     "address": "神奈川県横浜市緑区長津田みなみ台4-6-1スーパービバホーム長津田店2F",
     "coordinates": "35.5202624, 139.501437",
     "lat": 35.5202624,
     "lng": 139.501437,
     "phone": "045-989-1051",
+    "openingHours": "10:00～20:00(ラストオーダー 19:20)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%93%E3%83%90%E3%83%9B%E3%83%BC%E3%83%A0%E9%95%B7%E6%B4%A5%E7%94%B0%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%B7%91%E5%8C%BA%E9%95%B7%E6%B4%A5%E7%94%B0%E3%81%BF%E3%81%AA%E3%81%BF%E5%8F%B04-6-1%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%93%E3%83%90%E3%83%9B%E3%83%BC%E3%83%A0%E9%95%B7%E6%B4%A5%E7%94%B0%E5%BA%972F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市緑区長津田みなみ台4-6-1スーパービバホーム長津田店2F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市緑区長津田みなみ台4-6-1スーパービバホーム長津田店2F。"
   },
   {
     "id": "dining-wendys-60",
@@ -1161,13 +1293,16 @@
     "lat": 35.3615499,
     "lng": 139.6399596,
     "phone": "045-791-1612",
+    "openingHours": "10:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%87%91%E6%B2%A2%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%A4%E3%82%AA%E3%83%B3%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%87%91%E6%B2%A2%E5%8C%BA%E4%B8%A6%E6%9C%A82-13-1%E3%82%A4%E3%82%AA%E3%83%B3%E9%87%91%E6%B2%A2%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E5%BA%973F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市金沢区並木2-13-1イオン金沢シーサイド店3Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市金沢区並木2-13-1イオン金沢シーサイド店3Fフードコート内。"
   },
   {
     "id": "dining-wendys-61",
@@ -1187,13 +1322,16 @@
     "lat": 35.4988891,
     "lng": 139.54088750000005,
     "phone": "045-958-0053",
+    "openingHours": "10:00～20:30",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A8%AA%E6%B5%9C%E5%9B%9B%E5%AD%A3%E3%81%AE%E6%A3%AE%E3%83%95%E3%82%A9%E3%83%AC%E3%82%AA%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%97%AD%E5%8C%BA%E4%B8%8A%E7%99%BD%E6%A0%B93-41-1%E6%A8%AA%E6%B5%9C%E5%9B%9B%E5%AD%A3%E3%81%AE%E6%A3%AE%E3%83%95%E3%82%A9%E3%83%AC%E3%82%AA2F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県横浜市旭区上白根3-41-1横浜四季の森フォレオ2F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県横浜市旭区上白根3-41-1横浜四季の森フォレオ2F。"
   },
   {
     "id": "dining-wendys-63",
@@ -1206,20 +1344,23 @@
     "prefecture": "神奈川県",
     "nearestStation": "海老名站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 海老名站 步行約 3 分鐘",
-    "walkMinutes": 3,
+    "stationAccess": "鄰近 海老名站 步行約 7 分鐘",
+    "walkMinutes": 7,
     "address": "神奈川県海老名市中央1-6-1 3番館丸井1F",
     "coordinates": "35.4528144, 139.39351950000002",
     "lat": 35.4528144,
     "lng": 139.39351950000002,
     "phone": "046-292-4836",
+    "openingHours": "10:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E8%80%81%E5%90%8D%E3%83%93%E3%83%8A%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%B5%B7%E8%80%81%E5%90%8D%E5%B8%82%E4%B8%AD%E5%A4%AE1-6-1%203%E7%95%AA%E9%A4%A8%E4%B8%B8%E4%BA%951F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県海老名市中央1-6-1 3番館丸井1F。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県海老名市中央1-6-1 3番館丸井1F。"
   },
   {
     "id": "dining-wendys-152",
@@ -1230,22 +1371,25 @@
     "nameJa": "そよら湘南茅ヶ崎【WFK】",
     "region": "關東",
     "prefecture": "神奈川県",
-    "nearestStation": "茅崎站",
+    "nearestStation": "茅之崎站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 茅崎站 步行約 6 分鐘",
-    "walkMinutes": 6,
+    "stationAccess": "鄰近 茅之崎站 步行約 8 分鐘",
+    "walkMinutes": 8,
     "address": "神奈川県茅ケ崎市茅ヶ崎2－7－71　そよら湘南茅ヶ崎１Fフードコート内",
     "coordinates": "35.3347403, 139.40870770000004",
     "lat": 35.3347403,
     "lng": 139.40870770000004,
     "phone": "0467-83-2355",
+    "openingHours": "10:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%9D%E3%82%88%E3%82%89%E6%B9%98%E5%8D%97%E8%8C%85%E3%83%B6%E5%B4%8E%E3%80%90WFK%E3%80%91%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%8C%85%E3%82%B1%E5%B4%8E%E5%B8%82%E8%8C%85%E3%83%B6%E5%B4%8E2%EF%BC%8D7%EF%BC%8D71%20%E3%81%9D%E3%82%88%E3%82%89%E6%B9%98%E5%8D%97%E8%8C%85%E3%83%B6%E5%B4%8E%EF%BC%91F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：神奈川県茅ケ崎市茅ヶ崎2－7－71　そよら湘南茅ヶ崎１Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：神奈川県茅ケ崎市茅ヶ崎2－7－71　そよら湘南茅ヶ崎１Fフードコート内。"
   },
   {
     "id": "dining-wendys-147",
@@ -1265,13 +1409,16 @@
     "lat": 35.996565,
     "lng": 139.5506144,
     "phone": "048-787-3002",
+    "openingHours": "10:00～21:00（ラストオーダー20:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A1%B6%E5%B7%9D%E3%83%99%E3%83%8B%E3%83%90%E3%83%8A%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%A1%B6%E5%B7%9D%E5%B8%82%E4%B8%8B%E6%97%A5%E5%87%BA%E8%B0%B7%E6%9D%B1%E4%BA%8C%E4%B8%81%E7%9B%AE15%E7%95%AA1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県桶川市下日出谷東二丁目15番1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県桶川市下日出谷東二丁目15番1。"
   },
   {
     "id": "dining-wendys-81",
@@ -1291,13 +1438,16 @@
     "lat": 36.07503490000001,
     "lng": 139.61133440000003,
     "phone": "0480-85-9181",
+    "openingHours": "10:00～21:00(ラストオーダー20:45) ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8F%96%E8%92%B2%E3%83%A2%E3%83%A9%E3%83%BC%E3%82%B8%E3%83%A5%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E4%B9%85%E5%96%9C%E5%B8%82%E8%8F%96%E8%92%B2%E7%94%BA%E8%8F%96%E8%92%B26005-1%20%EF%BE%93%EF%BE%97%EF%BD%B0%EF%BD%BC%EF%BE%9E%EF%BD%AD%E8%8F%96%E8%92%B23F%EF%BE%8C%EF%BD%B0%EF%BE%84%EF%BE%9E%EF%BD%BA%EF%BD%B0%EF%BE%84%E5%86%85%20%E5%8C%BA%E7%94%BB%E7%95%AA%E5%8F%B73050",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県久喜市菖蒲町菖蒲6005-1　ﾓﾗｰｼﾞｭ菖蒲3Fﾌｰﾄﾞｺｰﾄ内　区画番号3050。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県久喜市菖蒲町菖蒲6005-1　ﾓﾗｰｼﾞｭ菖蒲3Fﾌｰﾄﾞｺｰﾄ内　区画番号3050。"
   },
   {
     "id": "dining-wendys-71",
@@ -1317,13 +1467,16 @@
     "lat": 35.9084929,
     "lng": 139.48299350000002,
     "phone": "049-229-2557",
+    "openingHours": "7:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E8%B6%8A%E3%82%A2%E3%83%88%E3%83%AC%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%B7%9D%E8%B6%8A%E5%B8%82%E8%84%87%E7%94%B0%E7%94%BA105%E3%82%A2%E3%83%88%E3%83%AC2F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県川越市脇田町105アトレ2F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県川越市脇田町105アトレ2F。"
   },
   {
     "id": "dining-wendys-161",
@@ -1336,20 +1489,23 @@
     "prefecture": "埼玉県",
     "nearestStation": "川口站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 川口站 步行約 16 分鐘",
-    "walkMinutes": 16,
+    "stationAccess": "鄰近 川口站 步行約 12 分鐘",
+    "walkMinutes": 12,
     "address": "埼玉県川口市並木元町１－７９アリオ川口１Fフードコート",
     "coordinates": "35.8078098, 139.71379160000004",
     "lat": 35.8078098,
     "lng": 139.71379160000004,
     "phone": "048-257-2581",
+    "openingHours": "10:00～21:00(ラストオーダー20:45)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%AA%E3%82%AA%E5%B7%9D%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%B7%9D%E5%8F%A3%E5%B8%82%E4%B8%A6%E6%9C%A8%E5%85%83%E7%94%BA%EF%BC%91%EF%BC%8D%EF%BC%97%EF%BC%99%E3%82%A2%E3%83%AA%E3%82%AA%E5%B7%9D%E5%8F%A3%EF%BC%91F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県川口市並木元町１－７９アリオ川口１Fフードコート。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県川口市並木元町１－７９アリオ川口１Fフードコート。"
   },
   {
     "id": "dining-wendys-68",
@@ -1369,13 +1525,16 @@
     "lat": 35.9056844,
     "lng": 139.62232370000004,
     "phone": "048-640-5640",
+    "openingHours": "平日 7:30～21:30 土日祝 8:00～21:30",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%AE%AE%E8%A5%BF%E5%8F%A3%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%A4%A7%E5%AE%AE%E5%8C%BA%E6%A1%9C%E6%9C%A8%E7%94%BA1-1-1%E5%A4%A7%E5%AE%AE%E3%82%B3%E3%83%88%E3%83%96%E3%82%AD%E3%83%93%E3%83%AB",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県さいたま市大宮区桜木町1-1-1大宮コトブキビル。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県さいたま市大宮区桜木町1-1-1大宮コトブキビル。"
   },
   {
     "id": "dining-wendys-77",
@@ -1388,20 +1547,52 @@
     "prefecture": "埼玉県",
     "nearestStation": "三鄉中央站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 三鄉中央站 步行約 5 分鐘",
-    "walkMinutes": 5,
+    "stationAccess": "鄰近 三鄉中央站 步行約 2 分鐘",
+    "walkMinutes": 2,
     "address": "埼玉県三郷市中央1-3-1 マルエツ三郷中央店1F",
     "coordinates": "35.82428556028578, 139.87903475761414",
     "lat": 35.82428556028578,
     "lng": 139.87903475761414,
     "phone": "048-949-1860",
+    "openingHours": "10:00～21:00 土日祝9:00～21:00 (ラストオーダー20:45)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%E4%B8%89%E9%83%B7%E4%B8%AD%E5%A4%AE%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E4%B8%89%E9%83%B7%E5%B8%82%E4%B8%AD%E5%A4%AE1-3-1%20%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%E4%B8%89%E9%83%B7%E4%B8%AD%E5%A4%AE%E5%BA%971F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県三郷市中央1-3-1 マルエツ三郷中央店1F。"
+  },
+  {
+    "id": "dining-wendys-78",
+    "category": "美食餐廳",
+    "subcategory": "漢堡輕食",
+    "brand": "Wendy's First Kitchen",
+    "name": "Wendy's First Kitchen ワカバウォーク店",
+    "nameJa": "ワカバウォーク【WFK】",
+    "region": "關東",
+    "prefecture": "埼玉県",
+    "nearestStation": "周邊生活圈",
+    "stationLine": "",
+    "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
+    "walkMinutes": 15,
+    "address": "埼玉県鶴ケ島市富士見1-2-1ワカバウォーク2F",
+    "coordinates": "35.9491664, 139.4109446",
+    "lat": 35.9491664,
+    "lng": 139.4109446,
+    "phone": "049-272-5215",
+    "openingHours": "10:00～21:00(ラストオーダー20:30) 2026年12月5日(土)10:00オープン!",
+    "googlePlaceId": "",
+    "bookingUrl": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%AF%E3%82%AB%E3%83%90%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E3%80%90WFK%E3%80%91%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E9%B6%B4%E3%82%B1%E5%B3%B6%E5%B8%82%E5%AF%8C%E5%A3%AB%E8%A6%8B1-2-1%E3%83%AF%E3%82%AB%E3%83%90%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF2F",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：埼玉県三郷市中央1-3-1 マルエツ三郷中央店1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：埼玉県鶴ケ島市富士見1-2-1ワカバウォーク2F。"
   },
   {
     "id": "dining-wendys-84",
@@ -1421,13 +1612,16 @@
     "lat": 35.637214,
     "lng": 140.09346370000003,
     "phone": "043-254-0657",
+    "openingHours": "7:30～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A8%B2%E6%AF%9B%E9%A7%85%E5%89%8D%E3%80%90WFK%E3%80%91%20%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%82%E7%A8%B2%E6%AF%9B%E5%8C%BA%E5%B0%8F%E4%BB%B2%E5%8F%B02-3-8%20%E3%82%A2%E3%82%AF%E3%82%B7%E3%82%B9%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：千葉県千葉市稲毛区小仲台2-3-8 アクシスビル1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：千葉県千葉市稲毛区小仲台2-3-8 アクシスビル1F。"
   },
   {
     "id": "dining-wendys-83",
@@ -1447,13 +1641,16 @@
     "lat": 35.5814621,
     "lng": 140.1321636,
     "phone": "043-262-9620",
+    "openingHours": "8:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%98%87%E6%88%91%E9%A7%85%E5%89%8D%E3%80%90WFK%E3%80%91%20%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%97%E7%94%BA2-10-17",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：千葉県千葉市中央区南町2-10-17。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：千葉県千葉市中央区南町2-10-17。"
   },
   {
     "id": "dining-wendys-86",
@@ -1473,13 +1670,16 @@
     "lat": 35.6659412,
     "lng": 139.89385330000005,
     "phone": "047-350-3822",
+    "openingHours": "平日7:00～21:30（ラストオーダー21:15) 土日祝7:30～21:30（ラストオーダー21:15)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B5%A6%E5%AE%89%E8%A5%BF%E5%8F%8B%E3%80%90WFK%E3%80%91%20%E5%8D%83%E8%91%89%E7%9C%8C%E6%B5%A6%E5%AE%89%E5%B8%82%E5%8C%97%E6%A0%841-13-25%20%E8%A5%BF%E5%8F%8B%E3%83%91%E3%83%BC%E3%83%882%201F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：千葉県浦安市北栄1-13-25 西友パート2　1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：千葉県浦安市北栄1-13-25 西友パート2　1F。"
   },
   {
     "id": "dining-wendys-91",
@@ -1492,20 +1692,23 @@
     "prefecture": "千葉県",
     "nearestStation": "千葉新鎌谷站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 千葉新鎌谷站 步行約 3 分鐘",
-    "walkMinutes": 3,
+    "stationAccess": "鄰近 千葉新鎌谷站 步行約 5 分鐘",
+    "walkMinutes": 5,
     "address": "千葉県鎌ヶ谷市新鎌ヶ谷2-7-1イオン鎌ヶ谷ショッピングセンター2Fフードコート内",
     "coordinates": "35.7785777, 140.0010486",
     "lat": 35.7785777,
     "lng": 140.0010486,
     "phone": "047-441-6088",
+    "openingHours": "9:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%8E%8C%E3%83%B6%E8%B0%B7%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%90WFK%E3%80%91%20%E5%8D%83%E8%91%89%E7%9C%8C%E9%8E%8C%E3%83%B6%E8%B0%B7%E5%B8%82%E6%96%B0%E9%8E%8C%E3%83%B6%E8%B0%B72-7-1%E3%82%A4%E3%82%AA%E3%83%B3%E9%8E%8C%E3%83%B6%E8%B0%B7%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC2F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付, 車站步行3分內",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：千葉県鎌ヶ谷市新鎌ヶ谷2-7-1イオン鎌ヶ谷ショッピングセンター2Fフードコート内。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：千葉県鎌ヶ谷市新鎌ヶ谷2-7-1イオン鎌ヶ谷ショッピングセンター2Fフードコート内。"
   },
   {
     "id": "dining-wendys-94",
@@ -1525,13 +1728,16 @@
     "lat": 35.52832337295972,
     "lng": 140.171320438385,
     "phone": "0436-76-0159",
+    "openingHours": "10:00～21:00(ラストオーダー 20:30)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%AF%E3%82%89%E5%8F%B0%E3%83%A6%E3%83%8B%E3%83%A2%E3%80%90WFK%E3%80%91%20%E5%8D%83%E8%91%89%E7%9C%8C%E5%B8%82%E5%8E%9F%E5%B8%82%E3%81%A1%E3%81%AF%E3%82%89%E5%8F%B0%E8%A5%BF3-4%E3%83%A6%E3%83%8B%E3%83%A2%E3%81%A1%E3%81%AF%E3%82%89%E5%8F%B02F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：千葉県市原市ちはら台西3-4ユニモちはら台2Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：千葉県市原市ちはら台西3-4ユニモちはら台2Fフードコート内。"
   },
   {
     "id": "dining-wendys-209",
@@ -1544,20 +1750,23 @@
     "prefecture": "群馬県",
     "nearestStation": "高崎站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 高崎站 步行約 45 分鐘",
-    "walkMinutes": 45,
+    "stationAccess": "鄰近 高崎站 步行約 41 分鐘",
+    "walkMinutes": 41,
     "address": "群馬県高崎市貝沢町747-1",
     "coordinates": "36.3446668, 139.0192728",
     "lat": 36.3446668,
     "lng": 139.0192728,
     "phone": "027-386-9650",
+    "openingHours": "9:00～22:00(ラストオーダー 21:45)",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B4%8E%E3%80%90WFK%E3%80%91%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E8%B2%9D%E6%B2%A2%E7%94%BA747-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：群馬県高崎市貝沢町747-1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：群馬県高崎市貝沢町747-1。"
   },
   {
     "id": "dining-wendys-206",
@@ -1577,13 +1786,16 @@
     "lat": 36.6626418,
     "lng": 137.1714773,
     "phone": "076-461-5589",
+    "openingHours": "10:00～21:00 (ラストオーダー20:30）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B1%B1%E3%83%95%E3%82%A1%E3%83%9C%E3%83%BC%E3%83%AC%E3%80%90WFK%E3%80%91%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E5%AF%8C%E5%B1%B1%E5%B8%82%E5%A9%A6%E4%B8%AD%E7%94%BA%E4%B8%8B%E8%BD%A1%E7%94%B0165-1%20%E3%83%95%E3%83%A5%E3%83%BC%E3%83%81%E3%83%A3%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E3%83%95%E3%82%A1%E3%83%9C%E3%83%BC%E3%83%AC2F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：富山県富山市婦中町下轡田165-1 フューチャーシティファボーレ2Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：富山県富山市婦中町下轡田165-1 フューチャーシティファボーレ2Fフードコート内。"
   },
   {
     "id": "dining-wendys-216",
@@ -1603,13 +1815,16 @@
     "lat": 36.6451736,
     "lng": 138.1881645,
     "phone": "",
+    "openingHours": "8:00～21:00 オーダーストップ 20:30 7:00～8:00 ホテル宿泊のお客様専用",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E9%A7%85%E5%89%8D%E5%BA%97%E3%80%90WFK%E3%80%91%20%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82%E5%8D%97%E5%8D%83%E6%AD%B3%E7%94%BA828%20NEW%20NAGANO%20NeXT%201%E9%9A%8E",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：長野県長野市南千歳町828 NEW NAGANO NeXT 1階。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：長野県長野市南千歳町828 NEW NAGANO NeXT 1階。"
   },
   {
     "id": "dining-wendys-215",
@@ -1622,20 +1837,23 @@
     "prefecture": "静岡県",
     "nearestStation": "靜岡清水站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 靜岡清水站 步行約 24 分鐘",
-    "walkMinutes": 24,
+    "stationAccess": "鄰近 靜岡清水站 步行約 22 分鐘",
+    "walkMinutes": 22,
     "address": "静岡県静岡市清水区入船町13-15 エスパルスドリームプラザ　本館（SEA-side）2階054-395-8118",
     "coordinates": "35.0110444, 138.4924659",
     "lat": 35.0110444,
     "lng": 138.4924659,
     "phone": "",
+    "openingHours": "10:00～20:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%85%E6%B0%B4%E3%82%A8%E3%82%B9%E3%83%91%E3%83%AB%E3%82%B9%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%A9%E3%82%B6%E5%BA%97%E3%80%90WFK%E3%80%91%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E6%B8%85%E6%B0%B4%E5%8C%BA%E5%85%A5%E8%88%B9%E7%94%BA13-15%20%E3%82%A8%E3%82%B9%E3%83%91%E3%83%AB%E3%82%B9%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%A9%E3%82%B6%20%E6%9C%AC%E9%A4%A8%EF%BC%88SEA-side%EF%BC%892%E9%9A%8E054-",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：静岡県静岡市清水区入船町13-15 エスパルスドリームプラザ　本館（SEA-side）2階054-395-8118。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：静岡県静岡市清水区入船町13-15 エスパルスドリームプラザ　本館（SEA-side）2階054-395-8118。"
   },
   {
     "id": "dining-wendys-217",
@@ -1655,13 +1873,16 @@
     "lat": 35.2112745,
     "lng": 136.8116313,
     "phone": "",
+    "openingHours": "10:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%9A%E7%9B%AE%E5%AF%BA%E3%80%90WFK%E3%80%91%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E3%81%82%E3%81%BE%E5%B8%82%E6%A3%AE4%EF%BC%8D10%EF%BC%8D5",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：愛知県あま市森4－10－5。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：愛知県あま市森4－10－5。"
   },
   {
     "id": "dining-wendys-118",
@@ -1681,13 +1902,16 @@
     "lat": 34.9202379,
     "lng": 137.08758409999996,
     "phone": "0566-73-7031",
+    "openingHours": "9:00～21:00（ラストオーダー20:30） ※9:00～10:00はポテト・ドリンク類のみの販売となります。",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%94%E3%82%BF%E5%AE%89%E5%9F%8E%E5%8D%97%E3%80%90WFK%E3%80%91%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%AE%89%E5%9F%8E%E5%B8%82%E6%A1%9C%E4%BA%95%E7%94%BA%E5%9F%8E%E5%90%91%E4%BA%8C%E4%B8%81%E7%9B%AE9%E7%95%AA%E5%9C%B036%20%E3%82%A2%E3%83%94%E3%82%BF%E5%AE%89%E5%9F%8E%E5%8D%97%E5%BA%972F%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：愛知県安城市桜井町城向二丁目9番地36 アピタ安城南店2Fフードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：愛知県安城市桜井町城向二丁目9番地36 アピタ安城南店2Fフードコート内。"
   },
   {
     "id": "dining-wendys-168",
@@ -1707,13 +1931,16 @@
     "lat": 35.0845093,
     "lng": 136.9466466,
     "phone": "052-892-6730",
+    "openingHours": "10:00～21:00（ラストオーダー 20:30） Wendy's 愛知1号店",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B5%B7%E3%81%AA%E3%82%8B%E3%81%B1%E3%83%BC%E3%81%8F%E3%80%90WFK%E3%80%91%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%B7%91%E5%8C%BA%E6%B5%A6%E9%87%8C3%E4%B8%81%E7%9B%AE232%E3%81%AA%E3%82%8B%E3%81%B1%E3%83%BC%E3%81%8F1%EF%BC%A6",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：愛知県名古屋市緑区浦里3丁目232なるぱーく1Ｆ。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：愛知県名古屋市緑区浦里3丁目232なるぱーく1Ｆ。"
   },
   {
     "id": "dining-wendys-212",
@@ -1733,13 +1960,16 @@
     "lat": 34.3921848,
     "lng": 135.3046114,
     "phone": "0724-66-6345",
+    "openingHours": "10:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=26%E6%B3%89%E4%BD%90%E9%87%8E%E5%AE%89%E6%9D%BE%E3%80%90WFK%E3%80%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E5%8D%97%E4%B8%AD%E5%AE%89%E6%9D%BE661-1%EF%BC%88%E5%9B%BD%E9%81%9326%E5%8F%B7%E7%B7%9A%E6%B2%BF%E3%81%84%EF%BC%89",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：大阪府泉佐野市南中安松661-1（国道26号線沿い）。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：大阪府泉佐野市南中安松661-1（国道26号線沿い）。"
   },
   {
     "id": "dining-wendys-131",
@@ -1759,13 +1989,16 @@
     "lat": 34.7662956,
     "lng": 135.65234759999998,
     "phone": "072-880-1155",
+    "openingHours": "10:00～21:00（ラストオーダー 20:45）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AF%9D%E5%B1%8B%E5%B7%9D%E3%83%93%E3%83%90%E3%83%A2%E3%83%BC%E3%83%AB%E3%80%90WFK%E3%80%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%AF%9D%E5%B1%8B%E5%B7%9D%E5%B8%82%E5%AF%9D%E5%B1%8B%E5%8D%972-22-1%20%E3%83%93%E3%83%90%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%9D%E5%B1%8B%E5%B7%9D%20%E3%83%A2%E3%83%BC%E3%83%AB%E6%A3%9F2F%20%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E5%86%85",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：大阪府寝屋川市寝屋南2-22-1 ビバモール寝屋川 モール棟2F フードコート内。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：大阪府寝屋川市寝屋南2-22-1 ビバモール寝屋川 モール棟2F フードコート内。"
   },
   {
     "id": "dining-wendys-208",
@@ -1785,13 +2018,16 @@
     "lat": 34.2594449,
     "lng": 135.305848,
     "phone": "0736-67-6119",
+    "openingHours": "8:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E5%87%BA%E3%80%90WFK%E3%80%91%20%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E5%B2%A9%E5%87%BA%E5%B8%82%E8%A5%BF%E9%87%8E28-1",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：和歌山県岩出市西野28-1。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：和歌山県岩出市西野28-1。"
   },
   {
     "id": "dining-wendys-114",
@@ -1811,13 +2047,16 @@
     "lat": 34.6637229,
     "lng": 135.0540932,
     "phone": "078-787-2091",
+    "openingHours": "10:00～21:00 （ラストオーダー20:45）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%A1%E3%83%BC%E3%83%AB%E8%88%9E%E5%A4%9A%E8%81%9E%E3%80%90WFK%E3%80%91%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E5%9E%82%E6%B0%B4%E5%8C%BA%E8%88%9E%E5%A4%9A%E8%81%9E%E6%9D%B12-1-45%20%E3%83%96%E3%83%AB%E3%83%A1%E3%83%BC%E3%83%AB%E8%88%9E%E5%A4%9A%E8%81%9E1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：兵庫県神戸市垂水区舞多聞東2-1-45 ブルメール舞多聞1F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：兵庫県神戸市垂水区舞多聞東2-1-45 ブルメール舞多聞1F。"
   },
   {
     "id": "dining-wendys-100",
@@ -1828,22 +2067,25 @@
     "nameJa": "梅田芝田町【WFK】",
     "region": "關西",
     "prefecture": "大阪府",
-    "nearestStation": "大阪站",
+    "nearestStation": "梅田站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 大阪站 步行約 6 分鐘",
-    "walkMinutes": 6,
+    "stationAccess": "鄰近 梅田站 步行約 3 分鐘",
+    "walkMinutes": 3,
     "address": "大阪府大阪市北区芝田2-1-1阪急芝田町ビル1F",
     "coordinates": "34.7053651, 135.4968569",
     "lat": 34.7053651,
     "lng": 135.4968569,
     "phone": "06-6376-2939",
+    "openingHours": "月～木 7:00～22:00 金 7:00～26:00 土 6:00～26:00 日 6:00～22:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0%E8%8A%9D%E7%94%B0%E7%94%BA%E3%80%90WFK%E3%80%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%8A%9D%E7%94%B02-1-1%E9%98%AA%E6%80%A5%E8%8A%9D%E7%94%B0%E7%94%BA%E3%83%93%E3%83%AB1F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
-    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：大阪府大阪市北区芝田2-1-1阪急芝田町ビル1F。"
+    "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付, 車站步行3分內",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：大阪府大阪市北区芝田2-1-1阪急芝田町ビル1F。"
   },
   {
     "id": "dining-wendys-105",
@@ -1856,20 +2098,23 @@
     "prefecture": "京都府",
     "nearestStation": "四條站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 四條站 步行約 9 分鐘",
-    "walkMinutes": 9,
+    "stationAccess": "鄰近 四條站 步行約 12 分鐘",
+    "walkMinutes": 12,
     "address": "京都府京都市中京区新京極通四条上ル中之町537-6",
     "coordinates": "35.0049752295895, 135.76692268252373",
     "lat": 35.0049752295895,
     "lng": 135.76692268252373,
     "phone": "075-253-0325",
+    "openingHours": "9:00～21:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%96%B0%E4%BA%AC%E6%A5%B5%E3%80%90WFK%E3%80%91%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E4%B8%AD%E4%B9%8B%E7%94%BA537-6",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：京都府京都市中京区新京極通四条上ル中之町537-6。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：京都府京都市中京区新京極通四条上ル中之町537-6。"
   },
   {
     "id": "dining-wendys-109",
@@ -1889,13 +2134,16 @@
     "lat": 34.6550431,
     "lng": 135.42888119999998,
     "phone": "06-6576-5659",
+    "openingHours": "11:00～20:00",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9%E3%80%90WFK%E3%80%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B8%AF%E5%8C%BA%E6%B5%B7%E5%B2%B8%E9%80%9A1-1-10%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B92F",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：大阪府大阪市港区海岸通1-1-10天保山マーケットプレース2F。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：大阪府大阪市港区海岸通1-1-10天保山マーケットプレース2F。"
   },
   {
     "id": "dining-wendys-102",
@@ -1915,13 +2163,16 @@
     "lat": 34.6654203,
     "lng": 135.50161609999998,
     "phone": "06-4397-5221",
+    "openingHours": "7:00～ 22:00 金土 7:00～26:00 ※パスタ未販売店舗",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9B%A3%E6%B3%A2%E6%88%8E%E6%A9%8B%E3%80%90WFK%E3%80%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-2-20",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：大阪府大阪市中央区難波3-2-20。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：大阪府大阪市中央区難波3-2-20。"
   },
   {
     "id": "dining-wendys-104",
@@ -1934,19 +2185,51 @@
     "prefecture": "京都府",
     "nearestStation": "四條站",
     "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 四條站 步行約 4 分鐘",
-    "walkMinutes": 4,
+    "stationAccess": "鄰近 四條站 步行約 6 分鐘",
+    "walkMinutes": 6,
     "address": "京都府京都市下京区四条通柳馬場通西入ル立売中之町92",
     "coordinates": "35.00359000721931, 135.7630831003189",
     "lat": 35.00359000721931,
     "lng": 135.7630831003189,
     "phone": "075-253-3301",
+    "openingHours": "8:00～21:00（オーダーストップ20:45）",
+    "googlePlaceId": "",
+    "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%A4%A7%E4%B8%B8%E5%89%8D%E3%80%90WFK%E3%80%91%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%9B%9B%E6%9D%A1%E9%80%9A%E6%9F%B3%E9%A6%AC%E5%A0%B4%E9%80%9A%E8%A5%BF%E5%85%A5%E3%83%AB%E7%AB%8B%E5%A3%B2%E4%B8%AD%E4%B9%8B%E7%94%BA92",
-    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
     "images": [
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "美式漢堡, 義大利麵, 風味薯條, 提供Wi-Fi, 提供充電插座, 電子支付, QR碼支付",
-    "notes": "Wendy's First Kitchen 日本全國連鎖門市，地址：京都府京都市下京区四条通柳馬場通西入ル立売中之町92。"
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：京都府京都市下京区四条通柳馬場通西入ル立売中之町92。"
+  },
+  {
+    "id": "dining-wendys-218",
+    "category": "美食餐廳",
+    "subcategory": "漢堡輕食",
+    "brand": "Wendy's First Kitchen",
+    "name": "Wendy's First Kitchen 神戸三宮店",
+    "nameJa": "神戸三宮店【WFK】",
+    "region": "關西",
+    "prefecture": "兵庫県",
+    "nearestStation": "神戶三宮站",
+    "stationLine": "JR / 地鐵",
+    "stationAccess": "鄰近 神戶三宮站 步行約 5 分鐘",
+    "walkMinutes": 5,
+    "address": "兵庫県神戸市中央区三宮町一丁目5番18号",
+    "coordinates": "34.6915181, 135.1932398",
+    "lat": 34.6915181,
+    "lng": 135.1932398,
+    "phone": "",
+    "openingHours": "8:00～21:00 2026年12月16日(水)10:00開店！",
+    "googlePlaceId": "",
+    "bookingUrl": "",
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE%E5%BA%97%E3%80%90WFK%E3%80%91%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%89%E5%AE%AE%E7%94%BA%E4%B8%80%E4%B8%81%E7%9B%AE5%E7%95%AA18%E5%8F%B7",
+    "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+    ],
+    "tags": "美式漢堡, 義大利麵, 風味薯條",
+    "notes": "Wendy's First Kitchen 日本全國門市，地址：兵庫県神戸市中央区三宮町一丁目5番18号。"
   }
 ]

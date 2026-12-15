@@ -12,6 +12,13 @@
 
 import fs from 'fs';
 import path from 'path';
+import {
+  OSM_CACHE_PATH,
+  PLACE_ID_CACHE_PATH,
+  readJsonCacheSafe,
+  extractHoursFromLegacyNotes,
+  mergeSpotEnrichments
+} from './core/enrichment_merger.js';
 
 const args = process.argv.slice(2);
 const nonFlagArgs = args.filter(a => !a.startsWith('--'));
@@ -170,7 +177,15 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
     return { success: false, count: 0 };
   }
 
-  const spots = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  const rawSpots = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  const osmCache = readJsonCacheSafe(OSM_CACHE_PATH, {});
+  const placeIdCache = readJsonCacheSafe(PLACE_ID_CACHE_PATH, {});
+  const spots = rawSpots.map((sp) => {
+    const withLegacy = !sp.openingHours && !sp.hours
+      ? { ...sp, openingHours: extractHoursFromLegacyNotes(sp.notes, sp.tags) }
+      : sp;
+    return mergeSpotEnrichments(withLegacy, osmCache, placeIdCache);
+  });
   console.log(`\n==================================================`);
   console.log(`📡 開始同步 [${label}] (共 ${spots.length} 筆) 至 Google Sheet「${sheetName}」分頁...`);
   console.log(`==================================================`);

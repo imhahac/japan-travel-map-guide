@@ -188,6 +188,7 @@ export async function crawlShakeShack(stationsList = [], options = {}) {
           lat: coord.lat,
           lng: coord.lng,
           phone,
+          openingHours: hours,
           bookingUrl: link,
           tags: ['美式漢堡', '安格斯牛肉堡', '波浪薯條', '限定奶昔', '精釀啤酒'],
           notes: `Shake Shack 紐約人氣漢堡名店${hours ? `，營業時間：${hours}` : ''}，地址：${address}。`

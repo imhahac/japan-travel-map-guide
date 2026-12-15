@@ -10,6 +10,14 @@ import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
 import { extractSpotFeatures } from '../src/utils/features.js';
 import { normalizeCuisineType, usesCuisineTier3 } from '../src/constants/taxonomy.js';
+import {
+  OSM_CACHE_PATH,
+  PLACE_ID_CACHE_PATH,
+  readJsonCacheSafe,
+  normalizeOpeningHoursText,
+  extractHoursFromLegacyNotes,
+  mergeSpotEnrichments
+} from './core/enrichment_merger.js';
 
 const SHEET_ID = process.env.SHEET_ID || '';
 const GID = process.env.GID || '0';
@@ -136,6 +144,11 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const rawName = row.Name || row.name || '未命名地點';
   const fallbackId = `spot-${crypto.createHash('sha1').update(`${category}|${rawName}|${lat}|${lng}`).digest('hex').slice(0, 10)}`;
 
+  const notesVal = row.Notes || row.notes || '';
+  const rawHours =
+    normalizeOpeningHoursText(row.OpeningHours || row.openingHours || row.hours || '') ||
+    extractHoursFromLegacyNotes(notesVal, tags);
+
   return {
     id: String(row.ID || row.id || fallbackId),
     category: category,
@@ -154,6 +167,8 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     lat: lat,
     lng: lng,
     phone: row.Phone || row.phone || '',
+    openingHours: rawHours,
+    googlePlaceId: String(row.GooglePlaceId || row.googlePlaceId || '').trim(),
     bookingUrl: row.BookingUrl || row.bookingUrl || '',
     googleMapUrl: (() => {
       const existing = row.GoogleMapUrl || row.googleMapUrl || '';
@@ -169,8 +184,8 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     imageUrl: row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '',
     images: Array.isArray(row.images) ? row.images : (row.ImageUrl ? [row.ImageUrl] : []),
     tags: tags,
-    features: extractSpotFeatures({ name, tags, notes: row.Notes || row.notes || '' }),
-    notes: row.Notes || row.notes || ''
+    features: extractSpotFeatures({ name, tags, openingHours: rawHours, notes: notesVal }),
+    notes: notesVal
   };
 }
 
@@ -248,7 +263,19 @@ async function generate() {
     }
   }
 
-  const allSpots = Array.from(spotById.values());
+  const osmCache = readJsonCacheSafe(OSM_CACHE_PATH, {});
+  const placeIdCache = readJsonCacheSafe(PLACE_ID_CACHE_PATH, {});
+  const osmCount = Object.keys(osmCache).length;
+  const pidCount = Object.keys(placeIdCache).length;
+  if (osmCount > 0 || pidCount > 0) {
+    console.log(`🔗 Applying enrichment caches (OSM entries: ${osmCount}, Google Place IDs: ${pidCount})...`);
+  }
+
+  const allSpots = Array.from(spotById.values()).map((s) => {
+    const merged = mergeSpotEnrichments(s, osmCache, placeIdCache);
+    merged.features = extractSpotFeatures(merged);
+    return merged;
+  });
   if (skippedCount > 0) {
     console.log(`🧹 Filtered out ${skippedCount} invalid/overseas records.`);
   }
@@ -416,6 +443,8 @@ async function generate() {
     const slimSpot = { ...rawSlim, shard: shardId };
     if (!slimSpot.imageUrl) delete slimSpot.imageUrl;
     if (!slimSpot.phone) delete slimSpot.phone;
+    if (!slimSpot.openingHours) delete slimSpot.openingHours;
+    if (!slimSpot.googlePlaceId) delete slimSpot.googlePlaceId;
     if (!slimSpot.bookingUrl) delete slimSpot.bookingUrl;
     if (!slimSpot.stationAccess) delete slimSpot.stationAccess;
     if (!slimSpot.cuisine) delete slimSpot.cuisine;

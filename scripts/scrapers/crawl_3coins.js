@@ -319,7 +319,7 @@ export async function crawl3CoinsRaw(options = {}) {
       : '';
     const hours = item.extra_fields?.['営業時間'] && item.extra_fields?.['営業時間'] !== '-'
       ? item.extra_fields?.['営業時間'].trim()
-      : '10:00～20:00';
+      : '';
 
     threeCoinsStores.push({
       shopId: String(item.id),
@@ -332,7 +332,7 @@ export async function crawl3CoinsRaw(options = {}) {
       lat,
       lng,
       phone,
-      hours,
+      openingHours: hours,
       tags
     });
   }

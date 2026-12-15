@@ -298,3 +298,70 @@ export function buildMultiStopWalkingRouteUrl(orderedSpots = []) {
     isTruncated: valid.length > MAX_MULTI_STOP_ROUTE_POINTS
   };
 }
+
+/**
+ * 讀取公開受 HTTP Referrer 保護之前端 Google Maps Embed Key（未設定時回傳空字串，自動降級）
+ */
+export function getGoogleMapsEmbedKey() {
+  try {
+    return String(import.meta?.env?.VITE_GOOGLE_MAPS_EMBED_KEY || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 免費無需 API Key 之 Google 360° 街景實景外部直達連結
+ */
+export function buildGoogleStreetViewUrl(spot) {
+  if (!spot || !Number.isFinite(spot.lat) || !Number.isFinite(spot.lng)) return '#';
+  return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${spot.lat},${spot.lng}`;
+}
+
+/**
+ * Google Maps Embed API 360° 街景預覽網址（No-Cost / 無限次免費）
+ */
+export function buildGoogleEmbedStreetViewUrl(spot, apiKey = getGoogleMapsEmbedKey()) {
+  const key = String(apiKey || '').trim();
+  if (!key || !spot || !Number.isFinite(spot.lat) || !Number.isFinite(spot.lng)) return '';
+  const params = new URLSearchParams({
+    key,
+    location: `${spot.lat},${spot.lng}`,
+    fov: '80',
+    language: 'zh-TW',
+    region: 'JP'
+  });
+  return `https://www.google.com/maps/embed/v1/streetview?${params.toString()}`;
+}
+
+/**
+ * Google Maps Embed API 官方商家卡預覽網址（優先使用 place_id，次級回退店名+地址查詢）
+ */
+export function buildGoogleEmbedPlaceUrl(
+  spot,
+  apiKey = getGoogleMapsEmbedKey(),
+  { forceQueryFallback = false } = {}
+) {
+  const key = String(apiKey || '').trim();
+  if (!key || !spot) return '';
+
+  const params = new URLSearchParams({
+    key,
+    language: 'zh-TW',
+    region: 'JP'
+  });
+
+  if (!forceQueryFallback && spot.googlePlaceId) {
+    params.set('q', `place_id:${spot.googlePlaceId}`);
+  } else {
+    const query = buildNavigationQuery(spot);
+    if (!query) return '';
+    params.set('q', query);
+    if (Number.isFinite(spot.lat) && Number.isFinite(spot.lng)) {
+      params.set('center', `${spot.lat},${spot.lng}`);
+      params.set('zoom', '17');
+    }
+  }
+
+  return `https://www.google.com/maps/embed/v1/place?${params.toString()}`;
+}

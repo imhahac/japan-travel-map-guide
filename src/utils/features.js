@@ -54,7 +54,8 @@ export function extractSpotFeatures(spot) {
   if (Array.isArray(spot.features)) return spot.features;
 
   const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : String(spot.tags || '');
-  const text = `${spot.name || ''} ${tagsStr} ${spot.notes || ''}`;
+  const hoursStr = String(spot.openingHours || '');
+  const text = `${spot.name || ''} ${tagsStr} ${hoursStr} ${spot.notes || ''}`;
   const found = [];
 
   for (const [id, def] of Object.entries(TRAVEL_FEATURES)) {

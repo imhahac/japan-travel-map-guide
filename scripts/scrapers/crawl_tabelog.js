@@ -25,6 +25,7 @@ import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { normalizePrefecture } from '../../src/utils/search.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpot, validateSpotsBatch, JAPAN_BOUNDS } from '../core/validator.js';
+import { isStoreNameCompatible, normalizeOpeningHoursText } from '../core/enrichment_merger.js';
 
 const AWARD_LIST_URL = 'https://award.tabelog.com/restaurants?utf8=%E2%9C%93&genre_id=0&prefecture_id=0';
 const HYAKUMEITEN_INDEX_URL = 'https://award.tabelog.com/hyakumeiten';
@@ -38,9 +39,143 @@ const REQUEST_HEADERS = {
 
 const SEED_PATH = path.resolve('src/data/tabelog_seed.json');
 const CACHE_PATH = path.resolve('src/data/tabelog_geocode_cache.json');
+const OSM_INDEX_PATH = path.resolve('src/data/tabelog_osm_index.json');
 const PENDING_PATH = path.resolve('src/data/tabelog_pending.json');
 const STATION_MASTER_PATH = path.resolve('src/data/station_master.json');
 const STATIONS_PATH = path.resolve('src/data/stations.json');
+
+const OVERPASS_INTERPRETER_URL = 'https://overpass-api.de/api/interpreter';
+const GSI_SEARCH_URL = 'https://msearch.gsi.go.jp/address-search/AddressSearch';
+
+const PREFECTURE_BBOXES = {
+  '東京都': [35.50, 138.94, 35.89, 139.92],
+  '大阪府': [34.27, 135.09, 35.05, 135.75],
+  '京都府': [34.70, 134.85, 35.78, 136.06],
+  '神奈川県': [35.12, 138.91, 35.67, 139.79],
+  '愛知県': [34.57, 136.67, 35.42, 137.84],
+  '福岡県': [33.00, 130.03, 33.97, 131.19],
+  '北海道': [41.35, 139.33, 45.56, 145.82],
+  '兵庫県': [34.15, 134.25, 35.68, 135.47],
+  '埼玉県': [35.75, 138.71, 36.29, 139.90],
+  '千葉県': [34.89, 139.74, 36.11, 140.88]
+};
+
+/**
+ * 將 OSM Overpass 餐飲節點之 addr:* 組裝為日本完整門牌地址（含郵遞區號）
+ */
+export function buildOsmJapaneseAddress(tags = {}, fallbackPrefecture = '') {
+  if (!tags || typeof tags !== 'object') return '';
+  if (tags['addr:full'] && /\d{3}-\d{4}/.test(tags['addr:full'])) {
+    return tags['addr:full'].trim();
+  }
+  const postcode = (tags['addr:postcode'] || '').replace(/[^\d-]/g, '').trim();
+  const formattedZip = /^\d{7}$/.test(postcode)
+    ? `${postcode.slice(0, 3)}-${postcode.slice(3)}`
+    : /^\d{3}-\d{4}$/.test(postcode)
+      ? postcode
+      : '';
+  if (!formattedZip) return '';
+
+  const pref = tags['addr:province'] || fallbackPrefecture || '';
+  const city = tags['addr:city'] || '';
+  const suburb = tags['addr:quarter'] || tags['addr:suburb'] || tags['addr:neighbourhood'] || '';
+  const block = [tags['addr:block_number'], tags['addr:housenumber']].filter(Boolean).join('-');
+  const street = tags['addr:street'] || '';
+  const body = `${pref}${city}${suburb}${street}${block}`.replace(/\s+/g, '');
+  if (!body) return '';
+  return `日本、〒${formattedZip} ${body}`.trim();
+}
+
+export async function verifyGsiCoordinates(address = '') {
+  const clean = address.replace(/^日本、?\s*〒?\d{3}-?\d{4}\s*/, '').trim();
+  if (!clean) return null;
+  try {
+    const res = await fetch(`${GSI_SEARCH_URL}?q=${encodeURIComponent(clean)}`, {
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const coords = data?.[0]?.geometry?.coordinates;
+    if (Array.isArray(coords) && coords.length >= 2) {
+      return { lng: Number(coords[0]), lat: Number(coords[1]) };
+    }
+  } catch {
+    // ignore GSI timeout
+  }
+  return null;
+}
+
+export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪府', '京都府', '神奈川県', '愛知県', '福岡県'], options = {}) {
+  const { verbose = true } = options;
+  const indexByPref = readJsonSafe(OSM_INDEX_PATH, {});
+
+  for (const pref of prefectures) {
+    const bbox = PREFECTURE_BBOXES[pref];
+    if (!bbox) continue;
+    const [s, w, n, e] = bbox;
+    const ql = `[out:json][timeout:60];(node["name"]["addr:postcode"]["amenity"~"restaurant|cafe|fast_food|bar|izakaya|pub|ice_cream"](${s},${w},${n},${e});node["name"]["addr:postcode"]["shop"~"bakery|confectionery|pastry"](${s},${w},${n},${e}););out body;`;
+    try {
+      if (verbose) console.log(`  🗺️ 拉取 OSM Overpass 餐飲門牌索引: [${pref}]...`);
+      const res = await fetch(OVERPASS_INTERPRETER_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'User-Agent': 'japan-travel-map-guide/1.0 (https://github.com/imhahac/japan-travel-map-guide)'
+        },
+        body: `data=${encodeURIComponent(ql)}`,
+        signal: AbortSignal.timeout(65000)
+      });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const entries = [];
+      for (const el of json.elements || []) {
+        const tags = el.tags || {};
+        const addr = buildOsmJapaneseAddress(tags, pref);
+        if (!addr || !isInsideJapan(el.lat, el.lon)) continue;
+        entries.push({
+          name: tags.name || tags['name:ja'] || '',
+          lat: el.lat,
+          lng: el.lon,
+          address: addr,
+          phone: (tags['contact:phone'] || tags.phone || '').split(';')[0].trim(),
+          openingHours: normalizeOpeningHoursText(tags.opening_hours || '')
+        });
+      }
+      indexByPref[pref] = entries;
+      if (verbose) console.log(`    ✓ [${pref}] 建立 ${entries.length} 筆含郵遞區號之餐飲門牌索引`);
+    } catch (err) {
+      if (verbose) console.warn(`    ⚠️ [${pref}] Overpass 索引略過: ${err.message}`);
+    }
+    await sleep(1500);
+  }
+
+  fs.mkdirSync(path.dirname(OSM_INDEX_PATH), { recursive: true });
+  fs.writeFileSync(OSM_INDEX_PATH, JSON.stringify(indexByPref), 'utf8');
+  return indexByPref;
+}
+
+export function matchRecordInOsmIndex(record, osmIndexByPref = {}) {
+  const candidates = osmIndexByPref[record?.prefecture];
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+
+  const matches = candidates.filter((c) => {
+    if (!c.name || !c.address) return false;
+    if (!isPrefectureConsistent(record.prefecture, c.address)) return false;
+    if (!isPreciseJapaneseAddress(c.address)) return false;
+    return isStoreNameCompatible(record.nameJa, c.name);
+  });
+
+  if (matches.length !== 1) return null;
+  const hit = matches[0];
+  return {
+    lat: hit.lat,
+    lng: hit.lng,
+    address: hit.address,
+    phone: hit.phone || '',
+    openingHours: hit.openingHours || '',
+    source: 'osm_overpass_poi'
+  };
+}
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -422,6 +557,23 @@ export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
     return { status: 'cached', geo: cached };
   }
 
+  // Layer 1 (零費用前置比對)：OSM Overpass 含郵遞區號之唯一門牌 POI (+ 必要時 GSI 座標複驗)
+  if (options.osmIndex) {
+    const osmHit = matchRecordInOsmIndex(record, options.osmIndex);
+    if (osmHit && isInsideJapan(osmHit.lat, osmHit.lng)) {
+      const gsiPt = await verifyGsiCoordinates(osmHit.address);
+      if (gsiPt && isInsideJapan(gsiPt.lat, gsiPt.lng)) {
+        const dLat = Math.abs(gsiPt.lat - osmHit.lat);
+        const dLng = Math.abs(gsiPt.lng - osmHit.lng);
+        if (dLat <= 0.02 && dLng <= 0.025) {
+          return { status: 'geocoded_osm', geo: osmHit };
+        }
+      } else {
+        return { status: 'geocoded_osm', geo: osmHit };
+      }
+    }
+  }
+
   const googleKey = options.googleMapsApiKey || process.env.GOOGLE_MAPS_API_KEY || '';
   const gasUrl = options.gasWebhookUrl || process.env.GAS_WEBHOOK_URL || '';
   const secret = options.webhookSecret || process.env.WEBHOOK_SECRET || '';
@@ -573,6 +725,7 @@ export async function runTabelogCrawl({
   geocodeLimit = 300,
   noGeocode = false,
   retryFailed = false,
+  fetchOsmIndex = false,
   verbose = true
 } = {}) {
   const targetSlugs = resolveTargetHyakumeitenSlugs({ preset, groups, slugs });
@@ -593,12 +746,18 @@ export async function runTabelogCrawl({
     console.log(`📊 原始解析：Award ${awardItems.length} 筆、百名店 ${hyakuItems.length} 筆 ➔ ID 合併後共 ${merged.length} 間不重複名店`);
   }
 
+  let osmIndex = readJsonSafe(OSM_INDEX_PATH, null);
+  if (fetchOsmIndex && !noGeocode) {
+    osmIndex = await buildTabelogOsmIndex(undefined, { verbose });
+  }
+
   const cache = readJsonSafe(CACHE_PATH, {});
   const rawStations = readJsonSafe(STATION_MASTER_PATH, null) || readJsonSafe(STATIONS_PATH, []);
   const stationsList = Array.isArray(rawStations) ? rawStations : Object.values(rawStations || {});
   const seedSpots = [];
   const pending = [];
   let apiCalls = 0;
+  let osmMatched = 0;
   let mismatchSkipped = 0;
   let failedSkipped = 0;
 
@@ -611,6 +770,22 @@ export async function runTabelogCrawl({
         : null;
     if (cached && !isFailedCached && !geo) {
       delete cache[rec.tabelogId];
+    }
+
+    if (!geo && osmIndex) {
+      const osmHit = matchRecordInOsmIndex(rec, osmIndex);
+      if (osmHit && isInsideJapan(osmHit.lat, osmHit.lng)) {
+        const gsiPt = await verifyGsiCoordinates(osmHit.address);
+        const gsiOk =
+          !gsiPt ||
+          !isInsideJapan(gsiPt.lat, gsiPt.lng) ||
+          (Math.abs(gsiPt.lat - osmHit.lat) <= 0.02 && Math.abs(gsiPt.lng - osmHit.lng) <= 0.025);
+        if (gsiOk) {
+          geo = osmHit;
+          cache[rec.tabelogId] = geo;
+          osmMatched += 1;
+        }
+      }
     }
 
     if (!geo && isFailedCached && !retryFailed) {
@@ -638,7 +813,7 @@ export async function runTabelogCrawl({
           updatedAt: new Date().toISOString()
         };
       } else if (result.status === 'skipped_no_provider') {
-        apiCalls = geocodeLimit; // stop trying without provider
+        apiCalls = geocodeLimit; // stop trying external paid/GAS API without provider
       }
       if (apiCalls % 25 === 0) {
         fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
@@ -662,6 +837,8 @@ export async function runTabelogCrawl({
             address: geo.address || `${rec.prefecture} ${rec.areaText}`.trim(),
             lat: geo.lat,
             lng: geo.lng,
+            phone: geo.phone || '',
+            openingHours: geo.openingHours || '',
             bookingUrl: rec.tabelogUrl,
             officialUrl: rec.tabelogUrl,
             imageUrl: rec.imageUrl,
@@ -710,7 +887,7 @@ export async function runTabelogCrawl({
 
   if (verbose) {
     console.log(
-      `✅ [Tabelog 名店] 完成：上架精準定位 ${validation.validCount} 間、待補齊定位 ${finalPending.length} 間、本次 API 查詢 ${apiCalls} 次、行政區不符攔截 ${mismatchSkipped} 筆、略過已失敗紀錄 ${failedSkipped} 筆`
+      `✅ [Tabelog 名店] 完成：上架精準定位 ${validation.validCount} 間（本次 OSM+GSI 免配額命中 ${osmMatched} 間）、待補齊定位 ${finalPending.length} 間、本次 API 查詢 ${apiCalls} 次、行政區不符攔截 ${mismatchSkipped} 筆、略過已失敗紀錄 ${failedSkipped} 筆`
     );
   }
 
@@ -718,6 +895,7 @@ export async function runTabelogCrawl({
     totalMerged: merged.length,
     publishedCount: validation.validCount,
     pendingCount: finalPending.length,
+    osmMatched,
     apiCalls,
     mismatchSkipped,
     failedSkipped
@@ -733,13 +911,14 @@ if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
   const limitArg = args.find((a) => a.startsWith('--geocode-limit='));
   const noGeocode = args.includes('--no-geocode');
   const retryFailed = args.includes('--retry-failed');
+  const fetchOsmIndex = args.includes('--fetch-osm-index');
   const mode = modeArg ? modeArg.split('=')[1] : 'all';
   const preset = presetArg ? presetArg.split('=')[1] : '';
   const groups = groupsArg ? groupsArg.split('=')[1] : '';
   const slugs = slugsArg ? slugsArg.split('=')[1] : '';
   const geocodeLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 300;
 
-  runTabelogCrawl({ mode, preset, groups, slugs, geocodeLimit, noGeocode, retryFailed, verbose: true }).catch((err) => {
+  runTabelogCrawl({ mode, preset, groups, slugs, geocodeLimit, noGeocode, retryFailed, fetchOsmIndex, verbose: true }).catch((err) => {
     console.error('❌ [Tabelog 名店] 爬取失敗:', err);
     process.exit(1);
   });

@@ -8,6 +8,7 @@
 import { findNearestStation } from '../core/geo.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
+import { normalizeOpeningHoursText, extractHoursFromLegacyNotes } from '../core/enrichment_merger.js';
 
 export const JAPAN_PREFECTURES = [
   '北海道',
@@ -128,7 +129,14 @@ export function formatSpotRecord(raw, stationsList = []) {
   if (Array.isArray(raw.tags)) tags = [...raw.tags];
   else if (typeof raw.tags === 'string') tags = raw.tags.split(/[,，]/).map(t => t.trim()).filter(Boolean);
 
-  if (raw.is24Hours && !tags.includes('24小時營業')) tags.unshift('24小時營業');
+  const notes = raw.notes || `${raw.brand} 日本全國門市，地址：${raw.address}。`;
+  const openingHours =
+    normalizeOpeningHoursText(raw.openingHours || raw.hours || '') ||
+    (raw.is24Hours ? '24小時營業' : '') ||
+    extractHoursFromLegacyNotes(notes, tags);
+
+  const has24h = Boolean(raw.is24Hours) || /24時間|24小時|24\/7/.test(openingHours);
+  if (has24h && !tags.includes('24小時營業')) tags.unshift('24小時營業');
   if (walkMin <= 3 && !tags.includes('車站步行3分內')) tags.push('車站步行3分內');
   if (raw.hasWifi && !tags.includes('提供Wi-Fi')) tags.push('提供Wi-Fi');
   if (raw.hasPower && !tags.includes('提供充電插座')) tags.push('提供充電插座');
@@ -155,6 +163,8 @@ export function formatSpotRecord(raw, stationsList = []) {
     lat,
     lng,
     phone: raw.phone || '',
+    openingHours,
+    googlePlaceId: String(raw.googlePlaceId || '').trim(),
     bookingUrl: raw.bookingUrl || raw.officialUrl || '',
     googleMapUrl: (() => {
       if (raw.googleMapUrl && !/^https?:\/\/(www\.)?google\.com\/maps\/search\/\?api=1&query=[0-9.-]+,[0-9.-]+$/i.test(raw.googleMapUrl)) {
@@ -167,7 +177,7 @@ export function formatSpotRecord(raw, stationsList = []) {
     imageUrl,
     images: [imageUrl],
     tags: tags.join(', '),
-    notes: raw.notes || `${raw.brand} 日本全國連鎖門市，地址：${raw.address}。`
+    notes
   };
 }
 

@@ -81,6 +81,7 @@ export async function crawlHamaSushi(stationsList = [], options = {}) {
             lat,
             lng,
             phone,
+            openingHours: item.business_hour1 || '',
             bookingUrl: detailUrl,
             is24Hours,
             tags: ['平價迴轉壽司', '新鮮直送', '觸控螢幕點餐'],

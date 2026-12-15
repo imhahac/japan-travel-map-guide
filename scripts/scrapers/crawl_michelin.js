@@ -282,6 +282,17 @@ export async function crawlMichelin(stationsList = [], options = {}) {
         const realPref = normalizePrefecture(region, rawAddress, `${displayName} ${locality}`, card.lat, card.lng);
         const cuisine = (ld?.servesCuisine || card.cuisine || '').trim();
         const phone = (ld?.telephone || '').trim();
+        let openingHours = '';
+        if (typeof ld?.openingHours === 'string') {
+          openingHours = ld.openingHours.trim();
+        } else if (Array.isArray(ld?.openingHours)) {
+          openingHours = ld.openingHours.filter(Boolean).join(', ');
+        } else if (Array.isArray(ld?.openingHoursSpecification) && ld.openingHoursSpecification.length > 0) {
+          const spec = ld.openingHoursSpecification[0];
+          if (spec?.opens && spec?.closes) {
+            openingHours = `${spec.opens}～${spec.closes}`;
+          }
+        }
         const imageUrl = typeof ld?.image === 'string'
           ? ld.image
           : (Array.isArray(ld?.image) ? ld.image[0] : '');
@@ -303,6 +314,7 @@ export async function crawlMichelin(stationsList = [], options = {}) {
           lat: card.lat,
           lng: card.lng,
           phone,
+          openingHours,
           bookingUrl: card.detailHref ? `${SITE_ORIGIN}${card.detailHref}` : LIST_BASE_URL,
           imageUrl: imageUrl || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
           tags,

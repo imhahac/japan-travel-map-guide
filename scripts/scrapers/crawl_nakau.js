@@ -108,6 +108,7 @@ export async function crawlNakau(stationsList = [], options = {}) {
               lat,
               lng,
               phone,
+              openingHours: hoursText || '',
               is24Hours,
               bookingUrl: item.link ? `https://maps.nakau.co.jp${item.link}` : 'https://maps.nakau.co.jp/jp/shop.html',
               tags: ['親子丼名店', '京風烏龍麵', '平價快餐'],

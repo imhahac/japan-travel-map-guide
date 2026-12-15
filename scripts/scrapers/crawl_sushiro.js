@@ -102,6 +102,7 @@ export async function crawlSushiro(stationsList = [], options = {}) {
           lat,
           lng,
           phone,
+          openingHours: hours,
           bookingUrl: detailUrl,
           tags,
           notes: `壽司郎 ${st.name}，地址：${st.address}，電話：${phone}，營業時間：${hours || '以門市公告為準'}。`

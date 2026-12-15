@@ -81,6 +81,7 @@ export async function crawlSukiya(stationsList = [], options = {}) {
             lat,
             lng,
             phone,
+            openingHours: item.business_hour1 || '',
             bookingUrl: detailUrl,
             is24Hours,
             tags: ['牛丼連鎖', '快速出餐', '朝食定食'],

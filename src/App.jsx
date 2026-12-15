@@ -11,6 +11,7 @@ import SpotInspector from './components/SpotInspector';
 import EmptyStateRescue from './components/EmptyStateRescue';
 import ActiveFiltersStrip from './components/ActiveFiltersStrip';
 import TaxiAddressModal from './components/TaxiAddressModal';
+import SpotEmbedModal from './components/SpotEmbedModal';
 import ManualPinModal from './components/ManualPinModal';
 
 const CollectionsModal = lazy(() => import('./components/CollectionsModal'));
@@ -91,6 +92,7 @@ export default function App() {
   const [sidebarExternalError, setSidebarExternalError] = useState('');
   const [selectedSpot, setSelectedSpot] = useState(null);
   const [taxiCardSpot, setTaxiCardSpot] = useState(null);
+  const [embedPreview, setEmbedPreview] = useState(null);
   const [manualPinCoords, setManualPinCoords] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
@@ -451,7 +453,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (taxiCardSpot || manualPinCoords || isCollectionsModalOpen || isCompareModalOpen) return;
+      if (taxiCardSpot || embedPreview || manualPinCoords || isCollectionsModalOpen || isCompareModalOpen) return;
       if (selectedSpot) {
         if (selectedSpot.isExternal) setExternalPin(null);
         setSelectedSpot(null);
@@ -461,7 +463,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, taxiCardSpot, manualPinCoords, isCollectionsModalOpen, isCompareModalOpen]);
+  }, [selectedSpot, externalPin, taxiCardSpot, embedPreview, manualPinCoords, isCollectionsModalOpen, isCompareModalOpen]);
 
   useEffect(() => {
     mapControlsRef.current?.invalidateSize?.();
@@ -1606,6 +1608,7 @@ export default function App() {
                 onUpdateNote={handleUpdateNote}
                 onUpdateCustomUrl={handleUpdateCustomUrl}
                 onOpenTaxiCard={(sp) => setTaxiCardSpot(sp)}
+                onOpenEmbedPreview={(sp, mode) => setEmbedPreview({ spot: sp, mode: mode || 'streetview' })}
                 isCompared={Boolean(activeSelectedSpot && compareIdSet.has(activeSelectedSpot.id))}
                 onToggleCompare={handleToggleCompareHotel}
               />
@@ -2019,6 +2022,12 @@ export default function App() {
       )}
 
       <TaxiAddressModal spot={taxiCardSpot} onClose={() => setTaxiCardSpot(null)} />
+
+      <SpotEmbedModal
+        spot={embedPreview?.spot || null}
+        initialMode={embedPreview?.mode || 'streetview'}
+        onClose={() => setEmbedPreview(null)}
+      />
     </div>
   );
 }

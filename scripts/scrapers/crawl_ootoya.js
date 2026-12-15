@@ -64,6 +64,7 @@ export async function crawlOotoya(stationsList = [], options = {}) {
       lat,
       lng,
       phone,
+      openingHours: hoursDesc,
       bookingUrl: `https://store.ootoya.com/detail/${storeCode}`,
       tags: ['日式定食', '現點現做', '黑醋醬汁招牌'],
       notes: `大戶屋 ${cleanStoreName}，地址：${address}，電話：${phone}，營業時間：${hoursDesc || '以門市公告為準'}。`

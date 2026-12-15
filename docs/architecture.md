@@ -1,6 +1,6 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.4.1+`（20,292 筆驗證地標、332 座權威物理車站、6 大領域＋27 類料理類型、8 分片＋`search_lite.json` v2 壓縮、MapLibre GL 60fps 3D 向量地圖）  
+> **版本**：`v0.4.1+`（20,297 筆驗證地標、332 座權威物理車站、6 大領域＋27 類料理類型、8 分片＋`search_lite.json` v2 壓縮、MapLibre GL 60fps 3D 向量地圖 + 按需免費 Google Embed 實景視窗）  
 > **更新日期**：2026-12-15  
 > **維護人員**：`imhahac`
 
@@ -99,7 +99,7 @@ flowchart LR
 
 1. **`search_lite.json` v2 12 欄字典壓縮 (`scripts/datagenerate.js` & `src/utils/dataLoader.js`)**：
    - 字典表 `d` 包含 `b`（品牌）、`c`（大類）、`p`（都道府縣）、`st`（車站）、`sh`（分片）與 `cu`（料理類型）。
-   - 每筆紀錄壓縮為 12 元素陣列 `[id, name, nameJa, bIdx, cIdx, pIdx, stIdx, walkMinutes, lat, lng, shIdx, cuIdx]`，使 **20,292 筆全域搜尋索引維持 ~2,085 KB（~105 bytes/spot）**。
+   - 每筆紀錄壓縮為 12 元素陣列 `[id, name, nameJa, bIdx, cIdx, pIdx, stIdx, walkMinutes, lat, lng, shIdx, cuIdx]`，使 **20,297 筆全域搜尋索引維持 ~2,085.6 KB（~105 bytes/spot）**。
 2. **MapLibre GL WebGL 渲染與 PWA 快取隔離**：
    - 使用 `maplibre-gl` GPU Supercluster 渲染兩萬筆以上圖釘，`public/sw.js` 嚴格僅快取同源靜態資源與分片 JSON（依建置 Hash 自動換版，`version.json` 永遠直連網路不快取），不快取無 CORS 的第三方底圖圖磚。
 3. **手機端互動體驗與口岸匯出**：

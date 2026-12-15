@@ -16,7 +16,10 @@ import {
   CarFront,
   Scale,
   CheckCircle2,
-  Share2
+  Share2,
+  Clock,
+  Phone,
+  Eye
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -44,6 +47,7 @@ export default function SpotInspector({
   onUpdateNote,
   onUpdateCustomUrl,
   onOpenTaxiCard,
+  onOpenEmbedPreview,
   isCompared = false,
   onToggleCompare
 }) {
@@ -141,6 +145,28 @@ export default function SpotInspector({
             <span>
               鄰近 <strong>{spot.nearestStation}</strong> (步行約 {spot.walkMinutes || 3} 分鐘)
             </span>
+          </div>
+        )}
+
+        {/* Structured Opening Hours & Clickable Phone */}
+        {(spot.openingHours || spot.phone) && (
+          <div className="inspector-meta-rows">
+            {spot.openingHours && (
+              <div
+                className={`inspector-hours-row ${
+                  /24小時|24時間/.test(spot.openingHours) ? 'is-24h' : ''
+                }`}
+              >
+                <Clock size={13} className="inspector-meta-icon" />
+                <span>營業時間：{spot.openingHours}</span>
+              </div>
+            )}
+            {spot.phone && (
+              <a href={`tel:${spot.phone}`} className="inspector-phone-link" title="撥打門市電話">
+                <Phone size={13} className="inspector-meta-icon" />
+                <span>{spot.phone}</span>
+              </a>
+            )}
           </div>
         )}
 
@@ -254,6 +280,18 @@ export default function SpotInspector({
             >
               <CarFront size={13} />
               <span>計程車卡</span>
+            </button>
+          )}
+
+          {onOpenEmbedPreview && Number.isFinite(spot.lat) && Number.isFinite(spot.lng) && (
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={() => onOpenEmbedPreview(spot, 'streetview')}
+              title="預覽 Google 360° 街景外觀與官方商家卡"
+            >
+              <Eye size={13} />
+              <span>360° 街景</span>
             </button>
           )}
 

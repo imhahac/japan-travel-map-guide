@@ -1,12 +1,12 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
-> **目標**：完整說明 Google Sheets 與 `gas/Code.gs` 的雙向橋接設計，包含 **7 大標準分頁結構**、**Fail-Closed 密鑰防護**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
+> **目標**：完整說明 Google Sheets 與 `gas/Code.gs` 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**Fail-Closed 密鑰防護**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 
 ---
 
 ## 目錄
 1. [Google 試算表結構與 7 大分頁設置](#一google-試算表結構與-7-大分頁設置)
-2. [標準欄位標頭定義 (18 項標準欄位)](#二標準欄位標頭定義-18-項標準欄位)
+2. [標準欄位標頭定義 (20 項標準欄位)](#二標準欄位標頭定義-20-項標準欄位)
 3. [Google Apps Script 部署步驟與指令碼屬性](#三google-apps-script-部署步驟與指令碼屬性)
 4. [核心防禦機制與 GAS Geocoding 代理](#四核心防禦機制與-gas-geocoding-代理)
 5. [資料同步執行方式 (Sync CLI)](#五資料同步執行方式-sync-cli)
@@ -27,14 +27,14 @@
 6. **`便利商店`**：500m 車站生活圈站前精選門市（7-Eleven、FamilyMart、Lawson，共 23 間）。
 7. **`待爬清單`**：供貼入自訂日本官網門市網址的佇列分頁（僅接受 `http://` / `https://` 公開網址）。
 
-> 💡 **自動建頁防呆**：若試算表尚未建立其中任一白名單分頁，首次寫入時 `gas/Code.gs` 會自動新增該分頁並建立粗體 18 欄標準標頭列。
+> 💡 **自動建頁與表頭升級防呆**：若試算表尚未建立其中任一白名單分頁，首次寫入時 `gas/Code.gs` 會自動新增該分頁並建立粗體 20 欄標準標頭列；若為舊版 18 欄工作表，下次同步寫入時亦會自動補齊第 1 列至 20 欄標頭。
 
 ---
 
-## 二、標準欄位標頭定義 (18 項標準欄位)
+## 二、標準欄位標頭定義 (20 項標準欄位)
 
 ```text
-ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | StationAccess | WalkMinutes | Address | Coordinates | Phone | BookingUrl | GoogleMapUrl | ImageUrl | Tags | Notes
+ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | StationAccess | WalkMinutes | Address | Coordinates | Phone | BookingUrl | GoogleMapUrl | ImageUrl | Tags | Notes | OpeningHours | GooglePlaceId
 ```
 
 | 序號 | 欄位名稱 | 型別 | 說明 |
@@ -51,12 +51,14 @@ ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | S
 | 10 | `WalkMinutes` | 整數 | 採 `1.25x` 街廓係數 ÷ `80m/min` 計算之實際步行分鐘數 |
 | 11 | `Address` | 字串 | 日文實體完整地址（Tabelog 名店強制含郵遞區號與門牌） |
 | 12 | `Coordinates` | 字串 | `lat, lng` 經緯度（強制通過日本邊界盒驗證） |
-| 13 | `Phone` | 字串 | 門市電話（若原始來源未提供則保留空字串） |
+| 13 | `Phone` | 字串 | 門市電話（整合官方來源與 OSM Overpass 補遺；未提供則留空） |
 | 14 | `BookingUrl` | 字串 | 官方門市頁面 / Tabelog 原店頁面 / 米其林頁 |
 | 15 | `GoogleMapUrl` | 字串 | Google Maps 店名＋地址精準實體連結 |
 | 16 | `ImageUrl` | 字串 | 門市代表圖 URL |
 | 17 | `Tags` | 字串 | 逗號分隔標籤（同時供系統自動推算 `cuisine` 料理類型） |
 | 18 | `Notes` | 字串 | **備註（同步更新時若試算表已有自訂筆記，GAS 永久保留不覆寫）** |
+| 19 | `OpeningHours` | 字串 | 門市營業時間摘要（如 `10:30～22:00`、`24小時營業`；僅收錄真實來源） |
+| 20 | `GooglePlaceId` | 字串 | Google Places ID（依 Google ToS §3.2.3 永久合法儲存，供站內商家卡嵌入用） |
 
 ---
 

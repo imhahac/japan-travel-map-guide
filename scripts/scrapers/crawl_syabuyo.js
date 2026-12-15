@@ -266,16 +266,18 @@ export async function crawlSyabuyo(stations = [], options = {}) {
     const storeId = `syabuyo-${rawKey}`;
     const name = (item.name || 'しゃぶ葉').trim();
 
-    // 營業時間整合
+    // 營業時間整合（僅採官方真實提供值）
     const weekday = item.extra_fields?.['平日'];
     const weekend = item.extra_fields?.['土曜日'] || item.extra_fields?.['日曜・祝日'];
-    let hours = '11:00～23:00';
+    let hours = '';
     if (weekday && weekend && weekday === weekend) {
       hours = weekday;
     } else if (weekday && weekend) {
       hours = `平日: ${weekday} / 週末假日: ${weekend}`;
     } else if (weekday) {
       hours = weekday;
+    } else if (weekend) {
+      hours = `週末假日: ${weekend}`;
     }
 
     const phone = item.extra_fields?.['電話番号'] || null;
