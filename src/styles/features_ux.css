@@ -589,7 +589,7 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding-top: 0.45rem;
+  padding-top: 0.1rem;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;

@@ -200,7 +200,7 @@ export default function CategoryFilter({
       {/* ─────────────────────────────────────────────────────────── */}
       {/* 【Tier 2】 次級業態 / 料理生活子分類 (Subcategory Segmented Rail) */}
       {/* ─────────────────────────────────────────────────────────── */}
-      {availableSubcategories.length > 1 && (
+      {currentCategory !== 'all' && availableSubcategories.length > 1 && (
         <div className="subcategory-rail" style={{
           display: 'flex',
           alignItems: 'center',
@@ -283,9 +283,10 @@ export default function CategoryFilter({
       )}
 
       {/* ─────────────────────────────────────────────────────────── */}
-      {/* 【Tier 3】 品牌晶片列 (Brand Chips Row) */}
+      {/* 【Tier 3】 品牌 / 料理類型晶片列 (僅於選定具體分類時展開，避免「全部 20,297」冗餘佔空間) */}
       {/* ─────────────────────────────────────────────────────────── */}
-      <div className="brand-chips-container" style={{
+      {currentCategory !== 'all' && (
+        <div className="brand-chips-container" style={{
         display: 'flex',
         alignItems: 'center',
         gap: '0.35rem',
@@ -386,7 +387,8 @@ export default function CategoryFilter({
             );
           })}
         </div>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

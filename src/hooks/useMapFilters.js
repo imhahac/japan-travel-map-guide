@@ -32,7 +32,7 @@ export function useMapFilters({
   const [selectedStation, setSelectedStation] = useState(null);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [isRouteMode, setIsRouteMode] = useState(false);
-  const [sortMode, setSortMode] = useState('center');
+  const [sortMode, setSortMode] = useState('auto');
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [syncWithMapBounds, setSyncWithMapBounds] = useState(true);
 
@@ -296,6 +296,9 @@ export function useFilteredSpots({
     selectedStation
   ]);
 
+  const effectiveSortMode =
+    sortMode === 'auto' ? (selectedStation ? 'station' : 'center') : sortMode;
+
   const inBoundsSpots = useMemo(() => {
     if (!syncWithMapBounds || !mapViewport || isNearbyMode || sharedPreview || (isRouteMode && showFavoritesOnly)) {
       return filteredSpots;
@@ -316,13 +319,13 @@ export function useFilteredSpots({
       })
       .sort((a, b) => {
         if (isExternalPinRadiusMode) return a.distanceToExternal - b.distanceToExternal;
-        if (selectedStation && sortMode === 'station') return a.currentDistance - b.currentDistance;
-        if (sortMode === 'center' && mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
+        if (selectedStation && effectiveSortMode === 'station') return a.currentDistance - b.currentDistance;
+        if (effectiveSortMode === 'center' && mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
           return a.distanceToCenter - b.distanceToCenter;
         }
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
-  }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, isRouteMode, showFavoritesOnly, isExternalPinRadiusMode, selectedStation, sortMode]);
+  }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, isRouteMode, showFavoritesOnly, isExternalPinRadiusMode, selectedStation, effectiveSortMode]);
 
   const activeRouteSpots = useMemo(() => {
     if (!isRouteMode || !showFavoritesOnly || sharedPreview) return [];

@@ -192,7 +192,7 @@ export default function InteractiveMap({
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
           'text-size': 13,
-          'text-font': ['Noto Sans Bold', 'Noto Sans Regular']
+          'text-font': ['Noto Sans Bold']
         },
         paint: {
           'text-color': '#ffffff'

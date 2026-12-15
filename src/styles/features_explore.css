@@ -621,11 +621,12 @@
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Ensure floating MapSearchBar quick chips never clip awkwardly on medium desktop screens */
+/* Keep floating MapSearchBar quick chips on a single sleek horizontal rail on desktop */
 @media (min-width: 861px) {
   .map-quick-chips-row {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
   }
 }
 

@@ -98,11 +98,11 @@
   position: absolute;
   top: 0.9rem;
   left: 1.5rem;
-  width: min(440px, calc(100% - 5.5rem));
+  width: min(650px, calc(100% - 5.5rem));
   z-index: 1030;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
   pointer-events: none;
 }
 
@@ -112,6 +112,8 @@
 
 .map-search-box {
   position: relative;
+  width: 100%;
+  max-width: 440px;
   display: flex;
   align-items: center;
   background: var(--bg-surface);

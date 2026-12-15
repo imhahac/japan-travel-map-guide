@@ -194,7 +194,7 @@ export default function SpotCard({
             const price = tagsArr.find((t) => /^¥{1,4}$/.test(t));
             return price ? <span className="badge-price">{price}</span> : null;
           })()}
-          {spot.walkMinutes && (
+          {spot.walkMinutes && !distText && (
             <span className="badge-walk">
               步行 {spot.walkMinutes} 分
             </span>

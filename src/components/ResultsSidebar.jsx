@@ -346,16 +346,19 @@ export default function ResultsSidebar({
           </div>
 
           <div className="stats-action-group">
-            {!isNearbyMode && !(isRouteMode && showFavoritesOnly) && (
-              <button
-                type="button"
-                onClick={() => setSortMode((prev) => (prev === 'center' ? 'station' : 'center'))}
-                className="sort-mode-toggle-btn"
-                title={sortMode === 'center' ? '目前依地圖中心距離排序，點擊改為依車站距離排序' : '目前依車站步行距離排序，點擊改為依畫面中心排序'}
-              >
-                <span>{sortMode === 'center' ? '⌖ 畫面中心近' : '🚉 車站近'}</span>
-              </button>
-            )}
+            {!isNearbyMode && !(isRouteMode && showFavoritesOnly) && (() => {
+              const activeSort = sortMode === 'auto' ? (selectedStation ? 'station' : 'center') : sortMode;
+              return (
+                <button
+                  type="button"
+                  onClick={() => setSortMode(activeSort === 'center' ? 'station' : 'center')}
+                  className="sort-mode-toggle-btn"
+                  title={activeSort === 'center' ? '目前依地圖中心距離排序，點擊改為依車站距離排序' : '目前依車站距離由近到遠排序，點擊改為依畫面中心排序'}
+                >
+                  <span>{activeSort === 'center' ? '⌖ 畫面中心近' : '🚉 車站近'}</span>
+                </button>
+              );
+            })()}
 
             {filteredSpots.length > 0 && (
               <button
