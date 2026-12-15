@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   loadCollectionsState,
   saveCollectionsState,
@@ -20,8 +20,10 @@ import {
 export function useCollectionsState(showToast) {
   const [collectionsState, setCollectionsState] = useState(loadCollectionsState);
   const [sharedPreview, setSharedPreview] = useState(null);
+  const collectionsStateRef = useRef(collectionsState);
 
   useEffect(() => {
+    collectionsStateRef.current = collectionsState;
     saveCollectionsState(collectionsState);
   }, [collectionsState]);
 
@@ -99,13 +101,14 @@ export function useCollectionsState(showToast) {
 
   const handleImportJson = useCallback((rawText) => {
     try {
-      const { state: nextState, importedGroupCount } = mergeImportedCollectionsJson(collectionsState, rawText);
+      const { state: nextState, importedGroupCount } = mergeImportedCollectionsJson(collectionsStateRef.current, rawText);
+      collectionsStateRef.current = nextState;
       setCollectionsState(nextState);
       showToast?.(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
     } catch (err) {
       showToast?.(`匯入失敗：${err.message || 'JSON 格式錯誤'}`);
     }
-  }, [collectionsState, showToast]);
+  }, [showToast]);
 
   const handleUpdateNote = useCallback((spotId, val) => {
     if (!activeGroup) return;
@@ -127,12 +130,13 @@ export function useCollectionsState(showToast) {
   }, [activeGroup]);
 
   const handleAddManualPin = useCallback((groupId, pinInput) => {
-    const res = addManualPinToGroup(collectionsState, groupId || activeGroup?.id, pinInput);
+    const res = addManualPinToGroup(collectionsStateRef.current, groupId || activeGroup?.id, pinInput);
     if (!res || !res.spot) return null;
+    collectionsStateRef.current = res.state;
     setCollectionsState(res.state);
     showToast?.(`已建立自訂私房點：${res.spot.name}`);
     return res.spot;
-  }, [collectionsState, activeGroup, showToast]);
+  }, [activeGroup, showToast]);
 
   const handleToggleVisited = useCallback((spot) => {
     if (!spot?.id) return;

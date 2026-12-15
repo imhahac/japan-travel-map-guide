@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'fs';
-import path from 'path';
 import { validateSpot, validateSpotsBatch } from '../../scripts/core/validator.js';
 import { crawlBicCamera } from '../../scripts/scrapers/crawl_bic_camera.js';
 import { crawlSukiya } from '../../scripts/scrapers/crawl_sukiya.js';

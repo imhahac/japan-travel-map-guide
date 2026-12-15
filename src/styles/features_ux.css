@@ -884,23 +884,86 @@
   color: var(--text-muted);
 }
 
+.phrasebook-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 1.05rem 0.25rem;
+  flex-shrink: 0;
+}
+
+.phrasebook-search-icon {
+  position: absolute;
+  left: 1.7rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.phrasebook-search-input {
+  width: 100%;
+  padding: 0.48rem 2rem 0.48rem 2.05rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.phrasebook-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.phrasebook-search-clear {
+  position: absolute;
+  right: 1.55rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .phrasebook-tabs {
   display: flex;
   gap: 0.4rem;
-  padding: 0.65rem 1.05rem;
+  padding: 0.55rem 1.05rem 0.65rem;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.phrasebook-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .phrasebook-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .phrasebook-tab-btn {
-  flex: 1 0 auto;
-  padding: 0.42rem 0.75rem;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-page);
   color: var(--text-main);
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -908,6 +971,33 @@
   background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
+}
+
+.phrasebook-tab-count {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.phrasebook-tab-btn.active .phrasebook-tab-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.phrasebook-item-cat-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.phrasebook-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
 }
 
 .phrasebook-list {

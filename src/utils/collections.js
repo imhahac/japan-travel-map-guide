@@ -155,11 +155,18 @@ export function loadCollectionsState() {
             const spotIds = Array.isArray(g.spotIds)
               ? [...new Set(g.spotIds.filter((id) => typeof id === 'string' && id.length > 0))]
               : [];
+            const cleanNotes = {};
+            if (g.notes && typeof g.notes === 'object') {
+              for (const id of spotIds) {
+                const n = sanitizeShortText(g.notes[id], MAX_NOTE_LEN);
+                if (n) cleanNotes[id] = n;
+              }
+            }
             return {
               id: typeof g.id === 'string' && g.id ? g.id : `group-${idx}`,
               name: sanitizeShortText(g.name, MAX_GROUP_NAME_LEN) || '未命名清單',
               spotIds,
-              notes: g.notes && typeof g.notes === 'object' ? g.notes : {},
+              notes: cleanNotes,
               schedule: sanitizeScheduleMap(g.schedule, new Set(spotIds)),
               createdAt: g.createdAt || new Date().toISOString()
             };
@@ -651,7 +658,8 @@ export function exportCollectionsJson(state) {
       groups: state.groups.map((g) => ({
         name: g.name,
         spotIds: g.spotIds,
-        notes: g.notes || {}
+        notes: g.notes || {},
+        schedule: g.schedule || {}
       }))
     },
     null,
@@ -773,10 +781,9 @@ export function optimizeGroupRouteOrder(state, groupId, spotsById, startPoint = 
   if (remaining.length <= 2) return state;
 
   const ordered = [];
-  let cursor = startPoint && typeof startPoint.lat === 'number' && typeof startPoint.lng === 'number'
-    ? startPoint
-    : remaining.shift();
-  if (cursor && cursor.id && !ordered.some((o) => o.id === cursor.id)) {
+  const hasStartPoint = Boolean(startPoint && typeof startPoint.lat === 'number' && typeof startPoint.lng === 'number');
+  let cursor = hasStartPoint ? startPoint : remaining.shift();
+  if (!hasStartPoint && cursor && cursor.id && !ordered.some((o) => o.id === cursor.id)) {
     ordered.push(cursor);
   }
 

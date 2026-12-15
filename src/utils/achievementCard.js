@@ -115,9 +115,13 @@ export function renderAchievementCardDataUrl(achievements, groupName = '我的�
   });
 
   // Footer
+  const hostLabel =
+    typeof window !== 'undefined' && window.location?.host
+      ? window.location.host
+      : 'japan-travel-map-guide.pages.dev';
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '15px sans-serif';
-  ctx.fillText('日本在地生活圈導覽地圖 • imhahac.github.io/japan-travel-map-guide', 48, 494);
+  ctx.fillText(`日本在地生活圈導覽地圖 • ${hostLabel}`, 48, 494);
 
   return canvas.toDataURL('image/png');
 }

@@ -13,8 +13,11 @@ import {
   setSpotScheduleInGroup,
   toggleSpotInGroup,
   checkScheduleConflict,
-  exportGroupToCsv
+  exportGroupToCsv,
+  exportCollectionsJson,
+  mergeImportedCollectionsJson
 } from '../../src/utils/collections.js';
+import { PHRASEBOOK_CATEGORIES } from '../../src/constants/phrasebook.js';
 import { computeTravelAchievements, renderAchievementCardDataUrl } from '../../src/utils/achievementCard.js';
 import HotelCompareModal from '../../src/components/HotelCompareModal.jsx';
 import PhrasebookModal from '../../src/components/PhrasebookModal.jsx';
@@ -182,10 +185,34 @@ describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
     // Canvas fallback test under jsdom without throwing
     expect(() => renderAchievementCardDataUrl(ach, '東京行')).not.toThrow();
 
-    // PhrasebookModal defaults tab to hotel & opens focus card
+    // Phrasebook categories check: at least 5 categories including 打招呼/餐廳/住宿/搭車/購物 & >=10 phrases per category
+    const ids = PHRASEBOOK_CATEGORIES.map((c) => c.id);
+    expect(ids).toEqual(expect.arrayContaining(['greeting', 'restaurant', 'hotel', 'transit', 'shopping', 'emergency']));
+    for (const cat of PHRASEBOOK_CATEGORIES) {
+      expect(cat.phrases.length).toBeGreaterThanOrEqual(10);
+      for (const p of cat.phrases) {
+        expect(p.zh.trim().length).toBeGreaterThan(0);
+        expect(p.ja.trim().length).toBeGreaterThan(0);
+        expect(p.romaji.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    // Export / Import JSON roundtrip preserves schedule entries
+    let schedState = toggleSpotInGroup(loadCollectionsState(), 'default', 'h1');
+    schedState = setSpotScheduleInGroup(schedState, schedState.activeGroupId, 'h1', { day: 2, slot: 'dinner' });
+    const exportedJson = exportCollectionsJson(schedState);
+    const reimported = mergeImportedCollectionsJson(loadCollectionsState(), exportedJson);
+    expect(reimported.state.groups[0].schedule.h1).toEqual({ day: 2, slot: 'dinner' });
+
+    // PhrasebookModal defaults tab to hotel, supports search across categories & opens focus card
     const onClosePhrase = vi.fn();
     render(<PhrasebookModal isOpen spot={{ id: 'h1', category: '飯店', name: 'APA' }} onClose={onClosePhrase} />);
-    expect(screen.getByRole('tab', { name: /飯店寄放與交通/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: /住宿與櫃檯服務/ })).toHaveAttribute('aria-selected', 'true');
+    const searchInput = screen.getByLabelText('搜尋日語溝通語句');
+    fireEvent.change(searchInput, { target: { value: '末班車' } });
+    expect(screen.getByText(/終電/)).toBeInTheDocument();
+    fireEvent.change(searchInput, { target: { value: '' } });
+
     fireEvent.click(screen.getByText('我今天要入住，可以先寄放行李嗎？'));
     expect(screen.getByText('本日チェックイン予定です。荷物を預かっていただけますか？')).toBeInTheDocument();
     fireEvent.keyDown(document, { key: 'Escape' });

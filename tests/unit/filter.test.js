@@ -7,7 +7,7 @@ export function filterSpots(spots, {
   region = '全部地區',
   prefecture = '全部都道府縣',
   walkFilter = 'all',
-  selectedStation = null
+  selectedStation: _selectedStation = null
 }) {
   return spots.filter(spot => {
     // 1. 大類別過濾

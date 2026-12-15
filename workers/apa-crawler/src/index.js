@@ -49,7 +49,7 @@ async function geocodeAddressWithGSI(address) {
       const [lng, lat] = list[0].geometry.coordinates;
       return { lat: parseFloat(lat), lng: parseFloat(lng) };
     }
-  } catch (e) {
+  } catch {
     // 忽略逾時
   }
   return null;
@@ -293,7 +293,7 @@ export default {
   /**
    * HTTP 請求入口
    */
-  async fetch(request, env, ctx) {
+  async fetch(request, env, _ctx) {
     const url = new URL(request.url);
     const gasWebhookUrl = env.GAS_WEBHOOK_URL || '';
 
@@ -392,7 +392,7 @@ export default {
   /**
    * 定時排程入口 (Cron Trigger)
    */
-  async scheduled(event, env, ctx) {
+  async scheduled(event, env, _ctx) {
     console.log('[Cloudflare Cron Trigger] 觸發每日自動爬蟲與 Google Sheet 同步...');
     const gasWebhookUrl = env.GAS_WEBHOOK_URL;
     if (!gasWebhookUrl) {
@@ -402,7 +402,13 @@ export default {
 
     const hotels = await crawlApaHotels();
     console.log(`[Cloudflare Cron] 抓取到 ${hotels.length} 間 APA 門市，開始寫入 Google Sheet...`);
-    const res = await syncToGoogleSheet(gasWebhookUrl, '飯店', hotels, 50);
+    const res = await syncToGoogleSheet(
+      gasWebhookUrl,
+      '飯店',
+      hotels,
+      parseInt(env.BATCH_SIZE || '50', 10),
+      env.WEBHOOK_SECRET || ''
+    );
     console.log(`[Cloudflare Cron] 同步結果:`, JSON.stringify(res));
   }
 };
