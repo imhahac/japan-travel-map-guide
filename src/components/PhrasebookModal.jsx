@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, MessageSquareText, ArrowLeft, Maximize2, Search } from 'lucide-react';
+import { X, MessageSquareText, ArrowLeft, Maximize2, Search, Volume2, Square, Gauge } from 'lucide-react';
 import { PHRASEBOOK_CATEGORIES } from '../constants/phrasebook.js';
+import {
+  isJapaneseSpeechSupported,
+  speakJapanesePhrase,
+  stopJapaneseSpeech
+} from '../utils/speech.js';
 
 function getInitialTabBySpot(spot) {
   if (!spot) return 'greeting';
@@ -13,7 +18,7 @@ function getInitialTabBySpot(spot) {
 }
 
 /**
- * 100% 離線日本旅遊實戰「指差溝通大字卡」視窗（6 大場景共 65 句，含跨情境關鍵字搜尋）
+ * 100% 離線日本旅遊實戰「指差溝通大字卡」視窗（6 大場景共 65 句，含關鍵字快搜與日語發音朗讀）
  */
 export default function PhrasebookModal({ isOpen, spot = null, onClose }) {
   if (!isOpen) return null;
@@ -24,10 +29,15 @@ function PhrasebookModalInner({ spot, onClose }) {
   const [activeTab, setActiveTab] = useState(() => getInitialTabBySpot(spot));
   const [focusedPhrase, setFocusedPhrase] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [speakingMeta, setSpeakingMeta] = useState(null); // { id, rateMode: 'normal' | 'slow' }
+  const [speechNotice, setSpeechNotice] = useState('');
+  const speechSupported = isJapaneseSpeechSupported();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        stopJapaneseSpeech();
+        setSpeakingMeta(null);
         if (focusedPhrase) setFocusedPhrase(null);
         else onClose?.();
       }
@@ -36,10 +46,44 @@ function PhrasebookModalInner({ spot, onClose }) {
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      stopJapaneseSpeech();
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [focusedPhrase, onClose]);
+
+  const handleCloseModal = () => {
+    stopJapaneseSpeech();
+    setSpeakingMeta(null);
+    onClose?.();
+  };
+
+  const handleToggleSpeak = (item, rateMode = 'normal') => {
+    if (!item?.ja) return;
+    if (speakingMeta?.id === item.id && speakingMeta?.rateMode === rateMode) {
+      stopJapaneseSpeech();
+      setSpeakingMeta(null);
+      return;
+    }
+    setSpeechNotice('');
+    const rate = rateMode === 'slow' ? 0.72 : 0.95;
+    const started = speakJapanesePhrase(item.ja, {
+      rate,
+      onStart: () => setSpeakingMeta({ id: item.id, rateMode }),
+      onEnd: () => setSpeakingMeta(null),
+      onError: (reason) => {
+        setSpeakingMeta(null);
+        if (reason === 'unsupported') {
+          setSpeechNotice('目前瀏覽器不支援語音朗讀，仍可直接出示日文字卡或照著羅馬拼音唸讀。');
+        } else {
+          setSpeechNotice('無法啟動日語語音，請確認裝置系統語音權限或音量是否開啟。');
+        }
+      }
+    });
+    if (!started) {
+      setSpeakingMeta(null);
+    }
+  };
 
   const currentCat = PHRASEBOOK_CATEGORIES.find((c) => c.id === activeTab) || PHRASEBOOK_CATEGORIES[0];
   const trimmedQuery = searchQuery.trim().toLowerCase();
@@ -60,13 +104,16 @@ function PhrasebookModalInner({ spot, onClose }) {
     return matches;
   }, [trimmedQuery, currentCat]);
 
+  const isFocusedNormalSpeaking = focusedPhrase && speakingMeta?.id === focusedPhrase.id && speakingMeta?.rateMode === 'normal';
+  const isFocusedSlowSpeaking = focusedPhrase && speakingMeta?.id === focusedPhrase.id && speakingMeta?.rateMode === 'slow';
+
   return (
     <div
       className="modal-backdrop phrasebook-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="日語實戰指差溝通卡"
-      onClick={onClose}
+      onClick={handleCloseModal}
     >
       <div className="phrasebook-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="phrasebook-header">
@@ -74,29 +121,65 @@ function PhrasebookModalInner({ spot, onClose }) {
             <MessageSquareText size={18} color="#00489d" />
             <div>
               <h3>日語指差溝通卡（完全離線可用）</h3>
-              <p>收錄 {PHRASEBOOK_CATEGORIES.length} 大場景・點擊任一句即放大顯示給店員看</p>
+              <p>收錄 {PHRASEBOOK_CATEGORIES.length} 大場景・支援一鍵日語發音與全螢幕大字顯示</p>
             </div>
           </div>
           <button
             type="button"
             className="inspector-close-btn"
-            onClick={onClose}
+            onClick={handleCloseModal}
             aria-label="關閉日語溝通卡"
           >
             <X size={18} />
           </button>
         </div>
 
+        {speechNotice && (
+          <div className="phrasebook-speech-notice" role="status">
+            {speechNotice}
+          </div>
+        )}
+
         {focusedPhrase ? (
           <div className="phrasebook-focus-stage">
-            <button
-              type="button"
-              className="phrasebook-back-btn"
-              onClick={() => setFocusedPhrase(null)}
-            >
-              <ArrowLeft size={15} />
-              <span>返回清單</span>
-            </button>
+            <div className="phrasebook-focus-toolbar">
+              <button
+                type="button"
+                className="phrasebook-back-btn"
+                onClick={() => {
+                  stopJapaneseSpeech();
+                  setSpeakingMeta(null);
+                  setFocusedPhrase(null);
+                }}
+              >
+                <ArrowLeft size={15} />
+                <span>返回清單</span>
+              </button>
+
+              <div className="phrasebook-focus-audio-group">
+                <button
+                  type="button"
+                  className={`phrasebook-audio-btn primary ${isFocusedNormalSpeaking ? 'speaking' : ''}`}
+                  disabled={!speechSupported}
+                  onClick={() => handleToggleSpeak(focusedPhrase, 'normal')}
+                  title={speechSupported ? '以正常語速朗讀此句日語' : '目前裝置不支援語音合成'}
+                >
+                  {isFocusedNormalSpeaking ? <Square size={14} /> : <Volume2 size={15} />}
+                  <span>{isFocusedNormalSpeaking ? '停止發音' : '播放日語發音'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`phrasebook-audio-btn ${isFocusedSlowSpeaking ? 'speaking' : ''}`}
+                  disabled={!speechSupported}
+                  onClick={() => handleToggleSpeak(focusedPhrase, 'slow')}
+                  title={speechSupported ? '以 0.72x 慢速清晰朗讀方便跟讀' : '目前裝置不支援語音合成'}
+                >
+                  {isFocusedSlowSpeaking ? <Square size={14} /> : <Gauge size={14} />}
+                  <span>{isFocusedSlowSpeaking ? '停止慢速' : '慢速跟讀'}</span>
+                </button>
+              </div>
+            </div>
+
             <div className="phrasebook-focus-card">
               <div className="phrasebook-focus-zh">{focusedPhrase.zh}</div>
               <div className="phrasebook-focus-ja">{focusedPhrase.ja}</div>
@@ -151,22 +234,42 @@ function PhrasebookModalInner({ spot, onClose }) {
                   找不到符合「{searchQuery.trim()}」的語句，請試試其他關鍵字或清除搜尋切換分類。
                 </div>
               ) : (
-                displayedPhrases.map(({ item, catLabel }) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="phrasebook-item-btn"
-                    onClick={() => setFocusedPhrase(item)}
-                  >
-                    <div className="phrasebook-item-text">
-                      {catLabel && <div className="phrasebook-item-cat-tag">{catLabel}</div>}
-                      <div className="phrasebook-item-zh">{item.zh}</div>
-                      <div className="phrasebook-item-ja">{item.ja}</div>
-                      <div className="phrasebook-item-romaji">{item.romaji}</div>
+                displayedPhrases.map(({ item, catLabel }) => {
+                  const isItemSpeaking = speakingMeta?.id === item.id;
+                  return (
+                    <div key={item.id} className={`phrasebook-item-row ${isItemSpeaking ? 'speaking' : ''}`}>
+                      <button
+                        type="button"
+                        className="phrasebook-item-btn"
+                        onClick={() => setFocusedPhrase(item)}
+                      >
+                        <div className="phrasebook-item-text">
+                          {catLabel && <div className="phrasebook-item-cat-tag">{catLabel}</div>}
+                          <div className="phrasebook-item-zh">{item.zh}</div>
+                          <div className="phrasebook-item-ja">{item.ja}</div>
+                          <div className="phrasebook-item-romaji">{item.romaji}</div>
+                        </div>
+                        <Maximize2 size={15} className="phrasebook-item-expand" />
+                      </button>
+                      <button
+                        type="button"
+                        className={`phrasebook-speak-icon-btn ${isItemSpeaking ? 'speaking' : ''}`}
+                        onClick={() => handleToggleSpeak(item, 'normal')}
+                        disabled={!speechSupported}
+                        title={
+                          !speechSupported
+                            ? '目前裝置不支援語音朗讀'
+                            : isItemSpeaking
+                              ? '停止播放'
+                              : `朗讀「${item.ja}」`
+                        }
+                        aria-label={isItemSpeaking ? `停止朗讀 ${item.zh}` : `朗讀 ${item.zh}`}
+                      >
+                        {isItemSpeaking ? <Square size={15} /> : <Volume2 size={17} />}
+                      </button>
                     </div>
-                    <Maximize2 size={16} className="phrasebook-item-expand" />
-                  </button>
-                ))
+                  );
+                })
               )}
             </div>
           </>

@@ -19,6 +19,12 @@ import {
 } from '../../src/utils/collections.js';
 import { PHRASEBOOK_CATEGORIES } from '../../src/constants/phrasebook.js';
 import { computeTravelAchievements, renderAchievementCardDataUrl } from '../../src/utils/achievementCard.js';
+import {
+  normalizeTextForJapaneseTts,
+  pickJapaneseVoice,
+  speakJapanesePhrase,
+  stopJapaneseSpeech
+} from '../../src/utils/speech.js';
 import HotelCompareModal from '../../src/components/HotelCompareModal.jsx';
 import PhrasebookModal from '../../src/components/PhrasebookModal.jsx';
 import SpotInspector from '../../src/components/SpotInspector.jsx';
@@ -283,5 +289,103 @@ describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
     const input = screen.getByLabelText('搜尋地圖地標、車站、品牌或地區');
     fireEvent.keyDown(window, { key: '/' });
     expect(document.activeElement).not.toBe(input);
+  });
+
+  it('8. 日語發音工具與 PhrasebookModal 語音控制應正確選聲、防護競爭並支援正常/慢速朗讀', () => {
+    const origSynthDescriptor = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
+    const origUtterance = globalThis.SpeechSynthesisUtterance;
+
+    const spokenUtterances = [];
+    const mockCancel = vi.fn();
+    const mockSpeak = vi.fn((utt) => {
+      spokenUtterances.push(utt);
+      utt.onstart?.();
+    });
+    const jaKyoko = { lang: 'ja-JP', name: 'Kyoko', localService: true };
+    const enVoice = { lang: 'en-US', name: 'Samantha', localService: true };
+
+    class MockSpeechSynthesisUtterance {
+      constructor(text) {
+        this.text = text;
+        this.lang = '';
+        this.rate = 1;
+        this.pitch = 1;
+        this.voice = null;
+        this.onstart = null;
+        this.onend = null;
+        this.onerror = null;
+      }
+    }
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      writable: true,
+      value: {
+        speak: mockSpeak,
+        cancel: mockCancel,
+        getVoices: () => [enVoice, jaKyoko]
+      }
+    });
+    globalThis.SpeechSynthesisUtterance = MockSpeechSynthesisUtterance;
+
+    try {
+      expect(pickJapaneseVoice([enVoice, { lang: 'ja-JP', name: 'Default', localService: false }, jaKyoko])).toBe(jaKyoko);
+      expect(normalizeTextForJapaneseTts('大・中・小   サイズ')).toBe('大、中、小 サイズ');
+
+      // Token protection: stale utterance onend must not overwrite newer utterance callbacks
+      const onEndFirst = vi.fn();
+      const onEndSecond = vi.fn();
+      speakJapanesePhrase('ありがとうございます', { rate: 0.95, onEnd: onEndFirst });
+      const firstUtt = spokenUtterances[0];
+      speakJapanesePhrase('すみません', { rate: 0.72, onEnd: onEndSecond });
+      const secondUtt = spokenUtterances[1];
+
+      expect(firstUtt.lang).toBe('ja-JP');
+      expect(firstUtt.voice).toBe(jaKyoko);
+      expect(secondUtt.rate).toBe(0.72);
+
+      firstUtt.onend?.();
+      expect(onEndFirst).not.toHaveBeenCalled();
+      secondUtt.onend?.();
+      expect(onEndSecond).toHaveBeenCalledTimes(1);
+
+      spokenUtterances.length = 0;
+      mockSpeak.mockClear();
+      mockCancel.mockClear();
+
+      render(<PhrasebookModal isOpen spot={{ id: 'h1', category: '飯店', name: 'APA' }} onClose={vi.fn()} />);
+
+      const itemSpeakBtn = screen.getByRole('button', { name: '朗讀 我今天要入住，可以先寄放行李嗎？' });
+      fireEvent.click(itemSpeakBtn);
+      expect(mockSpeak).toHaveBeenCalledTimes(1);
+      expect(spokenUtterances[0].text).toBe('本日チェックイン予定です。荷物を預かっていただけますか？');
+      expect(spokenUtterances[0].rate).toBe(0.95);
+
+      // Clicking again while speaking acts as Stop toggle
+      const stopBtn = screen.getByRole('button', { name: '停止朗讀 我今天要入住，可以先寄放行李嗎？' });
+      fireEvent.click(stopBtn);
+      expect(mockCancel).toHaveBeenCalled();
+
+      // Open Focus Card and test normal + slow speed controls
+      fireEvent.click(screen.getByText('我今天要入住，可以先寄放行李嗎？'));
+      fireEvent.click(screen.getByRole('button', { name: '播放日語發音' }));
+      expect(spokenUtterances[1].rate).toBe(0.95);
+      // Switching to slow stops normal & launches 0.72x
+      fireEvent.click(screen.getByRole('button', { name: '慢速跟讀' }));
+      expect(spokenUtterances[2].rate).toBe(0.72);
+    } finally {
+      stopJapaneseSpeech();
+      cleanup();
+      if (origSynthDescriptor) {
+        Object.defineProperty(window, 'speechSynthesis', origSynthDescriptor);
+      } else {
+        delete window.speechSynthesis;
+      }
+      if (origUtterance === undefined) {
+        delete globalThis.SpeechSynthesisUtterance;
+      } else {
+        globalThis.SpeechSynthesisUtterance = origUtterance;
+      }
+    }
   });
 });
