@@ -343,8 +343,8 @@ async function generate() {
         const calcMin = calculateWalkingMinutes(existingDist);
         if (!spot.walkMinutes || spot.walkMinutes > 8) {
           spot.walkMinutes = calcMin;
-          spot.stationAccess = `鄰近 ${matchedStation.name} 步行約 ${spot.walkMinutes} 分鐘`;
         }
+        spot.stationAccess = `鄰近 ${matchedStation.name} 步行約 ${spot.walkMinutes} 分鐘`;
       }
     } else {
       // True suburban or regional location far from major stations

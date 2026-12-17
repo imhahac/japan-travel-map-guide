@@ -123,6 +123,9 @@ export function normalizeOpeningHoursText(raw = '') {
     .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/[：]/g, ':')
     .replace(/[\u3000\s]+/g, ' ')
+    .replace(/^Hours:\s*(?:営業時間:\s*)?/i, '')
+    .replace(/\s*(?:[，,]\s*)?(?:地址|電話|郵遞區號|官方|官網|網址|備註)\s*:.*$/, '')
+    .replace(/\s*(?:店舗やお食事に関するお問合せ|撮影や取材に関するお問合せ|※店舗の混雑状況|TEL\s*:).*$/i, '')
     .trim();
 
   if (!text || text === '-' || text === '－' || /^未定|不明$/.test(text)) {
@@ -180,7 +183,7 @@ export function normalizeOpeningHoursText(raw = '') {
  */
 export function extractHoursFromLegacyNotes(notes = '', tags = []) {
   const noteStr = String(notes || '');
-  const m = noteStr.match(/營業時間[：:]\s*([^。;\n]+)/);
+  const m = noteStr.match(/營業時間[：:]\s*([^。;\n]+?)(?=\s*[，,]\s*(?:地址|電話|郵遞區號|官方|官網|路線|網址|交通|備註)|[。;\n]|$)/);
   if (m && m[1]) {
     const candidate = m[1].trim();
     if (!/以門市公告為準|請參考官網|依現場/.test(candidate)) {

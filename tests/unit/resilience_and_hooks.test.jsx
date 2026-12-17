@@ -15,6 +15,7 @@ import {
 } from '../../src/utils/collections.js';
 import { loadMetaIndex, resetDataLoaderCache } from '../../src/utils/dataLoader.js';
 import { evaluateJapanOpenStatus } from '../../src/utils/features.js';
+import { extractHoursFromLegacyNotes, normalizeOpeningHoursText } from '../../scripts/core/enrichment_merger.js';
 
 describe('Resilience, Security, Hook & Service Worker Behavior Tests', () => {
   afterEach(() => {
@@ -213,5 +214,11 @@ describe('Resilience, Security, Hook & Service Worker Behavior Tests', () => {
     expect(evaluateJapanOpenStatus('定休日：水曜日 / 11:00-22:00', wed13Jst).status).toBe('closed');
     expect(evaluateJapanOpenStatus('11:00-22:00 / 定休日：水曜日', wed13Jst).status).toBe('closed');
     expect(evaluateJapanOpenStatus('月～金11:00-22:00', wed13Jst).status).toBe('open');
+  });
+
+  it('8. extractHoursFromLegacyNotes 與 normalizeOpeningHoursText 不得誤吞後續地址／電話字串', () => {
+    const rawNote = 'なか卯 人形町店，營業時間：4:00～翌3:00，地址：東京都中央区日本橋人形町1-2-5 ERVIC人形町ビル。';
+    expect(extractHoursFromLegacyNotes(rawNote)).toBe('4:00～翌3:00');
+    expect(normalizeOpeningHoursText('4:00～翌3:00, 地址:東京都中央区日本橋人形町1-2-5')).toBe('4:00～翌3:00');
   });
 });
