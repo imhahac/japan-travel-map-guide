@@ -322,6 +322,7 @@ export default function InteractiveMap({
 
     map.on('style.load', () => {
       isStyleReadyRef.current = true;
+      tileErrorCountRef.current = 0;
       attachCustomLayers(map);
     });
 
@@ -349,13 +350,13 @@ export default function InteractiveMap({
       if (ev?.sourceId === 'raster-base' || ev?.sourceId === 'openmaptiles') {
         tileErrorCountRef.current += 1;
       }
+      const isGsiOrStartupTileFailure =
+        !isStyleReadyRef.current ||
+        (appliedStyleKeyRef.current === 'gsi_pale' && tileErrorCountRef.current >= 6);
       const shouldUseOfflineFallback =
         !hasFallenBackOfflineRef.current &&
         appliedStyleKeyRef.current !== 'offline_geojson' &&
-        (navigator.onLine === false ||
-          appliedStyleKeyRef.current === 'gsi_pale' ||
-          tileErrorCountRef.current >= 3 ||
-          !isStyleReadyRef.current);
+        (navigator.onLine === false || isGsiOrStartupTileFailure);
 
       if (shouldUseOfflineFallback) {
         hasFallenBackOfflineRef.current = true;
@@ -782,8 +783,18 @@ export default function InteractiveMap({
         onCloseLayerMenu={() => setShowLayerMenu(false)}
         effectiveStyleKey={effectiveStyleKey}
         onSelectStyle={(styleId) => {
+          hasFallenBackStyleRef.current = false;
+          hasFallenBackOfflineRef.current = false;
+          tileErrorCountRef.current = 0;
           setUserSelectedStyle(styleId);
           setShowLayerMenu(false);
+          const map = mapRef.current;
+          if (map && styleId !== appliedStyleKeyRef.current && styleId === effectiveStyleKey) {
+            appliedStyleKeyRef.current = styleId;
+            isStyleReadyRef.current = false;
+            const provider = MAPLIBRE_STYLE_PROVIDERS[styleId] || MAPLIBRE_STYLE_PROVIDERS.ofm_liberty;
+            map.setStyle(provider.style);
+          }
         }}
         is3DMode={is3DMode}
         onToggle3D={handleToggle3D}

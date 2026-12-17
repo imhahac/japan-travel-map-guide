@@ -30,7 +30,8 @@ export function useModalFocusTrap(isOpen, containerRef) {
       }
     };
 
-    const frame = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(focusFirst) : setTimeout(focusFirst, 0);
+    const usedRaf = typeof requestAnimationFrame === 'function';
+    const frame = usedRaf ? requestAnimationFrame(focusFirst) : setTimeout(focusFirst, 0);
 
     const onKeyDown = (e) => {
       if (e.key !== 'Tab' || !container) return;
@@ -53,10 +54,10 @@ export function useModalFocusTrap(isOpen, containerRef) {
 
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
+      if (usedRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
       else clearTimeout(frame);
       document.removeEventListener('keydown', onKeyDown);
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+      if (previouslyFocused && previouslyFocused.isConnected !== false && typeof previouslyFocused.focus === 'function') {
         previouslyFocused.focus();
       }
     };

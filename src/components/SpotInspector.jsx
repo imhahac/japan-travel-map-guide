@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   MapPin,
   Train,
@@ -68,16 +68,20 @@ export default function SpotInspector({
   const [urlDraft, setUrlDraft] = useState(spot?.referenceUrl || '');
   const [urlError, setUrlError] = useState('');
 
+  const hotelSupplyBundle = useMemo(
+    () =>
+      spot?.category === '飯店' && Array.isArray(allSpots) && allSpots.length > 0
+        ? extractHotelSupplyBundle(spot, allSpots, 600)
+        : null,
+    [spot, allSpots]
+  );
+
   if (!spot) return null;
 
   const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeTelHref = sanitizeTelHref(spot.phone);
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
-  const hotelSupplyBundle =
-    spot.category === '飯店' && Array.isArray(allSpots) && allSpots.length > 0
-      ? extractHotelSupplyBundle(spot, allSpots, 600)
-      : null;
 
   return (
     <div className="selected-spot-inspector">

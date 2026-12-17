@@ -222,10 +222,19 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
   let matchedAnySchedule = false;
   let hasExplicitDaySchedule = false;
   let isClosedToday = false;
+  let matchedOpenResult = null;
 
   for (const seg of segments) {
+    const fixedHolidayMatch = seg.match(/(?:定休日|公休|休診)[:：]?\s*([^0-9/／]+)/);
+    if (fixedHolidayMatch && !/\d{1,2}:\d{2}/.test(seg)) {
+      if (matchesDaySpec(fixedHolidayMatch[1].trim(), clock.dayIndex, clock.isHoliday)) {
+        isClosedToday = true;
+      }
+      continue;
+    }
+
     const dayPrefixMatch = seg.match(
-      /^([一二三四五六日月火水木金土祝祭・,、～〜~-\s]|平日|週末假日|週末|國定假日|祝日|年中無休)+(?=\s)/
+      /^([一二三四五六日月火水木金土祝祭・,、～〜~\-\s]|平日|週末假日|週末|國定假日|祝日|年中無休)+(?=\s|\d|$)/
     );
     const dayPrefix = dayPrefixMatch ? dayPrefixMatch[0].trim() : '';
     const body = dayPrefix ? seg.slice(dayPrefixMatch[0].length).trim() : seg;
@@ -262,17 +271,20 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
         };
       };
 
-      const direct = checkMinute(clock.minutes);
-      if (direct) return direct;
-      if (span.end > 24 * 60) {
-        const afterMidnight = checkMinute(clock.minutes + 24 * 60);
-        if (afterMidnight) return afterMidnight;
+      if (!matchedOpenResult) {
+        matchedOpenResult = checkMinute(clock.minutes);
+      }
+      if (!matchedOpenResult && span.end > 24 * 60) {
+        matchedOpenResult = checkMinute(clock.minutes + 24 * 60);
       }
     }
   }
 
   if (isClosedToday) {
     return { status: 'closed', label: '今日公休 (JST)', hasIrregularNote };
+  }
+  if (matchedOpenResult) {
+    return matchedOpenResult;
   }
   if ((matchedAnySchedule || hasExplicitDaySchedule) && /\d{1,2}:\d{2}/.test(raw)) {
     return {

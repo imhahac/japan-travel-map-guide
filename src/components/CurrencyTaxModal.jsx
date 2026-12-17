@@ -78,8 +78,8 @@ export default function CurrencyTaxModal({ isOpen, spotName = '', onClose }) {
 
   if (!isOpen) return null;
 
-  const amount = Math.max(0, Number(jpyInput) || 0);
-  const rate = Math.max(0.01, Number(fxRateInput) || 0.215);
+  const amount = Math.min(100_000_000, Math.max(0, Number(jpyInput) || 0));
+  const rate = Math.min(10, Math.max(0.01, Number(fxRateInput) || 0.215));
   const multiplier = 1 + taxRate / 100;
 
   const taxExcludedJpy = priceIncludesTax ? Math.round(amount / multiplier) : Math.round(amount);

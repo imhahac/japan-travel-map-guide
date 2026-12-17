@@ -14,6 +14,7 @@ import {
   encodeSharedCollection
 } from '../../src/utils/collections.js';
 import { loadMetaIndex, resetDataLoaderCache } from '../../src/utils/dataLoader.js';
+import { evaluateJapanOpenStatus } from '../../src/utils/features.js';
 
 describe('Resilience, Security, Hook & Service Worker Behavior Tests', () => {
   afterEach(() => {
@@ -205,5 +206,12 @@ describe('Resilience, Security, Hook & Service Worker Behavior Tests', () => {
     });
     const assetRes = await assetPromise;
     expect(assetRes.status).toBe(503);
+  });
+
+  it('7. evaluateJapanOpenStatus 應正確判斷前/後置「定休日：水曜日」與無空白黏合週間「月～金11:00-22:00」', () => {
+    const wed13Jst = new Date('2026-12-16T04:00:00.000Z'); // 2026-12-16 Wed 13:00 JST
+    expect(evaluateJapanOpenStatus('定休日：水曜日 / 11:00-22:00', wed13Jst).status).toBe('closed');
+    expect(evaluateJapanOpenStatus('11:00-22:00 / 定休日：水曜日', wed13Jst).status).toBe('closed');
+    expect(evaluateJapanOpenStatus('月～金11:00-22:00', wed13Jst).status).toBe('open');
   });
 });
