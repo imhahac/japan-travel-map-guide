@@ -9,8 +9,7 @@ import MobileOverlayControls from './components/MobileOverlayControls';
 import AppModals from './components/AppModals';
 
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
-import { searchExternalJapanPlaces } from './utils/externalSearch.js';
-import { matchesSpotQuery, PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
+import { PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
 import AIRPORTS_DATA from './data/airports.json';
 import { getShardIdForSpot, getShardsForViewport } from './utils/shards.js';
 import { calculateDistance } from './utils/geo.js';
@@ -21,13 +20,10 @@ import { useCollectionsState } from './hooks/useCollectionsState.js';
 import { useNearbyGps } from './hooks/useNearbyGps.js';
 import { useMapFilters, useFilteredSpots } from './hooks/useMapFilters.js';
 import { useUrlShareSync } from './hooks/useUrlShareSync.js';
+import { useFilterStatistics } from './hooks/useFilterStatistics.js';
+import { useExternalSpotSearch } from './hooks/useExternalSpotSearch.js';
 
 export default function App() {
-  const [externalPin, setExternalPin] = useState(null);
-  const [externalPins, setExternalPins] = useState([]);
-  const [sidebarExternalResults, setSidebarExternalResults] = useState([]);
-  const [isSidebarSearchingExternal, setIsSidebarSearchingExternal] = useState(false);
-  const [sidebarExternalError, setSidebarExternalError] = useState('');
   const [selectedSpot, setSelectedSpot] = useState(null);
   const [taxiCardSpot, setTaxiCardSpot] = useState(null);
   const [embedPreview, setEmbedPreview] = useState(null);
@@ -64,9 +60,13 @@ export default function App() {
   const toastTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
   const touchStartYRef = useRef(null);
-  const searchRequestIdRef = useRef(0);
+  const favRequestIdRef = useRef(0);
   const ensureShardsLoadedRef = useRef(null);
+  const ensureSearchLiteLoadedRef = useRef(null);
+  const spotsRef = useRef([]);
+  const mapViewportRef = useRef(null);
   const filtersRef = useRef(null);
+  const setIsNearbyModeRef = useRef(null);
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
@@ -107,31 +107,40 @@ export default function App() {
     handleAddManualPin
   } = useCollectionsState(showToast);
 
+  const {
+    externalPin,
+    setExternalPin,
+    externalPins,
+    setExternalPins,
+    sidebarExternalResults,
+    setSidebarExternalResults,
+    isSidebarSearchingExternal,
+    sidebarExternalError,
+    setSidebarExternalError,
+    clearExternalOverlays,
+    handleSelectExternalSpot,
+    handleShowAllExternalSpots,
+    handleSubmitKeywordSearch
+  } = useExternalSpotSearch({
+    spotsRef,
+    mapViewportRef,
+    mapControlsRef,
+    filtersRef,
+    setIsNearbyMode: (v) => setIsNearbyModeRef.current?.(v),
+    setSelectedSpot,
+    setHoveredSpotId,
+    ensureSearchLiteLoadedRef,
+    ensureShardsLoadedRef,
+    showToast
+  });
+
   const handleToggleFavorite = useCallback((spot) => {
     rawToggleFavorite(spot);
     if (spot?.isExternal && !activeGroupSpotSet.has(spot.id)) {
       // Saving an external search pin converts it into a persistent custom pin; clear transient purple overlay
       setExternalPin((prev) => (prev?.id === spot.id ? null : prev));
     }
-  }, [rawToggleFavorite, activeGroupSpotSet]);
-
-  const activeSelectedSpot = useMemo(() => {
-    if (!selectedSpot) return null;
-    return (
-      collectionsState.customSpots?.[selectedSpot.id] ||
-      sharedPreview?.customSpots?.[selectedSpot.id] ||
-      selectedSpot
-    );
-  }, [selectedSpot, collectionsState.customSpots, sharedPreview]);
-
-  const clearExternalOverlays = useCallback(() => {
-    setExternalPin(null);
-    setExternalPins([]);
-    setSidebarExternalResults([]);
-    setSidebarExternalError('');
-    setSelectedSpot(null);
-    setHoveredSpotId(null);
-  }, []);
+  }, [rawToggleFavorite, activeGroupSpotSet, setExternalPin]);
 
   const {
     userLocation,
@@ -167,6 +176,10 @@ export default function App() {
       }
     }
   });
+
+  useEffect(() => {
+    setIsNearbyModeRef.current = setIsNearbyMode;
+  }, [setIsNearbyMode]);
 
   const filters = useMapFilters({
     externalPin,
@@ -230,9 +243,21 @@ export default function App() {
     showToast
   });
 
+  const activeSelectedSpot = useMemo(() => {
+    if (!selectedSpot) return null;
+    return (
+      collectionsState.customSpots?.[selectedSpot.id] ||
+      sharedPreview?.customSpots?.[selectedSpot.id] ||
+      selectedSpot
+    );
+  }, [selectedSpot, collectionsState.customSpots, sharedPreview]);
+
   useEffect(() => {
     ensureShardsLoadedRef.current = ensureShardsLoaded;
-  }, [ensureShardsLoaded]);
+    ensureSearchLiteLoadedRef.current = ensureSearchLiteLoaded;
+    spotsRef.current = spots;
+    mapViewportRef.current = mapViewport;
+  }, [ensureShardsLoaded, ensureSearchLiteLoaded, spots, mapViewport]);
 
   useEffect(() => {
     if (!isNearbyMode || !userLocation) return;
@@ -277,7 +302,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isCollectionsModalOpen, isCompareModalOpen]);
+  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isCollectionsModalOpen, isCompareModalOpen]);
 
   const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
@@ -322,47 +347,18 @@ export default function App() {
       .catch(() => showToast('無法複製連結，請手動複製網址列'));
   }, [showToast]);
 
-  const totalSpotsCount = metaIndex?.totalSpots ?? spots.length;
-
-  const categoryCounts = useMemo(() => {
-    if (metaIndex?.categoryCounts) return metaIndex.categoryCounts;
-    const counts = { all: spots.length };
-    spots.forEach((s) => { counts[s.category] = (counts[s.category] || 0) + 1; });
-    return counts;
-  }, [metaIndex, spots]);
-
-  const subcategoryCounts = useMemo(() => {
-    if (metaIndex?.subcategoryCountsByCategory) return metaIndex.subcategoryCountsByCategory[selectedCategory] || {};
-    const counts = {};
-    spots.forEach((s) => {
-      if (s.subcategory && (selectedCategory === 'all' || s.category === selectedCategory)) {
-        counts[s.subcategory] = (counts[s.subcategory] || 0) + 1;
-      }
-    });
-    return counts;
-  }, [metaIndex, spots, selectedCategory]);
-
-  const brandCounts = useMemo(() => {
-    if (metaIndex?.brandCountsByScope) return metaIndex.brandCountsByScope[`${selectedCategory}::${selectedSubcategory}`] || {};
-    const counts = {};
-    spots.forEach((s) => {
-      if (s.brand && (selectedCategory === 'all' || s.category === selectedCategory) && (selectedSubcategory === 'all' || s.subcategory === selectedSubcategory)) {
-        counts[s.brand] = (counts[s.brand] || 0) + 1;
-      }
-    });
-    return counts;
-  }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
-
-  const cuisineCounts = useMemo(() => {
-    if (metaIndex?.cuisineCountsByScope) return metaIndex.cuisineCountsByScope[`${selectedCategory}::${selectedSubcategory}`] || {};
-    const counts = {};
-    spots.forEach((s) => {
-      if (s.cuisine && (selectedCategory === 'all' || s.category === selectedCategory) && (selectedSubcategory === 'all' || s.subcategory === selectedSubcategory)) {
-        counts[s.cuisine] = (counts[s.cuisine] || 0) + 1;
-      }
-    });
-    return counts;
-  }, [metaIndex, spots, selectedCategory, selectedSubcategory]);
+  const {
+    totalSpotsCount,
+    categoryCounts,
+    subcategoryCounts,
+    brandCounts,
+    cuisineCounts
+  } = useFilterStatistics({
+    metaIndex,
+    spots,
+    selectedCategory,
+    selectedSubcategory
+  });
 
   const combinedSpots = useMemo(() => {
     const customList = Object.values(collectionsState.customSpots || {});
@@ -479,43 +475,7 @@ export default function App() {
     if (spot.lat && spot.lng) mapControlsRef.current?.flyTo?.(spot.lat, spot.lng, 16);
     const merged = await ensureShardsLoaded([spot.shard || getShardIdForSpot(spot)]);
     setSelectedSpot(merged.find((s) => s.id === spot.id) || spot);
-  }, [ensureShardsLoaded, clearConditionFilters, setShowFavoritesOnly, setIsRouteMode, setSearchQuery, setSelectedStation, setHasUserInteracted]);
-
-  const handleSelectExternalSpot = useCallback(async (place) => {
-    if (!place || typeof place.lat !== 'number' || typeof place.lng !== 'number') return;
-    setSelectedStation(null);
-    setIsNearbyMode(false);
-    setShowFavoritesOnly(false);
-    setIsRouteMode(false);
-    setSearchQuery('');
-    setSidebarExternalResults([]);
-    setSidebarExternalError('');
-    clearConditionFilters();
-    setExternalPin(place);
-    setSelectedSpot({ ...place });
-    setHasUserInteracted(true);
-    mapControlsRef.current?.flyTo?.(place.lat, place.lng, 15);
-    await ensureShardsLoaded([place.shard || getShardIdForSpot(place)]);
-    showToast(`已定位「${place.name}」，可探索周邊 500m / 1km 收錄地標`);
-  }, [ensureShardsLoaded, setIsNearbyMode, clearConditionFilters, showToast, setSelectedStation, setShowFavoritesOnly, setIsRouteMode, setSearchQuery, setHasUserInteracted]);
-
-  const handleShowAllExternalSpots = useCallback(async (places, queryText = '') => {
-    if (!Array.isArray(places) || places.length === 0) return;
-    const trimmed = typeof queryText === 'string' ? queryText.trim() : '';
-    setSelectedStation(null);
-    setIsNearbyMode(false);
-    setShowFavoritesOnly(false);
-    setIsRouteMode(false);
-    clearConditionFilters();
-    if (trimmed) setSearchQuery(trimmed);
-    setExternalPin(null);
-    setExternalPins(places);
-    setSelectedSpot(null);
-    setHasUserInteracted(true);
-    mapControlsRef.current?.fitSpotsBounds?.(places);
-    await ensureShardsLoaded([...new Set(places.map((p) => p.shard || getShardIdForSpot(p)))]);
-    showToast(`已在地圖同時標出 ${places.length} 處地點，點擊任一紫色圖釘查看詳情`);
-  }, [ensureShardsLoaded, setIsNearbyMode, clearConditionFilters, showToast, setSelectedStation, setShowFavoritesOnly, setIsRouteMode, setSearchQuery, setHasUserInteracted]);
+  }, [ensureShardsLoaded, clearConditionFilters, setShowFavoritesOnly, setIsRouteMode, setSearchQuery, setSelectedStation, setHasUserInteracted, setExternalPin, setExternalPins, setSidebarExternalResults, setSidebarExternalError]);
 
   const handleSelectStation = useCallback((st) => {
     if (!st) return;
@@ -528,7 +488,7 @@ export default function App() {
     setSelectedPrefecture('全部都道府縣');
     setSelectedStation(st);
     setHasUserInteracted(true);
-  }, [setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setSelectedRegion, setSelectedPrefecture, setSelectedStation, setHasUserInteracted]);
+  }, [setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setSelectedRegion, setSelectedPrefecture, setSelectedStation, setHasUserInteracted, setExternalPin, setExternalPins]);
 
   const handleSelectPrefectureAndFly = useCallback((pref, reg) => {
     setShowFavoritesOnly(false);
@@ -574,50 +534,6 @@ export default function App() {
     }
   }, [setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setHasUserInteracted, setSelectedCategory, setSelectedSubcategory, setSelectedBrand]);
 
-  const handleSubmitKeywordSearch = useCallback(async (q) => {
-    const reqId = ++searchRequestIdRef.current;
-    const trimmed = (q || '').trim();
-    setSearchQuery(trimmed);
-    setSidebarExternalResults([]);
-    setSidebarExternalError('');
-    if (!trimmed) return;
-    setShowFavoritesOnly(false);
-    setIsRouteMode(false);
-    setSelectedStation(null);
-    setHasUserInteracted(true);
-
-    const lite = await ensureSearchLiteLoaded();
-    if (reqId !== searchRequestIdRef.current) return;
-    const searchPool = lite && lite.length > 0 ? lite : spots;
-    const liteMatches = searchPool.filter((s) => matchesSpotQuery(s, trimmed));
-
-    if (liteMatches.length > 0) {
-      const merged = await ensureShardsLoaded([...new Set(liteMatches.map((s) => s.shard || getShardIdForSpot(s)))]);
-      if (reqId !== searchRequestIdRef.current) return;
-      const fullMatches = merged.filter((s) => matchesSpotQuery(s, trimmed));
-      mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : liteMatches);
-      showToast(`找到 ${liteMatches.length.toLocaleString()} 處與「${trimmed}」相符的地標`);
-    } else {
-      setIsSidebarSearchingExternal(true);
-      try {
-        const res = await searchExternalJapanPlaces(trimmed, { center: mapViewport?.center || null });
-        if (reqId !== searchRequestIdRef.current) return;
-        setSidebarExternalResults(res.results || []);
-        if (res.results?.length > 0) {
-          showToast(`收錄清單無「${trimmed}」，已於線上地圖找到 ${res.results.length} 處日本地點`);
-        } else {
-          setSidebarExternalError(res.error || '');
-          showToast(`找不到「${trimmed}」，可改用日文店名或 Google Maps 搜尋`);
-        }
-      } catch {
-        if (reqId !== searchRequestIdRef.current) return;
-        setSidebarExternalError('線上搜尋服務暫時無法連線，建議改用 Google Maps 搜尋');
-      } finally {
-        if (reqId === searchRequestIdRef.current) setIsSidebarSearchingExternal(false);
-      }
-    }
-  }, [spots, mapViewport, ensureSearchLiteLoaded, ensureShardsLoaded, showToast, setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setSelectedStation, setHasUserInteracted]);
-
   const handleQuickCategoryToggle = useCallback((catId) => {
     const isDeselecting = selectedCategory === catId && !showFavoritesOnly;
     if (isDeselecting) {
@@ -644,7 +560,7 @@ export default function App() {
   }, [selectedCategory, showFavoritesOnly, hasNonCategoryFilter, setSelectedCategory, setSelectedSubcategory, setSelectedBrand, setSelectedCuisine, setSelectedFeatures, setHasUserInteracted, setShowFavoritesOnly, setIsRouteMode]);
 
   const handleToggleFavoritesOnly = useCallback(async () => {
-    const reqId = ++searchRequestIdRef.current;
+    const reqId = ++favRequestIdRef.current;
     const next = !showFavoritesOnly;
     setShowFavoritesOnly(next);
     if (next) {
@@ -660,9 +576,9 @@ export default function App() {
         return;
       }
       const shards = await resolveShardsForSpotIds(idsToLoad);
-      if (reqId !== searchRequestIdRef.current) return;
+      if (reqId !== favRequestIdRef.current) return;
       const merged = await ensureShardsLoaded(shards);
-      if (reqId !== searchRequestIdRef.current) return;
+      if (reqId !== favRequestIdRef.current) return;
       const savedCustomList = Object.values(collectionsState.customSpots || {});
       const favSpots = [
         ...merged.filter((s) => activeGroupSpotSet.has(s.id)),
@@ -684,7 +600,7 @@ export default function App() {
   ]);
 
   const handleSelectCollectionGroup = useCallback(async (g) => {
-    const reqId = ++searchRequestIdRef.current;
+    const reqId = ++favRequestIdRef.current;
     setCollectionsState((prev) => ({ ...prev, activeGroupId: g.id }));
     setShowFavoritesOnly(true);
     setHasUserInteracted(true);
@@ -694,9 +610,9 @@ export default function App() {
     if (g.spotIds.length < 2) setIsRouteMode(false);
     if (g.spotIds.length > 0) {
       const shards = await resolveShardsForSpotIds(g.spotIds);
-      if (reqId !== searchRequestIdRef.current) return;
+      if (reqId !== favRequestIdRef.current) return;
       const merged = await ensureShardsLoaded(shards);
-      if (reqId !== searchRequestIdRef.current) return;
+      if (reqId !== favRequestIdRef.current) return;
       const idSet = new Set(g.spotIds);
       const savedCustomList = Object.values(collectionsState.customSpots || {});
       const grpSpots = [

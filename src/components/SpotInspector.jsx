@@ -23,8 +23,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Languages,
-  Calculator,
-  PackageCheck
+  Calculator
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -36,6 +35,7 @@ import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sa
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
 import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
+import HotelSupplyBundleCard from './HotelSupplyBundleCard.jsx';
 
 export default function SpotInspector({
   spot,
@@ -236,50 +236,11 @@ export default function SpotInspector({
           </div>
         )}
 
-        {/* Personal Short Note for Saved / Shared Spot */}
-        {hotelSupplyBundle && hotelSupplyBundle.hasAnyNearby && (
-          <div className="hotel-supply-bundle-card">
-            <div className="hotel-supply-header">
-              <div className="hotel-supply-title">
-                <PackageCheck size={14} />
-                <span>🎒 周邊 600m 機能補給包</span>
-              </div>
-              {onBatchAddToGroup && !sharedPreview && (
-                <button
-                  type="button"
-                  className="hotel-supply-batch-btn"
-                  onClick={() => onBatchAddToGroup(hotelSupplyBundle.bundleSpots, '飯店周邊補給包')}
-                  title="一鍵將此飯店與周邊最近超商、藥妝、宵夜全部加入目前口袋名單分組"
-                >
-                  一鍵存 {hotelSupplyBundle.bundleSpots.length} 處進口袋
-                </button>
-              )}
-            </div>
-            <ul className="hotel-supply-list">
-              {hotelSupplyBundle.nearestConvenience && (
-                <li>
-                  <span className="supply-kind">🏪 超商</span>
-                  <span className="supply-name">{hotelSupplyBundle.nearestConvenience.spot.name}</span>
-                  <span className="supply-dist">{hotelSupplyBundle.nearestConvenience.distMeters}m</span>
-                </li>
-              )}
-              {hotelSupplyBundle.nearestDrugstore && (
-                <li>
-                  <span className="supply-kind">💊 藥妝</span>
-                  <span className="supply-name">{hotelSupplyBundle.nearestDrugstore.spot.name}</span>
-                  <span className="supply-dist">{hotelSupplyBundle.nearestDrugstore.distMeters}m</span>
-                </li>
-              )}
-              {hotelSupplyBundle.diningPick && (
-                <li>
-                  <span className="supply-kind">{hotelSupplyBundle.nearestLateNight ? '🌙 宵夜' : '🍽️ 餐飲'}</span>
-                  <span className="supply-name">{hotelSupplyBundle.diningPick.spot.name}</span>
-                  <span className="supply-dist">{hotelSupplyBundle.diningPick.distMeters}m</span>
-                </li>
-              )}
-            </ul>
-          </div>
-        )}
+        <HotelSupplyBundleCard
+          bundle={hotelSupplyBundle}
+          sharedPreview={sharedPreview}
+          onBatchAddToGroup={onBatchAddToGroup}
+        />
 
         {/* Personal Short Note for Saved / Shared Spot */}
         {sharedPreview?.notes?.[spot.id] ? (
