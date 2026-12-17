@@ -190,7 +190,7 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
   console.log(`📡 開始同步 [${label}] (共 ${spots.length} 筆) 至 Google Sheet「${sheetName}」分頁...`);
   console.log(`==================================================`);
 
-  const batchSize = isNaN(customBatchSize) ? 80 : customBatchSize;
+  const batchSize = Number.isInteger(customBatchSize) && customBatchSize > 0 ? customBatchSize : 80;
   let successCount = 0;
   let errorCount = 0;
 
@@ -226,6 +226,10 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
           clearTimeout(timeout);
         }
 
+        if (res.status === 401 || res.status === 403 || res.status === 400) {
+          throw new Error(`FATAL_HTTP_${res.status}`);
+        }
+
         const text = await res.text();
         let result;
         try {
@@ -239,10 +243,18 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
           console.log(`  ✅ [${progress}] 成功寫入 ${chunk.length} 筆 (累積成功: ${successCount})`);
           synced = true;
         } else {
-          console.warn(`  ⚠️ [${progress}] GAS 回傳非成功 (重試 ${attempts}/3):`, result.message || result);
+          const errMsg = String(result.error || result.message || '');
+          if (/Unauthorized|Forbidden/i.test(errMsg)) {
+            throw new Error(`FATAL_GAS_AUTH: ${errMsg}`);
+          }
+          console.warn(`  ⚠️ [${progress}] GAS 回傳非成功 (重試 ${attempts}/3):`, errMsg || result);
           await new Promise(r => setTimeout(r, 2000 * attempts));
         }
       } catch (err) {
+        if (String(err.message || '').startsWith('FATAL_')) {
+          console.error(`  🛑 [${progress}] 驗證／權限錯誤不予重試: ${err.message}`);
+          break;
+        }
         console.warn(`  ⚠️ [${progress}] 傳輸異常 (${err.message})，重試中 (${attempts}/3)...`);
         await new Promise(r => setTimeout(r, 2000 * attempts));
       }

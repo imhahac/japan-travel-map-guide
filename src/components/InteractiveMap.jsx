@@ -8,7 +8,7 @@ if (typeof maplibregl.setWorkerUrl === 'function' && maplibreWorkerUrl) {
 }
 import MapFloatingControls from './MapFloatingControls.jsx';
 import { useMapOverlays } from '../hooks/useMapOverlays.js';
-import { MAPLIBRE_STYLE_PROVIDERS } from '../utils/mapGeoJson.js';
+import { MAPLIBRE_STYLE_PROVIDERS, buildOfflineFallbackStyle } from '../utils/mapGeoJson.js';
 import { escapeHtml } from '../utils/sanitize.js';
 import { buildSpotPopupHtml } from '../utils/mapMarkers.js';
 
@@ -52,7 +52,10 @@ export default function InteractiveMap({
 
   const [userSelectedStyle, setUserSelectedStyle] = useState(null);
   const effectiveStyleKey = userSelectedStyle || (theme === 'dark' ? 'dark' : 'ofm_liberty');
-  const initialStyleKeyRef = useRef(effectiveStyleKey);
+  const effectiveStyleKeyRef = useRef(effectiveStyleKey);
+  useEffect(() => {
+    effectiveStyleKeyRef.current = effectiveStyleKey;
+  }, [effectiveStyleKey]);
   const appliedStyleKeyRef = useRef(effectiveStyleKey);
 
   const [showLayerMenu, setShowLayerMenu] = useState(false);
@@ -102,6 +105,12 @@ export default function InteractiveMap({
   }, [hoveredSpotId]);
 
   const hasFallenBackStyleRef = useRef(false);
+  const hasFallenBackOfflineRef = useRef(false);
+  const tileErrorCountRef = useRef(0);
+  const themeRef = useRef(theme);
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
   const [mapRetryCount, setMapRetryCount] = useState(0);
   const [contextLost, setContextLost] = useState(false);
 
@@ -186,20 +195,25 @@ export default function InteractiveMap({
         }
       });
 
-      map.addLayer({
-        id: 'cluster-count',
-        type: 'symbol',
-        source: 'spots-source',
-        filter: ['has', 'point_count'],
-        layout: {
-          'text-field': ['get', 'point_count_abbreviated'],
-          'text-size': 13,
-          'text-font': ['Noto Sans Bold']
-        },
-        paint: {
-          'text-color': '#ffffff'
-        }
-      });
+      const hasGlyphs =
+        appliedStyleKeyRef.current !== 'offline_geojson' &&
+        (typeof map.getStyle !== 'function' || Boolean(map.getStyle()?.glyphs));
+      if (hasGlyphs) {
+        map.addLayer({
+          id: 'cluster-count',
+          type: 'symbol',
+          source: 'spots-source',
+          filter: ['has', 'point_count'],
+          layout: {
+            'text-field': ['get', 'point_count_abbreviated'],
+            'text-size': 13,
+            'text-font': ['Noto Sans Bold']
+          },
+          paint: {
+            'text-color': '#ffffff'
+          }
+        });
+      }
 
       map.addLayer({
         id: 'unclustered-hover-ring',
@@ -279,7 +293,9 @@ export default function InteractiveMap({
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return undefined;
 
-    const provider = MAPLIBRE_STYLE_PROVIDERS[initialStyleKeyRef.current] || MAPLIBRE_STYLE_PROVIDERS.ofm_liberty;
+    const currentStyleKey = effectiveStyleKeyRef.current;
+    appliedStyleKeyRef.current = currentStyleKey;
+    const provider = MAPLIBRE_STYLE_PROVIDERS[currentStyleKey] || MAPLIBRE_STYLE_PROVIDERS.ofm_liberty;
     let map;
     try {
       map = new maplibregl.Map({
@@ -309,18 +325,44 @@ export default function InteractiveMap({
       attachCustomLayers(map);
     });
 
-    // 若初始遠端向量圖資樣式請求失敗（如弱網／機場），單次自動切換至國土地理院備援圖資，防止離線死循環
+    // 若遠端向量圖資或國土地理院圖資連線失敗／離線，依序降級至「國土地理院」➔「內建日本離線輪廓圖資」
     map.on('error', (ev) => {
-      if (!isStyleReadyRef.current && !hasFallenBackStyleRef.current && appliedStyleKeyRef.current !== 'gsi_pale') {
-        const msg = String(ev?.error?.message || ev?.message || '');
-        if (/style|failed to fetch|network|timeout|load/i.test(msg) || ev?.sourceId === undefined) {
-          hasFallenBackStyleRef.current = true;
-          const fallbackId = 'gsi_pale';
-          appliedStyleKeyRef.current = fallbackId;
-          setUserSelectedStyle(fallbackId);
-          map.setStyle(MAPLIBRE_STYLE_PROVIDERS[fallbackId].style);
-          onNotifyRef.current?.('預設 3D 圖資連線逾時，已自動切換為日本官方國土地理院備援圖資');
-        }
+      const msg = String(ev?.error?.message || ev?.message || '');
+      const isNetworkIssue =
+        navigator.onLine === false ||
+        /style|failed to fetch|network|timeout|load|tile/i.test(msg) ||
+        ev?.sourceId === undefined ||
+        ev?.sourceId === 'raster-base';
+      if (!isNetworkIssue) return;
+
+      if (!isStyleReadyRef.current && !hasFallenBackStyleRef.current && appliedStyleKeyRef.current !== 'gsi_pale' && navigator.onLine !== false) {
+        hasFallenBackStyleRef.current = true;
+        tileErrorCountRef.current = 0;
+        const fallbackId = 'gsi_pale';
+        appliedStyleKeyRef.current = fallbackId;
+        setUserSelectedStyle(fallbackId);
+        map.setStyle(MAPLIBRE_STYLE_PROVIDERS[fallbackId].style);
+        onNotifyRef.current?.('預設 3D 圖資連線逾時，已自動切換為日本官方國土地理院備援圖資');
+        return;
+      }
+
+      if (ev?.sourceId === 'raster-base' || ev?.sourceId === 'openmaptiles') {
+        tileErrorCountRef.current += 1;
+      }
+      const shouldUseOfflineFallback =
+        !hasFallenBackOfflineRef.current &&
+        appliedStyleKeyRef.current !== 'offline_geojson' &&
+        (navigator.onLine === false ||
+          appliedStyleKeyRef.current === 'gsi_pale' ||
+          tileErrorCountRef.current >= 3 ||
+          !isStyleReadyRef.current);
+
+      if (shouldUseOfflineFallback) {
+        hasFallenBackOfflineRef.current = true;
+        appliedStyleKeyRef.current = 'offline_geojson';
+        isStyleReadyRef.current = false;
+        map.setStyle(buildOfflineFallbackStyle(themeRef.current === 'dark'));
+        onNotifyRef.current?.('目前無法連線外部圖磚，已啟用內建日本極簡向量輪廓圖資（離線導覽可正常使用）');
       }
     });
 
@@ -381,21 +423,25 @@ export default function InteractiveMap({
         if (spotsInCluster.length > 0) {
           const container = document.createElement('div');
           container.className = 'cluster-popup-container';
-          container.style.cssText = 'max-height: 270px; overflow-y: auto; padding: 4px; font-family: inherit; width: 250px;';
 
           const header = document.createElement('div');
-          header.style.cssText = 'font-weight: 700; font-size: 13px; color: #00489d; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1.5px solid #e2e8f0;';
+          header.className = 'cluster-popup-header';
           header.textContent = `📍 此處共有 ${spotsInCluster.length} 處地標`;
           container.appendChild(header);
 
           spotsInCluster.forEach((s) => {
-            const item = document.createElement('div');
-            item.style.cssText = 'padding: 8px 10px; margin-bottom: 6px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer;';
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'cluster-popup-item';
+            const walkMins = Number(s.walkMinutes);
+            const subInfo = Number.isFinite(walkMins) && walkMins > 0
+              ? `${escapeHtml(s.brand || s.category)} · 步行約 ${walkMins} 分`
+              : `${escapeHtml(s.brand || s.category)}${s.nearestStation ? ` · ${escapeHtml(s.nearestStation)}` : ''}`;
             item.innerHTML = `
-              <div style="font-weight: 700; font-size: 12px; color: #1e293b; margin-bottom: 2px;">${escapeHtml(s.name)}</div>
-              <div style="font-size: 11px; color: #64748b; display: flex; align-items: center; justify-content: space-between;">
-                <span>${escapeHtml(s.brand || s.category)} · 步行約 ${Number(s.walkMinutes) || 3} 分</span>
-                <span style="color: #2563eb; font-weight: 600;">查看 ›</span>
+              <div class="cluster-popup-item-title">${escapeHtml(s.name)}</div>
+              <div class="cluster-popup-item-meta">
+                <span>${subInfo}</span>
+                <span class="cluster-popup-item-link">查看 ›</span>
               </div>
             `;
             item.onclick = (ev) => {
@@ -575,6 +621,14 @@ export default function InteractiveMap({
       containerEl.removeEventListener('touchmove', handleTouchMove);
       containerEl.removeEventListener('touchend', cancelLongPress);
       containerEl.removeEventListener('touchcancel', cancelLongPress);
+      stationMarkerRef.current?.remove();
+      stationMarkerRef.current = null;
+      externalMarkersRef.current.forEach((m) => m.remove());
+      externalMarkersRef.current = [];
+      routeMarkersRef.current.forEach((m) => m.remove());
+      routeMarkersRef.current = [];
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
       popupRef.current?.remove();
       map.remove();
       mapRef.current = null;
@@ -617,7 +671,8 @@ export default function InteractiveMap({
     hoveredSpotId,
     userLocation,
     isNearbyMode,
-    nearbyRadius
+    nearbyRadius,
+    mapRetryCount
   });
 
   const handleZoomIn = () => mapRef.current?.zoomIn({ duration: 250 });
@@ -643,6 +698,7 @@ export default function InteractiveMap({
   };
 
   const handleLocateMe = () => {
+    if (isLocating) return;
     if (onRequestNearby) {
       onRequestNearby();
       return;

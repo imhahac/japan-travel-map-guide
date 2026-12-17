@@ -77,8 +77,28 @@ export function spotMatchesFeatures(spot, selectedFeatures = []) {
   return selectedFeatures.every((f) => spotFeats.includes(f));
 }
 
+const JP_DAY_CHARS = ['日', '月', '火', '水', '木', '金', '土'];
 const ZH_DAY_LIST = ['日', '一', '二', '三', '四', '五', '六'];
-const AMBIGUOUS_HOURS_REGEX = /(※|不定休|施設に準|休館|休業いたします|臨時|予約|売り切れ|售完|以門市|未定|L\.?O\.?|ラストオーダー)/i;
+
+// 2025-2027 日本國民の祝日・振替休日清單（YYYY-MM-DD JST）
+const JP_NATIONAL_HOLIDAYS = new Set([
+  // 2025
+  '2025-01-01', '2025-01-13', '2025-02-11', '2025-02-23', '2025-02-24', '2025-03-20',
+  '2025-04-29', '2025-05-03', '2025-05-04', '2025-05-05', '2025-05-06', '2025-07-21',
+  '2025-08-11', '2025-09-15', '2025-09-23', '2025-10-13', '2025-11-03', '2025-11-23', '2025-11-24',
+  // 2026
+  '2026-01-01', '2026-01-12', '2026-02-11', '2026-02-23', '2026-03-20', '2026-04-29',
+  '2026-05-03', '2026-05-04', '2026-05-05', '2026-05-06', '2026-07-20', '2026-08-11',
+  '2026-09-21', '2026-09-22', '2026-09-23', '2026-10-12', '2026-11-03', '2026-11-23',
+  // 2027
+  '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22',
+  '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05', '2027-07-19', '2027-08-11',
+  '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23'
+]);
+
+const HARD_AMBIGUOUS_REGEX = /(施設に準|館內施設|休館|休業いたします|臨時休業|売り切れ|售完|以門市|以現場|未定)/i;
+const IRREGULAR_HOLIDAY_NOTE_REGEX = /(不定休|※)/;
+const CLOSING_SOON_WINDOW_MINS = 30;
 
 function parseTimeToMins(hhmm) {
   const m = String(hhmm || '').match(/^(\d{1,2}):(\d{2})$/);
@@ -93,6 +113,9 @@ function getJapanClockInfo(nowDate = new Date()) {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
       weekday: 'short',
       hour: '2-digit',
       minute: '2-digit',
@@ -105,90 +128,158 @@ function getJapanClockInfo(nowDate = new Date()) {
     let h = parseInt(map.hour, 10);
     if (h === 24) h = 0;
     const m = parseInt(map.minute, 10);
+    const dateKey = `${map.year}-${map.month}-${map.day}`;
     return {
       dayIndex,
       dayZh: ZH_DAY_LIST[dayIndex],
+      dayJa: JP_DAY_CHARS[dayIndex],
+      isHoliday: JP_NATIONAL_HOLIDAYS.has(dateKey),
+      dateKey,
       minutes: h * 60 + m
     };
   } catch {
-    return { dayIndex: 1, dayZh: '一', minutes: 12 * 60 };
+    return { dayIndex: 1, dayZh: '一', dayJa: '月', isHoliday: false, dateKey: '', minutes: 12 * 60 };
   }
 }
 
-function matchesDaySpec(dayPrefix, dayIndex) {
-  if (!dayPrefix) return true;
-  if (/每日|Mo-Su/i.test(dayPrefix)) return true;
-  if (/平日/.test(dayPrefix)) return dayIndex >= 1 && dayIndex <= 5;
-  if (/週末|六日|六・日/.test(dayPrefix)) return dayIndex === 0 || dayIndex === 6;
+function normalizeDayToken(ch) {
+  const zhOrder = ['一', '二', '三', '四', '五', '六', '日'];
+  const jaOrder = ['月', '火', '水', '木', '金', '土', '日'];
+  const zi = zhOrder.indexOf(ch);
+  if (zi !== -1) return zi;
+  return jaOrder.indexOf(ch);
+}
 
-  // Explicit single/range Chinese weekday match (一..日)
-  const monBased = dayIndex === 0 ? 6 : dayIndex - 1; // 0=一 .. 6=日
-  const order = ['一', '二', '三', '四', '五', '六', '日'];
-  const rangeMatch = dayPrefix.match(/([一二三四五六日])\s*[～~-]\s*([一二三四五六日])/);
+function matchesDaySpec(dayPrefix, dayIndex, isHoliday = false) {
+  if (!dayPrefix) return true;
+  if (/每日|年中無休|全日|Mo-Su/i.test(dayPrefix)) return true;
+  if (isHoliday && /祝休|祝公休/.test(dayPrefix)) return false;
+  if (isHoliday && /祝日|祭日|祝/.test(dayPrefix)) return true;
+  if (/平日/.test(dayPrefix)) return !isHoliday && dayIndex >= 1 && dayIndex <= 5;
+  if (/週末|六日|六・日|土日/.test(dayPrefix)) {
+    return dayIndex === 0 || dayIndex === 6 || (isHoliday && /祝/.test(dayPrefix));
+  }
+
+  const monBased = dayIndex === 0 ? 6 : dayIndex - 1; // 0=月/一 .. 6=日
+  const rangeMatch = dayPrefix.match(/([一二三四五六日月火水木金土])\s*[～〜~-]\s*([一二三四五六日月火水木金土])/);
   if (rangeMatch) {
-    const s = order.indexOf(rangeMatch[1]);
-    const e = order.indexOf(rangeMatch[2]);
+    const s = normalizeDayToken(rangeMatch[1]);
+    const e = normalizeDayToken(rangeMatch[2]);
     if (s !== -1 && e !== -1) {
       return s <= e ? (monBased >= s && monBased <= e) : (monBased >= s || monBased <= e);
     }
   }
-  return dayPrefix.includes(order[monBased]);
+  const zhOrder = ['一', '二', '三', '四', '五', '六', '日'];
+  const jaOrder = ['月', '火', '水', '木', '金', '土', '日'];
+  return dayPrefix.includes(zhOrder[monBased]) || dayPrefix.includes(jaOrder[monBased]);
+}
+
+function extractSpansWithLastOrder(body) {
+  const spans = [];
+  // Match time spans plus optional immediate (L.O. HH:MM) / ラストオーダー HH:MM tail before next span
+  const spanRegex = /(\d{1,2}:\d{2})\s*[～〜~-]\s*(翌)?(\d{1,2}:\d{2})(?:\s*[（(]?\s*(?:L\.?O\.?|ラストオーダー)\s*[:：]?\s*(翌)?(\d{1,2}:\d{2})\s*[）)]?)?/gi;
+  for (const m of body.matchAll(spanRegex)) {
+    const start = parseTimeToMins(m[1]);
+    let end = parseTimeToMins(m[3]);
+    if (start === null || end === null) continue;
+    if (m[2] || end <= start) end += 24 * 60;
+
+    let loMins = null;
+    if (m[5]) {
+      const parsedLo = parseTimeToMins(m[5]);
+      if (parsedLo !== null) {
+        loMins = m[4] || parsedLo < start ? parsedLo + 24 * 60 : parsedLo;
+        // Clamp implausible L.O. outside the span
+        if (loMins < start || loMins > end) loMins = null;
+      }
+    }
+    spans.push({ start, end, loMins, loText: m[5] || '' });
+  }
+  return spans;
 }
 
 /**
- * 三態保守型日本時間 (JST) 營業狀態推算（零 API 費用）
- * - 回傳 'open_24h' | 'open' | 'closed' | 'unknown'
- * - 遇到含特殊備註（※、不定休、設施公告等）保守回傳 'unknown' 避免誤導旅人
+ * 保守型日本時間 (JST) 營業狀態推算（零 API 費用）
+ * - 支援 2025-2027 日本國定假日 (祝日)、日文星期範圍 (月～金/土日祝) 與逐時段 L.O. (中休み)
+ * - 回傳 status: 'open_24h' | 'open' | 'closing_soon' | 'closed' | 'unknown'
  */
 export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date()) {
   const raw = String(openingHours || '').trim();
   if (!raw) return { status: 'unknown', label: '' };
 
-  if (/24小時營業|24時間|24\/7/.test(raw) && !AMBIGUOUS_HOURS_REGEX.test(raw)) {
+  if (/24小時營業|24時間|24\/7/.test(raw) && !HARD_AMBIGUOUS_REGEX.test(raw)) {
     return { status: 'open_24h', label: '24H 營業中' };
   }
 
-  if (AMBIGUOUS_HOURS_REGEX.test(raw)) {
+  if (HARD_AMBIGUOUS_REGEX.test(raw)) {
     return { status: 'unknown', label: '' };
   }
 
+  // Standalone "不定休" or purely non-timed strings have no spans -> handled cleanly below
+  const hasIrregularNote = IRREGULAR_HOLIDAY_NOTE_REGEX.test(raw);
   const clock = getJapanClockInfo(nowDate);
-  const segments = raw.split(/\s*\/\s*/).map((s) => s.trim()).filter(Boolean);
+  const segments = raw.split(/\s*[/／]\s*/).map((s) => s.trim()).filter(Boolean);
   let matchedAnySchedule = false;
+  let hasExplicitDaySchedule = false;
   let isClosedToday = false;
 
   for (const seg of segments) {
-    const dayPrefixMatch = seg.match(/^([一二三四五六日・,、～~-\s]|平日|週末假日|國定假日)+(?=\s)/);
+    const dayPrefixMatch = seg.match(
+      /^([一二三四五六日月火水木金土祝祭・,、～〜~-\s]|平日|週末假日|週末|國定假日|祝日|年中無休)+(?=\s)/
+    );
     const dayPrefix = dayPrefixMatch ? dayPrefixMatch[0].trim() : '';
     const body = dayPrefix ? seg.slice(dayPrefixMatch[0].length).trim() : seg;
+    if (dayPrefix && /\d{1,2}:\d{2}/.test(body)) {
+      hasExplicitDaySchedule = true;
+    }
 
-    if (!matchesDaySpec(dayPrefix, clock.dayIndex)) continue;
+    if (!matchesDaySpec(dayPrefix, clock.dayIndex, clock.isHoliday)) continue;
     matchedAnySchedule = true;
 
-    if (/公休|休み|定休日|closed/i.test(body)) {
+    if (/公休|休み|定休日|closed/i.test(body) && !/\d{1,2}:\d{2}/.test(body)) {
       isClosedToday = true;
       continue;
     }
 
-    const spanMatches = [...body.matchAll(/(\d{1,2}:\d{2})\s*[～~-]\s*(翌)?(\d{1,2}:\d{2})/g)];
-    for (const m of spanMatches) {
-      const start = parseTimeToMins(m[1]);
-      let end = parseTimeToMins(m[3]);
-      if (start === null || end === null) continue;
-      if (m[2] || end <= start) end += 24 * 60;
+    const spans = extractSpansWithLastOrder(body);
+    for (const span of spans) {
+      const effectiveClose = span.loMins ?? span.end;
+      const checkMinute = (min) => {
+        if (min < span.start || min >= span.end) return null;
+        if (min >= effectiveClose - CLOSING_SOON_WINDOW_MINS) {
+          return {
+            status: 'closing_soon',
+            label: span.loText ? `⚠️ 即將 L.O. ${span.loText}` : '⚠️ 即將打烊/中休',
+            hasIrregularNote,
+            lastOrderText: span.loText || ''
+          };
+        }
+        return {
+          status: 'open',
+          label: hasIrregularNote ? '營業中 (先確認公休)' : '營業中 (JST)',
+          hasIrregularNote,
+          lastOrderText: span.loText || ''
+        };
+      };
 
-      if (clock.minutes >= start && clock.minutes < end) {
-        return { status: 'open', label: '營業中 (JST)' };
-      }
-      // Also check after-midnight continuation from previous day (00:00..05:00)
-      if (end > 24 * 60 && clock.minutes + 24 * 60 < end) {
-        return { status: 'open', label: '營業中 (JST)' };
+      const direct = checkMinute(clock.minutes);
+      if (direct) return direct;
+      if (span.end > 24 * 60) {
+        const afterMidnight = checkMinute(clock.minutes + 24 * 60);
+        if (afterMidnight) return afterMidnight;
       }
     }
   }
 
-  if (matchedAnySchedule || isClosedToday) {
-    return { status: 'closed', label: isClosedToday ? '今日公休 (JST)' : '非營業時段 (JST)' };
+  if (isClosedToday) {
+    return { status: 'closed', label: '今日公休 (JST)', hasIrregularNote };
+  }
+  if ((matchedAnySchedule || hasExplicitDaySchedule) && /\d{1,2}:\d{2}/.test(raw)) {
+    return {
+      status: 'closed',
+      label: hasExplicitDaySchedule && !matchedAnySchedule ? '今日非營業日 (JST)' : '非營業時段 (JST)',
+      hasIrregularNote
+    };
   }
   return { status: 'unknown', label: '' };
 }

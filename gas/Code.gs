@@ -125,11 +125,33 @@ function doPost(e) {
       return jsonResponse({ success: false, error: 'Missing request body' });
     }
     const postData = JSON.parse(e.postData.contents);
-    if (!isAuthorizedSecret(postData.secret || (e.parameter && e.parameter.secret))) {
+    if (!isAuthorizedSecret(postData.secret)) {
       return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
     }
 
     const action = postData.action || 'upsert';
+
+    if (action === 'getQueue') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const queueSheet = ss.getSheetByName('待爬清單');
+      if (!queueSheet) {
+        return jsonResponse({ success: true, queue: [] });
+      }
+      const data = queueSheet.getDataRange().getValues();
+      const queue = [];
+      for (let i = 1; i < data.length; i++) {
+        const row = data[i];
+        if (row[2] === 'PENDING' || !row[2]) {
+          queue.push({
+            rowNumber: i + 1,
+            url: row[0],
+            category: row[1] || '飯店',
+            status: row[2] || 'PENDING'
+          });
+        }
+      }
+      return jsonResponse({ success: true, queue: queue });
+    }
 
     if (action === 'geocode') {
       const query = String(postData.query || '').trim();
@@ -184,6 +206,7 @@ function doPost(e) {
 
       let inserted = 0;
       let updated = 0;
+      const dirtyRowIndices = new Set();
       const newRowsToAppend = [];
       const pendingNewIdMap = new Map();
 
@@ -214,11 +237,9 @@ function doPost(e) {
         const id = String(rowValues[0]);
         if (id && idMap.has(id)) {
           const existing = idMap.get(id);
-          // Preserve existing user custom notes if new item has empty notes
           if (!rowValues[17] && existing.data[17]) {
             rowValues[17] = existing.data[17];
           }
-          // Preserve existing OpeningHours / GooglePlaceId if incoming item has empty values
           if (!rowValues[18] && existing.data[18]) {
             rowValues[18] = existing.data[18];
           }
@@ -227,11 +248,18 @@ function doPost(e) {
           }
           existingData[existing.rowIndex] = rowValues;
           existing.data = rowValues;
+          dirtyRowIndices.add(existing.rowIndex);
           updated++;
         } else if (id && pendingNewIdMap.has(id)) {
           const pendingIdx = pendingNewIdMap.get(id);
           if (!rowValues[17] && newRowsToAppend[pendingIdx][17]) {
             rowValues[17] = newRowsToAppend[pendingIdx][17];
+          }
+          if (!rowValues[18] && newRowsToAppend[pendingIdx][18]) {
+            rowValues[18] = newRowsToAppend[pendingIdx][18];
+          }
+          if (!rowValues[19] && newRowsToAppend[pendingIdx][19]) {
+            rowValues[19] = newRowsToAppend[pendingIdx][19];
           }
           newRowsToAppend[pendingIdx] = rowValues;
         } else {
@@ -241,9 +269,22 @@ function doPost(e) {
         }
       });
 
-      // Batch write all updated rows in a single Sheets API call
-      if (updated > 0 && existingData.length > 1) {
-        sheet.getRange(2, 1, existingData.length - 1, HEADERS.length).setValues(existingData.slice(1));
+      // Coalesce contiguous modified row indices into bounded batch writes inside ScriptLock
+      if (dirtyRowIndices.size > 0) {
+        const sortedIndices = Array.from(dirtyRowIndices).sort((a, b) => a - b);
+        let runStart = sortedIndices[0];
+        let runEnd = runStart;
+        for (let idx = 1; idx <= sortedIndices.length; idx++) {
+          const cur = sortedIndices[idx];
+          if (idx < sortedIndices.length && cur === runEnd + 1) {
+            runEnd = cur;
+          } else {
+            const sliceRows = existingData.slice(runStart, runEnd + 1);
+            sheet.getRange(runStart + 1, 1, sliceRows.length, HEADERS.length).setValues(sliceRows);
+            runStart = cur;
+            runEnd = cur;
+          }
+        }
       }
 
       // Atomic 2D batch write for all newly inserted rows (prevents 6-minute GAS timeout)

@@ -114,8 +114,8 @@ export default function CategoryFilter({
             totalCount: cuisineCounts[c.id] || 0,
             color: '#b45309',
             dotBg: '#d97706',
-            activeBg: '#fef3c7',
-            activeText: '#92400e'
+            activeBg: 'var(--cuisine-active-bg, #fef3c7)',
+            activeText: 'var(--cuisine-active-text, #92400e)'
           }))
           .filter((c) => c.totalCount > 0)
           .sort((a, b) => b.totalCount - a.totalCount)
@@ -169,7 +169,7 @@ export default function CategoryFilter({
                 borderRadius: '24px',
                 fontSize: '0.82rem',
                 fontWeight: isActive ? 700 : 500,
-                border: isActive ? '1.5px solid var(--primary, #00489d)' : '1px solid var(--border-color, #e2e8f0)',
+                border: isActive ? '1.5px solid var(--primary, #00489d)' : '1px solid var(--border, #e2e8f0)',
                 background: isActive ? 'var(--primary, #00489d)' : 'var(--bg-card, #ffffff)',
                 color: isActive ? '#ffffff' : 'var(--text-main, #334155)',
                 cursor: 'pointer',
@@ -208,7 +208,7 @@ export default function CategoryFilter({
           padding: '0.3rem 0.5rem',
           background: 'var(--bg-page, #f8fafc)',
           borderRadius: '10px',
-          border: '1px solid var(--border-color, #e2e8f0)',
+          border: '1px solid var(--border, #e2e8f0)',
           overflowX: 'auto',
           whiteSpace: 'nowrap',
           scrollbarWidth: 'none'
@@ -219,9 +219,9 @@ export default function CategoryFilter({
             gap: '0.25rem',
             fontSize: '0.72rem',
             fontWeight: 800,
-            color: 'var(--primary, #00489d)',
+            color: 'var(--primary-text, #00489d)',
             paddingRight: '0.35rem',
-            borderRight: '1px solid var(--border-color, #e2e8f0)',
+            borderRight: '1px solid var(--border, #e2e8f0)',
             flexShrink: 0
           }}>
             <Layers size={13} />
@@ -247,7 +247,7 @@ export default function CategoryFilter({
                   style={{
                     background: isSubActive ? 'var(--primary, #00489d)' : 'var(--bg-card, #ffffff)',
                     color: isSubActive ? '#ffffff' : 'var(--text-main, #334155)',
-                    border: isSubActive ? '1px solid var(--primary, #00489d)' : '1px solid var(--border-color, #e2e8f0)',
+                    border: isSubActive ? '1px solid var(--primary, #00489d)' : '1px solid var(--border, #e2e8f0)',
                     borderRadius: '16px',
                     padding: '0.22rem 0.6rem',
                     fontSize: '0.75rem',
@@ -293,7 +293,7 @@ export default function CategoryFilter({
         padding: '0.3rem 0.5rem',
         background: 'var(--bg-card, #ffffff)',
         borderRadius: '10px',
-        border: '1px solid var(--border-color, #e2e8f0)',
+        border: '1px solid var(--border, #e2e8f0)',
         overflowX: 'auto',
         whiteSpace: 'nowrap',
         scrollbarWidth: 'none'
@@ -306,7 +306,7 @@ export default function CategoryFilter({
           fontWeight: 800,
           color: 'var(--text-muted, #64748b)',
           paddingRight: '0.35rem',
-          borderRight: '1px solid var(--border-color, #e2e8f0)',
+          borderRight: '1px solid var(--border, #e2e8f0)',
           flexShrink: 0
         }}>
           {isCuisineMode ? (
@@ -316,7 +316,7 @@ export default function CategoryFilter({
             </>
           ) : (
             <>
-              <Sparkles size={13} color="var(--primary, #00489d)" />
+              <Sparkles size={13} color="var(--primary-text, #00489d)" />
               <span>品牌</span>
             </>
           )}
@@ -341,11 +341,11 @@ export default function CategoryFilter({
                     ? (brand.activeBg || 'var(--primary-light, #eff6ff)')
                     : 'transparent',
                   color: isChipActive
-                    ? (brand.activeText || 'var(--primary, #00489d)')
+                    ? (brand.activeText || 'var(--primary-text, #00489d)')
                     : 'var(--text-main, #334155)',
                   border: isChipActive
                     ? `1.5px solid ${brand.color || 'var(--primary, #00489d)'}`
-                    : '1px solid var(--border-color, #e2e8f0)',
+                    : '1px solid var(--border, #e2e8f0)',
                   borderRadius: '16px',
                   padding: '0.22rem 0.65rem',
                   fontSize: '0.75rem',
@@ -376,7 +376,7 @@ export default function CategoryFilter({
                     fontWeight: 700,
                     opacity: 0.85,
                     background: isChipActive ? 'rgba(0, 72, 157, 0.12)' : 'var(--bg-page, #f1f5f9)',
-                    color: isChipActive ? (brand.activeText || 'var(--primary)') : 'var(--text-muted)',
+                    color: isChipActive ? (brand.activeText || 'var(--primary-text)') : 'var(--text-muted)',
                     padding: '1px 5px',
                     borderRadius: '8px'
                   }}>

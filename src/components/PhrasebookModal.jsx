@@ -1,11 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { X, MessageSquareText, ArrowLeft, Maximize2, Search, Volume2, Square, Gauge } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { X, MessageSquareText, ArrowLeft, Maximize2, Search, Volume2, Square, Gauge, MapPin } from 'lucide-react';
 import { PHRASEBOOK_CATEGORIES } from '../constants/phrasebook.js';
 import {
   isJapaneseSpeechSupported,
   speakJapanesePhrase,
   stopJapaneseSpeech
 } from '../utils/speech.js';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 function getInitialTabBySpot(spot) {
   if (!spot) return 'greeting';
@@ -26,12 +27,23 @@ export default function PhrasebookModal({ isOpen, spot = null, onClose }) {
 }
 
 function PhrasebookModalInner({ spot, onClose }) {
+  const modalCardRef = useRef(null);
   const [activeTab, setActiveTab] = useState(() => getInitialTabBySpot(spot));
   const [focusedPhrase, setFocusedPhrase] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [speakingMeta, setSpeakingMeta] = useState(null); // { id, rateMode: 'normal' | 'slow' }
   const [speechNotice, setSpeechNotice] = useState('');
+  const [, setVoicesVersion] = useState(0);
   const speechSupported = isJapaneseSpeechSupported();
+
+  useModalFocusTrap(true, modalCardRef);
+
+  useEffect(() => {
+    if (!speechSupported || typeof window === 'undefined' || !window.speechSynthesis?.addEventListener) return undefined;
+    const onVoicesChanged = () => setVoicesVersion((v) => v + 1);
+    window.speechSynthesis.addEventListener('voiceschanged', onVoicesChanged);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', onVoicesChanged);
+  }, [speechSupported]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -107,6 +119,26 @@ function PhrasebookModalInner({ spot, onClose }) {
   const isFocusedNormalSpeaking = focusedPhrase && speakingMeta?.id === focusedPhrase.id && speakingMeta?.rateMode === 'normal';
   const isFocusedSlowSpeaking = focusedPhrase && speakingMeta?.id === focusedPhrase.id && speakingMeta?.rateMode === 'slow';
 
+  const spotContextPhrase = useMemo(() => {
+    if (!spot) return null;
+    const jpTarget = spot.nameJa || spot.name || '';
+    if (!jpTarget) return null;
+    if (spot.category === '飯店') {
+      return {
+        id: `ctx-hotel-${spot.id}`,
+        zh: `請協助帶我前往或聯絡飯店「${spot.name}」${spot.phone ? `（電話 ${spot.phone}）` : ''}`,
+        ja: `${jpTarget}までお願いします。${spot.phone ? `電話番号は ${spot.phone} です。` : ''}`,
+        romaji: `${jpTarget} made onegaishimasu.`
+      };
+    }
+    return {
+      id: `ctx-spot-${spot.id}`,
+      zh: `請問「${spot.name}」怎麼走？（或我有預約這間店）`,
+      ja: `すみません、「${jpTarget}」へ行きたいのですが、どちらですか？`,
+      romaji: `Sumimasen, "${jpTarget}" e ikitai no desu ga, dochira desu ka?`
+    };
+  }, [spot]);
+
   return (
     <div
       className="modal-backdrop phrasebook-modal-backdrop"
@@ -115,10 +147,10 @@ function PhrasebookModalInner({ spot, onClose }) {
       aria-label="日語實戰指差溝通卡"
       onClick={handleCloseModal}
     >
-      <div className="phrasebook-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={modalCardRef} className="phrasebook-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="phrasebook-header">
           <div className="phrasebook-title-wrap">
-            <MessageSquareText size={18} color="#00489d" />
+            <MessageSquareText size={18} color="var(--primary-text, #00489d)" />
             <div>
               <h3>日語指差溝通卡（完全離線可用）</h3>
               <p>收錄 {PHRASEBOOK_CATEGORIES.length} 大場景・支援一鍵日語發音與全螢幕大字顯示</p>
@@ -137,6 +169,37 @@ function PhrasebookModalInner({ spot, onClose }) {
         {speechNotice && (
           <div className="phrasebook-speech-notice" role="status">
             {speechNotice}
+          </div>
+        )}
+
+        {!focusedPhrase && spotContextPhrase && !trimmedQuery && (
+          <div className="phrasebook-spot-context-box">
+            <div className="phrasebook-spot-context-label">
+              <MapPin size={13} />
+              <span>專屬情境卡：{spot.name}</span>
+            </div>
+            <div className="phrasebook-item-row">
+              <button
+                type="button"
+                className="phrasebook-item-btn"
+                onClick={() => setFocusedPhrase(spotContextPhrase)}
+              >
+                <div className="phrasebook-item-text">
+                  <div className="phrasebook-item-zh">{spotContextPhrase.zh}</div>
+                  <div className="phrasebook-item-ja">{spotContextPhrase.ja}</div>
+                </div>
+                <Maximize2 size={15} className="phrasebook-item-expand" />
+              </button>
+              <button
+                type="button"
+                className={`phrasebook-speak-icon-btn ${speakingMeta?.id === spotContextPhrase.id ? 'speaking' : ''}`}
+                onClick={() => handleToggleSpeak(spotContextPhrase, 'normal')}
+                disabled={!speechSupported}
+                aria-label={`朗讀 ${spotContextPhrase.zh}`}
+              >
+                {speakingMeta?.id === spotContextPhrase.id ? <Square size={15} /> : <Volume2 size={17} />}
+              </button>
+            </div>
           </div>
         )}
 

@@ -58,7 +58,8 @@ describe('v0.4.1 MapLibre GL & OpenFreeMap GeoJSON Tests', () => {
     expect(MAPLIBRE_STYLE_PROVIDERS.ofm_bright.style).toBe('https://tiles.openfreemap.org/styles/bright');
     expect(MAPLIBRE_STYLE_PROVIDERS.gsi_pale.style.version).toBe(8);
     expect(MAPLIBRE_STYLE_PROVIDERS.gsi_photo.style.sources['raster-base'].tiles[0]).toContain('seamlessphoto');
-    expect(MAPLIBRE_STYLE_PROVIDERS.dark.style.sources['raster-base'].tiles[0]).toContain('cartocdn.com');
+    expect(MAPLIBRE_STYLE_PROVIDERS.dark.style).toBe('https://tiles.openfreemap.org/styles/dark');
+    expect(MAPLIBRE_STYLE_PROVIDERS.dark.isVector).toBe(true);
 
     const custom = buildRasterStyle('https://example.com/{z}/{x}/{y}.png', 'test', 18);
     expect(custom.layers[0].type).toBe('raster');

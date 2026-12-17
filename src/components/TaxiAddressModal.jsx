@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { X, MapPin, Train } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, MapPin, Train, Phone } from 'lucide-react';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 /**
  * v0.3.2 全螢幕「計程車／問路用」大字體日文地址卡
@@ -7,6 +8,9 @@ import { X, MapPin, Train } from 'lucide-react';
  * - 強制純白底＋純黑高對比粗體字（不受深色模式影響），方便日本計程車司機一眼辨識
  */
 export default function TaxiAddressModal({ spot, onClose }) {
+  const cardRef = useRef(null);
+  useModalFocusTrap(Boolean(spot), cardRef);
+
   useEffect(() => {
     if (!spot) return undefined;
     const handleKeyDown = (e) => {
@@ -37,7 +41,7 @@ export default function TaxiAddressModal({ spot, onClose }) {
       aria-label="計程車日文地址卡"
       onClick={onClose}
     >
-      <div className="taxi-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={cardRef} className="taxi-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="taxi-modal-top">
           <span className="taxi-polite-badge">🚕 すみません、こちらまでお願いします。</span>
           <button
@@ -64,6 +68,14 @@ export default function TaxiAddressModal({ spot, onClose }) {
               <span>{cleanAddr || spot.prefecture || '（無詳細地址）'}</span>
             </div>
           </div>
+
+          {spot.phone && (
+            <div className="taxi-phone-box">
+              <Phone size={18} />
+              <span>車載導航電話 (電話番号)：</span>
+              <strong className="taxi-phone-number">{spot.phone}</strong>
+            </div>
+          )}
 
           {spot.nearestStation && (
             <div className="taxi-station-row">

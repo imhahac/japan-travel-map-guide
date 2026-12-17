@@ -32,6 +32,7 @@ export default function App() {
   const [taxiCardSpot, setTaxiCardSpot] = useState(null);
   const [embedPreview, setEmbedPreview] = useState(null);
   const [phrasebookModal, setPhrasebookModal] = useState(null);
+  const [currencyModal, setCurrencyModal] = useState(null);
   const [manualPinCoords, setManualPinCoords] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
   const [isCollectionsModalOpen, setIsCollectionsModalOpen] = useState(false);
@@ -92,7 +93,8 @@ export default function App() {
     createGroup,
     renameGroup,
     deleteGroup,
-    handleToggleFavorite,
+    handleToggleFavorite: rawToggleFavorite,
+    handleBatchAddToGroup,
     handleToggleVisited,
     handleOptimizeRoute,
     handleImportSharedPreview,
@@ -104,6 +106,14 @@ export default function App() {
     handleUpdateSchedule,
     handleAddManualPin
   } = useCollectionsState(showToast);
+
+  const handleToggleFavorite = useCallback((spot) => {
+    rawToggleFavorite(spot);
+    if (spot?.isExternal && !activeGroupSpotSet.has(spot.id)) {
+      // Saving an external search pin converts it into a persistent custom pin; clear transient purple overlay
+      setExternalPin((prev) => (prev?.id === spot.id ? null : prev));
+    }
+  }, [rawToggleFavorite, activeGroupSpotSet]);
 
   const activeSelectedSpot = useMemo(() => {
     if (!selectedSpot) return null;
@@ -257,7 +267,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || isCollectionsModalOpen || isCompareModalOpen) return;
+      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isCollectionsModalOpen || isCompareModalOpen) return;
       if (selectedSpot) {
         if (selectedSpot.isExternal) setExternalPin(null);
         setSelectedSpot(null);
@@ -267,7 +277,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, isCollectionsModalOpen, isCompareModalOpen]);
+  }, [selectedSpot, externalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isCollectionsModalOpen, isCompareModalOpen]);
 
   const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
@@ -367,6 +377,7 @@ export default function App() {
 
   const {
     filteredSpots,
+    unknownHoursExcludedCount,
     inBoundsSpots,
     activeRouteSpots,
     multiStopRouteData,
@@ -627,22 +638,31 @@ export default function App() {
     setSelectedCuisine('all');
     setSelectedFeatures([]);
     setHasUserInteracted(true);
+    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
+    }
   }, [selectedCategory, showFavoritesOnly, hasNonCategoryFilter, setSelectedCategory, setSelectedSubcategory, setSelectedBrand, setSelectedCuisine, setSelectedFeatures, setHasUserInteracted, setShowFavoritesOnly, setIsRouteMode]);
 
   const handleToggleFavoritesOnly = useCallback(async () => {
+    const reqId = ++searchRequestIdRef.current;
     const next = !showFavoritesOnly;
     setShowFavoritesOnly(next);
     if (next) {
       setSharedPreview(null);
       setHasUserInteracted(true);
       setSyncWithMapBounds(false);
+      if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+        setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
+      }
       const idsToLoad = activeGroup?.spotIds || [];
       if (idsToLoad.length === 0) {
         showToast(`「${activeGroup?.name || '我的收藏'}」尚無地標，點擊卡片上的愛心即可加入`);
         return;
       }
       const shards = await resolveShardsForSpotIds(idsToLoad);
+      if (reqId !== searchRequestIdRef.current) return;
       const merged = await ensureShardsLoaded(shards);
+      if (reqId !== searchRequestIdRef.current) return;
       const savedCustomList = Object.values(collectionsState.customSpots || {});
       const favSpots = [
         ...merged.filter((s) => activeGroupSpotSet.has(s.id)),
@@ -664,13 +684,19 @@ export default function App() {
   ]);
 
   const handleSelectCollectionGroup = useCallback(async (g) => {
+    const reqId = ++searchRequestIdRef.current;
     setCollectionsState((prev) => ({ ...prev, activeGroupId: g.id }));
     setShowFavoritesOnly(true);
     setHasUserInteracted(true);
+    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
+    }
     if (g.spotIds.length < 2) setIsRouteMode(false);
     if (g.spotIds.length > 0) {
       const shards = await resolveShardsForSpotIds(g.spotIds);
+      if (reqId !== searchRequestIdRef.current) return;
       const merged = await ensureShardsLoaded(shards);
+      if (reqId !== searchRequestIdRef.current) return;
       const idSet = new Set(g.spotIds);
       const savedCustomList = Object.values(collectionsState.customSpots || {});
       const grpSpots = [
@@ -726,6 +752,7 @@ return (
       showFavoritesOnly={showFavoritesOnly}
       onToggleFavoritesOnly={handleToggleFavoritesOnly}
       onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
+      onOpenCurrencyModal={() => setCurrencyModal({ spotName: activeSelectedSpot?.name || '' })}
     />
 
     <div className="main-content">
@@ -746,6 +773,12 @@ return (
         <div
           className="mobile-drawer-header-bar"
           onClick={() => setMobileDrawerSnap((prev) => cycleDrawerSnapOnTap(prev))}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setMobileDrawerSnap((prev) => cycleDrawerSnapOnTap(prev));
+            }
+          }}
           onTouchStart={handleDrawerTouchStart}
           onTouchEnd={handleDrawerTouchEnd}
           role="button"
@@ -814,6 +847,7 @@ return (
               brandCounts={brandCounts}
               cuisineCounts={cuisineCounts}
               filteredSpots={filteredSpots}
+              unknownHoursExcludedCount={unknownHoursExcludedCount}
               inBoundsSpots={inBoundsSpots}
               visibleSpots={visibleSpots}
               multiStopRouteData={multiStopRouteData}
@@ -857,6 +891,7 @@ return (
               onSelectSpot={handleSelectSpot}
               onHoverSpot={setHoveredSpotId}
               onToggleFavorite={handleToggleFavorite}
+              onBatchAddToGroup={handleBatchAddToGroup}
               onToggleVisited={handleToggleVisited}
               onShareSpot={handleShareSpot}
               onCopyAddress={handleCopyAddress}
@@ -872,6 +907,7 @@ return (
               onOpenTaxiCard={(sp) => setTaxiCardSpot(sp)}
               onOpenEmbedPreview={(sp, mode) => setEmbedPreview({ spot: sp, mode: mode || 'streetview' })}
               onOpenPhrasebook={(sp) => setPhrasebookModal({ spot: sp })}
+              onOpenCurrencyModal={(sp) => setCurrencyModal({ spotName: sp?.name || '' })}
               onFocusNearestFiltered={handleFocusNearestFiltered}
               onResetAllFilters={handleResetAllFilters}
             />
@@ -979,7 +1015,13 @@ return (
             inBoundsCount={inBoundsSpots.length}
             onSetDrawerSnap={setMobileDrawerSnap}
             onClearSelectedSpot={() => {
-              if (activeSelectedSpot?.isExternal) setExternalPin(null);
+              if (
+                activeSelectedSpot?.isExternal ||
+                selectedSpot?.isExternal ||
+                (externalPin && activeSelectedSpot?.id === externalPin.id)
+              ) {
+                setExternalPin(null);
+              }
               setSelectedSpot(null);
             }}
           />
@@ -1041,6 +1083,8 @@ return (
         onCloseEmbedPreview={() => setEmbedPreview(null)}
         phrasebookModal={phrasebookModal}
         onClosePhrasebook={() => setPhrasebookModal(null)}
+        currencyModal={currencyModal}
+        onCloseCurrencyModal={() => setCurrencyModal(null)}
         showToast={showToast}
       />
     </div>

@@ -355,8 +355,8 @@
   }
 
   .card-compare-btn {
-    height: 24px !important;
-    padding: 0 0.28rem !important;
+    min-height: 34px !important;
+    padding: 0 0.45rem !important;
   }
 
   .card-compare-btn span {
@@ -432,8 +432,8 @@
   }
 
   .map-control-btn {
-    width: 36px !important;
-    height: 36px !important;
+    width: 42px !important;
+    height: 42px !important;
   }
 
   .map-zoom-btn {

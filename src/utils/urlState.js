@@ -4,10 +4,10 @@
  * - 若網址帶有 #share= 旅伴分享連結，一律由 #share= 優先，不套用 ?query 篩選
  */
 
-import { SUBCATEGORIES_MAP, BRANDS_REGISTRY, CUISINE_TYPES } from '../constants/taxonomy.js';
+import { CATEGORIES, SUBCATEGORIES_MAP, BRANDS_REGISTRY, CUISINE_TYPES } from '../constants/taxonomy.js';
 import { PREFECTURE_CENTERS } from './search.js';
 
-const VALID_CATEGORIES = new Set(['all', '飯店', '購物藥妝', '美食餐廳', '米其林餐廳', 'Tabelog名店', '便利商店']);
+const VALID_CATEGORIES = new Set(CATEGORIES.map((c) => c.id));
 const VALID_SUBCATEGORIES = new Set(
   Object.values(SUBCATEGORIES_MAP).flat().map((item) => item.id).filter((id) => id !== 'all')
 );

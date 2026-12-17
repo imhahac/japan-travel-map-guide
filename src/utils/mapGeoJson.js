@@ -64,17 +64,9 @@ export const MAPLIBRE_STYLE_PROVIDERS = {
   },
   dark: {
     id: 'dark',
-    name: '🌙 暗夜黑金模式 (Carto Dark)',
-    style: buildRasterStyle(
-      [
-        'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-        'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-        'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png'
-      ],
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>',
-      20
-    ),
-    isVector: false
+    name: '🌙 暗夜黑金模式 (OpenFreeMap Dark)',
+    style: 'https://tiles.openfreemap.org/styles/dark',
+    isVector: true
   }
 };
 
@@ -167,5 +159,84 @@ export function createGeoJsonCircle(lng, lat, radiusMeters, steps = 64) {
     properties: {
       radiusMeters
     }
+  };
+}
+
+/**
+ * 輕量化離線日本列島輪廓 GeoJSON（約 2KB），供完全無網路／飛航模式時免連線渲染向量底圖輪廓
+ */
+export const JAPAN_OFFLINE_OUTLINE_GEOJSON = {
+  type: 'FeatureCollection',
+  features: [
+    {
+      type: 'Feature',
+      properties: { island: 'hokkaido' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[140.1, 41.4], [141.3, 41.8], [142.8, 42.1], [145.6, 43.3], [145.3, 44.3], [143.9, 44.2], [141.9, 45.5], [141.4, 44.0], [140.4, 43.2], [139.8, 42.2], [140.1, 41.4]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: { island: 'honshu' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[130.9, 34.0], [131.8, 34.9], [133.2, 35.5], [135.4, 35.6], [136.6, 36.8], [137.4, 37.5], [138.9, 37.9], [139.9, 39.8], [140.5, 41.2], [141.5, 41.3], [142.0, 39.6], [141.0, 38.1], [140.8, 36.4], [140.9, 35.7], [139.8, 35.1], [139.1, 35.1], [137.7, 34.6], [136.9, 34.4], [135.8, 33.5], [135.1, 34.3], [134.1, 34.7], [132.2, 34.1], [130.9, 34.0]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: { island: 'shikoku' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[132.2, 33.4], [133.0, 34.1], [134.1, 34.4], [134.8, 33.8], [134.2, 33.2], [133.0, 32.7], [132.2, 33.4]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: { island: 'kyushu' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[130.0, 33.4], [131.0, 33.9], [131.8, 33.2], [131.6, 31.8], [130.7, 31.0], [130.1, 31.6], [129.6, 32.8], [130.0, 33.4]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: { island: 'okinawa' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[127.6, 26.1], [127.9, 26.2], [128.3, 26.8], [127.9, 26.7], [127.6, 26.1]]]
+      }
+    }
+  ]
+};
+
+export function buildOfflineFallbackStyle(isDark = false) {
+  return {
+    version: 8,
+    sources: {
+      'jp-offline-land': {
+        type: 'geojson',
+        data: JAPAN_OFFLINE_OUTLINE_GEOJSON
+      }
+    },
+    layers: [
+      {
+        id: 'offline-ocean-bg',
+        type: 'background',
+        paint: {
+          'background-color': isDark ? '#0f172a' : '#dbeafe'
+        }
+      },
+      {
+        id: 'offline-japan-land',
+        type: 'fill',
+        source: 'jp-offline-land',
+        paint: {
+          'fill-color': isDark ? '#1e293b' : '#f8fafc',
+          'fill-outline-color': isDark ? '#475569' : '#94a3b8'
+        }
+      }
+    ]
   };
 }

@@ -39,7 +39,8 @@ export function useMapOverlays({
   hoveredSpotId,
   userLocation,
   isNearbyMode,
-  nearbyRadius
+  nearbyRadius,
+  mapRetryCount = 0
 }) {
   // Update Spots WebGL Supercluster Source
   useEffect(() => {
@@ -123,9 +124,9 @@ export function useMapOverlays({
 
     const popup = new maplibregl.Popup({ offset: 22 }).setHTML(`
       <div style="font-family: inherit; padding: 6px; text-align: center;">
-        <div style="font-size: 11px; color: #b45309; font-weight: 700;">主要樞紐車站</div>
-        <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${escapeHtml(selectedStation.name)}</div>
-        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">生活圈內有 ${Number(selectedStation.count) || 0} 間周邊飯店 / 店家</div>
+        <div style="font-size: 11px; color: var(--accent-amber, #b45309); font-weight: 700;">主要樞紐車站</div>
+        <div style="font-size: 17px; font-weight: 800; color: var(--text-main);">${escapeHtml(selectedStation.name)}</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">生活圈內有 ${Number(selectedStation.count) || 0} 間周邊飯店 / 店家</div>
       </div>
     `);
 
@@ -135,7 +136,7 @@ export function useMapOverlays({
       .addTo(map);
 
     map.flyTo({ center: [selectedStation.lng, selectedStation.lat], zoom: 15, duration: 1100 });
-  }, [selectedStation, mapRef, stationMarkerRef]);
+  }, [selectedStation, mapRef, stationMarkerRef, mapRetryCount]);
 
   // External Place DOM Markers
   useEffect(() => {
@@ -172,7 +173,7 @@ export function useMapOverlays({
         .addTo(map);
       externalMarkersRef.current.push(marker);
     });
-  }, [externalPin, externalPins, mapRef, externalMarkersRef, onSelectExternalPinRef]);
+  }, [externalPin, externalPins, mapRef, externalMarkersRef, onSelectExternalPinRef, mapRetryCount]);
 
   // User GPS DOM Marker
   useEffect(() => {
@@ -184,7 +185,7 @@ export function useMapOverlays({
     userMarkerRef.current = new maplibregl.Marker({ element: createUserGpsElement() })
       .setLngLat([userLocation.lng, userLocation.lat])
       .addTo(map);
-  }, [userLocation, mapRef, userMarkerRef]);
+  }, [userLocation, mapRef, userMarkerRef, mapRetryCount]);
 
   // Route Polyline & Numbered Waypoint DOM Markers
   useEffect(() => {
@@ -226,7 +227,7 @@ export function useMapOverlays({
         routeMarkersRef.current.push(marker);
       });
     }
-  }, [routeSpots, mapRef, isStyleReadyRef, routeLineRef, routeMarkersRef, onSelectSpotRef]);
+  }, [routeSpots, mapRef, isStyleReadyRef, routeLineRef, routeMarkersRef, onSelectSpotRef, mapRetryCount]);
 
   // Focus Selected Spot & Open Popup
   useEffect(() => {
@@ -247,5 +248,5 @@ export function useMapOverlays({
       .setLngLat([selectedSpot.lng, selectedSpot.lat])
       .setHTML(buildSpotPopupHtml(selectedSpot, selectedStationRef.current))
       .addTo(map);
-  }, [selectedSpot, mapRef, popupRef, selectedStationRef]);
+  }, [selectedSpot, mapRef, popupRef, selectedStationRef, mapRetryCount]);
 }

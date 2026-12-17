@@ -1,8 +1,12 @@
 :root {
   --primary: #00489d;
+  --primary-text: #00489d;
   --primary-light: #e8f0fe;
   --primary-hover: #003677;
   --primary-glow: rgba(0, 72, 157, 0.25);
+  --accent-amber: #d97706;
+  --cuisine-active-bg: #fef3c7;
+  --cuisine-active-text: #92400e;
   --accent-pink: #e06a8b;
   --accent-gold: #f59e0b;
   --accent-green: #10b981;
@@ -23,6 +27,13 @@
 }
 
 [data-theme="dark"] {
+  --primary: #2563eb;
+  --primary-text: #60a5fa;
+  --primary-hover: #1d4ed8;
+  --primary-glow: rgba(59, 130, 246, 0.35);
+  --accent-amber: #fbbf24;
+  --cuisine-active-bg: rgba(217, 119, 6, 0.22);
+  --cuisine-active-text: #fde68a;
   --bg-page: #0b1120;
   --bg-card: #131d31;
   --bg-surface: rgba(19, 29, 49, 0.94);
@@ -30,7 +41,7 @@
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
   --text-sub: #64748b;
-  --primary-light: #172554;
+  --primary-light: #1e3a8a;
   --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.6);
 }

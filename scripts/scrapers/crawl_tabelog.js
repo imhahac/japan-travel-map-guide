@@ -857,8 +857,8 @@ export async function runTabelogCrawl({
   const existingSeedSpots = isPartialRun ? readJsonSafe(SEED_PATH, []) : [];
   const mergedSeedInput = mergeSeedSpotsPreservingAward(existingSeedSpots, seedSpots);
 
-  // 同棟大樓內常有多家百名店，僅依 tabelogId 去重 (proximityThresholdMeters: 0)
-  const { uniqueSpots } = deduplicateSpots(mergedSeedInput, { proximityThresholdMeters: 0 });
+  // 同棟大樓內常有多家百名店，僅依 tabelogId 去重 (0m)
+  const { uniqueSpots } = deduplicateSpots(mergedSeedInput, 0);
   const validation = validateSpotsBatch(uniqueSpots);
   const validSpots = uniqueSpots.filter((s) => validateSpot(s).isValid);
 

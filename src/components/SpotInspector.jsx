@@ -22,7 +22,9 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
-  Languages
+  Languages,
+  Calculator,
+  PackageCheck
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -33,9 +35,11 @@ import {
 import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
+import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
 
 export default function SpotInspector({
   spot,
+  allSpots = [],
   selectedStation,
   activeGroup,
   sharedPreview,
@@ -44,6 +48,7 @@ export default function SpotInspector({
   isVisited = false,
   copiedAddress,
   onToggleFavorite,
+  onBatchAddToGroup,
   onToggleVisited,
   onShareSpot,
   onClose,
@@ -53,6 +58,7 @@ export default function SpotInspector({
   onOpenTaxiCard,
   onOpenEmbedPreview,
   onOpenPhrasebook,
+  onOpenCurrencyModal,
   canNavigatePrev = false,
   canNavigateNext = false,
   onNavigateSpot,
@@ -68,6 +74,10 @@ export default function SpotInspector({
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeTelHref = sanitizeTelHref(spot.phone);
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
+  const hotelSupplyBundle =
+    spot.category === '飯店' && Array.isArray(allSpots) && allSpots.length > 0
+      ? extractHotelSupplyBundle(spot, allSpots, 600)
+      : null;
 
   return (
     <div className="selected-spot-inspector">
@@ -177,14 +187,22 @@ export default function SpotInspector({
           <div className="inspector-station-pill">
             <Train size={13} />
             <span>
-              鄰近 <strong>{spot.nearestStation}</strong> (步行約 {spot.walkMinutes || 3} 分鐘)
+              鄰近 <strong>{spot.nearestStation}</strong>
+              {Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) > 0
+                ? ` (步行約 ${Number(spot.walkMinutes)} 分鐘)`
+                : ''}
             </span>
           </div>
         )}
 
-        {/* Structured Opening Hours & Clickable Phone */}
-        {(spot.openingHours || spot.phone) && (
+        {/* Structured Opening Hours, Status Notice & Clickable Phone */}
+        {(spot.statusNote || spot.openingHours || spot.phone) && (
           <div className="inspector-meta-rows">
+            {spot.statusNote && (
+              <div className="spot-status-warning">
+                ⚠️ {spot.status === 'closing_soon' ? '閉店預告' : '營業異動'}：{spot.statusNote}
+              </div>
+            )}
             {spot.openingHours && (
               <div
                 className={`inspector-hours-row ${
@@ -211,6 +229,51 @@ export default function SpotInspector({
                 <span>{spot.phone}</span>
               </span>
             ) : null}
+          </div>
+        )}
+
+        {/* Personal Short Note for Saved / Shared Spot */}
+        {hotelSupplyBundle && hotelSupplyBundle.hasAnyNearby && (
+          <div className="hotel-supply-bundle-card">
+            <div className="hotel-supply-header">
+              <div className="hotel-supply-title">
+                <PackageCheck size={14} />
+                <span>🎒 周邊 600m 機能補給包</span>
+              </div>
+              {onBatchAddToGroup && !sharedPreview && (
+                <button
+                  type="button"
+                  className="hotel-supply-batch-btn"
+                  onClick={() => onBatchAddToGroup(hotelSupplyBundle.bundleSpots, '飯店周邊補給包')}
+                  title="一鍵將此飯店與周邊最近超商、藥妝、宵夜全部加入目前口袋名單分組"
+                >
+                  一鍵存 {hotelSupplyBundle.bundleSpots.length} 處進口袋
+                </button>
+              )}
+            </div>
+            <ul className="hotel-supply-list">
+              {hotelSupplyBundle.nearestConvenience && (
+                <li>
+                  <span className="supply-kind">🏪 超商</span>
+                  <span className="supply-name">{hotelSupplyBundle.nearestConvenience.spot.name}</span>
+                  <span className="supply-dist">{hotelSupplyBundle.nearestConvenience.distMeters}m</span>
+                </li>
+              )}
+              {hotelSupplyBundle.nearestDrugstore && (
+                <li>
+                  <span className="supply-kind">💊 藥妝</span>
+                  <span className="supply-name">{hotelSupplyBundle.nearestDrugstore.spot.name}</span>
+                  <span className="supply-dist">{hotelSupplyBundle.nearestDrugstore.distMeters}m</span>
+                </li>
+              )}
+              {hotelSupplyBundle.diningPick && (
+                <li>
+                  <span className="supply-kind">{hotelSupplyBundle.nearestLateNight ? '🌙 宵夜' : '🍽️ 餐飲'}</span>
+                  <span className="supply-name">{hotelSupplyBundle.diningPick.spot.name}</span>
+                  <span className="supply-dist">{hotelSupplyBundle.diningPick.distMeters}m</span>
+                </li>
+              )}
+            </ul>
           </div>
         )}
 
@@ -281,176 +344,206 @@ export default function SpotInspector({
           </div>
         )}
 
-        {/* Action Buttons */}
+        {/* Action Buttons: Primary Street Actions vs Secondary Tools */}
         <div className="inspector-actions">
-          {(spot.isExternal || spot.isCustom) && (
-            <button
-              type="button"
-              className={`btn-action ${isInActiveGroup ? 'btn-secondary' : 'btn-custom-save'}`}
-              onClick={() => onToggleFavorite?.(spot)}
+          <div className="inspector-actions-primary">
+            {(spot.isExternal || spot.isCustom) && (
+              <button
+                type="button"
+                className={`btn-action ${isInActiveGroup ? 'btn-secondary' : 'btn-custom-save'}`}
+                onClick={() => onToggleFavorite?.(spot)}
+              >
+                <Star size={14} fill={isInActiveGroup ? '#7c3aed' : 'none'} />
+                <span>{isInActiveGroup ? '已存私房點' : '存成私房點'}</span>
+              </button>
+            )}
+
+            <a
+              href={buildWalkingNavUrl(spot, null, true)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-primary"
+              title="從手機目前所在位置步行導航前往"
             >
-              <Star size={13} fill={isInActiveGroup ? '#7c3aed' : 'none'} />
-              <span>{isInActiveGroup ? '已存私房點' : '存成私房點'}</span>
-            </button>
-          )}
+              <Navigation size={14} />
+              <span>步行導航</span>
+            </a>
 
-          <a
-            href={buildWalkingNavUrl(spot, selectedStation)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-action btn-primary"
-          >
-            <Navigation size={13} />
-            <span>步行導航</span>
-          </a>
-
-          {spot.category === '飯店' && onToggleCompare && (
-            <button
-              type="button"
-              className={`btn-action ${isCompared ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => onToggleCompare(spot)}
-            >
-              <Scale size={13} />
-              <span>{isCompared ? '已加入比較' : 'PK 比較'}</span>
-            </button>
-          )}
-
-          {onOpenTaxiCard && (
-            <button
-              type="button"
-              className="btn-action btn-secondary"
-              onClick={() => onOpenTaxiCard(spot)}
-              title="全螢幕放大顯示日文店名與地址，方便搭計程車給司機看"
-            >
-              <CarFront size={13} />
-              <span>計程車卡</span>
-            </button>
-          )}
-
-          {onOpenPhrasebook && (
-            <button
-              type="button"
-              className="btn-action btn-secondary"
-              onClick={() => onOpenPhrasebook(spot)}
-              title="100% 離線日語指差溝通卡（點餐／退稅／寄放行李）"
-            >
-              <Languages size={13} />
-              <span>日語溝通卡</span>
-            </button>
-          )}
-
-          {onOpenEmbedPreview && Number.isFinite(spot.lat) && Number.isFinite(spot.lng) && (
-            <button
-              type="button"
-              className="btn-action btn-secondary"
-              onClick={() => onOpenEmbedPreview(spot, 'streetview')}
-              title="預覽 Google 360° 街景外觀與官方商家卡"
-            >
-              <Eye size={13} />
-              <span>360° 街景</span>
-            </button>
-          )}
-
-          {onToggleVisited && (
-            <button
-              type="button"
-              className={`btn-action ${isVisited ? 'btn-visited-active' : 'btn-secondary'}`}
-              onClick={() => onToggleVisited(spot)}
-              title={isVisited ? '取消已去過標記' : '標記為已去過'}
-            >
-              <CheckCircle2 size={13} />
-              <span>{isVisited ? '已去過' : '標記去過'}</span>
-            </button>
-          )}
-
-          {onShareSpot && !spot.isExternal && (
-            <button
-              type="button"
-              className="btn-action btn-secondary"
-              onClick={() => onShareSpot(spot)}
-              title="複製此地標直達分享連結"
-            >
-              <Share2 size={13} />
-              <span>分享此店</span>
-            </button>
-          )}
-
-          {safeRefUrl ? (
-            isTabelogUrl(safeRefUrl) ? (
+            {selectedStation && (
               <a
-                href={safeRefUrl}
+                href={buildWalkingNavUrl(spot, selectedStation, false)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-action btn-tabelog"
+                className="btn-action btn-secondary"
+                title={`以目前選取的「${selectedStation.name}」為起點規劃步行路線`}
               >
-                <Utensils size={13} />
-                <span>開啟 Tabelog</span>
+                <Train size={14} />
+                <span>從車站出發</span>
               </a>
-            ) : (
-              <>
+            )}
+
+            {onOpenTaxiCard && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onOpenTaxiCard(spot)}
+                title="全螢幕放大顯示日文店名與地址，方便搭計程車給司機看"
+              >
+                <CarFront size={14} />
+                <span>計程車卡</span>
+              </button>
+            )}
+
+            {onOpenPhrasebook && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onOpenPhrasebook(spot)}
+                title="100% 離線日語指差溝通卡（點餐／退稅／寄放行李）"
+              >
+                <Languages size={14} />
+                <span>日語溝通卡</span>
+              </button>
+            )}
+
+            {onOpenCurrencyModal && (spot.category === '購物藥妝' || spot.category === '便利商店') && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onOpenCurrencyModal(spot)}
+                title="離線計算含/未稅日幣換算與 ¥5,000 免稅湊單"
+              >
+                <Calculator size={14} />
+                <span>免稅試算</span>
+              </button>
+            )}
+          </div>
+
+          <div className="inspector-actions-secondary">
+            {spot.category === '飯店' && onToggleCompare && (
+              <button
+                type="button"
+                className={`btn-action ${isCompared ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => onToggleCompare(spot)}
+              >
+                <Scale size={13} />
+                <span>{isCompared ? '已加入比較' : 'PK 比較'}</span>
+              </button>
+            )}
+
+            {onOpenEmbedPreview && Number.isFinite(spot.lat) && Number.isFinite(spot.lng) && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onOpenEmbedPreview(spot, 'streetview')}
+                title="預覽 Google 360° 街景外觀與官方商家卡"
+              >
+                <Eye size={13} />
+                <span>360° 街景</span>
+              </button>
+            )}
+
+            {onToggleVisited && (
+              <button
+                type="button"
+                className={`btn-action ${isVisited ? 'btn-visited-active' : 'btn-secondary'}`}
+                onClick={() => onToggleVisited(spot)}
+                title={isVisited ? '取消已去過標記' : '標記為已去過'}
+              >
+                <CheckCircle2 size={13} />
+                <span>{isVisited ? '已去過' : '標記去過'}</span>
+              </button>
+            )}
+
+            {onShareSpot && !spot.isExternal && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onShareSpot(spot)}
+                title="複製此地標直達分享連結"
+              >
+                <Share2 size={13} />
+                <span>分享此店</span>
+              </button>
+            )}
+
+            {safeRefUrl ? (
+              isTabelogUrl(safeRefUrl) ? (
                 <a
                   href={safeRefUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-action btn-secondary"
-                >
-                  <Link2 size={13} />
-                  <span>參考連結</span>
-                </a>
-                <a
-                  href={buildTabelogSpotSearchUrl(spot)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-action btn-tabelog"
                 >
                   <Utensils size={13} />
-                  <span>Tabelog</span>
+                  <span>開啟 Tabelog</span>
                 </a>
-              </>
-            )
-          ) : spot.category === 'Tabelog名店' && safeBookingUrl ? (
-            <a
-              href={safeBookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action btn-tabelog"
-            >
-              <Utensils size={13} />
-              <span>Tabelog 原店頁面</span>
-            </a>
-          ) : spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.category === 'Tabelog名店' || spot.isExternal || spot.isCustom ? (
-            <a
-              href={buildTabelogSpotSearchUrl(spot)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action btn-tabelog"
-            >
-              <Utensils size={13} />
-              <span>Tabelog 查評分</span>
-            </a>
-          ) : null}
+              ) : (
+                <>
+                  <a
+                    href={safeRefUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-action btn-secondary"
+                  >
+                    <Link2 size={13} />
+                    <span>參考連結</span>
+                  </a>
+                  <a
+                    href={buildTabelogSpotSearchUrl(spot)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-action btn-tabelog"
+                  >
+                    <Utensils size={13} />
+                    <span>Tabelog</span>
+                  </a>
+                </>
+              )
+            ) : spot.category === 'Tabelog名店' && safeBookingUrl ? (
+              <a
+                href={safeBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-tabelog"
+              >
+                <Utensils size={13} />
+                <span>Tabelog 原店頁面</span>
+              </a>
+            ) : spot.category === '美食餐廳' || spot.category === '米其林餐廳' || spot.category === 'Tabelog名店' || spot.isExternal || spot.isCustom ? (
+              <a
+                href={buildTabelogSpotSearchUrl(spot)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-tabelog"
+              >
+                <Utensils size={13} />
+                <span>Tabelog 查評分</span>
+              </a>
+            ) : null}
 
-          {spot.category === 'Tabelog名店' && safeBookingUrl ? null : safeBookingUrl ? (
-            <a
-              href={safeBookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action btn-secondary"
-            >
-              <ExternalLink size={13} />
-              <span>前往官網</span>
-            </a>
-          ) : (
-            <a
-              href={buildGoogleMapSearchUrl(spot)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action btn-secondary"
-            >
-              <Globe size={13} />
-              <span>Google Maps</span>
-            </a>
-          )}
+            {spot.category === 'Tabelog名店' && safeBookingUrl ? null : safeBookingUrl ? (
+              <a
+                href={safeBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-secondary"
+              >
+                <ExternalLink size={13} />
+                <span>前往官網</span>
+              </a>
+            ) : (
+              <a
+                href={buildGoogleMapSearchUrl(spot)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-secondary"
+              >
+                <Globe size={13} />
+                <span>Google Maps</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

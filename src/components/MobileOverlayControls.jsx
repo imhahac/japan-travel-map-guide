@@ -15,7 +15,6 @@ function getPreviewFallbackEmoji(spot) {
 
 export default function MobileOverlayControls({
   selectedSpot,
-  selectedStation,
   mobileDrawerSnap,
   isMobileDrawerPeek,
   inBoundsCount,
@@ -30,6 +29,12 @@ export default function MobileOverlayControls({
         <div
           className="mobile-spot-preview-card"
           onClick={() => onSetDrawerSnap('half')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSetDrawerSnap('half');
+            }
+          }}
           role="button"
           tabIndex={0}
         >
@@ -63,7 +68,7 @@ export default function MobileOverlayControls({
           </div>
           <div className="preview-card-actions">
             <a
-              href={buildWalkingNavUrl(selectedSpot, selectedStation)}
+              href={buildWalkingNavUrl(selectedSpot, null, true)}
               target="_blank"
               rel="noopener noreferrer"
               className="preview-nav-btn"

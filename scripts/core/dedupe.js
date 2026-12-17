@@ -29,10 +29,16 @@ export function generateSpotKey(spot) {
  * @param {number} [proximityThresholdMeters=50] 視為同一門市的距離閾值（公尺）
  * @returns {{uniqueSpots: Array<object>, duplicateCount: number}}
  */
-export function deduplicateSpots(spots, proximityThresholdMeters = 50) {
+export function deduplicateSpots(spots, proximityOrOptions = 50) {
   if (!Array.isArray(spots) || spots.length === 0) {
     return { uniqueSpots: [], duplicateCount: 0 };
   }
+  const rawThreshold =
+    proximityOrOptions && typeof proximityOrOptions === 'object'
+      ? proximityOrOptions.proximityThresholdMeters
+      : proximityOrOptions;
+  const parsedThreshold = Number(rawThreshold);
+  const proximityThresholdMeters = Number.isFinite(parsedThreshold) && parsedThreshold >= 0 ? parsedThreshold : 50;
 
   const uniqueSpots = [];
   const seenIds = new Set();
@@ -49,24 +55,26 @@ export function deduplicateSpots(spots, proximityThresholdMeters = 50) {
       seenIds.add(normalizedId);
     }
 
-    // 2. 空間鄰近度去重（同品牌且相距 < proximityThresholdMeters）
+    // 2. 空間鄰近度去重（僅當 proximityThresholdMeters > 0 時啟用；傳 0 則保留同棟同座標不同餐廳）
     let isSpatialDuplicate = false;
-    for (let i = 0; i < uniqueSpots.length; i++) {
-      const existing = uniqueSpots[i];
-      if (existing.brand === spot.brand) {
-        // 若兩者均有地址且地址明確不同，不視為空間重複
-        if (spot.address && existing.address && spot.address.trim() !== existing.address.trim()) {
-          continue;
-        }
-        const dist = calculateDistance(existing.lat, existing.lng, spot.lat, spot.lng);
-        if (dist <= proximityThresholdMeters) {
-          isSpatialDuplicate = true;
-          duplicateCount++;
-          // 保留資訊更豐富的一方（例如較完整的電話或圖片）
-          if (!existing.phone && spot.phone) existing.phone = spot.phone;
-          if (!existing.imageUrl && spot.imageUrl) existing.imageUrl = spot.imageUrl;
-          if (!existing.bookingUrl && spot.bookingUrl) existing.bookingUrl = spot.bookingUrl;
-          break;
+    if (proximityThresholdMeters > 0) {
+      for (let i = 0; i < uniqueSpots.length; i++) {
+        const existing = uniqueSpots[i];
+        if (existing.brand === spot.brand) {
+          // 若兩者均有地址且地址明確不同，不視為空間重複
+          if (spot.address && existing.address && spot.address.trim() !== existing.address.trim()) {
+            continue;
+          }
+          const dist = calculateDistance(existing.lat, existing.lng, spot.lat, spot.lng);
+          if (dist <= proximityThresholdMeters) {
+            isSpatialDuplicate = true;
+            duplicateCount++;
+            // 保留資訊更豐富的一方（例如較完整的電話或圖片）
+            if (!existing.phone && spot.phone) existing.phone = spot.phone;
+            if (!existing.imageUrl && spot.imageUrl) existing.imageUrl = spot.imageUrl;
+            if (!existing.bookingUrl && spot.bookingUrl) existing.bookingUrl = spot.bookingUrl;
+            break;
+          }
         }
       }
     }

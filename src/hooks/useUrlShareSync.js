@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { parseFilterUrlParams, buildFilterUrlSearch } from '../utils/urlState.js';
 import { matchesSpotQuery, normalizeRegion, PREFECTURE_CENTERS, REGION_CENTERS } from '../utils/search.js';
 import { getShardIdForSpot } from '../utils/shards.js';
@@ -24,6 +24,7 @@ export function useUrlShareSync({
 }) {
   const hasAppliedUrlParamsRef = useRef(false);
   const pendingUrlSpotIdRef = useRef('');
+  const [urlSyncNonce, setUrlSyncNonce] = useState(0);
 
   const {
     selectedCategory, setSelectedCategory,
@@ -45,10 +46,12 @@ export function useUrlShareSync({
 
   // 1. Parse #share=... URL hash
   useEffect(() => {
+    let cancelled = false;
     const parseShareHash = async () => {
       const hash = window.location.hash || '';
       if (!hash.startsWith('#share=')) return;
       const decoded = await decodeSharedCollection(hash.slice('#share='.length));
+      if (cancelled) return;
       if (!decoded) {
         showToast('分享連結格式無效或已損毀');
         return;
@@ -60,7 +63,9 @@ export function useUrlShareSync({
       setSyncWithMapBounds(false);
 
       const targetShards = decoded.shards.length > 0 ? decoded.shards : await resolveShardsForSpotIds(decoded.spotIds);
+      if (cancelled) return;
       const merged = await ensureShardsLoaded(targetShards);
+      if (cancelled) return;
       const sharedCustomList = Object.values(decoded.customSpots || {});
       const matched = [
         ...merged.filter((s) => decoded.spotIds.includes(s.id)),
@@ -71,8 +76,14 @@ export function useUrlShareSync({
     };
 
     parseShareHash();
-    window.addEventListener('hashchange', parseShareHash);
-    return () => window.removeEventListener('hashchange', parseShareHash);
+    const onHashChange = () => {
+      if (!cancelled) parseShareHash();
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, [
     ensureShardsLoaded,
     resolveShardsForSpotIds,
@@ -99,20 +110,26 @@ export function useUrlShareSync({
       return;
     }
 
+    let cancelled = false;
     pendingUrlSpotIdRef.current = urlState.spotId || '';
     Promise.resolve().then(() => {
+      if (cancelled) return;
       hasAppliedUrlParamsRef.current = true;
       if (urlState.category) setSelectedCategory(urlState.category);
       if (urlState.subcategory) setSelectedSubcategory(urlState.subcategory);
       if (urlState.brand) setSelectedBrand(urlState.brand);
       if (urlState.cuisine) setSelectedCuisine(urlState.cuisine);
-      if (urlState.region) {
-        setSelectedRegion(urlState.region);
-      } else if (urlState.prefecture) {
+      if (urlState.prefecture) {
+        setSelectedPrefecture(urlState.prefecture);
         const inferred = normalizeRegion('', urlState.prefecture);
-        if (inferred && inferred !== '其他') setSelectedRegion(inferred);
+        if (inferred && inferred !== '其他') {
+          setSelectedRegion(inferred);
+        } else if (urlState.region) {
+          setSelectedRegion(urlState.region);
+        }
+      } else if (urlState.region) {
+        setSelectedRegion(urlState.region);
       }
-      if (urlState.prefecture) setSelectedPrefecture(urlState.prefecture);
       if (urlState.walkFilter) setWalkFilter(urlState.walkFilter);
       if (urlState.contextScene) setContextScene(urlState.contextScene);
       if (urlState.openNowOnly) setOpenNowOnly(true);
@@ -130,28 +147,34 @@ export function useUrlShareSync({
         if (customMatch) {
           pendingUrlSpotIdRef.current = '';
           setSelectedSpot(customMatch);
+          setUrlSyncNonce((n) => n + 1);
           if (customMatch.lat && customMatch.lng) mapControlsRef.current?.flyTo?.(customMatch.lat, customMatch.lng, 16);
         } else {
           ensureSearchLiteLoaded().then(async (lite) => {
+            if (cancelled) return;
             const target = lite?.find((s) => s.id === urlState.spotId);
             if (!target) {
               pendingUrlSpotIdRef.current = '';
+              setUrlSyncNonce((n) => n + 1);
               showToast('找不到指定的地標，可能已下架或連結有誤');
               return;
             }
             const merged = await ensureShardsLoaded([target.shard || getShardIdForSpot(target)]);
+            if (cancelled) return;
             pendingUrlSpotIdRef.current = '';
             const fullSpot = merged.find((s) => s.id === urlState.spotId) || target;
             setSelectedSpot(fullSpot);
+            setUrlSyncNonce((n) => n + 1);
             if (fullSpot.lat && fullSpot.lng) mapControlsRef.current?.flyTo?.(fullSpot.lat, fullSpot.lng, 16);
           });
         }
       } else if (!urlState.station && urlState.searchQuery) {
         ensureSearchLiteLoaded().then(async (lite) => {
-          if (!lite || lite.length === 0) return;
+          if (cancelled || !lite || lite.length === 0) return;
           const matches = lite.filter((s) => matchesSpotQuery(s, urlState.searchQuery));
           if (matches.length > 0) {
             const merged = await ensureShardsLoaded([...new Set(matches.map((s) => s.shard || getShardIdForSpot(s)))]);
+            if (cancelled) return;
             const fullMatches = merged.filter((s) => matchesSpotQuery(s, urlState.searchQuery));
             mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : matches);
           }
@@ -165,6 +188,9 @@ export function useUrlShareSync({
       }
       setHasUserInteracted(true);
     });
+    return () => {
+      cancelled = true;
+    };
   }, [
     stations,
     ensureSearchLiteLoaded,
@@ -223,6 +249,7 @@ export function useUrlShareSync({
     openNowOnly,
     selectedStation,
     searchQuery,
-    selectedSpot
+    selectedSpot,
+    urlSyncNonce
   ]);
 }

@@ -52,7 +52,10 @@ function loadRecentSearches() {
     const raw = localStorage.getItem(RECENT_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, 6) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item) => item && typeof item === 'object' && typeof item.label === 'string' && item.label.trim().length > 0)
+      .slice(0, 6);
   } catch {
     return [];
   }
@@ -353,7 +356,11 @@ export default function MapSearchBar({
 
   const clearRecentSearches = (e) => {
     e.stopPropagation();
-    localStorage.removeItem(RECENT_STORAGE_KEY);
+    try {
+      localStorage.removeItem(RECENT_STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
     setRecentSearches([]);
   };
 
@@ -527,6 +534,8 @@ export default function MapSearchBar({
             <button
               type="button"
               className={`map-quick-chip nearby-chip ${isNearbyMode ? 'active' : ''} ${isLocatingNearby ? 'locating' : ''}`}
+              disabled={isLocatingNearby}
+              aria-pressed={isNearbyMode}
               onClick={() => onToggleNearby()}
               title={isNearbyMode ? '關閉「我附近」定位模式' : '一鍵定位查看我周遭 500m/1km 地標'}
             >

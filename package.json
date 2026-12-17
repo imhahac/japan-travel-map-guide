@@ -37,9 +37,13 @@
     "crawl:nakau": "node scripts/scrapers/crawl_nakau.js",
     "crawl:hanamaru": "node scripts/scrapers/crawl_hanamaru.js",
     "crawl:marugame": "node scripts/scrapers/crawl_marugame.js",
+    "crawl:yoshinoya": "node scripts/scrapers/crawl_yoshinoya.js",
+    "crawl:7eleven": "node scripts/scrapers/crawl_7eleven.js",
     "crawl:michelin": "node scripts/scrapers/crawl_michelin.js",
     "sync:sheet": "node scripts/sync_to_sheet.js",
     "test": "vitest run",
+    "test:scrapers:live": "RUN_LIVE_SCRAPERS=1 vitest run tests/unit/nationwide_scrapers.test.js",
+    "test:e2e": "playwright test",
     "test:watch": "vitest",
     "lint": "oxlint"
   },
@@ -53,6 +57,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.2.18",

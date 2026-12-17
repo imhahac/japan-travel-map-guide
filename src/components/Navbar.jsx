@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle, Languages } from 'lucide-react';
+import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle, Languages, Calculator } from 'lucide-react';
 import { checkStaticVersion, applyStaticUpdate } from '../utils/versionCheck.js';
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.0';
@@ -14,7 +14,8 @@ export default function Navbar({
   favoritesCount = 0,
   showFavoritesOnly = false,
   onToggleFavoritesOnly,
-  onOpenPhrasebook
+  onOpenPhrasebook,
+  onOpenCurrencyModal
 }) {
   const [versionState, setVersionState] = useState({
     status: 'idle', // 'idle' | 'checking' | 'latest' | 'update_available' | 'error'
@@ -125,6 +126,19 @@ export default function Navbar({
             </div>
           )}
 
+          {onOpenCurrencyModal && (
+            <button
+              type="button"
+              onClick={onOpenCurrencyModal}
+              className="nav-phrase-btn"
+              title="離線日幣匯率與 ¥5,000 免稅門檻試算器"
+              aria-label="開啟日幣與免稅試算器"
+            >
+              <Calculator size={15} />
+              <span className="desktop-only">免稅試算</span>
+            </button>
+          )}
+
           {onOpenPhrasebook && (
             <button
               type="button"
@@ -143,6 +157,7 @@ export default function Navbar({
               type="button"
               onClick={onToggleFavoritesOnly}
               className={`nav-fav-btn ${showFavoritesOnly ? 'active' : ''}`}
+              aria-pressed={showFavoritesOnly}
               title={showFavoritesOnly ? '返回所有地標' : '查看已收藏地標'}
               aria-label="切換收藏清單"
             >

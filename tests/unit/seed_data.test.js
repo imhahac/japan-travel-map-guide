@@ -105,4 +105,26 @@ describe('Seed Datasets Integrity Tests', () => {
     checkSeed(loftSeed, 'LOFT', '生活雜貨');
     checkSeed(daisoSeed, 'DAISO', '平價百貨');
   });
+
+  it('全部 active *_seed.json 檔案皆不可有重複 ID 且每一筆皆通過 validateSpot', async () => {
+    const fs = await import('fs');
+    const path = await import('path');
+    const dataDir = path.resolve('src/data');
+    const seedFiles = fs.readdirSync(dataDir).filter((f) => f.endsWith('_seed.json'));
+    expect(seedFiles.length).toBeGreaterThanOrEqual(20);
+
+    for (const file of seedFiles) {
+      const rows = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
+      expect(Array.isArray(rows), `${file} 應為陣列`).toBe(true);
+      const seenIds = new Set();
+      for (const spot of rows) {
+        if (spot.id) {
+          expect(seenIds.has(spot.id), `${file} 發現重複 ID: ${spot.id}`).toBe(false);
+          seenIds.add(spot.id);
+        }
+        const validation = validateSpot(spot);
+        expect(validation.isValid, `${file} ${spot.name} (${spot.id}) failed: ${validation.errors.join(', ')}`).toBe(true);
+      }
+    }
+  }, 30000);
 });

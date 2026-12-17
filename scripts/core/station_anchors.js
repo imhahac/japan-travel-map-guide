@@ -93,27 +93,27 @@ export const PRECISE_STATION_COORDS = {
   '長野站': { lat: 36.643056, lng: 138.188611, prefecture: '長野縣', region: '東海・甲信越・北陸', line: 'JR北陸新幹線 / 信越本線 / 長野電鐵' },
   '新潟站': { lat: 37.912222, lng: 139.061667, prefecture: '新潟縣', region: '東海・甲信越・北陸', line: 'JR上越新幹線 / 信越本線 / 白新線' },
 
-  // 關西
-  '京都站': { lat: 34.985849, lng: 135.758767, prefecture: '京都府', region: '關西', line: 'JR東海道新幹線 / JR京都線 / 近鐵 / 京都市營地鐵' },
-  '大阪站': { lat: 34.702485, lng: 135.495951, prefecture: '大阪府', region: '關西', line: 'JR大阪環狀線 / JR京都線 / 神戶線' },
-  '新大阪站': { lat: 34.733479, lng: 135.500276, prefecture: '大阪府', region: '關西', line: 'JR東海道新幹線 / 山陽新幹線 / Osaka Metro 御堂筋線' },
-  '難波站': { lat: 34.662947, lng: 135.500808, prefecture: '大阪府', region: '關西', line: '南海電鐵 / 近鐵 / Osaka Metro' },
-  '神戶三宮站': { lat: 34.693498, lng: 135.195484, prefecture: '兵庫縣', region: '關西', line: 'JR神戶線 / 阪急 / 阪神 / 神戶市營地鐵' },
+  // 近畿
+  '京都站': { lat: 34.985849, lng: 135.758767, prefecture: '京都府', region: '近畿', line: 'JR東海道新幹線 / JR京都線 / 近鐵 / 京都市營地鐵' },
+  '大阪站': { lat: 34.702485, lng: 135.495951, prefecture: '大阪府', region: '近畿', line: 'JR大阪環狀線 / JR京都線 / 神戶線' },
+  '新大阪站': { lat: 34.733479, lng: 135.500276, prefecture: '大阪府', region: '近畿', line: 'JR東海道新幹線 / 山陽新幹線 / Osaka Metro 御堂筋線' },
+  '難波站': { lat: 34.662947, lng: 135.500808, prefecture: '大阪府', region: '近畿', line: '南海電鐵 / 近鐵 / Osaka Metro' },
+  '神戶三宮站': { lat: 34.693498, lng: 135.195484, prefecture: '兵庫縣', region: '近畿', line: 'JR神戶線 / 阪急 / 阪神 / 神戶市營地鐵' },
 
-  // 中國 / 四國
-  '廣島站': { lat: 34.397672, lng: 132.475379, prefecture: '廣島縣', region: '中國', line: 'JR山陽新幹線 / 山陽本線 / 廣島電鐵' },
-  '岡山站': { lat: 34.665319, lng: 133.918451, prefecture: '岡山縣', region: '中國', line: 'JR山陽新幹線 / 山陽本線' },
-  '高松站': { lat: 34.350833, lng: 134.046944, prefecture: '香川縣', region: '四國', line: 'JR予讚線 / 高德線' },
-  '松山站': { lat: 33.840278, lng: 132.751667, prefecture: '愛媛縣', region: '四國', line: 'JR予讚線 / 伊予鐵道' },
+  // 中國・四國
+  '廣島站': { lat: 34.397672, lng: 132.475379, prefecture: '廣島縣', region: '中國・四國', line: 'JR山陽新幹線 / 山陽本線 / 廣島電鐵' },
+  '岡山站': { lat: 34.665319, lng: 133.918451, prefecture: '岡山縣', region: '中國・四國', line: 'JR山陽新幹線 / 山陽本線' },
+  '高松站': { lat: 34.350833, lng: 134.046944, prefecture: '香川縣', region: '中國・四國', line: 'JR予讚線 / 高德線' },
+  '松山站': { lat: 33.840278, lng: 132.751667, prefecture: '愛媛縣', region: '中國・四國', line: 'JR予讚線 / 伊予鐵道' },
 
-  // 九州 / 沖繩
-  '博多站': { lat: 33.590184, lng: 130.420675, prefecture: '福岡縣', region: '九州', line: 'JR山陽新幹線 / 九州新幹線 / 鹿兒島本線 / 福岡市地下鐵' },
-  '小倉站': { lat: 33.886884, lng: 130.882583, prefecture: '福岡縣', region: '九州', line: 'JR山陽新幹線 / 鹿兒島本線' },
-  '熊本站': { lat: 32.789828, lng: 130.688647, prefecture: '熊本縣', region: '九州', line: 'JR九州新幹線 / 鹿兒島本線 / 豐肥本線' },
-  '大分站': { lat: 33.232778, lng: 131.606944, prefecture: '大分縣', region: '九州', line: 'JR日豐本線 / 久大本線 / 豐肥本線' },
-  '鹿兒島中央站': { lat: 31.583906, lng: 130.541339, prefecture: '鹿兒島縣', region: '九州', line: 'JR九州新幹線 / 鹿兒島本線 / 指宿枕崎線' },
-  '那霸機場站': { lat: 26.206497, lng: 127.652187, prefecture: '沖繩縣', region: '沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
-  '縣廳前站': { lat: 26.214444, lng: 127.680000, prefecture: '沖繩縣', region: '沖繩', line: '沖繩都市單軌電車線（Yui Rail）' }
+  // 九州・沖繩
+  '博多站': { lat: 33.590184, lng: 130.420675, prefecture: '福岡縣', region: '九州・沖繩', line: 'JR山陽新幹線 / 九州新幹線 / 鹿兒島本線 / 福岡市地下鐵' },
+  '小倉站': { lat: 33.886884, lng: 130.882583, prefecture: '福岡縣', region: '九州・沖繩', line: 'JR山陽新幹線 / 鹿兒島本線' },
+  '熊本站': { lat: 32.789828, lng: 130.688647, prefecture: '熊本縣', region: '九州・沖繩', line: 'JR九州新幹線 / 鹿兒島本線 / 豐肥本線' },
+  '大分站': { lat: 33.232778, lng: 131.606944, prefecture: '大分縣', region: '九州・沖繩', line: 'JR日豐本線 / 久大本線 / 豐肥本線' },
+  '鹿兒島中央站': { lat: 31.583906, lng: 130.541339, prefecture: '鹿兒島縣', region: '九州・沖繩', line: 'JR九州新幹線 / 鹿兒島本線 / 指宿枕崎線' },
+  '那霸機場站': { lat: 26.206497, lng: 127.652187, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
+  '縣廳前站': { lat: 26.214444, lng: 127.680000, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' }
 };
 
 // 需徹底排除的無效偽站點（爬蟲缺漏時填寫的假站名）

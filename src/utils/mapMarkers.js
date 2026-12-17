@@ -78,8 +78,8 @@ export function createUserGpsElement() {
   return el;
 }
 
-export function buildSpotPopupHtml(spot, activeStation) {
-  const navUrl = escapeHtml(buildWalkingNavUrl(spot, activeStation));
+export function buildSpotPopupHtml(spot) {
+  const navUrl = escapeHtml(buildWalkingNavUrl(spot, null, true));
   const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeRefUrl = sanitizeHttpUrl(spot.referenceUrl);
@@ -178,50 +178,50 @@ export function buildSpotPopupHtml(spot, activeStation) {
     : [];
 
   return `
-    <div style="font-family: inherit; width: 250px; padding: 4px;">
+    <div class="map-spot-popup">
       ${safeImageUrl ? `
-        <img src="${escapeHtml(safeImageUrl)}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;" onerror="this.style.display='none'" />
+        <img src="${escapeHtml(safeImageUrl)}" class="map-spot-popup-img" onerror="this.style.display='none'" />
       ` : ''}
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-        <span style="background: ${brandBg}; color: ${brandTextColor}; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.5px;">
+      <div class="map-spot-popup-meta">
+        <span class="map-spot-popup-brand" style="background: ${brandBg}; color: ${brandTextColor};">
           ${escapeHtml(spot.brand || spot.category)}
         </span>
-        ${spot.walkMinutes ? `
-          <span style="font-size: 10px; color: #10b981; font-weight: 700;">
+        ${Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) > 0 ? `
+          <span class="map-spot-popup-walk">
             步行 ${Number(spot.walkMinutes)} 分
           </span>
         ` : ''}
       </div>
-      <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 2px 0 6px 0; line-height: 1.3;">
+      <div class="map-spot-popup-title">
         ${escapeHtml(spot.name)}
       </div>
-      <div style="font-size: 12px; color: ${brandColor}; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;">
+      <div class="map-spot-popup-station" style="color: var(--primary-text, ${brandColor});">
         <span>🚉</span>
         <span>${escapeHtml(spot.stationAccess || spot.nearestStation)}</span>
       </div>
-      <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">
+      <div class="map-spot-popup-address">
         📍 ${escapeHtml(spot.address || spot.prefecture)}
       </div>
       ${tagsList.length > 0 ? `
-        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
-          ${tagsList.map((t) => `<span style="font-size: 9.5px; background: #f1f5f9; color: #475569; padding: 1px 5px; border-radius: 3px;">${escapeHtml(t.trim())}</span>`).join('')}
+        <div class="map-spot-popup-tags">
+          ${tagsList.map((t) => `<span class="map-spot-popup-tag">${escapeHtml(t.trim())}</span>`).join('')}
         </div>
       ` : ''}
-      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-        <a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #f1f5f9; color: #0f172a; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; border: 1px solid #cbd5e1;">
+      <div class="map-spot-popup-actions">
+        <a href="${navUrl}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-nav-btn">
           🚶 步行導航
         </a>
         ${safeRefUrl ? `
-          <a href="${escapeHtml(safeRefUrl)}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${isTabelogUrl(safeRefUrl) ? '#d97706' : '#7c3aed'}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+          <a href="${escapeHtml(safeRefUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${isTabelogUrl(safeRefUrl) ? '#d97706' : '#7c3aed'};">
             ${isTabelogUrl(safeRefUrl) ? '🍽️ 開啟 Tabelog' : '🔗 參考連結'}
           </a>
         ` : showTabelogBtn ? `
-          <a href="${tabelogUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #d97706; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+          <a href="${tabelogUrl}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: #d97706;">
             🍽️ Tabelog
           </a>
         ` : ''}
         ${safeBookingUrl ? `
-          <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: ${brandColor}; color: #ffffff; font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+          <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${brandColor};">
             ${actionLabel}
           </a>
         ` : ''}

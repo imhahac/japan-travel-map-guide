@@ -13,9 +13,19 @@ export async function checkStaticVersion({
     return { status: 'error', error: 'fetch_unavailable' };
   }
 
+  let timer = null;
   try {
+    let signal;
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+      signal = AbortSignal.timeout(6000);
+    } else if (typeof AbortController !== 'undefined') {
+      const controller = new AbortController();
+      timer = setTimeout(() => controller.abort(), 6000);
+      signal = controller.signal;
+    }
     const res = await fetchImpl(`./version.json?t=${Date.now()}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      ...(signal ? { signal } : {})
     });
     if (!res || !res.ok) {
       return { status: 'error', error: `http_${res?.status || 'unknown'}` };
@@ -55,6 +65,8 @@ export async function checkStaticVersion({
     };
   } catch {
     return { status: 'error', error: 'network_error' };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 

@@ -136,6 +136,24 @@ export const PHRASEBOOK_CATEGORIES = [
         romaji: 'Teikuauto (omochikaeri) wa dekimasu ka?'
       },
       {
+        id: 'rest-ticket-machine',
+        zh: '請問這台食券機要怎麼點餐／如何切換外語介面？',
+        ja: 'すみません、この券売機の使い方を教えていただけますか？外国語表示はありますか？',
+        romaji: 'Sumimasen, kono kenbaiki no tsukaikata o oshiete itadakemasu ka? Gaikokugo hyōji wa arimasu ka?'
+      },
+      {
+        id: 'rest-wait-ticket',
+        zh: '請問要在哪裡抽號碼牌（整理券）或登記候位？',
+        ja: '整理券や順番待ちの記帳はどこでできますか？',
+        romaji: 'Seiriken ya junbanmachi no kichō wa doko de dekimasu ka?'
+      },
+      {
+        id: 'rest-no-spicy',
+        zh: '請問可以做成「不辣」的口味嗎？',
+        ja: '辛くない（辛さなし）で作ってもらえますか？',
+        romaji: 'Karakunai (karasa nashi) de tsukutte moraemasu ka?'
+      },
+      {
         id: 'rest-card-ok',
         zh: '請問這裡可以使用信用卡或電子支付嗎？',
         ja: 'クレジットカードや電子マネーは使えますか？',
@@ -362,6 +380,18 @@ export const PHRASEBOOK_CATEGORIES = [
         zh: '請問可以幫忙做成送禮包裝嗎？',
         ja: 'プレゼント用にラッピングをお願いできますか？',
         romaji: 'Purezento-yō ni rappingu o onegai dekimasu ka?'
+      },
+      {
+        id: 'shop-taxfree-passport',
+        zh: '這本是我的實體護照正本，請問消費額已達 ¥5,000 免稅門檻嗎？',
+        ja: 'パスポートの原本です。税抜5,000円以上の免税対象になりますか？',
+        romaji: 'Pasupōto no genpon desu. Zeinuki go-sen-en ijō no menzei taishō ni narimasu ka?'
+      },
+      {
+        id: 'shop-cash-only',
+        zh: '請問這台機器（或結帳櫃檯）只收現金嗎？可以刷卡嗎？',
+        ja: 'こちらは現金のみですか？クレジットカードは使えますか？',
+        romaji: 'Kochira wa genkin nomi desu ka? Kurejitto kādo wa tsukaemasu ka?'
       }
     ]
   },

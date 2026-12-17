@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Eye, MapPin, ExternalLink, WifiOff, RefreshCw } from 'lucide-react';
 import {
   getGoogleMapsEmbedKey,
@@ -7,6 +7,7 @@ import {
   buildGoogleEmbedStreetViewUrl,
   buildGoogleEmbedPlaceUrl
 } from '../utils/navigation.js';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 /**
  * Google Maps Embed API 按需互動預覽視窗（360° 街頭實景 + 官方商家卡）
@@ -30,11 +31,24 @@ function SpotEmbedModalInner({
   embedApiKey,
   onClose
 }) {
+  const modalCardRef = useRef(null);
   const [mode, setMode] = useState(initialMode === 'place' ? 'place' : 'streetview');
   const [forceQueryFallback, setForceQueryFallback] = useState(false);
+  const embedKey = `${spot.id}-${mode}-${forceQueryFallback ? 'q' : 'pid'}`;
+  const [loadedKey, setLoadedKey] = useState('');
+  const [slowKey, setSlowKey] = useState('');
+  const embedLoaded = loadedKey === embedKey;
+  const embedLoadSlow = slowKey === embedKey;
   const [isOnline, setIsOnline] = useState(
     typeof navigator === 'undefined' ? true : navigator.onLine !== false
   );
+
+  useModalFocusTrap(Boolean(spot), modalCardRef);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSlowKey(embedKey), 6500);
+    return () => clearTimeout(timer);
+  }, [embedKey]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -83,7 +97,7 @@ function SpotEmbedModalInner({
       aria-label={`${spot.name} Google 實景預覽`}
       onClick={onClose}
     >
-      <div className="embed-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={modalCardRef} className="embed-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="embed-modal-header">
           <div className="embed-modal-title-group">
             <h3 className="embed-modal-title">{spot.name}</h3>
@@ -132,15 +146,26 @@ function SpotEmbedModalInner({
               </p>
             </div>
           ) : hasEmbedKey && embedSrc ? (
-            <iframe
-              key={`${spot.id}-${mode}-${forceQueryFallback ? 'q' : 'pid'}`}
-              title={`${spot.name} ${mode === 'place' ? 'Google 商家預覽' : 'Google 360° 街頭實景'}`}
-              src={embedSrc}
-              className="embed-iframe"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+              <iframe
+                key={`${spot.id}-${mode}-${forceQueryFallback ? 'q' : 'pid'}`}
+                title={`${spot.name} ${mode === 'place' ? 'Google 商家預覽' : 'Google 360° 街頭實景'}`}
+                src={embedSrc}
+                className="embed-iframe"
+                loading="lazy"
+                onLoad={() => setLoadedKey(embedKey)}
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+              {embedLoadSlow && !embedLoaded && (
+                <div className="embed-slow-hint">
+                  <span>若預覽長時間未顯示或遭網域限制，建議</span>
+                  <a href={mode === 'place' ? googlePlaceExternalUrl : streetViewExternalUrl} target="_blank" rel="noopener noreferrer">
+                    直接開啟 Google 頁面 ↗
+                  </a>
+                </div>
+              )}
+            </div>
           ) : (
             <div className="embed-fallback-box">
               <Eye size={32} className="embed-fallback-icon" />

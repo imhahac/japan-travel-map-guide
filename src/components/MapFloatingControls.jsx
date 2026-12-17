@@ -52,7 +52,7 @@ export default function MapFloatingControls({
           aria-label="切換地圖圖層風格"
           aria-expanded={showLayerMenu}
         >
-          <Layers size={18} color="#00489d" />
+          <Layers size={18} color="var(--primary-text, #00489d)" />
         </button>
 
         {showLayerMenu && (

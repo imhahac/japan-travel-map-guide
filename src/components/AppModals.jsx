@@ -2,11 +2,13 @@ import React, { lazy, Suspense } from 'react';
 import TaxiAddressModal from './TaxiAddressModal.jsx';
 import SpotEmbedModal from './SpotEmbedModal.jsx';
 import ManualPinModal from './ManualPinModal.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 import { MAX_COMPARE_HOTELS } from '../utils/hotelCompare.js';
 
 const CollectionsModal = lazy(() => import('./CollectionsModal.jsx'));
 const HotelCompareModal = lazy(() => import('./HotelCompareModal.jsx'));
 const PhrasebookModal = lazy(() => import('./PhrasebookModal.jsx'));
+const CurrencyTaxModal = lazy(() => import('./CurrencyTaxModal.jsx'));
 
 export default function AppModals({
   compareHotels,
@@ -38,6 +40,8 @@ export default function AppModals({
   onCloseEmbedPreview,
   phrasebookModal,
   onClosePhrasebook,
+  currencyModal,
+  onCloseCurrencyModal,
   showToast
 }) {
   return (
@@ -62,47 +66,51 @@ export default function AppModals({
       )}
 
       {isCollectionsModalOpen && (
-        <Suspense fallback={null}>
-          <CollectionsModal
-            isOpen={isCollectionsModalOpen}
-            onClose={onCloseCollectionsModal}
-            collectionsState={collectionsState}
-            allSpots={combinedSpots}
-            spotsById={new Map(combinedSpots.map((s) => [s.id, s]))}
-            resolveShardsForSpotIds={resolveShardsForSpotIds}
-            ensureShardsLoaded={ensureShardsLoaded}
-            onSelectGroup={onSelectCollectionGroup}
-            onCreateGroup={(name) => {
-              onCreateGroup(name);
-              showToast(`已建立分組「${name}」`);
-            }}
-            onRenameGroup={(groupId, name) => {
-              onRenameGroup(groupId, name);
-              showToast(`已重新命名為「${name}」`);
-            }}
-            onDeleteGroup={(groupId) => {
-              onDeleteGroup(groupId);
-              showToast('已刪除該分組');
-            }}
-            onImportJson={onImportJson}
-            onNotify={showToast}
-          />
-        </Suspense>
+        <ErrorBoundary compact title="收藏視窗載入失敗" onClose={onCloseCollectionsModal}>
+          <Suspense fallback={null}>
+            <CollectionsModal
+              isOpen={isCollectionsModalOpen}
+              onClose={onCloseCollectionsModal}
+              collectionsState={collectionsState}
+              allSpots={combinedSpots}
+              spotsById={new Map(combinedSpots.map((s) => [s.id, s]))}
+              resolveShardsForSpotIds={resolveShardsForSpotIds}
+              ensureShardsLoaded={ensureShardsLoaded}
+              onSelectGroup={onSelectCollectionGroup}
+              onCreateGroup={(name) => {
+                onCreateGroup(name);
+                showToast(`已建立分組「${name}」`);
+              }}
+              onRenameGroup={(groupId, name) => {
+                onRenameGroup(groupId, name);
+                showToast(`已重新命名為「${name}」`);
+              }}
+              onDeleteGroup={(groupId) => {
+                onDeleteGroup(groupId);
+                showToast('已刪除該分組');
+              }}
+              onImportJson={onImportJson}
+              onNotify={showToast}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {isCompareModalOpen && (
-        <Suspense fallback={null}>
-          <HotelCompareModal
-            isOpen={isCompareModalOpen}
-            hotels={compareHotels}
-            allSpots={combinedSpots}
-            stations={stations}
-            onRemoveHotel={onRemoveCompareHotel}
-            onClearAll={onClearCompareHotels}
-            onFocusHotel={onFocusHotel}
-            onClose={onCloseCompareModal}
-          />
-        </Suspense>
+        <ErrorBoundary compact title="飯店 PK 比較視窗載入失敗" onClose={onCloseCompareModal}>
+          <Suspense fallback={null}>
+            <HotelCompareModal
+              isOpen={isCompareModalOpen}
+              hotels={compareHotels}
+              allSpots={combinedSpots}
+              stations={stations}
+              onRemoveHotel={onRemoveCompareHotel}
+              onClearAll={onClearCompareHotels}
+              onFocusHotel={onFocusHotel}
+              onClose={onCloseCompareModal}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {manualPinCoords && (
@@ -125,13 +133,27 @@ export default function AppModals({
       />
 
       {phrasebookModal && (
-        <Suspense fallback={null}>
-          <PhrasebookModal
-            isOpen={Boolean(phrasebookModal)}
-            spot={phrasebookModal.spot || null}
-            onClose={onClosePhrasebook}
-          />
-        </Suspense>
+        <ErrorBoundary compact title="日語溝通卡載入失敗" onClose={onClosePhrasebook}>
+          <Suspense fallback={null}>
+            <PhrasebookModal
+              isOpen={Boolean(phrasebookModal)}
+              spot={phrasebookModal.spot || null}
+              onClose={onClosePhrasebook}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {currencyModal && (
+        <ErrorBoundary compact title="免稅試算器載入失敗" onClose={onCloseCurrencyModal}>
+          <Suspense fallback={null}>
+            <CurrencyTaxModal
+              isOpen={Boolean(currencyModal)}
+              spotName={currencyModal.spotName || ''}
+              onClose={onCloseCurrencyModal}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </>
   );

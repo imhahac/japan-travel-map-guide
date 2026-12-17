@@ -39,6 +39,12 @@ jobs:
       - name: Run Vitest Suite (Unit & Integration)
         run: npm test
 
+      - name: Install Playwright Chromium Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright Real-Browser E2E Suite
+        run: npm run test:e2e
+
       - name: Deploy Cloudflare Pages PR Preview
         if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         continue-on-error: true

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { RefreshCw, SlidersHorizontal, ChevronLeft, ArrowUp, Crosshair } from 'lucide-react';
 import CategoryFilter from './CategoryFilter';
 import RegionHierarchyFilter from './RegionHierarchyFilter';
@@ -11,6 +11,7 @@ import { calculateDistance } from '../utils/geo.js';
 import { getContextualFeatureDefs } from '../utils/features.js';
 import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
 import { formatDistanceWalk } from '../utils/nearby.js';
+import { buildTransitHopUrl } from '../utils/navigation.js';
 
 export default function ResultsSidebar({
   filters,
@@ -21,6 +22,7 @@ export default function ResultsSidebar({
   brandCounts,
   cuisineCounts,
   filteredSpots,
+  unknownHoursExcludedCount = 0,
   inBoundsSpots,
   visibleSpots,
   multiStopRouteData,
@@ -64,6 +66,7 @@ export default function ResultsSidebar({
   onSelectSpot,
   onHoverSpot,
   onToggleFavorite,
+  onBatchAddToGroup,
   onToggleVisited,
   onShareSpot,
   onCopyAddress,
@@ -79,6 +82,7 @@ export default function ResultsSidebar({
   onOpenTaxiCard,
   onOpenEmbedPreview,
   onOpenPhrasebook,
+  onOpenCurrencyModal,
   onFocusNearestFiltered,
   onResetAllFilters
 }) {
@@ -93,10 +97,13 @@ export default function ResultsSidebar({
     selectedFeatures, setSelectedFeatures,
     contextScene, setContextScene,
     openNowOnly, setOpenNowOnly,
+    includeUnknownHours, setIncludeUnknownHours,
     searchQuery, setSearchQuery,
     selectedStation, setSelectedStation,
     showFavoritesOnly,
     isRouteMode, setIsRouteMode,
+    selectedRouteDay, setSelectedRouteDay,
+    routeTravelMode, setRouteTravelMode,
     sortMode, setSortMode,
     setHasUserInteracted,
     syncWithMapBounds, setSyncWithMapBounds,
@@ -112,6 +119,79 @@ export default function ResultsSidebar({
     }
   };
 
+  const savedScrollTopRef = useRef(0);
+  const wasInspectorOpenRef = useRef(false);
+
+  useLayoutEffect(() => {
+    const isInspectorOpen = Boolean(activeSelectedSpot);
+    if (wasInspectorOpenRef.current && !isInspectorOpen && cardListRef.current && savedScrollTopRef.current > 0) {
+      cardListRef.current.scrollTop = savedScrollTopRef.current;
+    }
+    wasInspectorOpenRef.current = isInspectorOpen;
+  }, [activeSelectedSpot, cardListRef]);
+
+  const handleCloseInspector = () => {
+    if (activeSelectedSpot?.isExternal || selectedSpot?.isExternal || (externalPin && activeSelectedSpot?.id === externalPin.id)) {
+      setExternalPin(null);
+    }
+    setSelectedSpot(null);
+  };
+
+  const handleSelectSpotWithScrollSave = (spotItem) => {
+    if (cardListRef.current) {
+      savedScrollTopRef.current = cardListRef.current.scrollTop;
+    }
+    onSelectSpot?.(spotItem);
+  };
+
+  if (activeSelectedSpot) {
+    return (
+      <div className="sidebar-inspector-subview">
+        <div className="inspector-subview-bar">
+          <button type="button" onClick={handleCloseInspector} className="inspector-back-list-btn">
+            <ChevronLeft size={16} />
+            <span>返回結果清單（{inBoundsSpots.length} 處）</span>
+          </button>
+          <button type="button" onClick={onResetAllFilters} className="back-explore-btn">
+            <span>探索首頁</span>
+          </button>
+        </div>
+
+        <div className="sidebar-inspector-scroll">
+          <SpotInspector
+            key={activeSelectedSpot?.id || 'none'}
+            spot={activeSelectedSpot}
+            allSpots={combinedSpots}
+            selectedStation={selectedStation}
+            activeGroup={activeGroup}
+            sharedPreview={sharedPreview}
+            isFavorited={Boolean(activeSelectedSpot && favoriteSet.has(activeSelectedSpot.id))}
+            isInActiveGroup={Boolean(activeSelectedSpot && activeGroupSpotSet.has(activeSelectedSpot.id))}
+            isVisited={Boolean(activeSelectedSpot && visitedSet.has(activeSelectedSpot.id))}
+            copiedAddress={copiedAddress}
+            onToggleFavorite={onToggleFavorite}
+            onBatchAddToGroup={onBatchAddToGroup}
+            onToggleVisited={onToggleVisited}
+            onShareSpot={onShareSpot}
+            onClose={handleCloseInspector}
+            onCopyAddress={onCopyAddress}
+            onUpdateNote={onUpdateNote}
+            onUpdateCustomUrl={onUpdateCustomUrl}
+            onOpenTaxiCard={onOpenTaxiCard}
+            onOpenEmbedPreview={onOpenEmbedPreview}
+            onOpenPhrasebook={onOpenPhrasebook}
+            onOpenCurrencyModal={onOpenCurrencyModal}
+            canNavigatePrev={selectedSpotNavIndex > 0}
+            canNavigateNext={selectedSpotNavIndex >= 0 && selectedSpotNavIndex < inBoundsSpots.length - 1}
+            onNavigateSpot={onNavigateSpot}
+            isCompared={Boolean(activeSelectedSpot && compareIdSet.has(activeSelectedSpot.id))}
+            onToggleCompare={onToggleCompareHotel}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="sidebar-header">
@@ -126,6 +206,7 @@ export default function ResultsSidebar({
               type="button"
               className={`filter-collapse-btn ${isFiltersExpanded ? 'active' : ''}`}
               onClick={() => onToggleFiltersExpanded((prev) => !prev)}
+              aria-pressed={isFiltersExpanded}
               title={isFiltersExpanded ? '收合篩選條件，騰出更多清單空間' : '展開篩選條件'}
             >
               <SlidersHorizontal size={13} />
@@ -162,6 +243,23 @@ export default function ResultsSidebar({
             </button>
           ))}
         </div>
+
+        {openNowOnly && unknownHoursExcludedCount > 0 && (
+          <div className="open-unknown-hours-banner" role="status">
+            <span>
+              {includeUnknownHours
+                ? `已保留 ${unknownHoursExcludedCount.toLocaleString()} 間未附時間之名店（含米其林／Tabelog）`
+                : `已暫隱 ${unknownHoursExcludedCount.toLocaleString()} 間未附時間之名店（含米其林／Tabelog）`}
+            </span>
+            <button
+              type="button"
+              className="open-unknown-toggle-btn"
+              onClick={() => setIncludeUnknownHours((prev) => !prev)}
+            >
+              {includeUnknownHours ? '改為嚴格過濾' : '保留未附時間名店'}
+            </button>
+          </div>
+        )}
 
         {isFiltersExpanded && (
           <div className="sidebar-filters-body">
@@ -241,6 +339,10 @@ export default function ResultsSidebar({
           activeGroup={activeGroup}
           isRouteMode={isRouteMode}
           onToggleRouteMode={() => setIsRouteMode((prev) => !prev)}
+          selectedRouteDay={selectedRouteDay}
+          onSelectRouteDay={setSelectedRouteDay}
+          routeTravelMode={routeTravelMode}
+          onChangeRouteTravelMode={setRouteTravelMode}
           multiStopRouteData={multiStopRouteData}
           combinedSpots={combinedSpots}
           onOptimizeRoute={onOptimizeRoute}
@@ -284,15 +386,20 @@ export default function ResultsSidebar({
           onToggleFavoritesOnly={onToggleFavoritesOnly}
           onClearSearchQuery={() => {
             setSearchQuery('');
-            if (activeFilterCount <= 1) { setSelectedSpot(null); setHasUserInteracted(false); }
+            if (activeFilterCount <= 1 && !isNearbyMode) { setSelectedSpot(null); setHasUserInteracted(false); }
           }}
           onClearCategory={() => {
-            const removing = 1 + (selectedSubcategory !== 'all' ? 1 : 0) + (selectedBrand !== 'all' ? 1 : 0) + (selectedCuisine !== 'all' ? 1 : 0);
+            const removing = 1
+              + (selectedSubcategory !== 'all' ? 1 : 0)
+              + (selectedBrand !== 'all' ? 1 : 0)
+              + (selectedCuisine !== 'all' ? 1 : 0)
+              + (selectedFeatures?.length || 0);
             setSelectedCategory('all');
             setSelectedSubcategory('all');
             setSelectedBrand('all');
             setSelectedCuisine('all');
-            if (activeFilterCount <= removing) { setSelectedSpot(null); setHasUserInteracted(false); }
+            setSelectedFeatures([]);
+            if (activeFilterCount <= removing && !isNearbyMode) { setSelectedSpot(null); setHasUserInteracted(false); }
           }}
           onClearSubcategory={() => { setSelectedSubcategory('all'); setSelectedBrand('all'); setSelectedCuisine('all'); }}
           onClearBrand={() => setSelectedBrand('all')}
@@ -393,36 +500,6 @@ export default function ResultsSidebar({
         </div>
       </div>
 
-      <SpotInspector
-        key={activeSelectedSpot?.id || 'none'}
-        spot={activeSelectedSpot}
-        selectedStation={selectedStation}
-        activeGroup={activeGroup}
-        sharedPreview={sharedPreview}
-        isFavorited={Boolean(activeSelectedSpot && favoriteSet.has(activeSelectedSpot.id))}
-        isInActiveGroup={Boolean(activeSelectedSpot && activeGroupSpotSet.has(activeSelectedSpot.id))}
-        isVisited={Boolean(activeSelectedSpot && visitedSet.has(activeSelectedSpot.id))}
-        copiedAddress={copiedAddress}
-        onToggleFavorite={onToggleFavorite}
-        onToggleVisited={onToggleVisited}
-        onShareSpot={onShareSpot}
-        onClose={() => {
-          if (activeSelectedSpot?.isExternal) setExternalPin(null);
-          setSelectedSpot(null);
-        }}
-        onCopyAddress={onCopyAddress}
-        onUpdateNote={onUpdateNote}
-        onUpdateCustomUrl={onUpdateCustomUrl}
-        onOpenTaxiCard={onOpenTaxiCard}
-        onOpenEmbedPreview={onOpenEmbedPreview}
-        onOpenPhrasebook={onOpenPhrasebook}
-        canNavigatePrev={selectedSpotNavIndex > 0}
-        canNavigateNext={selectedSpotNavIndex >= 0 && selectedSpotNavIndex < inBoundsSpots.length - 1}
-        onNavigateSpot={onNavigateSpot}
-        isCompared={Boolean(activeSelectedSpot && compareIdSet.has(activeSelectedSpot.id))}
-        onToggleCompare={onToggleCompareHotel}
-      />
-
       <div
         className="cards-scroll-container"
         ref={cardListRef}
@@ -493,7 +570,13 @@ export default function ResultsSidebar({
                 if (spot.lat && spot.lng && nextSpot.lat && nextSpot.lng) {
                   const distM = calculateDistance(spot.lat, spot.lng, nextSpot.lat, nextSpot.lng);
                   const walkMins = Math.max(1, Math.ceil((distM * 1.25) / 80));
-                  legInfo = { distText: formatDistanceWalk(distM).split('·')[0].trim(), walkMins };
+                  const isTransit = distM >= 1200;
+                  legInfo = {
+                    distText: formatDistanceWalk(distM).split('·')[0].trim(),
+                    walkMins,
+                    isTransit,
+                    transitUrl: isTransit ? buildTransitHopUrl(spot, nextSpot) : ''
+                  };
                 }
               }
               return (
@@ -504,7 +587,7 @@ export default function ResultsSidebar({
                     selectedStation={selectedStation}
                     userLocation={userLocation}
                     isNearbyMode={isNearbyMode}
-                    onSelect={onSelectSpot}
+                    onSelect={handleSelectSpotWithScrollSave}
                     onHover={onHoverSpot}
                     isFavorite={favoriteSet.has(spot.id)}
                     onToggleFavorite={onToggleFavorite}

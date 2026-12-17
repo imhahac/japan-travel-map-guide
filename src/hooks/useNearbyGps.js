@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { getShardsForViewport } from '../utils/shards.js';
 import { isLowAccuracy, getGeolocationErrorMessage, getViewportForPoint } from '../utils/nearby.js';
 
@@ -13,6 +13,7 @@ export function useNearbyGps({
   const [isNearbyMode, setIsNearbyMode] = useState(false);
   const [nearbyRadius, setNearbyRadius] = useState(1000);
   const [isLocatingNearby, setIsLocatingNearby] = useState(false);
+  const isLocatingRef = useRef(false);
 
   const toggleNearby = useCallback(() => {
     if (isNearbyMode) {
@@ -21,14 +22,17 @@ export function useNearbyGps({
       return;
     }
 
+    if (isLocatingNearby || isLocatingRef.current) return;
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       showToast?.('您的裝置或瀏覽器不支援 GPS 定位功能');
       return;
     }
 
+    isLocatingRef.current = true;
     setIsLocatingNearby(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
+        isLocatingRef.current = false;
         setIsLocatingNearby(false);
         const { latitude, longitude, accuracy } = pos.coords;
         const loc = { lat: latitude, lng: longitude, accuracy: accuracy || 0 };
@@ -48,12 +52,13 @@ export function useNearbyGps({
         }
       },
       (err) => {
+        isLocatingRef.current = false;
         setIsLocatingNearby(false);
         showToast?.(getGeolocationErrorMessage(err));
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
     );
-  }, [isNearbyMode, ensureShardsLoaded, mapControlsRef, showToast, onEnterNearby, onExitNearby]);
+  }, [isNearbyMode, isLocatingNearby, ensureShardsLoaded, mapControlsRef, showToast, onEnterNearby, onExitNearby]);
 
   return {
     userLocation,

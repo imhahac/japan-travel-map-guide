@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { X, Trophy, Train, Utensils, ShoppingBag, Store, ExternalLink, MapPin, Moon, Sparkles, Plane } from 'lucide-react';
 import { compareHotelsSurrounding } from '../utils/hotelCompare.js';
 import { TRAVEL_FEATURES } from '../utils/features.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 export default function HotelCompareModal({
   isOpen,
@@ -14,6 +15,9 @@ export default function HotelCompareModal({
   onFocusHotel,
   onClose
 }) {
+  const modalCardRef = useRef(null);
+  useModalFocusTrap(isOpen && hotels.length > 0, modalCardRef);
+
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
@@ -41,7 +45,7 @@ export default function HotelCompareModal({
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="飯店 500m 生活圈 PK 比較" onClick={onClose}>
-      <div className="compare-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={modalCardRef} className="compare-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="compare-modal-header">
           <div>
             <h3>🏨 飯店 {radiusMeters}m 生活圈 PK 比較</h3>

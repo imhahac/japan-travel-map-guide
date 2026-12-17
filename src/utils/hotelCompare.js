@@ -179,3 +179,72 @@ export function compareHotelsSurrounding(hotels = [], allSpots = [], stations = 
     }
   };
 }
+
+/**
+ * 萃取單一飯店 600m 內最實用「飯店周邊機能補給包」（最近超商、藥妝、深夜覓食）
+ */
+export function extractHotelSupplyBundle(hotel, allSpots = [], radiusMeters = 600) {
+  if (!hotel || typeof hotel.lat !== 'number' || typeof hotel.lng !== 'number') {
+    return null;
+  }
+
+  let nearestConvenience = null;
+  let nearestDrugstore = null;
+  let nearestLateNight = null;
+  let nearestFood = null;
+
+  for (let i = 0; i < allSpots.length; i++) {
+    const s = allSpots[i];
+    if (!s || s.id === hotel.id || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
+    const dist = calculateDistance(hotel.lat, hotel.lng, s.lat, s.lng);
+    if (dist > radiusMeters) continue;
+
+    if (s.category === '便利商店') {
+      if (!nearestConvenience || dist < nearestConvenience.distMeters) {
+        nearestConvenience = { spot: s, distMeters: Math.round(dist) };
+      }
+      continue;
+    }
+
+    if (
+      s.category === '購物藥妝' &&
+      (s.subcategory === '藥妝量販' || /藥妝|藥局|松本清|大國|唐吉訶德|SUNDRUG|SUGI|COSMOS|Welcia|Cocokara/i.test(`${s.brand || ''} ${s.name || ''}`))
+    ) {
+      if (!nearestDrugstore || dist < nearestDrugstore.distMeters) {
+        nearestDrugstore = { spot: s, distMeters: Math.round(dist) };
+      }
+    }
+
+    const isFood = s.category === '美食餐廳' || s.category === 'Tabelog名店' || s.category === '米其林餐廳';
+    if (isFood) {
+      if (spotMatchesContextScene(s, 'late_night')) {
+        if (!nearestLateNight || dist < nearestLateNight.distMeters) {
+          nearestLateNight = { spot: s, distMeters: Math.round(dist) };
+        }
+      }
+      if (!nearestFood || dist < nearestFood.distMeters) {
+        nearestFood = { spot: s, distMeters: Math.round(dist) };
+      }
+    }
+  }
+
+  const diningPick = nearestLateNight || nearestFood;
+  const uniqueSpots = [hotel];
+  const seen = new Set([hotel.id]);
+  for (const item of [nearestConvenience, nearestDrugstore, diningPick]) {
+    if (item?.spot && !seen.has(item.spot.id)) {
+      seen.add(item.spot.id);
+      uniqueSpots.push(item.spot);
+    }
+  }
+
+  return {
+    radiusMeters,
+    nearestConvenience,
+    nearestDrugstore,
+    nearestLateNight,
+    diningPick,
+    bundleSpots: uniqueSpots,
+    hasAnyNearby: Boolean(nearestConvenience || nearestDrugstore || diningPick)
+  };
+}

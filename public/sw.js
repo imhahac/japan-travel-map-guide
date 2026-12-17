@@ -8,14 +8,15 @@ const SHELL_CACHE = 'japan-map-shell-0.4.1-r2';
 const DATA_CACHE = 'japan-map-data-0.4.1-r2';
 const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
-const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './data/meta_index.json'];
+const PRECACHE_SHELL_URLS = ['./', './index.html', './manifest.webmanifest'];
+const PRECACHE_DATA_URLS = ['./data/meta_index.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
-      .then(() => self.skipWaiting())
+    Promise.all([
+      caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_SHELL_URLS)).catch(() => {}),
+      caches.open(DATA_CACHE).then((cache) => cache.addAll(PRECACHE_DATA_URLS)).catch(() => {})
+    ]).then(() => self.skipWaiting())
   );
 });
 
@@ -45,7 +46,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. 分片資料 JSON (/data/*.json)：Network-First（有網永遠取最新資料避免版本錯位，離線自動回退快取）
+  // 1. 分片資料 JSON (/data/*.json)：Network-First（有網永遠取最新資料避免版本錯位，離線自動忽略 ?v= 參數回退快取）
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
@@ -55,10 +56,14 @@ self.addEventListener('fetch', (event) => {
             cache.put(request, res.clone());
             return res;
           }
-          const cached = await cache.match(request);
+          const cached =
+            (await cache.match(request, { ignoreSearch: true })) ||
+            (await caches.match(request, { ignoreSearch: true }));
           return cached || res;
         } catch {
-          const cached = await cache.match(request);
+          const cached =
+            (await cache.match(request, { ignoreSearch: true })) ||
+            (await caches.match(request, { ignoreSearch: true }));
           return cached || new Response(JSON.stringify({ error: 'offline' }), {
             status: 503,
             headers: { 'Content-Type': 'application/json' }
@@ -69,17 +74,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Vite Hashed Assets (/assets/*)：Cache-First
+  // 2. Vite Hashed Assets (/assets/*)：Cache-First（離線失敗保護避免 Unhandled Rejection）
   if (url.pathname.includes('/assets/')) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
-        const res = await fetch(request);
-        if (res && res.ok) {
-          cache.put(request, res.clone());
+        try {
+          const res = await fetch(request);
+          if (res && res.ok) {
+            cache.put(request, res.clone());
+          }
+          return res;
+        } catch {
+          return new Response('Offline asset unavailable', {
+            status: 503,
+            statusText: 'Service Unavailable'
+          });
         }
-        return res;
       })
     );
     return;

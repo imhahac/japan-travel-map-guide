@@ -265,20 +265,30 @@ export const MAX_MULTI_STOP_ROUTE_POINTS = 10;
  * v0.4.0: 產製 Google Maps 多站點步行路線 Universal URL（起點 + 最多 8 個 waypoints + 終點 = 上限 10 站）
  * - 自動清除店名中的 '|' 字元，防止破壞 Google Maps waypoints 管線分隔符
  */
-export function buildMultiStopWalkingRouteUrl(orderedSpots = []) {
+export function buildTransitHopUrl(fromSpot, toSpot) {
+  if (!fromSpot || !toSpot) return '#';
+  const origin = buildNavigationQuery(fromSpot);
+  const dest = buildNavigationQuery(toSpot);
+  if (!origin || !dest) return '#';
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=transit`;
+}
+
+export function buildMultiStopWalkingRouteUrl(orderedSpots = [], travelMode = 'walking') {
   const valid = (orderedSpots || []).filter((s) => s && (s.name || (s.lat && s.lng)));
   if (valid.length === 0) {
-    return { url: '#', totalCount: 0, usedCount: 0, isTruncated: false };
+    return { url: '#', totalCount: 0, usedCount: 0, isTruncated: false, travelMode };
   }
   if (valid.length === 1) {
     return {
-      url: buildWalkingNavUrl(valid[0]),
+      url: buildWalkingNavUrl(valid[0], null, true),
       totalCount: 1,
       usedCount: 1,
-      isTruncated: false
+      isTruncated: false,
+      travelMode
     };
   }
 
+  const normalizedMode = travelMode === 'transit' ? 'transit' : 'walking';
   const capped = valid.slice(0, MAX_MULTI_STOP_ROUTE_POINTS);
   const toWaypointStr = (spot) => buildNavigationQuery(spot).replace(/\|+/g, ' ').trim();
 
@@ -286,7 +296,7 @@ export function buildMultiStopWalkingRouteUrl(orderedSpots = []) {
   const destination = toWaypointStr(capped[capped.length - 1]);
   const midPoints = capped.slice(1, -1).map(toWaypointStr).filter(Boolean);
 
-  let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=walking`;
+  let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${normalizedMode}`;
   if (midPoints.length > 0) {
     url += `&waypoints=${midPoints.map((w) => encodeURIComponent(w)).join('%7C')}`;
   }
@@ -295,7 +305,8 @@ export function buildMultiStopWalkingRouteUrl(orderedSpots = []) {
     url,
     totalCount: valid.length,
     usedCount: capped.length,
-    isTruncated: valid.length > MAX_MULTI_STOP_ROUTE_POINTS
+    isTruncated: valid.length > MAX_MULTI_STOP_ROUTE_POINTS,
+    travelMode: normalizedMode
   };
 }
 

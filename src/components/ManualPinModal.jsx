@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, MapPin, Link2, StickyNote } from 'lucide-react';
 import { MAX_CUSTOM_NAME_LEN, MAX_CUSTOM_URL_LEN, MAX_NOTE_LEN } from '../utils/collections.js';
 import { cleanReferenceUrl } from '../utils/sanitize.js';
 import { isTabelogUrl } from '../utils/navigation.js';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 export default function ManualPinModal({
   coords,
@@ -11,11 +12,14 @@ export default function ManualPinModal({
   onSave,
   onClose
 }) {
+  const formRef = useRef(null);
   const [name, setName] = useState('');
   const [referenceUrl, setReferenceUrl] = useState('');
   const [note, setNote] = useState('');
   const [groupId, setGroupId] = useState(activeGroupId || groups[0]?.id || 'default');
   const [error, setError] = useState('');
+
+  useModalFocusTrap(Boolean(coords), formRef);
 
   useEffect(() => {
     if (!coords) return undefined;
@@ -55,7 +59,7 @@ export default function ManualPinModal({
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="新增地圖手動私房點" onClick={onClose}>
-      <form className="manual-pin-modal" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
+      <form ref={formRef} className="manual-pin-modal" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
         <div className="manual-pin-header">
           <div className="manual-pin-title">
             <MapPin size={16} color="#7c3aed" />

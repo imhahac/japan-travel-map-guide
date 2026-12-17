@@ -1902,33 +1902,5 @@
       "可預約"
     ],
     "notes": "日本知名高級燒肉連鎖敘敘苑官方門市。"
-  },
-  {
-    "id": "dining-jojoen-shop-jojoen-hakata",
-    "category": "美食餐廳",
-    "subcategory": "燒肉",
-    "brand": "敘敘苑",
-    "name": "敘敘苑 KITTE博多店",
-    "nameJa": "叙々苑 KITTE博多店",
-    "region": "九州・沖繩",
-    "prefecture": "福岡縣",
-    "nearestStation": "鄰近車站",
-    "stationLine": "",
-    "stationAccess": "步行可達",
-    "walkMinutes": 5,
-    "address": "福岡県福岡市博多区博多駅中央街9-1<br>KITTE博多10F",
-    "coordinates": "33.58884, 130.419357",
-    "lat": 33.58884,
-    "lng": 130.419357,
-    "phone": "092-441-8588",
-    "bookingUrl": "https://www.jojoen.co.jp/shop/jojoen/hakata/",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8F%99%E3%80%85%E8%8B%91%20KITTE%E5%8D%9A%E5%A4%9A%E5%BA%97%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E4%B8%AD%E5%A4%AE%E8%A1%979-1%3Cbr%3EKITTE%E5%8D%9A%E5%A4%9A10F",
-    "imageUrl": "",
-    "tags": [
-      "高級燒肉",
-      "午間套餐",
-      "可預約"
-    ],
-    "notes": "日本知名高級燒肉連鎖敘敘苑官方門市。"
   }
 ]

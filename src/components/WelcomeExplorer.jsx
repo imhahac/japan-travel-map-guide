@@ -138,10 +138,14 @@ export default function WelcomeExplorer({
               <button
                 key={cat.id}
                 type="button"
+                className="welcome-cat-card"
                 onClick={() => onSelectCategory(cat.id)}
                 style={{
+                  '--cat-color': cat.color,
+                  '--cat-bg': cat.bg,
+                  '--cat-border': cat.border,
                   background: 'var(--bg-card, #ffffff)',
-                  border: `1px solid ${cat.border}`,
+                  border: `1px solid var(--cat-border)`,
                   borderRadius: '10px',
                   padding: '0.75rem 0.6rem',
                   textAlign: 'left',
@@ -152,24 +156,14 @@ export default function WelcomeExplorer({
                   boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
                   transition: 'all 0.2s ease'
                 }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 14px rgba(0,0,0,0.08)';
-                  e.currentTarget.style.borderColor = cat.color;
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 2px 6px rgba(0,0,0,0.03)';
-                  e.currentTarget.style.borderColor = cat.border;
-                }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', width: '100%' }}>
-                  <div style={{
+                  <div className="welcome-cat-icon" style={{
                     width: '26px',
                     height: '26px',
                     borderRadius: '6px',
-                    background: cat.bg,
-                    color: cat.color,
+                    background: 'var(--cat-bg)',
+                    color: 'var(--cat-color)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -182,7 +176,7 @@ export default function WelcomeExplorer({
                       {cat.name}
                     </span>
                     {count !== undefined && count > 0 && (
-                      <span style={{ fontSize: '0.68rem', color: cat.color, fontWeight: 700, background: cat.bg, padding: '1px 5px', borderRadius: '10px', flexShrink: 0 }}>
+                      <span className="welcome-cat-count" style={{ fontSize: '0.68rem', color: 'var(--cat-color)', fontWeight: 700, background: 'var(--cat-bg)', padding: '1px 5px', borderRadius: '10px', flexShrink: 0 }}>
                         {count}
                       </span>
                     )}
@@ -200,7 +194,7 @@ export default function WelcomeExplorer({
       {/* 2. 熱門樞紐車站生活圈 */}
       <div>
         <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-          <Train size={14} color="#00489d" />
+          <Train size={14} color="var(--primary-text, #00489d)" />
           <span>熱門樞紐車站步行圈</span>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
@@ -233,7 +227,7 @@ export default function WelcomeExplorer({
                 }}
                 onMouseEnter={e => {
                   e.currentTarget.style.borderColor = 'var(--primary, #00489d)';
-                  e.currentTarget.style.color = 'var(--primary, #00489d)';
+                  e.currentTarget.style.color = 'var(--primary-text, #00489d)';
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.borderColor = 'var(--border, #e2e8f0)';
@@ -276,7 +270,7 @@ export default function WelcomeExplorer({
                   transition: 'all 0.15s ease'
                 }}
               >
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#2563eb' }}>{ap.code}</span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--primary-text, #2563eb)' }}>{ap.code}</span>
                 <span>{ap.name.replace('國際機場', '機場').replace('（新特麗亞）', '')}</span>
               </button>
             ))}
@@ -331,7 +325,7 @@ export default function WelcomeExplorer({
             style={{
               background: 'none',
               border: 'none',
-              color: 'var(--primary, #00489d)',
+              color: 'var(--primary-text, #00489d)',
               fontSize: '0.78rem',
               fontWeight: 600,
               cursor: 'pointer',

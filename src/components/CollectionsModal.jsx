@@ -13,13 +13,16 @@ import {
   QrCode,
   Edit3,
   Trophy,
-  Image as ImageIcon
+  Image as ImageIcon,
+  HardDrive
 } from 'lucide-react';
 import {
   encodeSharedCollection,
   exportCollectionsJson,
   exportGroupToCsv,
   exportGroupToKml,
+  exportGroupToGpx,
+  formatGroupAsItineraryText,
   MAX_QR_URL_LENGTH,
   MAX_GROUP_NAME_LEN
 } from '../utils/collections.js';
@@ -27,6 +30,8 @@ import {
   computeTravelAchievements,
   renderAchievementCardDataUrl
 } from '../utils/achievementCard.js';
+import { ALL_SHARD_IDS } from '../utils/shards.js';
+import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 export default function CollectionsModal({
   isOpen,
@@ -51,7 +56,18 @@ export default function CollectionsModal({
   const [qrTooLong, setQrTooLong] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [achievementPreviewUrl, setAchievementPreviewUrl] = useState('');
+  const [preloadBusy, setPreloadBusy] = useState(false);
+  const [preloadSummary, setPreloadSummary] = useState('');
+  const [storageEstimateText, setStorageEstimateText] = useState('');
   const fileInputRef = useRef(null);
+  const modalCardRef = useRef(null);
+  const copyTimerRef = useRef(null);
+
+  useModalFocusTrap(isOpen, modalCardRef);
+
+  useEffect(() => () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+  }, []);
 
   const achievements = useMemo(
     () => computeTravelAchievements(allSpots, collectionsState?.visitedIds || []),
@@ -68,6 +84,13 @@ export default function CollectionsModal({
     if (visitedIds.length > 0 && resolveShardsForSpotIds && ensureShardsLoaded) {
       resolveShardsForSpotIds(visitedIds).then((shards) => ensureShardsLoaded(shards)).catch(() => {});
     }
+    if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
+      navigator.storage.estimate().then((est) => {
+        if (typeof est?.usage === 'number') {
+          setStorageEstimateText(`${(est.usage / (1024 * 1024)).toFixed(1)} MB`);
+        }
+      }).catch(() => {});
+    }
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose, collectionsState?.visitedIds, resolveShardsForSpotIds, ensureShardsLoaded]);
 
@@ -79,7 +102,7 @@ export default function CollectionsModal({
   useEffect(() => {
     let cancelled = false;
     if (!isOpen || !activeGroup || activeGroup.spotIds.length === 0) {
-      return;
+      return undefined;
     }
 
     (async () => {
@@ -117,6 +140,9 @@ export default function CollectionsModal({
   if (!isOpen || !collectionsState) return null;
 
   const hasSpotsInActive = Boolean(activeGroup && activeGroup.spotIds.length > 0);
+  const displayShareUrl = hasSpotsInActive ? shareUrl : '';
+  const displayQrDataUrl = hasSpotsInActive ? qrDataUrl : '';
+  const displayQrTooLong = hasSpotsInActive ? qrTooLong : false;
 
   const handleCreate = (e) => {
     e.preventDefault();
@@ -139,10 +165,23 @@ export default function CollectionsModal({
     if (!shareUrl) return;
     navigator.clipboard?.writeText(shareUrl).then(() => {
       setCopiedUrl(true);
-      onNotify?.('已複製分享連結，可直接傳給旅伴開啟！');
-      setTimeout(() => setCopiedUrl(false), 1800);
+      onNotify?.('已複製分享連結（含行程 Day 排程），可直接傳給旅伴開啟！');
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedUrl(false), 1800);
     }).catch(() => {
       onNotify?.('複製失敗，請手動選取網址複製');
+    });
+  };
+
+  const handleCopyLineText = async () => {
+    if (!hasSpotsInActive) return;
+    const map = await buildExportSpotsMap();
+    const text = formatGroupAsItineraryText(activeGroup, map);
+    if (!text) return;
+    navigator.clipboard?.writeText(text).then(() => {
+      onNotify?.('已複製 LINE 純文字版行程（含 Day / 車站 / Google Maps 連結）！');
+    }).catch(() => {
+      onNotify?.('無法寫入剪貼簿，建議先匯出 CSV 或 KML');
     });
   };
 
@@ -183,7 +222,15 @@ export default function CollectionsModal({
     const map = await buildExportSpotsMap();
     const kml = exportGroupToKml(activeGroup, map);
     triggerDownload(kml, `${sanitizeFilename(activeGroup.name)}.kml`, 'application/vnd.google-earth.kml+xml;charset=utf-8');
-    onNotify?.('已匯出 KML（可直接匯入 Google 我的地圖）');
+    onNotify?.('已匯出分日圖層 KML（可直接匯入 Google 我的地圖）');
+  };
+
+  const handleExportGpx = async () => {
+    if (!hasSpotsInActive) return;
+    const map = await buildExportSpotsMap();
+    const gpx = exportGroupToGpx(activeGroup, map);
+    triggerDownload(gpx, `${sanitizeFilename(activeGroup.name)}.gpx`, 'application/gpx+xml;charset=utf-8');
+    onNotify?.('已匯出 GPX 軌跡點（適用 Organic Maps / OsmAnd / YAMAP）');
   };
 
   const handleExportCsv = async () => {
@@ -192,6 +239,32 @@ export default function CollectionsModal({
     const csv = exportGroupToCsv(activeGroup, map);
     triggerDownload(csv, `${sanitizeFilename(activeGroup.name)}.csv`, 'text/csv;charset=utf-8');
     onNotify?.('已匯出 CSV 清單（支援 Excel / Notion）');
+  };
+
+  const handlePreloadOfflineRegion = async (label, shardIds) => {
+    if (preloadBusy || !ensureShardsLoaded) return;
+    setPreloadBusy(true);
+    setPreloadSummary(`正在預載「${label}」離線資料...`);
+    try {
+      await ensureShardsLoaded(shardIds);
+      await Promise.allSettled([
+        fetch('./data/meta_index.json'),
+        fetch('./data/search_lite.json')
+      ]);
+      if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
+        const est = await navigator.storage.estimate().catch(() => null);
+        if (typeof est?.usage === 'number') {
+          setStorageEstimateText(`${(est.usage / (1024 * 1024)).toFixed(1)} MB`);
+        }
+      }
+      setPreloadSummary(`✅ 已完成「${label}」離線快取預載（飛航模式可正常瀏覽與搜尋）`);
+      onNotify?.(`已完成「${label}」離線資料預載，無網路時仍可正常查閱`);
+    } catch {
+      setPreloadSummary(`⚠️ 「${label}」預載部分失敗，請確認網路連線後再試`);
+      onNotify?.(`「${label}」離線預載失敗，請確認網路連線`);
+    } finally {
+      setPreloadBusy(false);
+    }
   };
 
   const handleGenerateAchievementCard = (downloadImmediately = false) => {
@@ -225,7 +298,7 @@ export default function CollectionsModal({
 
   return (
     <div className="collections-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="分組口袋名單與分享">
-      <div className="collections-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={modalCardRef} className="collections-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="collections-modal-header">
           <div className="collections-modal-title-wrap">
             <FolderHeart size={18} color="#e11d48" />
@@ -251,7 +324,15 @@ export default function CollectionsModal({
                   <div
                     key={g.id}
                     className={`collection-group-row ${isActive ? 'active' : ''}`}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => !isEditing && onSelectGroup?.(g.id)}
+                    onKeyDown={(e) => {
+                      if (!isEditing && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        onSelectGroup?.(g.id);
+                      }
+                    }}
                   >
                     {isEditing ? (
                       <div className="collection-rename-wrap" onClick={(e) => e.stopPropagation()}>
@@ -335,7 +416,7 @@ export default function CollectionsModal({
                   <input
                     type="text"
                     readOnly
-                    value={shareUrl}
+                    value={displayShareUrl}
                     aria-label="分享網址"
                     onFocus={(e) => e.target.select()}
                   />
@@ -345,14 +426,14 @@ export default function CollectionsModal({
                   </button>
                 </div>
 
-                {qrTooLong ? (
+                {displayQrTooLong ? (
                   <div className="share-qr-notice">
                     <QrCode size={15} />
                     <span>此分組地標較多（連結超過 {MAX_QR_URL_LENGTH} 字元），為確保掃描成功已隱藏 QR Code，請直接使用上方「複製連結」或下方「匯出 JSON」。</span>
                   </div>
-                ) : qrDataUrl && (
+                ) : displayQrDataUrl && (
                   <div className="share-qr-preview">
-                    <img src={qrDataUrl} alt={`${activeGroup?.name} 分享 QR Code`} />
+                    <img src={displayQrDataUrl} alt={`${activeGroup?.name} 分享 QR Code`} />
                     <span>手機相機掃描即可在地圖開啟此清單</span>
                   </div>
                 )}
@@ -401,10 +482,62 @@ export default function CollectionsModal({
             )}
           </div>
 
-          {/* 4. JSON Backup Export / Import */}
+          {/* 4. Pre-trip Offline Region Pack Preloader */}
+          {ensureShardsLoaded && (
+            <div className="collections-section">
+              <div className="collections-section-title">
+                <HardDrive size={13} />
+                <span>
+                  出國前離線包預載{storageEstimateText ? `（目前快取 ${storageEstimateText}）` : ''}
+                </span>
+              </div>
+              <div className="collections-backup-actions">
+                <button
+                  type="button"
+                  className="btn-action btn-secondary"
+                  disabled={preloadBusy}
+                  onClick={() => handlePreloadOfflineRegion('東京＆關東圈', ['tokyo', 'kanto_other'])}
+                >
+                  <Download size={14} />
+                  <span>預載東京圈</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-action btn-secondary"
+                  disabled={preloadBusy}
+                  onClick={() => handlePreloadOfflineRegion('大阪＆京都近畿圈', ['kinki'])}
+                >
+                  <Download size={14} />
+                  <span>預載關西圈</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-action btn-primary"
+                  disabled={preloadBusy}
+                  onClick={() => handlePreloadOfflineRegion('全日本 8 大區', ALL_SHARD_IDS)}
+                >
+                  <Download size={14} />
+                  <span>預載全日本完整離線包</span>
+                </button>
+              </div>
+              {preloadSummary && <p className="offline-preload-status">{preloadSummary}</p>}
+            </div>
+          )}
+
+          {/* 5. JSON Backup Export / Import */}
           <div className="collections-section">
             <div className="collections-section-title">跨裝置備份與還原</div>
             <div className="collections-backup-actions">
+              <button
+                type="button"
+                className="btn-action btn-primary"
+                disabled={!hasSpotsInActive}
+                onClick={handleCopyLineText}
+                title="整理為依天數與時段排序的純文字行程，貼到 LINE 群組最方便"
+              >
+                <Copy size={14} />
+                <span>複製 LINE 文字行程</span>
+              </button>
               <button type="button" className="btn-action btn-secondary" onClick={handleExportJson}>
                 <Download size={14} />
                 <span>匯出 JSON 備份</span>
@@ -414,10 +547,20 @@ export default function CollectionsModal({
                 className="btn-action btn-secondary"
                 disabled={!hasSpotsInActive}
                 onClick={handleExportKml}
-                title="可匯入 Google My Maps 建立個人旅遊地圖"
+                title="可匯入 Google My Maps 建立依天數分層的旅遊地圖"
               >
                 <Download size={14} />
-                <span>匯出 KML</span>
+                <span>匯出 KML (分天)</span>
+              </button>
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                disabled={!hasSpotsInActive}
+                onClick={handleExportGpx}
+                title="匯出 GPX 軌跡點供離線地圖 App 讀取"
+              >
+                <Download size={14} />
+                <span>匯出 GPX</span>
               </button>
               <button
                 type="button"

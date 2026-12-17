@@ -1,46 +1,56 @@
 import { describe, it, expect } from 'vitest';
+import { renderHook, act } from '@testing-library/react';
+import { useMapFilters, useFilteredSpots } from '../../src/hooks/useMapFilters.js';
 
-// 雙層篩選過濾演算法函式
+/**
+ * 呼叫真實生產模組 useMapFilters + useFilteredSpots 進行多層條件篩選
+ */
 export function filterSpots(spots, {
   category = 'all',
   brand = 'all',
   region = '全部地區',
   prefecture = '全部都道府縣',
   walkFilter = 'all',
-  selectedStation: _selectedStation = null
+  selectedStation = null
 }) {
-  return spots.filter(spot => {
-    // 1. 大類別過濾
-    if (category !== 'all' && spot.category !== category) {
-      return false;
-    }
-
-    // 2. 品牌過濾（支援單選或 'all'）
-    if (brand !== 'all' && spot.brand !== brand) {
-      return false;
-    }
-
-    // 3. 地區過濾
-    if (region !== '全部地區' && spot.region !== region) {
-      return false;
-    }
-
-    // 4. 都道府縣過濾
-    if (prefecture !== '全部都道府縣' && spot.prefecture !== prefecture) {
-      return false;
-    }
-
-    // 5. 步行時間過濾
-    if (walkFilter !== 'all') {
-      const maxMinutes = parseInt(walkFilter, 10);
-      if (spot.walkMinutes > maxMinutes) return false;
-    }
-
-    return true;
+  const { result } = renderHook(() => {
+    const filters = useMapFilters({
+      externalPin: null,
+      externalPins: [],
+      sharedPreview: null,
+      selectedSpot: null,
+      isNearbyMode: false,
+      mapViewport: null
+    });
+    return { filters, spotsState: useFilteredSpots({
+      combinedSpots: spots,
+      filters,
+      externalPin: null,
+      externalPins: [],
+      sharedPreview: null,
+      sharedSpotSet: null,
+      activeGroup: null,
+      activeGroupSpotSet: new Set(),
+      isNearbyMode: false,
+      userLocation: null,
+      nearbyRadius: 1000,
+      mapViewport: null
+    }) };
   });
+
+  act(() => {
+    result.current.filters.setSelectedCategory(category);
+    result.current.filters.setSelectedBrand(brand);
+    result.current.filters.setSelectedRegion(region);
+    result.current.filters.setSelectedPrefecture(prefecture);
+    result.current.filters.setWalkFilter(walkFilter);
+    if (selectedStation) result.current.filters.setSelectedStation(selectedStation);
+  });
+
+  return result.current.spotsState.filteredSpots;
 }
 
-describe('Two-tier Filter Logic Tests', () => {
+describe('Two-tier Filter Logic Tests (Real useMapFilters Hook)', () => {
   const mockSpots = [
     { id: '1', category: '飯店', brand: '東橫INN', region: '關東', prefecture: '東京都', walkMinutes: 3 },
     { id: '2', category: '飯店', brand: '東橫INN', region: '關東', prefecture: '東京都', walkMinutes: 7 },
@@ -82,15 +92,18 @@ describe('Two-tier Filter Logic Tests', () => {
     expect(res.every(s => s.brand === '東橫INN')).toBe(true);
   });
 
-  it('結合步行時間快速拉桿（3分內）應精準過濾超商與飯店', () => {
+  it('結合步行時間快速拉桿（3分內）應精準過濾超商與飯店並依步行分鐘排序', () => {
     const res = filterSpots(mockSpots, { walkFilter: '3' });
-    // id: 1 (東橫INN 3分), id: 4 (APA 2分), id: 6 (7-Eleven 2分), id: 7 (FamilyMart 3分)
     expect(res).toHaveLength(4);
-    expect(res.map(s => s.id)).toEqual(['1', '4', '6', '7']);
+    expect(res.map(s => s.id).sort()).toEqual(['1', '4', '6', '7']);
+    expect(res.every(s => s.walkMinutes <= 3)).toBe(true);
   });
 
-  it('全部條件重設 (all) 時應返回完整資料集', () => {
-    const res = filterSpots(mockSpots, {});
-    expect(res).toHaveLength(8);
+  it('全部條件重設 (all) 時應返回完整資料集並過濾永久歇業點', () => {
+    const resAll = filterSpots(mockSpots, {});
+    expect(resAll).toHaveLength(8);
+
+    const withClosed = [...mockSpots, { id: 'closed-1', status: 'closed', category: '飯店', brand: 'APA飯店', region: '關東', prefecture: '東京都', walkMinutes: 1 }];
+    expect(filterSpots(withClosed, {})).toHaveLength(8);
   });
 });

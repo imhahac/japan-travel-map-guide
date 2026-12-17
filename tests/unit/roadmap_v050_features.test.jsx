@@ -50,10 +50,20 @@ describe('v0.5.0 Roadmap: Bug Fixes & Feature Upgrades', () => {
     expect(evaluateJapanOpenStatus('11:00～22:00', mon2330Jst).status).toBe('closed');
     expect(evaluateJapanOpenStatus('18:00～02:00', tue0100Jst).status).toBe('open');
 
-    // 不確定/例外交給 unknown，避免誤導
+    // 不確定/例外交給 unknown，避免誤導；具體 L.O. 與日文星期則精準判斷
     expect(evaluateJapanOpenStatus('不定休', mon1400Jst).status).toBe('unknown');
     expect(evaluateJapanOpenStatus('11:00～22:00 ※售完為止', mon1400Jst).status).toBe('unknown');
-    expect(evaluateJapanOpenStatus('11:00～22:00 (L.O. 21:30)', mon1400Jst).status).toBe('unknown');
+    expect(evaluateJapanOpenStatus('11:00～22:00 (L.O. 21:30)', mon1400Jst).status).toBe('open');
+    // 2026-12-14 21:20 JST (Mon) -> 21:30 L.O. 前 10 分鐘應顯示 closing_soon
+    const mon2120Jst = new Date('2026-12-14T12:20:00Z');
+    expect(evaluateJapanOpenStatus('11:00～22:00 (L.O. 21:30)', mon2120Jst).status).toBe('closing_soon');
+    // 複合午休制與日文星期 (月～金)
+    const splitHours = '月～金 11:30～14:30(L.O.14:00) / 17:30～22:00(L.O.21:30)';
+    expect(evaluateJapanOpenStatus(splitHours, new Date('2026-12-14T06:30:00Z')).status).toBe('closed'); // 15:30 JST 中休み
+    expect(evaluateJapanOpenStatus(splitHours, new Date('2026-12-14T10:00:00Z')).status).toBe('open'); // 19:00 JST 晚餐
+    // 2026-11-23 JST 為日本勤勞感謝之日 (祝日)
+    expect(evaluateJapanOpenStatus('土日祝 10:00～20:00', new Date('2026-11-23T03:00:00Z')).status).toBe('open');
+    expect(evaluateJapanOpenStatus('平日 10:00～20:00', new Date('2026-11-23T03:00:00Z')).status).toBe('closed');
   });
 
   it('2. contextModes 與 urlState 應精準過濾深夜／雨天／機場快線並往返同步網址參數', () => {

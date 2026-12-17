@@ -51,6 +51,7 @@ jobs:
           GID_HOTEL: ${{ vars.GID_HOTEL || secrets.GID_HOTEL }}
           GID_FOOD: ${{ vars.GID_FOOD || secrets.GID_FOOD }}
           GID_MICHELIN: ${{ vars.GID_MICHELIN || secrets.GID_MICHELIN }}
+          GID_TABELOG: ${{ vars.GID_TABELOG || secrets.GID_TABELOG }}
           GID_CONVENIENCE: ${{ vars.GID_CONVENIENCE || secrets.GID_CONVENIENCE }}
           GID_SHOPPING: ${{ vars.GID_SHOPPING || secrets.GID_SHOPPING }}
           VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY || '' }}

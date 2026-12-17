@@ -611,8 +611,8 @@
     top: 6.75rem !important;
     right: 0.65rem !important;
     display: grid !important;
-    grid-template-columns: repeat(2, 38px);
-    gap: 0.38rem !important;
+    grid-template-columns: repeat(2, 42px);
+    gap: 0.4rem !important;
   }
 
   .map-viewport-sync-indicator {
@@ -620,14 +620,20 @@
   }
 
   .map-toast {
-    bottom: 132px;
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
   }
 
   .card-fav-btn {
-    width: 26px;
-    height: 26px;
+    width: 34px;
+    height: 34px;
     top: 4px;
     right: 4px;
+  }
+
+  .card-fav-btn::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
   }
 }
 
@@ -752,10 +758,16 @@
   }
 
   .card-fav-btn {
-    width: 26px;
-    height: 26px;
-    min-width: 26px;
-    min-height: 26px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .card-fav-btn::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
   }
 
   .mobile-drawer-header-bar {

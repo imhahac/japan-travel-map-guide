@@ -7,6 +7,7 @@ import {
   renameGroup,
   deleteGroup,
   toggleSpotInGroup,
+  batchAddSpotsToGroup,
   setSpotNoteInGroup,
   setCustomSpotUrl,
   reorderSpotInGroup,
@@ -22,10 +23,16 @@ export function useCollectionsState(showToast) {
   const [sharedPreview, setSharedPreview] = useState(null);
   const collectionsStateRef = useRef(collectionsState);
 
+  const quotaWarnedRef = useRef(false);
+
   useEffect(() => {
     collectionsStateRef.current = collectionsState;
-    saveCollectionsState(collectionsState);
-  }, [collectionsState]);
+    const result = saveCollectionsState(collectionsState);
+    if (result && !result.ok && !quotaWarnedRef.current) {
+      quotaWarnedRef.current = true;
+      showToast?.('瀏覽器儲存空間已滿或受限，建議匯出 JSON 備份以免遺失變更');
+    }
+  }, [collectionsState, showToast]);
 
   const activeGroup = useMemo(
     () =>
@@ -145,10 +152,23 @@ export function useCollectionsState(showToast) {
     showToast?.(wasVisited ? `已取消「已去過」標記：${spot.name}` : `已標記為「✅ 已去過」：${spot.name}`);
   }, [visitedSet, showToast]);
 
-  const handleOptimizeRoute = useCallback((spotsById, startPoint = null) => {
+  const handleOptimizeRoute = useCallback((spotsById, startPoint = null, targetDay = 'all') => {
     if (!activeGroup) return;
-    setCollectionsState((prev) => optimizeGroupRouteOrder(prev, activeGroup.id, spotsById, startPoint));
-    showToast?.('已依步行距離為您完成順路最佳化排序');
+    setCollectionsState((prev) => optimizeGroupRouteOrder(prev, activeGroup.id, spotsById, startPoint, targetDay));
+    const daySuffix = targetDay === 'all' ? '全行程' : targetDay === 'unscheduled' ? '未排程項目' : `Day ${targetDay}`;
+    showToast?.(`已依步行距離為您完成「${daySuffix}」順路最佳化排序`);
+  }, [activeGroup, showToast]);
+
+  const handleBatchAddToGroup = useCallback((spots = [], label = '補給包') => {
+    if (!activeGroup || !Array.isArray(spots) || spots.length === 0) return;
+    const { state: nextState, addedCount } = batchAddSpotsToGroup(collectionsStateRef.current, activeGroup.id, spots);
+    if (addedCount > 0) {
+      collectionsStateRef.current = nextState;
+      setCollectionsState(nextState);
+      showToast?.(`已將「${label}」共 ${addedCount} 個地標加入「${activeGroup.name}」`);
+    } else {
+      showToast?.(`此${label}全部地標已在「${activeGroup.name}」中`);
+    }
   }, [activeGroup, showToast]);
 
   return {
@@ -166,6 +186,7 @@ export function useCollectionsState(showToast) {
     renameGroup: (id, name) => setCollectionsState((prev) => renameGroup(prev, id, name)),
     deleteGroup: (id) => setCollectionsState((prev) => deleteGroup(prev, id)),
     handleToggleFavorite,
+    handleBatchAddToGroup,
     handleToggleVisited,
     handleOptimizeRoute,
     handleImportSharedPreview,

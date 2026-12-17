@@ -28,10 +28,13 @@ export function useMapFilters({
   const [selectedFeatures, setSelectedFeatures] = useState([]);
   const [contextScene, setContextScene] = useState('all');
   const [openNowOnly, setOpenNowOnly] = useState(false);
+  const [includeUnknownHours, setIncludeUnknownHours] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStation, setSelectedStation] = useState(null);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [isRouteMode, setIsRouteMode] = useState(false);
+  const [selectedRouteDay, setSelectedRouteDay] = useState('all');
+  const [routeTravelMode, setRouteTravelMode] = useState('auto');
   const [sortMode, setSortMode] = useState('auto');
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [syncWithMapBounds, setSyncWithMapBounds] = useState(true);
@@ -73,7 +76,7 @@ export function useMapFilters({
     sharedPreview
   ]);
 
-  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedCuisine}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${contextScene}|${openNowOnly}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`;
+  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedCuisine}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${contextScene}|${openNowOnly}|${includeUnknownHours}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`;
   const [limitState, setLimitState] = useState({ key: filterScopeKey, limit: 100 });
   const visibleLimit = limitState.key === filterScopeKey ? limitState.limit : 100;
 
@@ -116,6 +119,7 @@ export function useMapFilters({
     setSelectedFeatures([]);
     setContextScene('all');
     setOpenNowOnly(false);
+    setIncludeUnknownHours(false);
   }, []);
 
   const resetAllFilters = useCallback(() => {
@@ -123,6 +127,8 @@ export function useMapFilters({
     setSearchQuery('');
     setShowFavoritesOnly(false);
     setIsRouteMode(false);
+    setSelectedRouteDay('all');
+    setRouteTravelMode('auto');
     setSelectedStation(null);
     onClearExternal?.();
     setLimitState({ key: filterScopeKey, limit: 100 });
@@ -140,10 +146,13 @@ export function useMapFilters({
     selectedFeatures, setSelectedFeatures,
     contextScene, setContextScene,
     openNowOnly, setOpenNowOnly,
+    includeUnknownHours, setIncludeUnknownHours,
     searchQuery, setSearchQuery,
     selectedStation, setSelectedStation,
     showFavoritesOnly, setShowFavoritesOnly,
     isRouteMode, setIsRouteMode,
+    selectedRouteDay, setSelectedRouteDay,
+    routeTravelMode, setRouteTravelMode,
     sortMode, setSortMode,
     hasUserInteracted, setHasUserInteracted,
     syncWithMapBounds, setSyncWithMapBounds,
@@ -187,10 +196,13 @@ export function useFilteredSpots({
     selectedFeatures,
     contextScene,
     openNowOnly,
+    includeUnknownHours,
     searchQuery,
     selectedStation,
     showFavoritesOnly,
     isRouteMode,
+    selectedRouteDay,
+    routeTravelMode,
     sortMode,
     syncWithMapBounds,
     visibleLimit,
@@ -221,9 +233,10 @@ export function useFilteredSpots({
     selectedPrefecture === '全部都道府縣' &&
     !searchQuery.trim();
 
-  const filteredSpots = useMemo(() => {
-    if (isExternalPinsOnlyMode) return [];
-    return combinedSpots
+  const { filteredSpots, unknownHoursExcludedCount } = useMemo(() => {
+    if (isExternalPinsOnlyMode) return { filteredSpots: [], unknownHoursExcludedCount: 0 };
+    let excludedUnknown = 0;
+    const baseFiltered = combinedSpots
       .map((spot) => {
         let dist = Infinity;
         let distUser = Infinity;
@@ -240,6 +253,7 @@ export function useFilteredSpots({
         return { ...spot, currentDistance: dist, distanceToUser: distUser, distanceToExternal: distExternal };
       })
       .filter((spot) => {
+        if (spot.status === 'closed') return false;
         if (sharedSpotSet && !sharedSpotSet.has(spot.id)) return false;
         if (showFavoritesOnly && !activeGroupSpotSet.has(spot.id)) return false;
         if (searchQuery.trim() && !matchesSpotQuery(spot, searchQuery)) return false;
@@ -254,7 +268,12 @@ export function useFilteredSpots({
         if (contextScene !== 'all' && !spotMatchesContextScene(spot, contextScene)) return false;
         if (openNowOnly) {
           const jstStatus = evaluateJapanOpenStatus(spot.openingHours).status;
-          if (jstStatus !== 'open' && jstStatus !== 'open_24h') return false;
+          if (jstStatus === 'unknown') {
+            excludedUnknown++;
+            if (!includeUnknownHours) return false;
+          } else if (jstStatus !== 'open' && jstStatus !== 'open_24h' && jstStatus !== 'closing_soon') {
+            return false;
+          }
         }
         if (isNearbyMode && userLocation && spot.distanceToUser > nearbyRadius) return false;
         if (isExternalPinRadiusMode && spot.distanceToExternal > 1000) return false;
@@ -269,6 +288,7 @@ export function useFilteredSpots({
         if (selectedStation) return a.currentDistance - b.currentDistance;
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
       });
+    return { filteredSpots: baseFiltered, unknownHoursExcludedCount: excludedUnknown };
   }, [
     isExternalPinsOnlyMode,
     isExternalPinRadiusMode,
@@ -290,6 +310,7 @@ export function useFilteredSpots({
     selectedFeatures,
     contextScene,
     openNowOnly,
+    includeUnknownHours,
     isNearbyMode,
     userLocation,
     nearbyRadius,
@@ -300,19 +321,24 @@ export function useFilteredSpots({
     sortMode === 'auto' ? (selectedStation ? 'station' : 'center') : sortMode;
 
   const inBoundsSpots = useMemo(() => {
-    if (!syncWithMapBounds || !mapViewport || isNearbyMode || sharedPreview || (isRouteMode && showFavoritesOnly)) {
-      return filteredSpots;
+    const skipViewportFilter = !syncWithMapBounds || !mapViewport || isNearbyMode || sharedPreview || (isRouteMode && showFavoritesOnly);
+    const baseList = skipViewportFilter
+      ? filteredSpots
+      : filteredSpots.filter((spot) => {
+          if (!spot.lat || !spot.lng) return false;
+          const { north, south, east, west } = mapViewport;
+          if (spot.lat < south || spot.lat > north) return false;
+          return west <= east ? spot.lng >= west && spot.lng <= east : spot.lng >= west || spot.lng <= east;
+        });
+
+    if (isNearbyMode || sharedPreview || (isRouteMode && showFavoritesOnly)) {
+      return baseList;
     }
-    const { north, south, east, west } = mapViewport;
-    return filteredSpots
-      .filter((spot) => {
-        if (!spot.lat || !spot.lng) return false;
-        if (spot.lat < south || spot.lat > north) return false;
-        return west <= east ? spot.lng >= west && spot.lng <= east : spot.lng >= west || spot.lng <= east;
-      })
+
+    return baseList
       .map((spot) => {
         let distCenter = Infinity;
-        if (mapViewport.center && spot.lat && spot.lng) {
+        if (mapViewport?.center && spot.lat && spot.lng) {
           distCenter = calculateDistance(mapViewport.center.lat, mapViewport.center.lng, spot.lat, spot.lng);
         }
         return { ...spot, distanceToCenter: distCenter };
@@ -320,7 +346,7 @@ export function useFilteredSpots({
       .sort((a, b) => {
         if (isExternalPinRadiusMode) return a.distanceToExternal - b.distanceToExternal;
         if (selectedStation && effectiveSortMode === 'station') return a.currentDistance - b.currentDistance;
-        if (effectiveSortMode === 'center' && mapViewport.center && a.distanceToCenter !== b.distanceToCenter) {
+        if (effectiveSortMode === 'center' && mapViewport?.center && a.distanceToCenter !== b.distanceToCenter) {
           return a.distanceToCenter - b.distanceToCenter;
         }
         return (a.walkMinutes || 5) - (b.walkMinutes || 5);
@@ -329,21 +355,44 @@ export function useFilteredSpots({
 
   const activeRouteSpots = useMemo(() => {
     if (!isRouteMode || !showFavoritesOnly || sharedPreview) return [];
-    return filteredSpots;
-  }, [isRouteMode, showFavoritesOnly, sharedPreview, filteredSpots]);
+    if (selectedRouteDay === 'all' || selectedRouteDay === undefined || selectedRouteDay === null) {
+      return filteredSpots;
+    }
+    const sched = activeGroup?.schedule || {};
+    return filteredSpots.filter((s) => {
+      const dayVal = sched[s.id]?.day || null;
+      if (selectedRouteDay === 'unscheduled') return !dayVal;
+      return dayVal === Number(selectedRouteDay);
+    });
+  }, [isRouteMode, showFavoritesOnly, sharedPreview, filteredSpots, selectedRouteDay, activeGroup]);
+
+  const effectiveRouteTravelMode = useMemo(() => {
+    if (routeTravelMode === 'walking' || routeTravelMode === 'transit') return routeTravelMode;
+    if (activeRouteSpots.length < 2) return 'walking';
+    let maxLegMeters = 0;
+    for (let i = 1; i < activeRouteSpots.length; i++) {
+      const a = activeRouteSpots[i - 1];
+      const b = activeRouteSpots[i];
+      if (a?.lat && a?.lng && b?.lat && b?.lng) {
+        maxLegMeters = Math.max(maxLegMeters, calculateDistance(a.lat, a.lng, b.lat, b.lng));
+      }
+    }
+    return maxLegMeters >= 1200 ? 'transit' : 'walking';
+  }, [routeTravelMode, activeRouteSpots]);
 
   const multiStopRouteData = useMemo(
-    () => (activeRouteSpots.length >= 2 ? buildMultiStopWalkingRouteUrl(activeRouteSpots) : null),
-    [activeRouteSpots]
+    () => (activeRouteSpots.length >= 2 ? buildMultiStopWalkingRouteUrl(activeRouteSpots, effectiveRouteTravelMode) : null),
+    [activeRouteSpots, effectiveRouteTravelMode]
   );
 
   const visibleSpots = useMemo(() => {
-    if (isRouteMode && showFavoritesOnly) return inBoundsSpots;
+    if (isRouteMode && showFavoritesOnly) return activeRouteSpots;
     return inBoundsSpots.slice(0, visibleLimit);
-  }, [inBoundsSpots, visibleLimit, isRouteMode, showFavoritesOnly]);
+  }, [inBoundsSpots, visibleLimit, isRouteMode, showFavoritesOnly, activeRouteSpots]);
 
   return {
     filteredSpots,
+    unknownHoursExcludedCount,
     inBoundsSpots,
     activeRouteSpots,
     multiStopRouteData,

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { validateSpot, validateSpotsBatch } from '../../scripts/core/validator.js';
 import { crawlBicCamera } from '../../scripts/scrapers/crawl_bic_camera.js';
 import { crawlSukiya } from '../../scripts/scrapers/crawl_sukiya.js';
@@ -38,7 +38,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(val.invalidCount).toBe(0);
   });
 
-  it('2. すき家 (Sukiya) 爬蟲應抓取真實門市並符合 Schema', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('2. すき家 (Sukiya) 爬蟲應抓取真實門市並符合 Schema', async () => {
     const spots = await crawlSukiya(sampleStations, { prefectures: ['東京都'], verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(100);
     const first = spots[0];
@@ -48,7 +48,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('3. はま寿司 (Hama Sushi) 爬蟲應抓取真實門市並符合 Schema', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('3. はま寿司 (Hama Sushi) 爬蟲應抓取真實門市並符合 Schema', async () => {
     const spots = await crawlHamaSushi(sampleStations, { prefectures: ['東京都'], verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(30);
     const first = spots[0];
@@ -58,7 +58,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('4. 松屋 (Matsuya) 爬蟲應自 Navitime Citrus API 獲取真實門市', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('4. 松屋 (Matsuya) 爬蟲應自 Navitime Citrus API 獲取真實門市', async () => {
     const spots = await crawlMatsuya(sampleStations, { limit: 10, maxStores: 10, verbose: false });
     expect(spots.length).toBe(10);
     const first = spots[0];
@@ -68,7 +68,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('5. 大戶屋 (Ootoya) 爬蟲應自 Canly API 獲取真實日本門市', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('5. 大戶屋 (Ootoya) 爬蟲應自 Canly API 獲取真實日本門市', async () => {
     const spots = await crawlOotoya(sampleStations, { verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(300);
     const first = spots[0];
@@ -78,7 +78,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('6. 藏壽司 (Kura Sushi) 爬蟲應自官方 data-store 獲取門市並建立坐標', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('6. 藏壽司 (Kura Sushi) 爬蟲應自官方 data-store 獲取門市並建立坐標', async () => {
     const spots = await crawlKuraSushi(sampleStations, { maxStores: 10, verbose: false });
     expect(spots.length).toBe(10);
     const first = spots[0];
@@ -88,7 +88,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('7. 客美多咖啡 (Komeda) 爬蟲應獲取官方經緯度與營業標籤', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('7. 客美多咖啡 (Komeda) 爬蟲應獲取官方經緯度與營業標籤', async () => {
     const spots = await crawlKomeda(sampleStations, { maxDetailFetch: 5, verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(5);
     const first = spots[0];
@@ -98,7 +98,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('8. やよい軒 (Yayoiken) 爬蟲應獲取經緯度與電話', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('8. やよい軒 (Yayoiken) 爬蟲應獲取經緯度與電話', async () => {
     const spots = await crawlYayoiken(sampleStations, { maxKencodes: 1, verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(5);
     const first = spots[0];
@@ -108,7 +108,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('9. 壽司郎 (Sushiro) 爬蟲應解析門市清單與經緯度', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('9. 壽司郎 (Sushiro) 爬蟲應解析門市清單與經緯度', async () => {
     const spots = await crawlSushiro(sampleStations, { maxDetailFetch: 3, verbose: false });
     expect(spots.length).toBeGreaterThanOrEqual(3);
     const first = spots[0];
@@ -118,7 +118,7 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(validateSpot(first).isValid).toBe(true);
   });
 
-  it('10. 薩莉亞 (Saizeriya) 爬蟲應自 Navitime Citrus API 獲取真實日本門市且符合 Schema', async () => {
+  it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('10. 薩莉亞 (Saizeriya) 爬蟲應自 Navitime Citrus API 獲取真實日本門市且符合 Schema', async () => {
     const spots = await crawlSaizeriya(sampleStations, { limit: 10, maxStores: 10, verbose: false });
     expect(spots.length).toBe(10);
     const first = spots[0];
@@ -126,6 +126,38 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
     expect(first.category).toBe('美食餐廳');
     expect(first.subcategory).toBe('家庭餐廳');
     expect(validateSpot(first).isValid).toBe(true);
+  });
+
+  describe('離線 Mock 爬蟲解析器契約驗證 (Zero External Network)', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('Navitime API (松屋/薩莉亞) 離線 Mock 回應應正確組裝並通過 Schema', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            items: [
+              {
+                code: '00000001',
+                name: '新宿西口店',
+                coord: { lat: 35.6915, lon: 139.6982 },
+                address_name: '東京都新宿区西新宿1-1-1',
+                phone: '03-1234-5678'
+              }
+            ],
+            count: { total: 1 }
+          })
+        }))
+      );
+      const spots = await crawlMatsuya(sampleStations, { limit: 1, maxStores: 1, verbose: false });
+      expect(spots.length).toBeGreaterThanOrEqual(1);
+      expect(spots[0].brand).toBe('松屋');
+      expect(validateSpot(spots[0]).isValid).toBe(true);
+    });
   });
 
   it('11. Shake Shack 爬蟲應獲取官方門市資訊、美式漢堡子分類且符合 Schema', async () => {

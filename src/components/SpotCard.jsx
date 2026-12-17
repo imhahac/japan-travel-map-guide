@@ -132,8 +132,8 @@ export default function SpotCard({
     distText = `距 ${selectedStation.name} ${formatDistanceWalk(distMeters)}`;
   }
 
-  // Google Maps Smart Walking Navigation URL (官方店名 + 日本在地地址)
-  const navUrl = buildWalkingNavUrl(spot, isNearbyMode ? null : selectedStation, isNearbyMode);
+  // Google Maps Smart Walking Navigation URL (預設目前位置 GPS 出發，避免誤錨舊搜尋車站)
+  const navUrl = buildWalkingNavUrl(spot, null, true);
   const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
   const showRealImage = Boolean(safeImageUrl) && failedImgUrl !== safeImageUrl;
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
@@ -297,6 +297,12 @@ export default function SpotCard({
           </span>
         </div>
 
+        {spot.statusNote && (
+          <div className="spot-status-warning" title={spot.statusNote}>
+            ⚠️ {spot.status === 'closing_soon' ? '閉店預告' : '暫停營業提醒'}：{spot.statusNote}
+          </div>
+        )}
+
         {spot.openingHours && (
           <div className="card-hours-row" title={`營業時間：${spot.openingHours}`}>
             <Clock size={12} style={{ flexShrink: 0 }} />
@@ -345,7 +351,21 @@ export default function SpotCard({
             </div>
             {legInfo && (
               <span className="route-leg-hint">
-                ↓ 距下一站 {legInfo.distText}（步行約 {legInfo.walkMins} 分）
+                {legInfo.isTransit ? (
+                  <>
+                    ↓ 距下一站 {legInfo.distText} ·{' '}
+                    <a
+                      href={legInfo.transitUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="route-transit-link"
+                    >
+                      🚃 查看電車轉乘
+                    </a>
+                  </>
+                ) : (
+                  <>↓ 距下一站 {legInfo.distText}（步行約 {legInfo.walkMins} 分）</>
+                )}
               </span>
             )}
             {onUpdateSchedule && (
@@ -403,7 +423,7 @@ export default function SpotCard({
             className="btn-action btn-secondary"
             title="開啟 Google 地圖步行導航"
           >
-            <Navigation size={14} color="#00489d" />
+            <Navigation size={14} color="var(--primary-text, #00489d)" />
             <span>步行導航</span>
           </a>
 

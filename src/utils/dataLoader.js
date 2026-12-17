@@ -19,11 +19,27 @@ const memoryCache = {
   inFlight: new Map()
 };
 
+const FETCH_TIMEOUT_MS = 15000;
+
+function createTimeoutSignal(ms) {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return { signal: AbortSignal.timeout(ms), cleanup: () => {} };
+  }
+  if (typeof AbortController !== 'undefined') {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    return { signal: controller.signal, cleanup: () => clearTimeout(timer) };
+  }
+  return { signal: undefined, cleanup: () => {} };
+}
+
 async function fetchJsonOnce(cacheKey, url, onLoaded) {
   if (memoryCache.inFlight.has(cacheKey)) {
     return memoryCache.inFlight.get(cacheKey);
   }
-  const promise = fetch(url)
+  const timeoutGuard = createTimeoutSignal(FETCH_TIMEOUT_MS);
+  const fetchOptions = timeoutGuard.signal ? { signal: timeoutGuard.signal } : undefined;
+  const promise = fetch(url, fetchOptions)
     .then((res) => {
       if (!res.ok) {
         throw new Error(`Failed to fetch ${url} (HTTP ${res.status})`);
@@ -38,6 +54,9 @@ async function fetchJsonOnce(cacheKey, url, onLoaded) {
     .catch((err) => {
       memoryCache.inFlight.delete(cacheKey);
       throw err;
+    })
+    .finally(() => {
+      timeoutGuard.cleanup();
     });
 
   memoryCache.inFlight.set(cacheKey, promise);

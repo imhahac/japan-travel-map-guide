@@ -221,7 +221,7 @@ function createTimeoutSignal(ms) {
   return { signal: controller.signal, cleanup: () => clearTimeout(timer) };
 }
 
-export async function searchExternalJapanPlaces(rawQuery, { center = null, bypassThrottle = false } = {}) {
+export async function searchExternalJapanPlaces(rawQuery, { center = null, bypassThrottle = false, signal = null } = {}) {
   const trimmed = String(rawQuery || '').trim();
   if (!trimmed) return { results: [], fromCache: false, error: null };
 
@@ -242,6 +242,10 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
     lastRequestTimestamp = now;
   }
 
+  if (signal?.aborted) {
+    return { results: [], fromCache: false, error: null };
+  }
+
   let photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(jaQuery)}&bbox=122.9,24.0,145.9,45.6&limit=6`;
   if (center && isValidJapanCoord(center.lat, center.lng)) {
     photonUrl += `&lat=${center.lat.toFixed(4)}&lon=${center.lng.toFixed(4)}`;
@@ -251,8 +255,15 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
   let failedCount = 0;
   const photonTimeout = createTimeoutSignal(EXTERNAL_TIMEOUT_MS);
   const gsiTimeout = createTimeoutSignal(EXTERNAL_TIMEOUT_MS);
+  const combineSignals = (timeoutSig) => {
+    if (!signal) return timeoutSig;
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function') {
+      return AbortSignal.any([signal, timeoutSig]);
+    }
+    return timeoutSig;
+  };
   const [photonData, gsiData] = await Promise.all([
-    fetch(photonUrl, { signal: photonTimeout.signal })
+    fetch(photonUrl, { signal: combineSignals(photonTimeout.signal) })
       .then((res) => {
         if (!res.ok) {
           failedCount++;
@@ -265,7 +276,7 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
         return null;
       })
       .finally(() => photonTimeout.cleanup()),
-    fetch(gsiUrl, { signal: gsiTimeout.signal })
+    fetch(gsiUrl, { signal: combineSignals(gsiTimeout.signal) })
       .then((res) => {
         if (!res.ok) {
           failedCount++;

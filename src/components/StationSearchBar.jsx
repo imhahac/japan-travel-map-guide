@@ -47,16 +47,19 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
   };
 
   const handleKeyDown = (e) => {
+    if (e.nativeEvent?.isComposing || e.keyCode === 229) return;
     if (!isOpen) {
       if (e.key === 'ArrowDown') setIsOpen(true);
       return;
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setHighlightIdx(prev => (prev + 1) % filteredStations.length);
+      if (filteredStations.length === 0) return;
+      setHighlightIdx((prev) => (prev + 1) % filteredStations.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setHighlightIdx(prev => (prev - 1 + filteredStations.length) % filteredStations.length);
+      if (filteredStations.length === 0) return;
+      setHighlightIdx((prev) => (prev - 1 + filteredStations.length) % filteredStations.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (highlightIdx >= 0 && highlightIdx < filteredStations.length) {
@@ -105,11 +108,20 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
             filteredStations.map((st, idx) => (
               <div
                 key={st.name + idx}
+                role="option"
+                aria-selected={idx === highlightIdx}
+                tabIndex={0}
                 className={`autocomplete-item ${idx === highlightIdx ? 'active' : ''}`}
                 onClick={() => handleSelect(st)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelect(st);
+                  }
+                }}
               >
                 <div className="station-suggest-left">
-                  <Train size={16} color="#00489d" />
+                  <Train size={16} color="var(--primary-text, #00489d)" />
                   <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>{st.name}</span>
                   <span className="station-badge">{st.prefecture}</span>
                 </div>

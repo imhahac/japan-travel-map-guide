@@ -5,11 +5,11 @@ import csv from 'csv-parser';
 import { Readable } from 'stream';
 import { buildAuthoritativeStationMaster, isInvalidStationName, normalizeStationName, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { calculateDistance, calculateWalkingMinutes } from './core/geo.js';
-import { detectCoordinateClusters } from './core/validator.js';
+import { detectCoordinateClusters, validateSpotsBatch } from './core/validator.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
 import { extractSpotFeatures } from '../src/utils/features.js';
-import { normalizeCuisineType, usesCuisineTier3 } from '../src/constants/taxonomy.js';
+import { determineSubcategory, normalizeCuisineType, usesCuisineTier3 } from '../src/constants/taxonomy.js';
 import {
   OSM_CACHE_PATH,
   PLACE_ID_CACHE_PATH,
@@ -59,62 +59,32 @@ function parseCsv(csvText) {
   });
 }
 
-function getSubcategory(category, brand = '', name = '') {
-  if (category === '飯店' || /東橫|APA|Hotel|飯店/i.test(brand)) {
-    return '商務飯店';
-  }
-  if (category === '購物藥妝') {
-    if (/UNIQLO|優衣庫|ユニクロ|服飾|GU/i.test(brand) || /UNIQLO|優衣庫|ユニクロ/i.test(name)) {
-      return '流行服飾';
-    }
-    if (/DAISO|大創|ダイソー|百円|百元|Standard Products|THREEPPY/i.test(brand) || /DAISO|大創|ダイソー/i.test(name)) {
-      return '平價百貨';
-    }
-    if (/MUJI|無印良品|LOFT|ロフト|3COINS|スリーコインズ|生活雜貨|文具/i.test(brand) || /MUJI|無印良品|LOFT|ロフト|3COINS/i.test(name)) {
-      return '生活雜貨';
-    }
-    if (
-      /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ/i.test(brand) ||
-      /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ/i.test(name)
-    ) {
-      return '3C家電';
-    }
-    return '藥妝量販';
-  }
-  if (category === '美食餐廳') {
-    if (/しゃぶ葉|涮乃葉|syabuyo|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ|温野菜/i.test(brand) || /しゃぶ葉|涮乃葉|鍋物|涮涮鍋|壽喜燒|しゃぶしゃぶ/i.test(name)) return '鍋物料理';
-    if (/敘敘苑|叙々苑|游玄亭|燒肉|焼肉/i.test(brand) || /叙々苑|燒肉|焼肉/i.test(name)) return '燒肉';
-    if (/吉野家|松屋|すき家|なか卯|牛丼/i.test(brand) || /牛丼|なか卯/i.test(name)) return '牛丼';
-    if (/丸亀製麺|丸龜製麵|はなまるうどん|烏龍麵|うどん/i.test(brand) || /烏龍麵|うどん|丸亀製麺/i.test(name)) return '烏龍麵';
-    if (/てんや|天丼|Tenya/i.test(brand) || /天丼|てんや/i.test(name)) return '天丼・炸物';
-    if (/一蘭|一風堂|六厘舎|舎鈴|AFURI|神座|拉麵|ラーメン/i.test(brand) || /拉麵|ラーメン|六厘舎|舎鈴|AFURI|神座/i.test(name)) return '拉麵';
-    if (/壽司郎|藏壽司|はま寿司|濱壽司|Hama|スシロー|くら寿司|壽司/i.test(brand) || /壽司|スシ|寿司/i.test(name)) return '壽司';
-    if (/やよい軒|大戶屋|定食|彌生軒|ねぎし|牛たん/i.test(brand) || /定食|彌生軒|ねぎし/i.test(name)) return '定食';
-    if (/薩莉亞|サイゼリヤ/i.test(brand) || /サイゼリヤ/i.test(name)) return '家庭餐廳';
-    if (/Shake\s*Shack|Wendy|First\s*Kitchen|ファーストキッチン|ウェンディーズ/i.test(brand) || /Shake\s*Shack|Wendy|First\s*Kitchen/i.test(name)) return '漢堡輕食';
-    if (/客美多|藍瓶|Blue\s*Bottle|咖啡|珈琲|コメダ/i.test(brand) || /咖啡|珈琲|コメダ|Blue\s*Bottle/i.test(name)) return '咖啡';
-    return '平價美食';
-  }
-  if (category === '米其林餐廳') {
-    if (/三星|3\s*star/i.test(brand) || /三星/.test(name)) return '米其林三星';
-    if (/二星|2\s*star/i.test(brand) || /二星/.test(name)) return '米其林二星';
-    if (/一星|1\s*star/i.test(brand) || /一星/.test(name)) return '米其林一星';
-    if (/必比登|bib/i.test(brand) || /必比登/.test(name)) return '必比登推介';
-    return '米其林入選';
-  }
-  if (category === 'Tabelog名店') {
-    if (/金賞|gold/i.test(brand) || /金賞|gold/i.test(name)) return 'Award 金賞';
-    if (/銀賞|silver/i.test(brand) || /銀賞|silver/i.test(name)) return 'Award 銀賞';
-    if (/銅賞|bronze/i.test(brand) || /銅賞|bronze/i.test(name)) return 'Award 銅賞';
-    return '百名店';
-  }
-  if (category === '便利商店' || /7-Eleven|FamilyMart|Lawson/i.test(brand)) {
-    return '連鎖超商';
-  }
-  return '特色精選';
-}
-
 const OVERSEAS_ADDRESS_REGEX = /(上海市|苏州市|无锡市|无锡|杭州市|杭州|北京市|广州市|深圳市|南京市|成都市|武汉市|重庆市|天津市|青岛市|大连市|厦门市|宁波市|佛山市|东莞市|台北市|新北市|台中市|高雄市|香港|澳門|新加坡|Philippines|Indonesia|Thailand|Vietnam|Malaysia|Hong Kong|Kowloon|Manila|Jakarta|Singapore|Taiwan|China)/i;
+
+const CLOSURE_NAME_REGEX = /([\r\n]+\s*[（(][^）)]*(?:休業|閉店|休業中)[^）)]*[）)]|[（(](?:臨時休業中?|一時閉店中?)[）)]|\s*※[^※\r\n]*(?:閉店|休業|オープン)[^\r\n]*)/;
+
+function sanitizeClosureStatus(rawName, rawNotes = '') {
+  const nameStr = String(rawName || '未命名地點').replace(/[\r\n]+/g, ' ').trim();
+  const match = nameStr.match(CLOSURE_NAME_REGEX);
+  let cleanName = nameStr;
+  let status = 'open_business';
+  let statusNote = '';
+
+  if (match) {
+    const notice = match[1].replace(/[\r\n]+/g, ' ').replace(/^[（(\s]+|[）)\s]+$/g, '').trim();
+    cleanName = nameStr.replace(match[0], '').replace(/\s+/g, ' ').trim() || nameStr;
+    statusNote = notice;
+    if (/閉店予定|閉鎖予定/.test(notice)) {
+      status = 'closing_soon';
+    } else if (/一時閉店|臨時休業|休業中/.test(notice)) {
+      status = 'temp_closed';
+    }
+  } else if (/一時閉店|臨時休業/.test(String(rawNotes || ''))) {
+    status = 'temp_closed';
+    statusNote = '官網標示暫時休業，出發前請確認營業狀態';
+  }
+  return { cleanName, status, statusNote };
+}
 
 function normalizeSpot(row, fallbackCategory = '飯店') {
   const latLng = (row.Coordinates || row.coordinates || '').split(',').map(s => parseFloat(s.trim()));
@@ -131,23 +101,24 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     ? rawTags.split(/[,，]/).map(t => t.trim()).filter(Boolean)
     : (Array.isArray(rawTags) ? rawTags : []);
 
-  const walkMin = parseInt(row.WalkMinutes || row.walkMinutes || 5, 10);
+  const parsedWalk = parseInt(row.WalkMinutes || row.walkMinutes || 5, 10);
+  const walkMin = Number.isFinite(parsedWalk) && parsedWalk > 0 ? parsedWalk : 5;
   const category = row.Category || row.category || fallbackCategory;
   const brand = row.Brand || row.brand || '';
-  const name = row.Name || row.name || '未命名地點';
-  const subcategory = row.Subcategory || row.subcategory || getSubcategory(category, brand, name);
+  const { cleanName, status, statusNote } = sanitizeClosureStatus(row.Name || row.name || '未命名地點', row.Notes || row.notes || '');
+  const { cleanName: cleanNameJa } = sanitizeClosureStatus(row.NameJa || row.nameJa || cleanName, '');
+  const subcategory = row.Subcategory || row.subcategory || determineSubcategory(category, brand, cleanName);
   const address = row.Address || row.address || '';
 
   // 過濾誤抓之海外門市（如中國上海/蘇州薩莉亞等）
-  if (OVERSEAS_ADDRESS_REGEX.test(address) || OVERSEAS_ADDRESS_REGEX.test(name)) {
+  if (OVERSEAS_ADDRESS_REGEX.test(address) || OVERSEAS_ADDRESS_REGEX.test(cleanName)) {
     return null;
   }
 
-  const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, name, lat, lng);
+  const canonicalPrefecture = normalizePrefecture(row.Prefecture || row.prefecture || '', address, cleanName, lat, lng);
   const canonicalRegion = normalizeRegion(row.Region || row.region || '', canonicalPrefecture);
 
-  const rawName = row.Name || row.name || '未命名地點';
-  const fallbackId = `spot-${crypto.createHash('sha1').update(`${category}|${rawName}|${lat}|${lng}`).digest('hex').slice(0, 10)}`;
+  const fallbackId = `spot-${crypto.createHash('sha1').update(`${category}|${cleanName}|${lat}|${lng}`).digest('hex').slice(0, 10)}`;
 
   const notesVal = row.Notes || row.notes || '';
   const rawHours =
@@ -159,14 +130,16 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     category: category,
     subcategory: subcategory,
     brand: brand,
-    name: rawName,
-    nameJa: row.NameJa || row.nameJa || row.Name || row.name || '',
+    name: cleanName,
+    nameJa: cleanNameJa,
+    status,
+    ...(statusNote ? { statusNote } : {}),
     region: canonicalRegion,
     prefecture: canonicalPrefecture,
     nearestStation: row.NearestStation || row.nearestStation || '鄰近車站',
     stationLine: row.StationLine || row.stationLine || '',
     stationAccess: row.StationAccess || row.stationAccess || `步行約 ${walkMin} 分鐘`,
-    walkMinutes: isNaN(walkMin) ? 5 : walkMin,
+    walkMinutes: walkMin,
     address: row.Address || row.address || '',
     coordinates: `${lat}, ${lng}`,
     lat: lat,
@@ -189,7 +162,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     imageUrl: row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '',
     images: Array.isArray(row.images) ? row.images : (row.ImageUrl ? [row.ImageUrl] : []),
     tags: tags,
-    features: extractSpotFeatures({ name, tags, openingHours: rawHours, notes: notesVal }),
+    features: extractSpotFeatures({ name: cleanName, tags, openingHours: rawHours, notes: notesVal }),
     notes: notesVal
   };
 }
@@ -224,11 +197,13 @@ async function generate() {
     ['bluebottle_seed.json', '美食餐廳', 'Blue Bottle Coffee spots'],
     ['tenya_seed.json', '美食餐廳', 'Tenya spots'],
     ['nakau_seed.json', '美食餐廳', 'Nakau spots'],
+    ['yoshinoya_seed.json', '美食餐廳', 'Yoshinoya (吉野家) official spots'],
     ['hanamaru_seed.json', '美食餐廳', 'Hanamaru Udon spots'],
     ['marugame_seed.json', '美食餐廳', 'Marugame Seimen spots'],
     ['michelin_seed.json', '米其林餐廳', 'MICHELIN Guide Japan restaurants'],
     ['tabelog_seed.json', 'Tabelog名店', 'Tabelog Award & Hyakumeiten restaurants'],
     ['convenience_seed.json', '便利商店', 'convenience store spots'],
+    ['7eleven_seed.json', '便利商店', '7-Eleven station-circle stores'],
     ['uniqlo_seed.json', '購物藥妝', 'UNIQLO spots'],
     ['muji_seed.json', '購物藥妝', 'MUJI spots'],
     ['3coins_seed.json', '購物藥妝', '3COINS spots'],
@@ -237,12 +212,17 @@ async function generate() {
     ['custom_spots.json', '美食餐廳', 'custom spots']
   ];
 
+  const hasOfficialYoshinoya = fs.existsSync(path.join(outputDir, 'yoshinoya_seed.json'));
+
   console.log('📦 Loading local seed datasets...');
   for (const [filename, defaultCategory, label] of seedSources) {
     const filePath = path.join(outputDir, filename);
     if (fs.existsSync(filePath)) {
       const items = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      items.forEach(item => upsertSpot(item, item.category || defaultCategory));
+      items.forEach(item => {
+        if (hasOfficialYoshinoya && /^dining-yosh-[a-z-]+$/i.test(String(item.id || ''))) return;
+        upsertSpot(item, item.category || defaultCategory);
+      });
       console.log(`Loaded ${items.length} ${label} from ${filename}.`);
     }
   }
@@ -286,6 +266,11 @@ async function generate() {
   }
 
   console.log(`Total active spots: ${allSpots.length}`);
+
+  const batchValidation = validateSpotsBatch(allSpots);
+  if (batchValidation.invalidCount > 0) {
+    console.warn(`⚠️ Schema validation flagged ${batchValidation.invalidCount} spots (sample: ${batchValidation.invalidItems[0]?.item?.id}: ${batchValidation.invalidItems[0]?.errors?.join(', ')})`);
+  }
 
   const clusterAlerts = detectCoordinateClusters(allSpots, 5);
   if (clusterAlerts.length > 0) {

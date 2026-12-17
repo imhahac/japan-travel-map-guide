@@ -37,7 +37,7 @@ export default function RegionHierarchyFilter({
       flexDirection: 'column',
       gap: '0.4rem',
       background: 'var(--bg-page, #f8fafc)',
-      border: '1px solid var(--border-color, #e2e8f0)',
+      border: '1px solid var(--border, #e2e8f0)',
       borderRadius: '10px',
       padding: '0.45rem 0.6rem'
     }}>
@@ -50,12 +50,13 @@ export default function RegionHierarchyFilter({
           gap: '0.3rem',
           flex: 1,
           background: 'var(--bg-card, #ffffff)',
-          border: '1px solid var(--border-color, #e2e8f0)',
+          border: '1px solid var(--border, #e2e8f0)',
           borderRadius: '8px',
           padding: '0.2rem 0.5rem'
         }}>
-          <Compass size={13} color="var(--primary, #00489d)" style={{ flexShrink: 0 }} />
+          <Compass size={13} color="var(--primary-text, #00489d)" style={{ flexShrink: 0 }} />
           <select
+            aria-label="選擇日本區域"
             className="select-compact-clean"
             value={selectedRegion}
             onChange={(e) => {
@@ -88,12 +89,13 @@ export default function RegionHierarchyFilter({
             gap: '0.3rem',
             flex: 1,
             background: 'var(--bg-card, #ffffff)',
-            border: '1px solid var(--border-color, #e2e8f0)',
+            border: '1px solid var(--border, #e2e8f0)',
             borderRadius: '8px',
             padding: '0.2rem 0.5rem'
           }}>
             <MapPin size={13} color="#ea580c" style={{ flexShrink: 0 }} />
             <select
+              aria-label="選擇都道府縣"
               className="select-compact-clean"
               value={selectedPrefecture}
               onChange={(e) => onSelectPrefecture(e.target.value)}
@@ -132,7 +134,7 @@ export default function RegionHierarchyFilter({
           fontWeight: 700,
           whiteSpace: 'nowrap'
         }}>
-          <Navigation size={11} color="var(--primary, #00489d)" />
+          <Navigation size={11} color="var(--primary-text, #00489d)" />
           <span>步行時間:</span>
         </div>
 
@@ -149,7 +151,7 @@ export default function RegionHierarchyFilter({
                 style={{
                   background: isActive ? 'var(--primary, #00489d)' : 'var(--bg-card, #ffffff)',
                   color: isActive ? '#ffffff' : 'var(--text-main, #334155)',
-                  border: isActive ? '1px solid var(--primary, #00489d)' : '1px solid var(--border-color, #e2e8f0)',
+                  border: isActive ? '1px solid var(--primary, #00489d)' : '1px solid var(--border, #e2e8f0)',
                   borderRadius: '12px',
                   padding: '0.15rem 0.45rem',
                   fontSize: '0.7rem',

@@ -22,6 +22,10 @@ export default function SidebarBanners({
   activeGroup,
   isRouteMode,
   onToggleRouteMode,
+  selectedRouteDay = 'all',
+  onSelectRouteDay,
+  routeTravelMode = 'auto',
+  onChangeRouteTravelMode,
   multiStopRouteData,
   combinedSpots,
   onOptimizeRoute,
@@ -105,35 +109,111 @@ export default function SidebarBanners({
                 <span>{isRouteMode ? '路線模式 ON' : '🧭 路線模式'}</span>
               </button>
 
-              {isRouteMode && multiStopRouteData && (
+              {isRouteMode && (
                 <>
                   <button
                     type="button"
                     className="route-optimize-btn"
                     onClick={() => {
                       const map = new Map(combinedSpots.map((s) => [s.id, s]));
-                      onOptimizeRoute(map, selectedStation);
+                      onOptimizeRoute(map, selectedStation, selectedRouteDay);
                     }}
-                    title="依步行距離自動排列最順路線"
+                    title="依距離自動排列目前檢視天數之最順路線"
                   >
                     <Wand2 size={11} />
-                    <span>順路最佳化</span>
+                    <span>{selectedRouteDay === 'all' ? '全行程順路排' : '當日順路排'}</span>
                   </button>
-                  <a
-                    href={multiStopRouteData.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="route-gmaps-multi-btn"
-                  >
-                    <Navigation size={11} />
-                    <span>Google Maps 多站點導航 ({multiStopRouteData.usedCount})</span>
-                  </a>
+
+                  {multiStopRouteData && (
+                    <a
+                      href={multiStopRouteData.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="route-gmaps-multi-btn"
+                    >
+                      <Navigation size={11} />
+                      <span>
+                        Google Maps {multiStopRouteData.travelMode === 'transit' ? '電車' : '步行'}多站 ({multiStopRouteData.usedCount})
+                      </span>
+                    </a>
+                  )}
                 </>
               )}
 
+              {isRouteMode && (() => {
+                const sched = activeGroup.schedule || {};
+                const daysSet = new Set();
+                let hasUnscheduled = false;
+                activeGroup.spotIds.forEach((id) => {
+                  const d = sched[id]?.day;
+                  if (d) daysSet.add(Number(d));
+                  else hasUnscheduled = true;
+                });
+                const sortedDays = Array.from(daysSet).sort((a, b) => a - b);
+                if (sortedDays.length === 0 && !onChangeRouteTravelMode) return null;
+                return (
+                  <div className="route-day-timeline-strip">
+                    {sortedDays.length > 0 && (
+                      <div className="route-day-pills" role="tablist" aria-label="分日路線檢視">
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={selectedRouteDay === 'all'}
+                          className={`route-day-pill ${selectedRouteDay === 'all' ? 'active' : ''}`}
+                          onClick={() => onSelectRouteDay?.('all')}
+                        >
+                          全部天數
+                        </button>
+                        {sortedDays.map((d) => (
+                          <button
+                            key={d}
+                            type="button"
+                            role="tab"
+                            aria-selected={selectedRouteDay === d}
+                            className={`route-day-pill ${selectedRouteDay === d ? 'active' : ''}`}
+                            onClick={() => onSelectRouteDay?.(d)}
+                          >
+                            Day {d}
+                          </button>
+                        ))}
+                        {hasUnscheduled && (
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={selectedRouteDay === 'unscheduled'}
+                            className={`route-day-pill ${selectedRouteDay === 'unscheduled' ? 'active' : ''}`}
+                            onClick={() => onSelectRouteDay?.('unscheduled')}
+                          >
+                            未排程
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {onChangeRouteTravelMode && (
+                      <div className="route-travel-mode-pills">
+                        {[
+                          { id: 'auto', label: '自動' },
+                          { id: 'walking', label: '🚶 步行' },
+                          { id: 'transit', label: '🚃 電車' }
+                        ].map((m) => (
+                          <button
+                            key={m.id}
+                            type="button"
+                            className={`route-travel-pill ${routeTravelMode === m.id ? 'active' : ''}`}
+                            onClick={() => onChangeRouteTravelMode(m.id)}
+                          >
+                            {m.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
               {isRouteMode && multiStopRouteData?.isTruncated && (
                 <span className="route-truncated-note">
-                  提示：Google Maps 多站點網址上限為 10 站，已帶入前 10 站
+                  提示：Google Maps 多站點網址上限為 10 站（建議先點選上方「Day 1..N」分日導航）
                 </span>
               )}
             </div>

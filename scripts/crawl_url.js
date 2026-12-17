@@ -298,10 +298,11 @@ async function handleQueue() {
   }
   console.log('正在從 Google Sheet 取得待爬取清單...');
   try {
-    const queueUrl = new URL(GAS_WEBHOOK_URL);
-    queueUrl.searchParams.set('action', 'getQueue');
-    if (WEBHOOK_SECRET) queueUrl.searchParams.set('secret', WEBHOOK_SECRET);
-    const res = await fetch(queueUrl.href);
+    const res = await fetch(GAS_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'getQueue', secret: WEBHOOK_SECRET })
+    });
     const data = await res.json();
     const queue = data.queue || [];
     console.log(`待爬清單共 ${queue.length} 筆`);
