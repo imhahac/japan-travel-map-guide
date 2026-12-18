@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { X, Calculator, BookOpen, Store, ExternalLink } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 import {
@@ -10,6 +10,13 @@ import {
   matchTaxFreeBrandRule
 } from '../constants/taxFreeGuide.js';
 import { getTodayJstDateKey } from '../utils/taxReceiptsStorage.js';
+import {
+  DEFAULT_OFFLINE_FX_RATES,
+  FX_PROVIDER_META,
+  formatFxRateValue,
+  loadCachedFxRates,
+  fetchLiveJpyRates
+} from '../utils/exchangeRateApi.js';
 import TaxRefundCalcTab from './taxfree/TaxRefundCalcTab.jsx';
 import TaxFreeTipsTab from './taxfree/TaxFreeTipsTab.jsx';
 import TaxFreeDirectoryTab from './taxfree/TaxFreeDirectoryTab.jsx';
@@ -18,13 +25,17 @@ const FX_STORAGE_KEY = 'japan_guide_jpy_fx_rate_v1';
 const BASKET_STORAGE_KEY = 'japan_guide_taxfree_basket_v2';
 
 function loadInitialRate() {
+  const cached = loadCachedFxRates();
+  if (cached?.rates?.TWD) {
+    return formatFxRateValue(cached.rates.TWD, 'TWD');
+  }
   try {
     const saved = Number(localStorage.getItem(FX_STORAGE_KEY));
-    if (Number.isFinite(saved) && saved > 0 && saved < 5) return String(saved);
+    if (Number.isFinite(saved) && saved > 0.0001 && saved < 5) return String(saved);
   } catch {
     // Ignore storage errors
   }
-  return '0.215';
+  return formatFxRateValue(DEFAULT_OFFLINE_FX_RATES.TWD, 'TWD');
 }
 
 function loadInitialBasketByScope(defaultScopeKey) {
@@ -82,6 +93,25 @@ export default function CurrencyTaxModal({
   const [jpyInput, setJpyInput] = useState('5500');
   const [fxRateInput, setFxRateInput] = useState(loadInitialRate);
   const [currencyLabel, setCurrencyLabel] = useState('TWD');
+  const [fxMeta, setFxMeta] = useState(() => {
+    const cached = loadCachedFxRates();
+    return cached
+      ? { ...cached, status: 'cached', isLoading: false }
+      : {
+          rates: { ...DEFAULT_OFFLINE_FX_RATES },
+          sourceId: 'offline_default',
+          sourceLabel: FX_PROVIDER_META.offline_default.label,
+          sourceUrl: '',
+          updatedAtLabel: '2026-12',
+          status: 'offline',
+          isLoading: false
+        };
+  });
+  const isManualFxRef = useRef(false);
+  const currencyLabelRef = useRef(currencyLabel);
+  useEffect(() => {
+    currencyLabelRef.current = currencyLabel;
+  }, [currencyLabel]);
   const [taxRate, setTaxRate] = useState(10);
   const [priceIncludesTax, setPriceIncludesTax] = useState(true);
   const [cardFeePct, setCardFeePct] = useState(1.5);
@@ -106,9 +136,49 @@ export default function CurrencyTaxModal({
   }, [isOpen, onClose]);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+    let cancelled = false;
+    fetchLiveJpyRates().then((res) => {
+      if (cancelled || !res) return;
+      setFxMeta({ ...res, isLoading: false });
+      const activeCurr = currencyLabelRef.current;
+      if (!isManualFxRef.current && res.rates?.[activeCurr]) {
+        setFxRateInput(formatFxRateValue(res.rates[activeCurr], activeCurr));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
+
+  const handleManualFxRateChange = useCallback((val) => {
+    isManualFxRef.current = true;
+    setFxRateInput(val);
+    setFxMeta((prev) => ({ ...prev, status: 'manual' }));
+  }, []);
+
+  const handleChangeCurrencyWithLiveFx = useCallback((nextCurrency) => {
+    setCurrencyLabel(nextCurrency);
+    isManualFxRef.current = false;
+    const rateVal = fxMeta.rates?.[nextCurrency] || DEFAULT_OFFLINE_FX_RATES[nextCurrency] || 0.205;
+    setFxRateInput(formatFxRateValue(rateVal, nextCurrency));
+  }, [fxMeta.rates]);
+
+  const handleRefreshLiveFx = useCallback(async () => {
+    isManualFxRef.current = false;
+    setFxMeta((prev) => ({ ...prev, isLoading: true }));
+    const res = await fetchLiveJpyRates({ force: true });
+    if (!res) return;
+    setFxMeta({ ...res, isLoading: false });
+    if (res.rates?.[currencyLabel]) {
+      setFxRateInput(formatFxRateValue(res.rates[currencyLabel], currencyLabel));
+    }
+  }, [currencyLabel]);
+
+  useEffect(() => {
     try {
       const rate = Number(fxRateInput);
-      if (Number.isFinite(rate) && rate > 0 && rate < 5) {
+      if (Number.isFinite(rate) && rate > 0.0001 && rate < 5) {
         localStorage.setItem(FX_STORAGE_KEY, String(rate));
       }
     } catch {
@@ -249,9 +319,11 @@ export default function CurrencyTaxModal({
               jpyInput={jpyInput}
               onChangeJpyInput={setJpyInput}
               fxRateInput={fxRateInput}
-              onChangeFxRateInput={setFxRateInput}
+              onChangeFxRateInput={handleManualFxRateChange}
               currencyLabel={currencyLabel}
-              onChangeCurrencyLabel={setCurrencyLabel}
+              onChangeCurrencyLabel={handleChangeCurrencyWithLiveFx}
+              fxMeta={fxMeta}
+              onRefreshLiveFx={handleRefreshLiveFx}
               taxRate={taxRate}
               onChangeTaxRate={setTaxRate}
               priceIncludesTax={priceIncludesTax}

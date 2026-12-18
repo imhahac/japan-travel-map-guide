@@ -13,6 +13,7 @@ import {
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 import { TAX_FREE_PLATFORMS } from '../constants/taxFreeGuide.js';
 import { getTodayJstDateKey, summarizeTaxReceipts } from '../utils/taxReceiptsStorage.js';
+import { DEFAULT_OFFLINE_FX_RATES, loadCachedFxRates } from '../utils/exchangeRateApi.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
 
 const FILTER_OPTIONS = [
@@ -35,7 +36,7 @@ const PAYOUT_LABELS = {
 export default function TaxReceiptModal({
   isOpen,
   receipts = [],
-  fxRate = 0.215,
+  fxRate = null,
   onAddReceipt,
   onToggleReceiptFlag,
   onRemoveReceipt,
@@ -83,7 +84,9 @@ export default function TaxReceiptModal({
 
   if (!isOpen) return null;
 
-  const safeFx = Number.isFinite(Number(fxRate)) && Number(fxRate) > 0 ? Number(fxRate) : 0.215;
+  const cachedTwd = loadCachedFxRates()?.rates?.TWD;
+  const resolvedFx = fxRate || cachedTwd || DEFAULT_OFFLINE_FX_RATES.TWD;
+  const safeFx = Number.isFinite(Number(resolvedFx)) && Number(resolvedFx) > 0 ? Number(resolvedFx) : DEFAULT_OFFLINE_FX_RATES.TWD;
 
   const handleManualSubmit = (e) => {
     e.preventDefault();

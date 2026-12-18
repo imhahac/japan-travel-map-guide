@@ -1,11 +1,12 @@
 import React from 'react';
-import { Plus, Trash2, CheckCircle2, Info, AlertTriangle, ReceiptText } from 'lucide-react';
+import { Plus, Trash2, CheckCircle2, Info, AlertTriangle, ReceiptText, RefreshCw, ExternalLink } from 'lucide-react';
 import {
   TAX_FREE_PLATFORMS,
   TAX_FREE_BRAND_RULES,
   CUSTOM_TAX_FREE_RULE,
   computeNetTaxRefund
 } from '../../constants/taxFreeGuide.js';
+import { sanitizeHttpUrl } from '../../utils/sanitize.js';
 
 const RULE_GROUPS = [
   {
@@ -42,6 +43,8 @@ export default function TaxRefundCalcTab({
   onChangeFxRateInput,
   currencyLabel,
   onChangeCurrencyLabel,
+  fxMeta = null,
+  onRefreshLiveFx = null,
   taxRate,
   onChangeTaxRate,
   priceIncludesTax,
@@ -124,21 +127,15 @@ export default function TaxRefundCalcTab({
           <div className="currency-rate-wrap">
             <input
               type="number"
-              min="0.01"
+              min="0.0001"
               max="5"
-              step="0.001"
+              step="0.0001"
               value={fxRateInput}
               onChange={(e) => onChangeFxRateInput(e.target.value)}
             />
             <select
               value={currencyLabel}
-              onChange={(e) => {
-                const next = e.target.value;
-                onChangeCurrencyLabel(next);
-                if (next === 'TWD') onChangeFxRateInput('0.215');
-                if (next === 'HKD') onChangeFxRateInput('0.052');
-                if (next === 'USD') onChangeFxRateInput('0.0067');
-              }}
+              onChange={(e) => onChangeCurrencyLabel(e.target.value)}
               aria-label="選擇換算幣別"
             >
               <option value="TWD">TWD</option>
@@ -148,6 +145,49 @@ export default function TaxRefundCalcTab({
           </div>
         </label>
       </div>
+
+      {fxMeta && (() => {
+        const safeSourceUrl = sanitizeHttpUrl(fxMeta.sourceUrl);
+        const statusText =
+          fxMeta.status === 'manual'
+            ? '✏️ 手動自訂匯率'
+            : fxMeta.status === 'live'
+              ? '🌐 即時匯率'
+              : fxMeta.status === 'cached' || fxMeta.status === 'stale_cache'
+                ? '💾 快取匯率'
+                : '📦 離線預設';
+        return (
+          <div className="fx-source-bar">
+            <div className="fx-source-info">
+              <span className={`fx-source-pill status-${fxMeta.status}`}>{statusText}</span>
+              <span className="fx-source-text">
+                來源：
+                {safeSourceUrl ? (
+                  <a href={safeSourceUrl} target="_blank" rel="noopener noreferrer">
+                    <span>{fxMeta.sourceLabel}</span>
+                    <ExternalLink size={10} />
+                  </a>
+                ) : (
+                  <span>{fxMeta.sourceLabel}</span>
+                )}
+                {fxMeta.updatedAtLabel ? `（基準 ${fxMeta.updatedAtLabel}）` : ''}
+              </span>
+            </div>
+            {onRefreshLiveFx && (
+              <button
+                type="button"
+                className="fx-refresh-btn"
+                onClick={onRefreshLiveFx}
+                disabled={Boolean(fxMeta.isLoading)}
+                title="向免費即時匯率 API 重新抓取最新牌價"
+              >
+                <RefreshCw size={11} className={fxMeta.isLoading ? 'spinning' : ''} />
+                <span>{fxMeta.isLoading ? '更新中' : '更新匯率'}</span>
+              </button>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="currency-toggles-row">
         <div className="currency-pill-group">

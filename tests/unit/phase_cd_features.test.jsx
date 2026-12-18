@@ -15,6 +15,11 @@ import { spotMatchesContextScene } from '../../src/utils/contextModes.js';
 import { buildOfflineFallbackStyle } from '../../src/utils/mapGeoJson.js';
 import { matchTaxFreeBrandRule } from '../../src/constants/taxFreeGuide.js';
 import { extractPostalAndAddr } from '../../scripts/scrapers/crawl_taxfree_chains.js';
+import {
+  fetchLiveJpyRates,
+  loadCachedFxRates,
+  DEFAULT_OFFLINE_FX_RATES
+} from '../../src/utils/exchangeRateApi.js';
 
 describe('Phase C/D 新增功能模組單元測試', () => {
   beforeEach(() => {
@@ -204,5 +209,52 @@ describe('Phase C/D 新增功能模組單元測試', () => {
     expect(parsed.postal).toBe('〒261-0021');
     expect(parsed.addr).toBe('千葉県千葉市美浜区ひび野2-6-1');
     expect(parsed.phone).toBe('043-212-8200');
+  });
+
+  it('7. exchangeRateApi 支援主 API、CDN 備援、6 小時快取與來源連結顯示', async () => {
+    const primaryMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        result: 'success',
+        provider: 'https://www.exchangerate-api.com',
+        time_last_update_utc: 'Fri, 18 Dec 2026 00:02:31 +0000',
+        rates: { TWD: 0.2048, HKD: 0.0485, USD: 0.00619 }
+      })
+    });
+
+    const liveRes = await fetchLiveJpyRates({ fetchImpl: primaryMock, force: true, now: 1_000_000 });
+    expect(liveRes.status).toBe('live');
+    expect(liveRes.sourceLabel).toBe('Rates By Exchange Rate API');
+    expect(liveRes.sourceUrl).toBe('https://www.exchangerate-api.com');
+    expect(liveRes.rates.TWD).toBe(0.2048);
+    expect(loadCachedFxRates()?.rates?.USD).toBe(0.00619);
+
+    // 6 小時內再度呼叫命中快取，不再重複打網路
+    const cachedRes = await fetchLiveJpyRates({ fetchImpl: primaryMock, now: 1_000_000 + 60_000 });
+    expect(cachedRes.status).toBe('cached');
+    expect(primaryMock).toHaveBeenCalledTimes(1);
+
+    // 主來源失敗時自動切到 fawazahmed0 CDN 備援
+    localStorage.clear();
+    const fallbackMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          date: '2026-12-18',
+          jpy: { twd: 0.2041, hkd: 0.0483, usd: 0.00617 }
+        })
+      });
+    const cdnRes = await fetchLiveJpyRates({ fetchImpl: fallbackMock, force: true });
+    expect(cdnRes.status).toBe('live');
+    expect(cdnRes.sourceId).toBe('fawaz_cdn');
+    expect(cdnRes.sourceLabel).toContain('fawazahmed0');
+
+    // 全斷線且無快取時優雅降級內建基準匯率
+    localStorage.clear();
+    const offlineMock = vi.fn().mockRejectedValue(new Error('network down'));
+    const offRes = await fetchLiveJpyRates({ fetchImpl: offlineMock, force: true });
+    expect(offRes.status).toBe('offline');
+    expect(offRes.rates.TWD).toBe(DEFAULT_OFFLINE_FX_RATES.TWD);
   });
 });
