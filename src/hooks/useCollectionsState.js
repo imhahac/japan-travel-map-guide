@@ -64,12 +64,12 @@ export function useCollectionsState(showToast) {
 
   const handleImportSharedPreview = useCallback((onAfterImport) => {
     if (!sharedPreview) return;
-    let reachedLimit = false;
+    if ((collectionsStateRef.current?.groups?.length || 0) >= 20) {
+      showToast?.('已達 20 個口袋名單分組上限，請先刪除一個分組後再匯入');
+      return;
+    }
     setCollectionsState((prev) => {
-      if (prev.groups.length >= 20) {
-        reachedLimit = true;
-        return prev;
-      }
+      if (prev.groups.length >= 20) return prev;
       const next = createGroup(prev, sharedPreview.name);
       const newGroup = next.groups[next.groups.length - 1];
       return {
@@ -80,15 +80,18 @@ export function useCollectionsState(showToast) {
         },
         groups: next.groups.map((g) =>
           g.id === newGroup.id
-            ? { ...g, spotIds: [...sharedPreview.spotIds], notes: { ...sharedPreview.notes } }
+            ? {
+                ...g,
+                spotIds: [...sharedPreview.spotIds],
+                notes: { ...(sharedPreview.notes || {}) },
+                ...(sharedPreview.schedule && typeof sharedPreview.schedule === 'object'
+                  ? { schedule: { ...sharedPreview.schedule } }
+                  : {})
+              }
             : g
         )
       };
     });
-    if (reachedLimit) {
-      showToast?.('已達 20 個口袋名單分組上限，請先刪除一個分組後再匯入');
-      return;
-    }
     const importedName = sharedPreview.name;
     setSharedPreview(null);
     if (window.location.hash.startsWith('#share=')) {

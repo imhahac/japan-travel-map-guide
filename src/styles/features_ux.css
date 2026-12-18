@@ -421,7 +421,7 @@
 
 .nav-phrase-btn:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .context-scene-strip {
@@ -551,7 +551,7 @@
   padding: 2px 6px;
   border-radius: 6px;
   background: rgba(0, 72, 157, 0.1);
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -645,7 +645,7 @@
 }
 
 .achievement-stat-count {
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 800;
 }
 
@@ -935,7 +935,7 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.75rem;
-  color: var(--text-sub);
+  color: var(--text-muted);
 }
 
 .supply-kind {
@@ -966,6 +966,6 @@
 .offline-preload-status {
   margin: 0.45rem 0 0 0;
   font-size: 0.75rem;
-  color: var(--text-sub);
+  color: var(--text-muted);
   line-height: 1.4;
 }

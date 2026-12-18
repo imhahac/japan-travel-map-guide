@@ -23,7 +23,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Languages,
-  Calculator
+  Calculator,
+  Calendar
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -33,6 +34,11 @@ import {
 } from '../utils/navigation.js';
 import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
+import {
+  SCHEDULE_SLOTS,
+  SCHEDULE_SLOT_LABELS,
+  checkScheduleConflict
+} from '../utils/collectionsStorage.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
 import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
 import { TAX_FREE_PLATFORMS, matchTaxFreeBrandRule } from '../constants/taxFreeGuide.js';
@@ -56,6 +62,7 @@ export default function SpotInspector({
   onCopyAddress,
   onUpdateNote,
   onUpdateCustomUrl,
+  onUpdateSchedule,
   onOpenTaxiCard,
   onOpenEmbedPreview,
   onOpenPhrasebook,
@@ -267,6 +274,11 @@ export default function SpotInspector({
               )}
             </div>
             <p className="inspector-taxfree-note">{taxFreeRule.feeNote}</p>
+            {/24小時|24時間|24H|唐吉訶德/.test(`${spot.openingHours || ''} ${spot.notes || ''} ${spot.tags || ''} ${spot.brand || ''}`) && (
+              <p className="inspector-taxfree-note" style={{ color: '#b45309', fontWeight: 600 }}>
+                ⏰ 深夜購物提醒：24H 門市之「一類醫藥品藥師駐店」與部分獨立退稅櫃檯可能於 21:00～22:00 停止受理，深夜結帳前請先確認現場標示。
+              </p>
+            )}
             {taxFreeRule.couponSummary && (
               <div className="inspector-taxfree-coupon">🎟️ {taxFreeRule.couponSummary}</div>
             )}
@@ -280,16 +292,62 @@ export default function SpotInspector({
             <span>旅伴備註：{sharedPreview.notes[spot.id]}</span>
           </div>
         ) : isInActiveGroup && activeGroup ? (
-          <div className="inspector-note-editor">
-            <StickyNote size={13} className="note-icon" />
-            <input
-              type="text"
-              placeholder={`在「${activeGroup.name}」加上備忘（如：預約 19:00）`}
-              value={activeGroup.notes?.[spot.id] || ''}
-              maxLength={MAX_NOTE_LEN}
-              onChange={(e) => onUpdateNote?.(spot.id, e.target.value)}
-            />
-          </div>
+          <>
+            <div className="inspector-note-editor">
+              <StickyNote size={13} className="note-icon" />
+              <input
+                type="text"
+                placeholder={`在「${activeGroup.name}」加上備忘（如：預約 19:00）`}
+                value={activeGroup.notes?.[spot.id] || ''}
+                maxLength={MAX_NOTE_LEN}
+                onChange={(e) => onUpdateNote?.(spot.id, e.target.value)}
+              />
+            </div>
+            {onUpdateSchedule && (() => {
+              const entry = activeGroup.schedule?.[spot.id] || {};
+              const conflictMsg = checkScheduleConflict(spot, entry);
+              return (
+                <div className="spot-schedule-inline-editor">
+                  <span className="spot-schedule-label">
+                    <Calendar size={12} /> 排程
+                  </span>
+                  <select
+                    aria-label="設定行程天數"
+                    value={entry.day || ''}
+                    onChange={(e) => {
+                      const nextDay = e.target.value ? Number(e.target.value) : null;
+                      onUpdateSchedule(spot.id, nextDay, nextDay ? (entry.slot || '') : '');
+                    }}
+                  >
+                    <option value="">不限日</option>
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((d) => (
+                      <option key={d} value={d}>
+                        Day {d}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label="設定行程時段"
+                    value={entry.slot || ''}
+                    disabled={!entry.day}
+                    onChange={(e) => onUpdateSchedule(spot.id, entry.day, e.target.value)}
+                  >
+                    <option value="">全天 / 不限時段</option>
+                    {SCHEDULE_SLOTS.map((sl) => (
+                      <option key={sl} value={sl}>
+                        {SCHEDULE_SLOT_LABELS[sl]}
+                      </option>
+                    ))}
+                  </select>
+                  {conflictMsg && (
+                    <span className="schedule-conflict-badge" title={conflictMsg}>
+                      ⚠️ {conflictMsg}
+                    </span>
+                  )}
+                </div>
+              );
+            })()}
+          </>
         ) : null}
 
         {/* Reference URL Editor for Saved Custom Spot (Tabelog / IG / Website) */}

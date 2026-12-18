@@ -9,6 +9,7 @@ const CollectionsModal = lazy(() => import('./CollectionsModal.jsx'));
 const HotelCompareModal = lazy(() => import('./HotelCompareModal.jsx'));
 const PhrasebookModal = lazy(() => import('./PhrasebookModal.jsx'));
 const CurrencyTaxModal = lazy(() => import('./CurrencyTaxModal.jsx'));
+const TaxReceiptModal = lazy(() => import('./TaxReceiptModal.jsx'));
 
 export default function AppModals({
   compareHotels,
@@ -43,6 +44,15 @@ export default function AppModals({
   currencyModal,
   onSelectTaxFreeBrandOnMap,
   onCloseCurrencyModal,
+  isReceiptModalOpen,
+  receipts,
+  onSaveReceipt,
+  onToggleReceiptFlag,
+  onRemoveReceipt,
+  onClearReceipts,
+  onOpenReceiptModal,
+  onCloseReceiptModal,
+  onOpenCurrencyFromReceipt,
   showToast
 }) {
   return (
@@ -154,8 +164,37 @@ export default function AppModals({
               spotName={currencyModal.spotName || ''}
               spotBrand={currencyModal.spotBrand || ''}
               initialTab={currencyModal.initialTab || 'calc'}
+              receiptsCount={receipts?.length || 0}
+              onSaveReceipt={(payload) => {
+                onSaveReceipt?.(payload);
+                showToast('已存入 2026/11 退稅收據紀錄本');
+              }}
+              onOpenReceiptModal={() => {
+                onCloseCurrencyModal?.();
+                onOpenReceiptModal?.();
+              }}
               onSelectBrandOnMap={onSelectTaxFreeBrandOnMap}
               onClose={onCloseCurrencyModal}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {isReceiptModalOpen && (
+        <ErrorBoundary compact title="退稅收據本載入失敗" onClose={onCloseReceiptModal}>
+          <Suspense fallback={null}>
+            <TaxReceiptModal
+              isOpen={isReceiptModalOpen}
+              receipts={receipts || []}
+              onAddReceipt={(payload) => {
+                onSaveReceipt?.(payload);
+                showToast('已新增退稅收據紀錄');
+              }}
+              onToggleReceiptFlag={onToggleReceiptFlag}
+              onRemoveReceipt={onRemoveReceipt}
+              onClearReceipts={onClearReceipts}
+              onOpenCalc={onOpenCurrencyFromReceipt}
+              onClose={onCloseReceiptModal}
             />
           </Suspense>
         </ErrorBoundary>

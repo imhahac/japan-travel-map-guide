@@ -4,14 +4,18 @@ import { useModalFocusTrap } from '../utils/focusTrap.js';
 import {
   TAX_FREE_SOURCE_UPDATED,
   TAX_FREE_SOURCES,
+  TAX_FREE_PLATFORMS,
+  TAX_FREE_BRAND_RULES,
+  CUSTOM_TAX_FREE_RULE,
   matchTaxFreeBrandRule
 } from '../constants/taxFreeGuide.js';
+import { getTodayJstDateKey } from '../utils/taxReceiptsStorage.js';
 import TaxRefundCalcTab from './taxfree/TaxRefundCalcTab.jsx';
 import TaxFreeTipsTab from './taxfree/TaxFreeTipsTab.jsx';
 import TaxFreeDirectoryTab from './taxfree/TaxFreeDirectoryTab.jsx';
 
 const FX_STORAGE_KEY = 'japan_guide_jpy_fx_rate_v1';
-const BASKET_STORAGE_KEY = 'japan_guide_taxfree_basket_v1';
+const BASKET_STORAGE_KEY = 'japan_guide_taxfree_basket_v2';
 
 function loadInitialRate() {
   try {
@@ -23,16 +27,33 @@ function loadInitialRate() {
   return '0.215';
 }
 
-function loadInitialBasket() {
+function loadInitialBasketByScope(defaultScopeKey) {
   try {
-    const raw = localStorage.getItem(BASKET_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((x) => x && typeof x.jpy === 'number' && x.jpy > 0).slice(0, 30);
+    const rawV2 = localStorage.getItem(BASKET_STORAGE_KEY);
+    if (rawV2) {
+      const parsed = JSON.parse(rawV2);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const clean = {};
+        for (const [key, list] of Object.entries(parsed)) {
+          if (!Array.isArray(list)) continue;
+          const valid = list.filter((x) => x && typeof x.jpy === 'number' && x.jpy > 0).slice(0, 30);
+          if (valid.length > 0) clean[key] = valid;
+        }
+        return clean;
+      }
+    }
+    const rawLegacy = localStorage.getItem('japan_guide_taxfree_basket_v1');
+    if (rawLegacy) {
+      const parsed = JSON.parse(rawLegacy);
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter((x) => x && typeof x.jpy === 'number' && x.jpy > 0).slice(0, 30);
+        if (valid.length > 0) return { [defaultScopeKey]: valid };
+      }
+    }
   } catch {
-    return [];
+    return {};
   }
+  return {};
 }
 
 /**
@@ -43,6 +64,9 @@ export default function CurrencyTaxModal({
   spotName = '',
   spotBrand = '',
   initialTab = 'calc',
+  receiptsCount = 0,
+  onSaveReceipt,
+  onOpenReceiptModal,
   onSelectBrandOnMap,
   onClose
 }) {
@@ -51,6 +75,8 @@ export default function CurrencyTaxModal({
   const [selectedRuleId, setSelectedRuleId] = useState(
     () => matchTaxFreeBrandRule(spotBrand || spotName)?.id || 'donki'
   );
+  const todayJst = getTodayJstDateKey();
+  const scopeKey = `${selectedRuleId}::${todayJst}`;
   const [customFeePct, setCustomFeePct] = useState('1.5');
   const [payoutMethod, setPayoutMethod] = useState('card_jcb_mc');
   const [jpyInput, setJpyInput] = useState('5500');
@@ -60,7 +86,8 @@ export default function CurrencyTaxModal({
   const [priceIncludesTax, setPriceIncludesTax] = useState(true);
   const [cardFeePct, setCardFeePct] = useState(1.5);
   const [itemLabel, setItemLabel] = useState('');
-  const [basket, setBasket] = useState(loadInitialBasket);
+  const [basketByScope, setBasketByScope] = useState(() => loadInitialBasketByScope(`${matchTaxFreeBrandRule(spotBrand || spotName)?.id || 'donki'}::${todayJst}`));
+  const basket = basketByScope[scopeKey] || [];
 
   useModalFocusTrap(isOpen, cardRef);
 
@@ -91,27 +118,55 @@ export default function CurrencyTaxModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify(basket));
+      localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify(basketByScope));
     } catch {
       // ignore
     }
-  }, [basket]);
+  }, [basketByScope]);
 
   if (!isOpen) return null;
 
   const handleAddToBasket = (singleIncludedJpy, singleExcludedJpy) => {
     if (singleExcludedJpy <= 0) return;
-    setBasket((prev) => [
-      ...prev.slice(0, 29),
-      {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        label: itemLabel.trim() || spotName || `商品 #${prev.length + 1}`,
-        jpy: singleIncludedJpy,
-        taxExcludedJpy: singleExcludedJpy,
-        taxRate
-      }
-    ]);
+    setBasketByScope((prev) => {
+      const current = prev[scopeKey] || [];
+      return {
+        ...prev,
+        [scopeKey]: [
+          ...current.slice(0, 29),
+          {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            label: itemLabel.trim() || spotName || `商品 #${current.length + 1}`,
+            jpy: singleIncludedJpy,
+            taxExcludedJpy: singleExcludedJpy,
+            taxRate
+          }
+        ]
+      };
+    });
     setItemLabel('');
+  };
+
+  const handleSaveReceiptFromCalc = (effectiveResult) => {
+    if (!onSaveReceipt || !effectiveResult || effectiveResult.effectiveIncluded <= 0) return;
+    const rule = TAX_FREE_BRAND_RULES.find((r) => r.id === selectedRuleId) || CUSTOM_TAX_FREE_RULE;
+    const plat = TAX_FREE_PLATFORMS[rule.platformId] || TAX_FREE_PLATFORMS.j_taxrefund;
+    onSaveReceipt({
+      storeName: spotName || rule.name,
+      brandId: rule.id,
+      brandName: rule.name,
+      platformId: plat.id,
+      platformName: plat.name,
+      date: todayJst,
+      taxIncludedJpy: effectiveResult.effectiveIncluded,
+      taxExcludedJpy: effectiveResult.effectiveExcluded,
+      estimatedNetRefundJpy: effectiveResult.estimatedNetRefundJpy,
+      payoutMethod,
+      note:
+        basket.length > 0
+          ? `湊單共 ${basket.length} 項（${basket.map((i) => i.label).slice(0, 3).join('、')}）`
+          : itemLabel.trim()
+    });
   };
 
   return (
@@ -183,6 +238,8 @@ export default function CurrencyTaxModal({
           {activeTab === 'calc' && (
             <TaxRefundCalcTab
               spotName={spotName}
+              todayJst={todayJst}
+              receiptsCount={receiptsCount}
               selectedRuleId={selectedRuleId}
               onSelectRuleId={setSelectedRuleId}
               customFeePct={customFeePct}
@@ -205,8 +262,21 @@ export default function CurrencyTaxModal({
               onChangeItemLabel={setItemLabel}
               basket={basket}
               onAddToBasket={handleAddToBasket}
-              onRemoveBasketItem={(id) => setBasket((prev) => prev.filter((item) => item.id !== id))}
-              onClearBasket={() => setBasket([])}
+              onRemoveBasketItem={(id) =>
+                setBasketByScope((prev) => ({
+                  ...prev,
+                  [scopeKey]: (prev[scopeKey] || []).filter((item) => item.id !== id)
+                }))
+              }
+              onClearBasket={() =>
+                setBasketByScope((prev) => {
+                  const next = { ...prev };
+                  delete next[scopeKey];
+                  return next;
+                })
+              }
+              onSaveReceipt={onSaveReceipt ? handleSaveReceiptFromCalc : null}
+              onOpenReceiptModal={onOpenReceiptModal}
             />
           )}
 

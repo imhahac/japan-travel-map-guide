@@ -1,6 +1,7 @@
 :root {
   --primary: #00489d;
   --primary-text: #00489d;
+  --pin-accent: #7c3aed;
   --primary-light: #e8f0fe;
   --primary-hover: #003677;
   --primary-glow: rgba(0, 72, 157, 0.25);
@@ -29,6 +30,7 @@
 [data-theme="dark"] {
   --primary: #2563eb;
   --primary-text: #60a5fa;
+  --pin-accent: #c4b5fd;
   --primary-hover: #1d4ed8;
   --primary-glow: rgba(59, 130, 246, 0.35);
   --accent-amber: #fbbf24;

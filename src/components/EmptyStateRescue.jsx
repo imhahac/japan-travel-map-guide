@@ -31,6 +31,7 @@ export default function EmptyStateRescue({
   onClearStation,
   onResetContextScene,
   onResetOpenNow,
+  onRelaxOutletFilters,
   onResetAllFilters
 }) {
   const trimmedQuery = (searchQuery || '').trim();
@@ -134,6 +135,17 @@ export default function EmptyStateRescue({
           </div>
         )}
 
+        {selectedSubcategory === 'Outlet・大型商場' &&
+          (walkFilter !== 'all' || syncWithMapBounds || selectedStation) &&
+          onRelaxOutletFilters && (
+            <button
+              type="button"
+              onClick={onRelaxOutletFilters}
+              className="rescue-suggestion-btn"
+            >
+              <span>🏬 Outlet 多位於郊區：一鍵放寬步行限制＋顯示全日本 Outlet 門市</span>
+            </button>
+          )}
         {filteredSpotsCount > 0 && syncWithMapBounds && (
           <>
             <button

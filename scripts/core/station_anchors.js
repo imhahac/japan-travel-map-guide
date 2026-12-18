@@ -75,6 +75,13 @@ export const PRECISE_STATION_COORDS = {
   '日本橋站': { lat: 35.682479, lng: 139.773634, prefecture: '東京都', region: '關東', line: '東京地鐵銀座線 / 東西線 / 都營淺草線' },
   '濱松町站': { lat: 35.655391, lng: 139.757135, prefecture: '東京都', region: '關東', line: 'JR山手線 / 京濱東北線 / 東京單軌電車' },
 
+  '南大澤站': { lat: 35.614100, lng: 139.379800, prefecture: '東京都', region: '關東', line: '京王相模原線' },
+  '日暮里站': { lat: 35.727908, lng: 139.771287, prefecture: '東京都', region: '關東', line: 'JR山手線 / 京成電鐵 Skyliner' },
+  '京成上野站': { lat: 35.711232, lng: 139.773571, prefecture: '東京都', region: '關東', line: '京成本線 / Skyliner' },
+  '成田站': { lat: 35.777796, lng: 140.313853, prefecture: '千葉縣', region: '關東', line: 'JR成田線' },
+  '新三鄉站': { lat: 35.858667, lng: 139.869341, prefecture: '埼玉縣', region: '關東', line: 'JR武藏野線' },
+  '越谷LakeTown站': { lat: 35.876220, lng: 139.820219, prefecture: '埼玉縣', region: '關東', line: 'JR武藏野線' },
+
   // 北海道 / 東北
   '札幌站': { lat: 43.068661, lng: 141.350755, prefecture: '北海道', region: '北海道', line: 'JR函館本線 / 地鐵南北線 / 東豐線' },
   '旭川站': { lat: 43.763462, lng: 142.358245, prefecture: '北海道', region: '北海道', line: 'JR函館本線 / 宗谷本線 / 富良野線' },
@@ -82,15 +89,21 @@ export const PRECISE_STATION_COORDS = {
   '青森站': { lat: 40.829871, lng: 140.733472, prefecture: '青森縣', region: '東北', line: 'JR奧羽本線 / 津輕線 / 青之森鐵路' },
   '盛岡站': { lat: 39.701281, lng: 141.136894, prefecture: '岩手縣', region: '東北', line: 'JR東北新幹線 / 東北本線' },
   '仙台站': { lat: 38.260132, lng: 140.882438, prefecture: '宮城縣', region: '東北', line: 'JR東北新幹線 / 東北本線 / 仙台市地下鐵' },
+  '杜關之下站': { lat: 38.165482, lng: 140.895738, prefecture: '宮城縣', region: '東北', line: '仙台機場Access線' },
+  '名取站': { lat: 38.173017, lng: 140.882753, prefecture: '宮城縣', region: '東北', line: 'JR東北本線 / 仙台機場Access線' },
   '秋田站': { lat: 39.716944, lng: 140.129722, prefecture: '秋田縣', region: '東北', line: 'JR秋田新幹線 / 奧羽本線' },
   '山形站': { lat: 38.248333, lng: 140.327500, prefecture: '山形縣', region: '東北', line: 'JR山形新幹線 / 奧羽本線' },
   '郡山站': { lat: 37.398611, lng: 140.388889, prefecture: '福島縣', region: '東北', line: 'JR東北新幹線 / 東北本線 / 磐越西線' },
 
   // 中部 / 北陸
   '名古屋站': { lat: 35.170915, lng: 136.881537, prefecture: '愛知縣', region: '東海・甲信越・北陸', line: 'JR東海道新幹線 / 東海道本線 / 名鐵 / 近鐵' },
+  '中部國際機場站': { lat: 34.859262, lng: 136.816382, prefecture: '愛知縣', region: '東海・甲信越・北陸', line: '名鐵機場線' },
+  '臨空常滑站': { lat: 34.879670, lng: 136.828164, prefecture: '愛知縣', region: '東海・甲信越・北陸', line: '名鐵機場線' },
+  '御殿場站': { lat: 35.299933, lng: 138.934240, prefecture: '靜岡縣', region: '東海・甲信越・北陸', line: 'JR御殿場線' },
   '金澤站': { lat: 36.578056, lng: 136.647778, prefecture: '石川縣', region: '東海・甲信越・北陸', line: 'JR北陸新幹線 / 北陸本線' },
   '富山站': { lat: 36.701389, lng: 137.213333, prefecture: '富山縣', region: '東海・甲信越・北陸', line: 'JR北陸新幹線 / 愛之風富山鐵道' },
   '長野站': { lat: 36.643056, lng: 138.188611, prefecture: '長野縣', region: '東海・甲信越・北陸', line: 'JR北陸新幹線 / 信越本線 / 長野電鐵' },
+  '輕井澤站': { lat: 36.342889, lng: 138.635096, prefecture: '長野縣', region: '東海・甲信越・北陸', line: 'JR北陸新幹線 / 信濃鐵道' },
   '新潟站': { lat: 37.912222, lng: 139.061667, prefecture: '新潟縣', region: '東海・甲信越・北陸', line: 'JR上越新幹線 / 信越本線 / 白新線' },
 
   // 近畿
@@ -98,10 +111,14 @@ export const PRECISE_STATION_COORDS = {
   '大阪站': { lat: 34.702485, lng: 135.495951, prefecture: '大阪府', region: '近畿', line: 'JR大阪環狀線 / JR京都線 / 神戶線' },
   '新大阪站': { lat: 34.733479, lng: 135.500276, prefecture: '大阪府', region: '近畿', line: 'JR東海道新幹線 / 山陽新幹線 / Osaka Metro 御堂筋線' },
   '難波站': { lat: 34.662947, lng: 135.500808, prefecture: '大阪府', region: '近畿', line: '南海電鐵 / 近鐵 / Osaka Metro' },
+  '新今宮站': { lat: 34.650149, lng: 135.501076, prefecture: '大阪府', region: '近畿', line: '南海電鐵 / JR大和路線 / 大阪環狀線' },
+  '門真市站': { lat: 34.738090, lng: 135.583224, prefecture: '大阪府', region: '近畿', line: '京阪本線 / 大阪單軌電車' },
+  '臨空城站': { lat: 34.410308, lng: 135.300117, prefecture: '大阪府', region: '近畿', line: 'JR關西機場線 / 南海機場線' },
   '神戶三宮站': { lat: 34.693498, lng: 135.195484, prefecture: '兵庫縣', region: '近畿', line: 'JR神戶線 / 阪急 / 阪神 / 神戶市營地鐵' },
 
   // 中國・四國
   '廣島站': { lat: 34.397672, lng: 132.475379, prefecture: '廣島縣', region: '中國・四國', line: 'JR山陽新幹線 / 山陽本線 / 廣島電鐵' },
+  '天神川站': { lat: 34.389959, lng: 132.498311, prefecture: '廣島縣', region: '中國・四國', line: 'JR山陽本線 / 吳線' },
   '岡山站': { lat: 34.665319, lng: 133.918451, prefecture: '岡山縣', region: '中國・四國', line: 'JR山陽新幹線 / 山陽本線' },
   '高松站': { lat: 34.350833, lng: 134.046944, prefecture: '香川縣', region: '中國・四國', line: 'JR予讚線 / 高德線' },
   '松山站': { lat: 33.840278, lng: 132.751667, prefecture: '愛媛縣', region: '中國・四國', line: 'JR予讚線 / 伊予鐵道' },
@@ -113,7 +130,10 @@ export const PRECISE_STATION_COORDS = {
   '大分站': { lat: 33.232778, lng: 131.606944, prefecture: '大分縣', region: '九州・沖繩', line: 'JR日豐本線 / 久大本線 / 豐肥本線' },
   '鹿兒島中央站': { lat: 31.583906, lng: 130.541339, prefecture: '鹿兒島縣', region: '九州・沖繩', line: 'JR九州新幹線 / 鹿兒島本線 / 指宿枕崎線' },
   '那霸機場站': { lat: 26.206497, lng: 127.652187, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
-  '縣廳前站': { lat: 26.214444, lng: 127.680000, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' }
+  '赤嶺站': { lat: 26.193289, lng: 127.660348, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
+  '旭橋站': { lat: 26.211910, lng: 127.675515, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
+  '縣廳前站': { lat: 26.214444, lng: 127.680000, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' },
+  '牧志站': { lat: 26.217248, lng: 127.692550, prefecture: '沖繩縣', region: '九州・沖繩', line: '沖繩都市單軌電車線（Yui Rail）' }
 };
 
 // 需徹底排除的無效偽站點（爬蟲缺漏時填寫的假站名）

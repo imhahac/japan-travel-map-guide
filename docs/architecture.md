@@ -1,42 +1,42 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（20,297 筆驗證地標、332 座權威物理車站、6 大領域＋27 類料理類型、8 分片＋`search_lite.json` v2 壓縮、MapLibre GL 60fps 3D 向量地圖 + 離線日語指差卡 + 黃金三角 PK）  
-> **更新日期**：2026-12-15  
+> **版本**：`v0.5.0`（24,280 筆驗證地標、349 座權威物理車站、7 大國際機場、6 大領域＋購物 7 子類＋27 類料理類型、8 分片＋`search_lite.json` v2 15 欄字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本）  
+> **更新日期**：2026-12-18  
 > **維護人員**：`imhahac`
 
 ---
 
 ## 一、系統整體架構圖
 
-本專案採分層解耦架構：`scripts/datagenerate.js` 彙整離線種子與 Google Sheets 雲端覆寫資料，產出供測試回歸驗證的 `src/data/spots.json` 與供前端極速按需載入的 `public/data/` 靜態資產；前端於 `v0.5.0` 完成徹底模組化拆分（Hooks / UI 元件 / 領域樣式表）。
+本專案採分層解耦架構：`scripts/datagenerate.js` 彙整離線種子（含全量日本連鎖與免稅通路）與選填 Google Sheets 雲端覆寫資料，產出供測試回歸驗證的 `src/data/spots.json` 與供前端極速按需載入的 `public/data/` 靜態分片；建置後透過 `vite.config.js` 的 `closeBundle()` 自動將產出資產路徑注入 `dist/sw.js` 提供 100% 離線可用性。
 
 ```mermaid
 graph TD
     subgraph DataSources["資料來源層 Data Sources"]
         A1["Google Sheets 試算表 (20 欄 ID Upsert 合併)"]
-        A2["30+ 官方品牌爬蟲 + 米其林指南 + Tabelog Award/百名店"]
-        A3["GAS Maps / Google Geocoding + GSI 日本國土地理院精準定位"]
+        A2["35+ 官方品牌爬蟲 + 免稅/Outlet/運動通路 + 米其林 + Tabelog Award/百名店"]
+        A3["GAS Maps / Places IDs-Only + GSI 日本國土地理院精準定位"]
     end
 
     subgraph CoreProcessing["核心標準化與品質檢驗 scripts/core & datagenerate.js"]
-        B1["search.js: 47 都道府縣 / 7 大區標準化 + 羅馬拼音別名檢索"]
-        B2["geo.js / station_anchors.js: 1.25x 街廓係數 & 332 物理車站配對"]
-        B3["validator.js: 日本邊界盒 + 海外過濾 + 門牌郵遞區號精準度守門"]
-        B4["taxonomy.js: 6 大類 + 品牌辭典 + 27 類統一料理類型正規化"]
+        B1["search.js: 47 都道府縣 / 座標反推校正 + 羅馬拼音別名檢索"]
+        B2["geo.js / station_anchors.js: 1.25x 街廓係數 & 349 物理車站配對"]
+        B3["validator.js: 日本邊界盒 + 海外過濾 + 門牌地址噪音與郵遞區號守門"]
+        B4["taxonomy.js: 6 大類 + 購物 7 子類優先權 + 27 類料理類型"]
     end
 
     subgraph ShardedStaticData["靜態分片輸出 public/data"]
-        C1["meta_index.json (~66.5 KB): 分類 / 品牌 / 料理類型跨分片統計 + 332 車站"]
-        C2["search_lite.json (~2.0 MB): v2 字典壓縮 12 欄跨分片極速搜尋索引"]
+        C1["meta_index.json (70.9 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 349 車站"]
+        C2["search_lite.json (2898.4 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
         C3["shards/*.json (8 分片): tokyo / kanto_other / hokkaido / tohoku / chubu / kinki / chugoku_shikoku / kyushu_okinawa"]
     end
 
-    subgraph PresentationLayer["前端展現層 React 19 + MapLibre GL 6 + 模組化 Hooks/UI"]
-        D0["Service Worker (public/sw.js): App Shell 快取與離線 JSON 503 降級"]
-        D1["useShardData.js + useMapFilters.js + useUrlShareSync.js: 狀態與分片控制"]
-        D2["ResultsSidebar.jsx + SidebarBanners.jsx + MobileOverlayControls.jsx: 響應式抽屜與情境快篩"]
-        D3["InteractiveMap.jsx + useMapOverlays.js + MapFloatingControls.jsx: WebGL Supercluster + WebGL 回復"]
-        D4["AppModals.jsx: Collections / HotelCompare (黃金三角) / Phrasebook (指差卡) / Embed / Taxi"]
+    subgraph PresentationLayer["前端展現層 React 19 + MapLibre GL 6 + Strict CSP"]
+        D0["Service Worker (public/sw.js): Vite 自動注入 Precache 資產與離線降級"]
+        D1["useShardData / useMapFilters / useUrlShareSync / useTaxReceipts"]
+        D2["ResultsSidebar / SidebarBanners / MapSearchBar + MapSearchResultsSection"]
+        D3["InteractiveMap + useMapOverlays + MapFloatingControls (含離線車站圓點圖層)"]
+        D4["AppModals: TaxReceiptModal / CurrencyTaxModal / Collections / HotelCompare / Phrasebook / Embed / Taxi"]
     end
 
     A1 --> B1
@@ -56,85 +56,79 @@ graph TD
 
 ---
 
-## 二、前端模組分層結構 (`v0.5.0`)
+## 二、前端模組與樣式分層結構
 
 ```text
 src/
-├── App.jsx                         # 頂層狀態組裝與雙欄舞台編排 (<1,000 行)
+├── App.jsx                         # 頂層狀態組裝與雙欄舞台編排
 ├── hooks/
-│   ├── useMapFilters.js            # 全站篩選狀態、探索模式判斷、clearConditionFilters、useFilteredSpots
-│   ├── useUrlShareSync.js          # #share= 解碼載入與 ?cat=&scene=&open=&spot= 網址參數雙向同步
-│   ├── useShardData.js             # 8 區分片與 search_lite.json 按需載入
-│   ├── useCollectionsState.js      # 多分組口袋名單、Day/時段排程、已去過打卡持久化
+│   ├── useMapFilters.js            # 全站篩選狀態、scope-key 分頁重設、clearConditionFilters、useFilteredSpots
+│   ├── useUrlShareSync.js          # #share= 解碼載入與 ?cat=&sub=&scene=&open=&spot= 網址雙向同步
+│   ├── useShardData.js             # 8 區分片與 search_lite.json 按需載入（含子分類變動補載）
+│   ├── useCollectionsState.js      # 多分組口袋名單、Day/時段排程、已去過打卡持久化 (Ref 同步上限保護)
+│   ├── useTaxReceipts.js           # 2026/11 退稅收據紀錄本持久化狀態與雙狀態切換
 │   ├── useNearbyGps.js             # GPS 定位權限與 ref 化分片補載（無循環相依）
-│   └── useMapOverlays.js           # MapLibre 資料源、圓圈半徑、路線與 DOM 圖釘副作用同步
+│   └── useMapOverlays.js           # MapLibre 資料源、圓圈半徑、路線與 Popup 圖片容錯同步
 ├── components/
-│   ├── ResultsSidebar.jsx          # 結果側欄（頂部情境條、分類/地區過濾、詳情看板、卡片捲動區）
-│   ├── SidebarBanners.jsx          # 分享預覽、口袋分組、GPS 半徑、車站與外部搜尋多點提示橫幅
-│   ├── MobileOverlayControls.jsx   # 手機 peek 預覽卡與三段式抽屜浮動切換控制
-│   ├── AppModals.jsx               # 飯店 PK 比較托盤與 6 個 Modal 統一掛載
-│   ├── InteractiveMap.jsx          # MapLibre 實例初始化、WebGL 回復、ResizeObserver 與備援切換
-│   ├── MapFloatingControls.jsx     # 右上圖層選單（含外部點擊/Esc 關閉）、3D、定位與手動插針控制
-│   └── ...                         # Navbar / WelcomeExplorer / MapSearchBar / SpotCard / SpotInspector / PhrasebookModal 等
+│   ├── MapSearchBar.jsx            # 懸浮搜尋列、快速分類膠囊、外部點搜尋與 `/` 快捷鍵
+│   ├── MapSearchResultsSection.jsx # 下拉多實體建議渲染（機場 / 車站 / 品牌 / 縣市 / 地標）
+│   ├── CurrencyTaxModal.jsx        # 2026/11 新制退稅攻略中心（結帳試算 / 避坑 Tips / 0%名店與優惠券）
+│   ├── TaxReceiptModal.jsx         # 獨立「退稅收據紀錄本」工具視窗（JPrefund 警示與過海關/入帳追蹤）
+│   ├── ResultsSidebar.jsx          # 結果側欄（情境條、分類/地區過濾、詳情看板、卡片捲動區）
+│   ├── SidebarBanners.jsx          # 分享預覽、口袋分組（飯店起點順路排）、機場直達跳轉、Coin Locker
+│   ├── MobileOverlayControls.jsx   # 手機 peek 預覽卡（React 狀態圖失敗備援）與三段式抽屜浮動切換
+│   ├── AppModals.jsx               # 飯店 PK 比較托盤與 7 個 Modal 統一按需掛載
+│   ├── InteractiveMap.jsx          # MapLibre 實例、WebGL 回復、ResizeObserver 與離線圖資備援
+│   └── ...                         # Navbar / WelcomeExplorer / SpotCard / SpotInspector / PhrasebookModal 等
 └── styles/                         # 依 Cascading 順序於 src/main.jsx 匯入
-    ├── tokens.css                  # 設計 Token（亮暗色主題變數）
-    ├── layout.css                  # app-container / main-content (overflow: clip 防誤捲動)
+    ├── tokens.css                  # 設計 Token（亮暗色主題與 --primary-text / --pin-accent 高對比變數）
+    ├── layout.css                  # app-container / main-content / 版本資訊氣泡與暗黑地圖屬性條
     ├── components.css              # 側欄工具列、詳情檢視器、SpotCard 與桌面控制列
-    ├── mobile_drawer.css           # 手機導覽、精簡橫向卡片與窄螢幕響應式覆寫
+    ├── inspector.css               # 詳情資訊排版與內嵌 Day N / 時段排程編輯條
+    ├── mobile_drawer.css           # 手機導覽、精簡橫向卡片、行動端 inline badge 與窄螢幕覆寫
     ├── map_search.css              # 懸浮搜尋列、多實體下拉選單與三段式底欄高度
     ├── collections.css             # 分組列與 Collections/QR 管理視窗
     ├── features_explore.css        # 探索首頁、版本膠囊、計程車卡、飯店 PK 與手動插針樣式
-    └── features_ux.css             # 路線排程、暗黑 Popup、料理標籤、360° Embed、情境列與指差卡樣式
+    ├── features_ux.css             # 路線排程、暗黑 Popup、料理標籤、360° Embed、情境列與指差卡
+    ├── modals_tools.css            # 共用對話框、日語指差卡與飯店 PK 比較樣式
+    ├── taxfree_center.css          # 2026/11 新制退稅中心三分頁、系統警示條與詳情退稅卡
+    └── tax_receipt_modal.css       # 獨立退稅收據紀錄本統計卡與核對清單樣式
 ```
 
 ---
 
-## 三、核心地理與業務演算法
+## 三、核心地理、分類與退稅演算法
 
 ### 1. Haversine 球面距離與 1.25x 日本街廓繞行模型 (`scripts/core/geo.js`)
 - 以地球平均半徑 $R = 6,371,000$ 公尺計算球面距離 $d$。
 - 依日本國土交通省都市計畫標準與日本不動產公正競爭規約（步行時速 80 公尺／分鐘）：
-  $$\text{實際步行距離} = d \times 1.25$$
-  $$\text{步行分鐘數} = \left\lceil \frac{\text{實際步行距離}}{80} \right\rceil$$
+  $$\text{實際步行距離} = d \times 1.25, \qquad \text{步行分鐘數} = \left\lceil \frac{\text{實際步行距離}}{80} \right\rceil$$
 
 ### 2. 車站權威主檔與生活圈歸戶 (`scripts/core/station_anchors.js`)
-- 全站收錄 **332 座權威物理車站**（600m 內優先綁定、2,500m 內取最近車站、超過 2,500m 歸類為 `周邊生活圈`）。
-- 前端點擊車站後繪製 `300m`、`500m`、`1,000m` 多環步行光圈。
+- 全站收錄 **349 座權威物理車站**（涵蓋主要 JR / 地下鐵、機場線、Outlet／觀光近郊樞紐如 `臨空城站`、`中部國際機場站`、`御殿場站`、`輕井澤站`、`越谷LakeTown站` 等）。
+- `datagenerate.js` 依 600m 內優先綁定、2,500m 內取最近車站、超過 2,500m 統一覆寫舊字串為 `周邊生活圈` 並保證鄰近車站文字與物理距離一致。
 
-### 3. 三態保守型日本時間 (JST) 營業與情境過濾 (`src/utils/features.js`、`src/utils/contextModes.js`)
-- **`evaluateJapanOpenStatus(openingHours, nowDate)`**：使用 `Intl.DateTimeFormat(..., { timeZone: 'Asia/Tokyo' })` 解析當前日本星期與分鐘數，回傳 `'open_24h' | 'open' | 'closed' | 'unknown'`；遇 `※`、不定休、`L.O.` 等例外文字強制回傳 `'unknown'` 不誤判。
-- **`spotMatchesContextScene(spot, sceneId)`**：
-  - `late_night`：便利商店、`24H`、營業至 `23:00`～`04:00` 或已知宵夜連鎖。
-  - `rainy_indoor`：以 `INDOOR_DIRECT_REGEX` 嚴格比對車站地下街／共構標籤且步行 `<= 3` 分鐘。
-  - `airport_arrival`：比對 22 座機場快線直達樞紐站（`AIRPORT_EXPRESS_HUB_STATIONS`）且步行 `<= 8` 分鐘。
-
-### 4. 飯店「黃金三角 4 維度」評分 (`src/utils/hotelCompare.js`)
-- 保留原有 500m 車站／美食（含 `Tabelog名店`）／購物／超商數，並針對最多 3 間候選飯店即時計算：
-  - **交通與機場直達（25 分）**：最近車站步行分鐘數 ＋ `isAirportHub`（650m 內鄰近機場快線樞紐加分）。
-  - **美食與名店（25 分）**：500m 美食餐廳密度 ＋ 1km 內 `米其林餐廳`／`Tabelog名店`（`gourmetPrestigeCount`）。
-  - **深夜宵夜機能（25 分）**：500m 內符合 `late_night` 店數（`lateNightCount`）＋ 超商數。
-  - **採買機能覆蓋（25 分）**：500m 購物藥妝密度 ＋ 800m 不重複連鎖購物品牌數（`shoppingBrandCount`）。
-
-### 5. 多日行程排程衝突與 Tabelog 精準防偏移 (`src/utils/collections.js`、`crawl_tabelog.js`)
-- **行程排程與衝突檢驗**：每個口袋分組持久化 `schedule: { [spotId]: { day: 1..14, slot } }`，於 `checkScheduleConflict(spot, slotInfo)` 以各時段代表時刻保守比對已知營業時間區間（含 24H 與例外語句排除不誤報）。
-- **Tabelog 三重防偏移守門**：強制日本邊界盒、`isPrefectureConsistent()` 與 `isPreciseJapaneseAddress()`（郵遞區號 + 丁目/番地），並於部分模式使用 `mergeSeedSpotsPreservingAward` 保留既有 Award 等級。
-
----
-
-## 四、三層分類架構與「料理類型」升級 (`src/constants/taxonomy.js`)
-
+### 3. 三層分類與商場館內品牌優先權 (`src/constants/taxonomy.js`)
 ```mermaid
 flowchart LR
     T1["Tier 1 六大領域"] --> T2["Tier 2 子分類 / 榮譽等級"] --> T3["Tier 3 動態晶片列"]
-    T1 --> C1["飯店旅館 (634) / 購物藥妝 (6,804) / 在地美食 (10,849) / 便利商店 (23)"] --> B1["連鎖品牌晶片"]
+    T1 --> C1["飯店旅館 (634) / 購物藥妝 7子類 (7,943) / 在地美食 (12,119) / 便利商店 (1,597)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
     T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (919)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
 ```
+- **購物藥妝 7 子分類與商場優先序**：於 `determineSubcategory` 嚴格規定館內品牌（如 `UNIQLO ららぽーとTOKYO-BAY店` → `流行服飾`、`DAISO イオンモール幕張新都心店` → `平價百貨`）優先歸屬自身業態，僅商場／Outlet 本體或無專營品牌歸類才判定為 `Outlet・大型商場`，確保跨門市不誤標。
+
+### 4. 三態日本時間 (JST) 營業狀態與深夜校正 (`src/utils/features.js`、`src/utils/contextModes.js`)
+- **`evaluateJapanOpenStatus(openingHours, nowDate)`**：支援 `Asia/Tokyo` 國定假日（祝日）、日文星期範圍與午休時段 `L.O.` 警示。
+- **`spotMatchesContextScene(spot, sceneId)`**：`late_night` 修正為若地標已具備明確營業時間且於 22:59 前打烊（例：`07:00～21:00`），即使屬於牛丼或超商品牌亦不納入深夜急救；僅無明確營業時間之已知宵夜連鎖與 24H 店列入。
+
+### 5. 2026/11 事後退稅淨額計算與同店當日籃 (`src/constants/taxFreeGuide.js`)
+- `computeNetTaxRefund` 以未稅總額檢核同日同店 `>= ¥5,000` 免稅門檻，依 `feeType`（`percent` 比例制 vs `fixed_jpy` AEON 定額 ¥239）扣除平台費、`J-TaxRefund` 非唐吉訶德門市 VISA 另扣約 `USD 0.7 ≈ ¥105`，以及不支援機場現金之 `PIE VAT` 防呆；試算購物籃以 `${ruleId}::${YYYY-MM-DD(JST)}` 為鍵隔離保存。
 
 ---
 
-## 五、全端資安防護與靜態分片規範
+## 四、全端資安防護與靜態分片規範
 
-- **`search_lite.json` v2 12 欄字典壓縮**：維持 20,297 筆全域搜尋索引 ~`2,085.6 KB`（~105 bytes/spot），支援羅馬拼音別名（`ROMAJI_TO_JA_ALIASES`）跨欄位搜尋。
-- **WebGL 與行動端保護**：`webglcontextlost` 保護、`gsi_pale` 單次容錯切換、`.app-container` / `.main-content` 設為 `overflow: clip` 且列表改以容器內部 `scrollTo` 捲動。
-- **純向量 PNG 匯出 (`src/utils/achievementCard.js`)**：Canvas 圖卡僅使用漸層與向量文字繪製，絕不匯入外部跨域圖片以免觸發 Tainted Canvas SecurityError。
-- **Google Sheets / URL / SSRF 防禦**：`gas/Code.gs` Fail-Closed `WEBHOOK_SECRET`、工作表白名單、公式注入中和（CSV 與 Sheet）、URL 白名單（含 `?scene=` 與 `?open=1`）、`#share=` 128KB 解壓縮上限。
+- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），24,280 筆總索引體積維持 `2898.4 KB`（`meta_index.json` `70.9 KB`）。
+- **嚴格 Content Security Policy (`public/_headers`)**：限制 `script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`，並全面移除 Popup `<img>` 之行內 `onerror`，改由 `attachPopupImageFallback` 掛載 DOM 事件；Canvas 成就圖卡純向量繪製防止跨域污染。
+- **WebGL 與離線矢量車站圖層**：`webglcontextlost` 恢復機制＋國土地理院 `gsi_pale` 備援＋無網路時啟用 `buildOfflineFallbackStyle`（含日本列島多邊形與 `offline-stations-circle` 主要車站／機場圓點，零外部字體依賴）。
+- **GAS Webhook 與 Worker 強化 (`gas/Code.gs`、`workers/apa-crawler/src/index.js`)**：常數時間密鑰比較、停用 GET `getQueue` 暴露秘密與未授權 `sheetSummary` 列數回傳、`upsert` URL 欄位強制 `http(s)://` 檢查、公式注入中和與 Worker `maxGeocodeRequests` 子請求配額保護。

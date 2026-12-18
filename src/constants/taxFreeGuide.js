@@ -695,6 +695,24 @@ export const TAX_FREE_BRAND_RULES = [
     zeroFeeEligible: false,
     inMapBrandId: '沖繩 ASHIBINAA'
   },
+  {
+    id: 'premium-outlets',
+    name: 'Premium Outlets（御殿場・臨空・佐野等）',
+    brandMatch: 'Premium Outlets',
+    aliases: ['Premium Outlets', '御殿場', '臨空城', '佐野', 'Rinku', 'Gotemba', 'Sano'],
+    categoryType: 'outlet_mall',
+    platformId: 'global_blue',
+    altPlatformNote: '各品牌專櫃個別辦理或依館別指定平台（部分專櫃為 J-TaxRefund / Global Blue 1.5%～2.3%）。',
+    taxFreeScope: 'mall_counter',
+    feeType: 'percent',
+    feeValue: 1.5,
+    feeNote: '三菱地所 Premium Outlets（御殿場・臨空・佐野等）採專櫃個別退稅或指定櫃台辦理，手續費依專櫃約 1.5%～2.3%；出發前記得先於官網或服務中心掃碼領取旅客電子折扣券！',
+    visaAbsorbed: false,
+    couponSummary: '官網 / 服務中心掃碼領取旅客專屬 5%～10% 折扣券',
+    couponUrl: 'https://www.premiumoutlets.co.jp/',
+    zeroFeeEligible: false,
+    inMapBrandId: null
+  },
 
   // ── 較高手續費 / 定額制參考對照 ──
   {

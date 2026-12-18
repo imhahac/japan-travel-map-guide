@@ -10,7 +10,7 @@ import SidebarBanners from './SidebarBanners';
 import { calculateDistance } from '../utils/geo.js';
 import { getContextualFeatureDefs } from '../utils/features.js';
 import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
-import { formatDistanceWalk } from '../utils/nearby.js';
+import { formatDistanceWalk, isMobileViewport } from '../utils/nearby.js';
 import { buildTransitHopUrl } from '../utils/navigation.js';
 
 export default function ResultsSidebar({
@@ -63,6 +63,7 @@ export default function ResultsSidebar({
   onCloseSharedPreview,
   onImportSharedPreview,
   onOpenCollectionsModal,
+  onSelectStationByName,
   onSelectSpot,
   onHoverSpot,
   onToggleFavorite,
@@ -114,7 +115,7 @@ export default function ResultsSidebar({
   } = filters;
 
   const collapseOnMobileIfNeeded = (val) => {
-    if (val !== 'all' && typeof window !== 'undefined' && window.innerWidth <= 860) {
+    if (val !== 'all' && isMobileViewport()) {
       onToggleFiltersExpanded(false);
     }
   };
@@ -177,6 +178,7 @@ export default function ResultsSidebar({
             onCopyAddress={onCopyAddress}
             onUpdateNote={onUpdateNote}
             onUpdateCustomUrl={onUpdateCustomUrl}
+            onUpdateSchedule={onUpdateSchedule}
             onOpenTaxiCard={onOpenTaxiCard}
             onOpenEmbedPreview={onOpenEmbedPreview}
             onOpenPhrasebook={onOpenPhrasebook}
@@ -303,10 +305,16 @@ export default function ResultsSidebar({
               selectedPrefecture={selectedPrefecture}
               walkFilter={walkFilter}
               onSelectRegion={onSelectRegionAndFly}
-              onSelectPrefecture={(pref) => onSelectPrefectureAndFly(pref, selectedRegion)}
+              onSelectPrefecture={(pref) => {
+                onSelectPrefectureAndFly(pref, selectedRegion);
+                if (pref !== '全部都道府縣') collapseOnMobileIfNeeded(pref);
+              }}
               onSelectWalkFilter={(w) => {
                 setWalkFilter(w);
-                if (w !== 'all') setHasUserInteracted(true);
+                if (w !== 'all') {
+                  setHasUserInteracted(true);
+                  collapseOnMobileIfNeeded(w);
+                }
               }}
             />
 
@@ -357,6 +365,7 @@ export default function ResultsSidebar({
           onToggleNearby={onToggleNearby}
           selectedStation={selectedStation}
           onClearStation={() => setSelectedStation(null)}
+          onSelectStationByName={onSelectStationByName}
           externalPins={externalPins}
           onClearExternalPins={() => {
             setExternalPins([]);
@@ -369,6 +378,7 @@ export default function ResultsSidebar({
           }}
         />
 
+        {!isFiltersExpanded && (
         <ActiveFiltersStrip
           activeFilterCount={activeFilterCount}
           showFavoritesOnly={showFavoritesOnly}
@@ -431,6 +441,7 @@ export default function ResultsSidebar({
             if (activeFilterCount <= 1) { setSelectedSpot(null); setHasUserInteracted(false); }
           }}
         />
+        )}
 
         <div className="stats-control-bar">
           <div className="stats-summary-text">
@@ -559,6 +570,11 @@ export default function ResultsSidebar({
             onClearStation={() => setSelectedStation(null)}
             onResetContextScene={() => setContextScene('all')}
             onResetOpenNow={() => setOpenNowOnly(false)}
+            onRelaxOutletFilters={() => {
+              setWalkFilter('all');
+              setSyncWithMapBounds(false);
+              setSelectedStation(null);
+            }}
             onResetAllFilters={onResetAllFilters}
           />
         ) : (

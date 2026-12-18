@@ -105,8 +105,30 @@ const ROMAJI_TO_JA_ALIASES = {
   donki: '唐吉訶德',
   donquijote: '唐吉訶德',
   matsukiyo: '松本清',
+  daikoku: '大國藥妝',
+  satudora: '札幌藥妝',
+  takeya: '多慶屋',
+  bic: 'bic camera',
+  biccamera: 'bic camera',
   yodobashi: '友都八喜',
+  uniqlo: 'uniqlo',
+  muji: '無印良品',
+  loft: 'loft',
+  '3coins': '3coins',
   daiso: 'daiso',
+  lalaport: 'lalaport',
+  mitsui: '三井 outlet',
+  aeon: 'aeon',
+  abcmart: 'abc-mart',
+  xebio: 'xebio',
+  alpen: 'alpen',
+  onitsuka: '鬼塚虎',
+  afuri: 'afuri',
+  jojoen: '敘敘苑',
+  kamukura: '神座',
+  shakeshack: 'shake shack',
+  wendys: 'wendy',
+  bluebottle: '藍瓶',
   ramen: '拉麵',
   sushi: '壽司',
   udon: '烏龍麵',
@@ -151,8 +173,8 @@ const PREF_REPLACE_MAP = [
   [/徳島/g, '德島'],
   [/埼玉/g, '埼玉'],
   [/大阪(?!府)/g, '大阪府'],
-  [/京都(?!府)/g, '京都府'],
-  [/東京(?!都)/g, '東京都']
+  [/東京(?!都)/g, '東京都'],
+  [/京都(?!府)/g, '京都府']
 ];
 
 const REGION_ALIAS_MAP = {
@@ -222,28 +244,33 @@ export function normalizePrefecture(rawPref, address = '', name = '', lat = null
     return candidate;
   }
 
-  // Try matching canonical prefecture inside candidate, address first, then name
-  const probes = [clean(`${rawPref || ''} ${address || ''}`), clean(`${name || ''}`)].filter(Boolean);
-  for (const p of probes) {
+  // 1. 先比對 rawPref 與 address（絕不讓店名如「京都勝牛 渋谷店」先搶判縣市）
+  const addrProbe = clean(`${rawPref || ''} ${address || ''}`).trim();
+  if (addrProbe) {
     for (const pref of CANONICAL_PREFECTURES) {
-      if (p.includes(pref)) {
-        return pref;
-      }
+      if (addrProbe.includes(pref)) return pref;
     }
-  }
-  // Try matching without 縣/府/都 suffix in address first, then name
-  for (const p of probes) {
     for (const pref of CANONICAL_PREFECTURES) {
       const stem = pref.replace(/[都府縣]$/, '');
-      if (stem.length >= 2 && p.includes(stem)) {
-        return pref;
-      }
+      if (stem.length >= 2 && addrProbe.includes(stem)) return pref;
     }
   }
 
-  // Fallback: infer from valid Japan coordinates so zero legitimate Japan spots remain in '其他'
-  if (typeof lat === 'number' && typeof lng === 'number' && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146) {
+  // 2. 次優先：透過已驗證之日本國土座標反推行政區
+  if (typeof lat === 'number' && typeof lng === 'number' && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 154) {
     return inferPrefectureFromCoords(lat, lng);
+  }
+
+  // 3. 最後才由店名文字兜底推斷
+  const nameProbe = clean(name || '');
+  if (nameProbe) {
+    for (const pref of CANONICAL_PREFECTURES) {
+      if (nameProbe.includes(pref)) return pref;
+    }
+    for (const pref of CANONICAL_PREFECTURES) {
+      const stem = pref.replace(/[都府縣]$/, '');
+      if (stem.length >= 2 && nameProbe.includes(stem)) return pref;
+    }
   }
 
   return candidate || '其他';

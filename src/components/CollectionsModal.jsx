@@ -26,6 +26,7 @@ import {
   MAX_QR_URL_LENGTH,
   MAX_GROUP_NAME_LEN
 } from '../utils/collections.js';
+import { getLoadedShardIds } from '../utils/dataLoader.js';
 import {
   computeTravelAchievements,
   renderAchievementCardDataUrl
@@ -247,10 +248,18 @@ export default function CollectionsModal({
     setPreloadSummary(`正在預載「${label}」離線資料...`);
     try {
       await ensureShardsLoaded(shardIds);
-      await Promise.allSettled([
+      const loadedNow = new Set(getLoadedShardIds());
+      const missingShards = (shardIds || []).filter((id) => !loadedNow.has(id));
+      if (missingShards.length > 0) {
+        throw new Error(`Missing shards: ${missingShards.join(',')}`);
+      }
+      const [metaRes, liteRes] = await Promise.all([
         fetch('./data/meta_index.json'),
         fetch('./data/search_lite.json')
       ]);
+      if (!metaRes.ok || !liteRes.ok) {
+        throw new Error('Failed to precache index JSON');
+      }
       if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
         const est = await navigator.storage.estimate().catch(() => null);
         if (typeof est?.usage === 'number') {

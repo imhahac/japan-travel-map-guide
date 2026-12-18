@@ -33,7 +33,7 @@
 .filter-pill-tag.brand-tag {
   border-color: var(--primary);
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* Empty State Rescue Suggestions */
@@ -45,7 +45,7 @@
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
   text-align: left;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -138,7 +138,7 @@
 .map-search-icon {
   position: absolute;
   left: 0.9rem;
-  color: var(--primary);
+  color: var(--primary-text);
   pointer-events: none;
   flex-shrink: 0;
 }
@@ -312,7 +312,7 @@
 
 .map-search-section-header .section-count {
   font-size: 0.7rem;
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 700;
 }
 
@@ -379,7 +379,7 @@
 
 .item-icon-badge.spot {
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .item-muted-icon {
@@ -425,7 +425,7 @@
   flex-shrink: 0;
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .item-inview-badge {
@@ -460,7 +460,7 @@
 .popular-tag-chip:hover {
   border-color: var(--primary);
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .map-search-submit-row {
@@ -468,7 +468,7 @@
   border: none;
   border-top: 1px solid var(--border);
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
   padding: 0.68rem 0.9rem;
   display: flex;
   align-items: center;
@@ -597,7 +597,7 @@
 .filter-pill-tag.search-tag {
   border-color: var(--primary);
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* Mobile Overrides for Floating Map Search Bar */
@@ -670,7 +670,7 @@
   gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .nearby-radius-pills {
@@ -783,3 +783,8 @@
   }
 }
 
+
+[data-theme="dark"] .item-icon-badge.brand {
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.18) !important;
+}

@@ -275,30 +275,45 @@ export async function crawlDaikoku(stationsList = [], { verbose = true } = {}) {
 // -------------------------------------------------------------------------
 // 3. 三井 Outlet Park & LaLaport - https://mitsui-shopping-park.com/
 // -------------------------------------------------------------------------
-function extractPostalAndAddr(html) {
+function cleanFacilityAddressText(raw = '') {
+  return String(raw || '')
+    .replace(/Google\s*Map/gi, '')
+    .replace(/[\s\u3000]+/g, ' ')
+    .replace(/\s*(※|【|電話(?:番号)?|TEL|営業時間|受付時間|Map|Google|アクセス|代表|お問い合わせ|高速道路でお越し|©).*$/i, '')
+    .trim();
+}
+
+function isParkingOrTrafficNoise(text = '') {
+  return /(提携P|提携駐車場|最大料金|ホテルスプリングス|駐車料金)/.test(String(text || ''));
+}
+
+export function extractPostalAndAddr(html) {
   const $ = cheerio.load(html);
   let postal = '';
   let addr = '';
   let phone = '';
   $('dl').each((_, dl) => {
     const dtText = $(dl).find('dt').first().text().trim();
-    const ddText = $(dl).find('dd').first().text().replace(/Google\s*Map/gi, '').replace(/[\s\u3000]+/g, ' ').trim();
-    if (/〒\d{3}-\d{4}/.test(dtText) && ddText && !addr) {
+    const rawDd = $(dl).find('dd').first().text();
+    const ddText = cleanFacilityAddressText(rawDd);
+    if (/〒\d{3}-\d{4}/.test(dtText) && ddText && !addr && !isParkingOrTrafficNoise(rawDd)) {
       postal = dtText.match(/〒\d{3}-\d{4}/)[0];
       addr = ddText;
     } else if (/電話番号/.test(dtText) && ddText && !phone) {
-      const pm = ddText.match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
+      const pm = rawDd.match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
       if (pm) phone = pm[0];
     }
   });
   if (!addr) {
     const bodyTxt = $('body').text().replace(/[\s\u3000]+/g, ' ');
-    const am = bodyTxt.match(/〒(\d{3}-\d{4})\s*([^\s〒]{2,6}[都道府県][^\n〒]{3,55})/);
-    if (am) {
-      postal = `〒${am[1]}`;
-      addr = am[2]
-        .replace(/\s*(電話(?:番号)?|TEL|営業時間|Map|Google|アクセス|代表|お問い合わせ|©).*$/i, '')
-        .trim();
+    for (const am of bodyTxt.matchAll(/〒(\d{3}-\d{4})\s*([^\s〒]{2,6}[都道府県][^\n〒]{3,55})/g)) {
+      if (isParkingOrTrafficNoise(am[2])) continue;
+      const cleaned = cleanFacilityAddressText(am[2]);
+      if (cleaned.length >= 6) {
+        postal = `〒${am[1]}`;
+        addr = cleaned;
+        break;
+      }
     }
     if (!phone) {
       const pm = bodyTxt.match(/(?:電話番号|TEL)\s*[:：]?\s*(0\d{1,4}-\d{1,4}-\d{3,4})/i);
@@ -326,8 +341,10 @@ async function scrapeMitsuiGroup(basePath, brandName, idPrefix, defaultTags, not
 
   const results = await runPool([...slugs], 5, async (slug) => {
     const baseUrl = `https://mitsui-shopping-park.com/${basePath}/${slug}/`;
-    const accessRes = await fetchWithRetry(`${baseUrl}access/`, {}, 2, 9000).catch(() => null);
-    const rootRes = await fetchWithRetry(baseUrl, {}, 2, 9000).catch(() => null);
+    const [rootRes, accessRes] = await Promise.all([
+      fetchWithRetry(baseUrl, {}, 2, 9000).catch(() => null),
+      fetchWithRetry(`${baseUrl}access/`, {}, 2, 9000).catch(() => null)
+    ]);
 
     let title = '';
     let postal = '';
@@ -336,13 +353,25 @@ async function scrapeMitsuiGroup(basePath, brandName, idPrefix, defaultTags, not
     let lat = null;
     let lng = null;
 
+    // 1. 優先讀取商場首頁 (baseUrl) 之官方建築本體館址與電話，避免 /access/ 頁之特約停車場或 IC 交通資訊污染座標
+    if (rootRes && rootRes.ok) {
+      const rHtml = await rootRes.text();
+      const parsedR = extractPostalAndAddr(rHtml);
+      title = parsedR.title;
+      postal = parsedR.postal;
+      addr = parsedR.addr;
+      phone = parsedR.phone;
+    }
+
     if (accessRes && accessRes.ok) {
       const aHtml = await accessRes.text();
       const parsed = extractPostalAndAddr(aHtml);
-      title = parsed.title;
-      postal = parsed.postal;
-      addr = parsed.addr;
-      phone = parsed.phone;
+      if (!title || /404|ページが見つかりません/i.test(title)) title = parsed.title;
+      if (!addr) {
+        postal = parsed.postal;
+        addr = parsed.addr;
+      }
+      if (!phone) phone = parsed.phone;
       // 僅採認明確 JS Map 標註之座標（不採任意網頁 float）
       const ll = aHtml.match(/(?:LatLng|center|position)\s*[:(]\s*\{\s*lat\s*:\s*([0-9.]+)\s*,\s*lng\s*:\s*([0-9.]+)|LatLng\(\s*([0-9.]+)\s*,\s*([0-9.]+)/i);
       if (ll) {
@@ -353,17 +382,6 @@ async function scrapeMitsuiGroup(basePath, brandName, idPrefix, defaultTags, not
           lng = cLng;
         }
       }
-    }
-
-    if (rootRes && rootRes.ok && (!addr || !title)) {
-      const rHtml = await rootRes.text();
-      const parsedR = extractPostalAndAddr(rHtml);
-      if (!title || /404|ページが見つかりません/i.test(title)) title = parsedR.title;
-      if (!addr) {
-        postal = parsedR.postal;
-        addr = parsedR.addr;
-      }
-      if (!phone) phone = parsedR.phone;
     }
 
     if (!title || /404|ページが見つかりません/i.test(title) || !addr) return null;
@@ -537,22 +555,23 @@ export async function crawlXebio(stationsList = [], { verbose = true } = {}) {
     let city = '';
     let street = '';
     let phone = '';
+    let openingHours = '';
 
     const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     for (const lm of ldMatches) {
       try {
         const parsed = JSON.parse(lm[1]);
         const node = Array.isArray(parsed['@graph'])
-          ? parsed['@graph'].find((x) => x.address && x.name)
-          : (parsed.address ? parsed : null);
+          ? parsed['@graph'].find((x) => (x.address || x.location?.address) && x.name)
+          : (parsed.address || parsed.location?.address ? parsed : null);
         if (node) {
           name = node.name || '';
-          const a = node.address || {};
+          const a = node.address || node.location?.address || {};
           postal = a.postalCode || '';
           region = a.addressRegion || '';
           city = a.addressLocality || '';
           street = a.streetAddress || '';
-          phone = node.telephone || '';
+          phone = node.telephone || node.location?.telephone || '';
           break;
         }
       } catch {
@@ -560,8 +579,37 @@ export async function crawlXebio(stationsList = [], { verbose = true } = {}) {
       }
     }
 
-    if (!name) return null;
-    const address = `${postal ? `〒${postal} ` : ''}${region}${city}${street}`.trim();
+    if (!name || /閉店|閉館|休業中|CLOSED/i.test(name)) return null;
+
+    const $ = cheerio.load(html);
+    const domPhone = $('a[href^="tel:"]').first().text().replace(/\s+/g, '').trim();
+    if (/^0\d{1,4}-?\d{1,4}-?\d{3,4}$/.test(domPhone)) {
+      phone = domPhone;
+    }
+
+    let fullHtmlAddress = '';
+    $('div, section').each((_, el) => {
+      if (fullHtmlAddress) return;
+      const childrenCount = $(el).children().length;
+      if (childrenCount > 8) return;
+      const txt = $(el).text().replace(/[\s\u3000]+/g, ' ').trim();
+      const am = txt.match(/^(?:住所\s*)?(〒\d{3}-\d{4}\s*[^\n]+?)(?:経路検索|$)/);
+      if (am && am[1].length >= 12 && am[1].length <= 95 && !/電話番号|営業時間/.test(am[1])) {
+        fullHtmlAddress = am[1]
+          .replace(/([都道府県市区町村郡])\s+/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+    });
+
+    const pageText = $('body').text().replace(/[\s\u3000]+/g, ' ');
+    const hrsMatch = pageText.match(/営業時間[\s\S]{0,40}?(\d{1,2}:\d{2}\s*[～~-]\s*\d{1,2}:\d{2})/);
+    if (hrsMatch) {
+      openingHours = hrsMatch[1].replace(/\s+/g, '').replace(/[~-]/g, '～');
+    }
+
+    const fallbackAddr = `${postal ? `〒${postal} ` : ''}${region}${city}${street}`.trim();
+    const address = fullHtmlAddress.length > fallbackAddr.length ? fullHtmlAddress : (fullHtmlAddress || fallbackAddr);
     if (!address) return null;
 
     return formatSpotRecord(
@@ -576,6 +624,7 @@ export async function crawlXebio(stationsList = [], { verbose = true } = {}) {
         lat: Number(lat.toFixed(6)),
         lng: Number(lng.toFixed(6)),
         phone,
+        openingHours,
         officialUrl: url,
         tags: ['免稅', '鞋履・運動', '運動用品'],
         notes: 'Super Sports Xebio 運動用品（退稅手續費約 2.0%，建議結帳先確認店內 Tax-Free 櫃台與優惠券條件）。'
@@ -822,7 +871,7 @@ export async function crawlOnitsukaTiger(stationsList = [], { verbose = true } =
         phone: entry.tel,
         openingHours: entry.hours,
         officialUrl: entry.detailHref,
-        imageUrl: entry.imgSrc,
+        imageUrl: /onitsukatiger\.com/i.test(entry.imgSrc) ? '' : entry.imgSrc,
         tags: ['免稅', '鞋履・運動', '日本潮流鞋履'],
         notes: '鬼塚虎 (Onitsuka Tiger) 官方直營／概念門市（新制退稅手續費約 2.0%，依門市與百貨櫃檯實際免稅規定為準）。'
       },

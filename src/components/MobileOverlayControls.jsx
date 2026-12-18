@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navigation, X, List, Map as MapIcon } from 'lucide-react';
 import { buildWalkingNavUrl } from '../utils/navigation.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
@@ -21,7 +21,9 @@ export default function MobileOverlayControls({
   onSetDrawerSnap,
   onClearSelectedSpot
 }) {
+  const [failedUrl, setFailedUrl] = useState('');
   const safeImageUrl = selectedSpot ? sanitizeHttpUrl(selectedSpot.imageUrl) : '';
+  const showThumbImg = Boolean(safeImageUrl) && failedUrl !== safeImageUrl;
 
   return (
     <>
@@ -39,14 +41,12 @@ export default function MobileOverlayControls({
           tabIndex={0}
         >
           <div className="preview-card-inner">
-            {safeImageUrl ? (
+            {showThumbImg ? (
               <img
                 src={safeImageUrl}
                 alt={selectedSpot.name}
                 className="preview-card-thumb"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                }}
+                onError={() => setFailedUrl(safeImageUrl)}
               />
             ) : (
               <div className="preview-card-thumb preview-card-thumb-fallback" aria-hidden="true">

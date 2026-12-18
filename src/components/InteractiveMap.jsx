@@ -11,7 +11,7 @@ import { useMapOverlays } from '../hooks/useMapOverlays.js';
 import { MAPLIBRE_STYLE_PROVIDERS, buildOfflineFallbackStyle } from '../utils/mapGeoJson.js';
 import { attachCustomMapLayers } from '../utils/mapLayers.js';
 import { escapeHtml } from '../utils/sanitize.js';
-import { buildSpotPopupHtml } from '../utils/mapMarkers.js';
+import { buildSpotPopupHtml, attachPopupImageFallback } from '../utils/mapMarkers.js';
 
 const EMPTY_FC = { type: 'FeatureCollection', features: [] };
 
@@ -194,6 +194,7 @@ export default function InteractiveMap({
         .setLngLat([lng, lat])
         .setHTML(htmlContent)
         .addTo(map);
+      attachPopupImageFallback(popupRef.current);
     };
 
     map.on('style.load', () => {

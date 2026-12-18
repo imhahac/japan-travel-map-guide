@@ -78,7 +78,7 @@ export async function loadMetaIndex() {
  */
 export function hydrateSearchLiteData(raw) {
   if (raw && !Array.isArray(raw) && raw.v === 2 && raw.d && Array.isArray(raw.r)) {
-    const { b = [], c = [], p = [], st = [], sh = [], cu = [] } = raw.d;
+    const { b = [], c = [], p = [], st = [], sh = [], cu = [], sb = [], cw = [], rg = [] } = raw.d;
     return raw.r.map((t) => ({
       id: t[0],
       name: t[1],
@@ -92,6 +92,9 @@ export function hydrateSearchLiteData(raw) {
       lng: t[9],
       shard: sh[t[10]] ?? '',
       cuisine: t[11] !== undefined ? (cu[t[11]] ?? '') : '',
+      subcategory: t[12] !== undefined ? (sb[t[12]] ?? '') : '',
+      address: typeof t[13] === 'number' ? (cw[t[13]] ?? '') : (t[13] || ''),
+      region: t[14] !== undefined ? (rg[t[14]] ?? '') : '',
       _isLite: true
     }));
   }

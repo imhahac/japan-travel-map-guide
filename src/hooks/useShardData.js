@@ -9,6 +9,7 @@ export function useShardData({
   userLocation,
   nearbyRadius,
   selectedCategory = 'all',
+  selectedSubcategory = 'all',
   selectedBrand = 'all',
   selectedCuisine = 'all',
   selectedRegion,
@@ -120,6 +121,7 @@ export function useShardData({
       !selectedStation &&
       (selectedCategory === 'Tabelog名店' ||
         selectedCategory === '米其林餐廳' ||
+        selectedSubcategory !== 'all' ||
         selectedBrand !== 'all' ||
         selectedCuisine !== 'all')
     ) {
@@ -169,6 +171,7 @@ export function useShardData({
     userLocation,
     nearbyRadius,
     selectedCategory,
+    selectedSubcategory,
     selectedBrand,
     selectedCuisine,
     selectedRegion,

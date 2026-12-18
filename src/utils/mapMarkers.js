@@ -78,6 +78,14 @@ export function createUserGpsElement() {
   return el;
 }
 
+export function attachPopupImageFallback(popup) {
+  const img = popup?.getElement?.()?.querySelector('.map-spot-popup-img');
+  if (!img) return;
+  img.addEventListener('error', () => {
+    img.style.display = 'none';
+  }, { once: true });
+}
+
 export function buildSpotPopupHtml(spot) {
   const navUrl = escapeHtml(buildWalkingNavUrl(spot, null, true));
   const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
@@ -180,7 +188,7 @@ export function buildSpotPopupHtml(spot) {
   return `
     <div class="map-spot-popup">
       ${safeImageUrl ? `
-        <img src="${escapeHtml(safeImageUrl)}" class="map-spot-popup-img" onerror="this.style.display='none'" />
+        <img src="${escapeHtml(safeImageUrl)}" class="map-spot-popup-img" />
       ` : ''}
       <div class="map-spot-popup-meta">
         <span class="map-spot-popup-brand" style="background: ${brandBg}; color: ${brandTextColor};">

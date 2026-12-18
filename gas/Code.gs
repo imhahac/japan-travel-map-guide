@@ -52,46 +52,17 @@ const QUEUE_HEADERS = [
 function doGet(e) {
   const params = e ? e.parameter : {};
   const action = params.action || 'status';
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
 
   if (action === 'getQueue') {
-    if (!isAuthorizedSecret(params.secret)) {
-      return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
-    }
-    const queueSheet = ss.getSheetByName('待爬清單');
-    if (!queueSheet) {
-      return jsonResponse({ success: true, queue: [] });
-    }
-    const data = queueSheet.getDataRange().getValues();
-    if (data.length <= 1) {
-      return jsonResponse({ success: true, queue: [] });
-    }
-    const queue = [];
-    for (let i = 1; i < data.length; i++) {
-      const row = data[i];
-      if (row[2] === 'PENDING' || !row[2]) {
-        queue.push({
-          rowNumber: i + 1,
-          url: row[0],
-          category: row[1] || '飯店',
-          status: row[2] || 'PENDING'
-        });
-      }
-    }
-    return jsonResponse({ success: true, queue: queue });
+    return jsonResponse({
+      success: false,
+      error: 'Method Not Allowed: use POST with action="getQueue" so secret is not exposed in URL'
+    });
   }
-
-  // Default: Return sheet status and summary
-  const sheets = ss.getSheets();
-  const summary = {};
-  sheets.forEach(s => {
-    summary[s.getName()] = Math.max(0, s.getLastRow() - 1);
-  });
 
   return jsonResponse({
     success: true,
-    message: 'Japan Travel Map Guide Webhook is ready!',
-    sheetSummary: summary
+    message: 'Japan Travel Map Guide Webhook is ready!'
   });
 }
 
@@ -108,13 +79,32 @@ function sanitizeCellValue(val) {
   return str;
 }
 
+function sanitizeHttpCellUrl(val) {
+  if (!val) return '';
+  const str = String(val).trim();
+  return /^https?:\/\//i.test(str) ? str : '';
+}
+
+function constantTimeEqual(a, b) {
+  const left = String(a || '');
+  const right = String(b || '');
+  const maxLen = Math.max(left.length, right.length);
+  let diff = left.length ^ right.length;
+  for (let i = 0; i < maxLen; i++) {
+    const c1 = i < left.length ? left.charCodeAt(i) : 0;
+    const c2 = i < right.length ? right.charCodeAt(i) : 0;
+    diff |= c1 ^ c2;
+  }
+  return diff === 0;
+}
+
 /**
  * 驗證 Webhook 共用密鑰（請在 Apps Script「專案設定 -> 指令碼屬性」新增 WEBHOOK_SECRET）
  */
 function isAuthorizedSecret(providedSecret) {
   const expected = PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET');
   if (!expected) return false;
-  return String(providedSecret || '') === String(expected);
+  return constantTimeEqual(providedSecret || '', expected);
 }
 
 function doPost(e) {
@@ -225,9 +215,9 @@ function doPost(e) {
           item.address || item.Address || '',
           item.coordinates || item.Coordinates || '',
           item.phone || item.Phone || '',
-          item.bookingUrl || item.BookingUrl || '',
-          item.googleMapUrl || item.GoogleMapUrl || '',
-          item.imageUrl || item.ImageUrl || '',
+          item.bookingUrl || item.BookingUrl ? sanitizeHttpCellUrl(item.bookingUrl || item.BookingUrl) : '',
+          item.googleMapUrl || item.GoogleMapUrl ? sanitizeHttpCellUrl(item.googleMapUrl || item.GoogleMapUrl) : '',
+          item.imageUrl || item.ImageUrl ? sanitizeHttpCellUrl(item.imageUrl || item.ImageUrl) : '',
           item.tags || item.Tags || '',
           item.notes || item.Notes || '',
           item.openingHours || item.OpeningHours || item.hours || '',

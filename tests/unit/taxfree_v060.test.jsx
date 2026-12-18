@@ -8,6 +8,9 @@ import {
 } from '../../src/constants/taxFreeGuide.js';
 import { SUBCATEGORIES_MAP, determineSubcategory } from '../../src/constants/taxonomy.js';
 import { extractSpotFeatures } from '../../src/utils/features.js';
+import { normalizePrefecture } from '../../src/utils/search.js';
+import { getShardsForViewport } from '../../src/utils/shards.js';
+import { hydrateSearchLiteData } from '../../src/utils/dataLoader.js';
 import CategoryFilter from '../../src/components/CategoryFilter.jsx';
 import CurrencyTaxModal from '../../src/components/CurrencyTaxModal.jsx';
 
@@ -198,5 +201,30 @@ describe('v0.6.0 日本新制退稅攻略中心與購物分類升級測試', () 
     // 點「代入費率試算」切換回 Tab 1
     fireEvent.click(screen.getByRole('button', { name: /代入費率試算/ }));
     expect(screen.getByText(/套用商家退稅手續費規格（J-TaxRefund）/)).toBeInTheDocument();
+  });
+
+  it('6. Phase A/B 修正回歸：normalizePrefecture 精度、東京視野不再錯載 chubu 分片與熱海仍保留', () => {
+    expect(normalizePrefecture('東京', '東京都渋谷区道玄坂1-2-3', '京都勝牛 渋谷店', 35.658, 139.701)).toBe('東京都');
+    expect(normalizePrefecture('', '渋谷区道玄坂1-2-3', '京都勝牛 渋谷店', 35.658, 139.701)).toBe('東京都');
+    expect(normalizePrefecture('京都', '京都市中京区', '', 35.01, 135.75)).toBe('京都府');
+
+    // 東京都心視野不應併載中部 chubu 分片
+    const tokyoViewShards = getShardsForViewport({ north: 35.75, south: 35.62, east: 139.82, west: 139.68 });
+    expect(tokyoViewShards).not.toContain('chubu');
+    expect(tokyoViewShards).toContain('tokyo');
+
+    // 熱海／伊東視野應仍命中靜岡東部子框而載入 chubu
+    const atamiShards = getShardsForViewport({ north: 35.15, south: 35.05, east: 139.12, west: 139.02 });
+    expect(atamiShards).toContain('chubu');
+
+    // search_lite v2 hydration 應包含 subcategory / address / region
+    const hydrated = hydrateSearchLiteData({
+      v: 2,
+      d: { b: ['UNIQLO'], c: ['購物藥妝'], p: ['東京都'], st: ['東京站'], sh: ['tokyo'], cu: [''], sb: ['流行服飾'], cw: ['中央区銀座'], rg: ['關東'] },
+      r: [['u1', 'UNIQLO TOKYO', '', 0, 0, 0, 0, 3, 35.67, 139.76, 0, 0, 0, 0, 0]]
+    });
+    expect(hydrated[0].subcategory).toBe('流行服飾');
+    expect(hydrated[0].address).toBe('中央区銀座');
+    expect(hydrated[0].region).toBe('關東');
   });
 });

@@ -9,12 +9,13 @@ const DATA_CACHE = 'japan-map-data-0.4.1-r2';
 const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
 const PRECACHE_SHELL_URLS = ['./', './index.html', './manifest.webmanifest'];
+const PRECACHE_ASSET_URLS = [];
 const PRECACHE_DATA_URLS = ['./data/meta_index.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
-      caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_SHELL_URLS)).catch(() => {}),
+      caches.open(SHELL_CACHE).then((cache) => cache.addAll([...PRECACHE_SHELL_URLS, ...PRECACHE_ASSET_URLS])).catch(() => {}),
       caches.open(DATA_CACHE).then((cache) => cache.addAll(PRECACHE_DATA_URLS)).catch(() => {})
     ]).then(() => self.skipWaiting())
   );
@@ -53,7 +54,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const res = await fetch(request);
           if (res && res.ok) {
-            cache.put(request, res.clone());
+            cache.put(request, res.clone()).catch(() => {});
             return res;
           }
           const cached =
@@ -83,7 +84,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const res = await fetch(request);
           if (res && res.ok) {
-            cache.put(request, res.clone());
+            cache.put(request, res.clone()).catch(() => {});
           }
           return res;
         } catch {
@@ -104,7 +105,7 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy).catch(() => {})).catch(() => {});
           }
           return res;
         })

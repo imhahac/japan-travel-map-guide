@@ -30,6 +30,22 @@ export default defineConfig({
     },
     trace: 'retain-on-failure'
   },
+  projects: [
+    {
+      name: 'desktop-chromium',
+      testMatch: /.*app\.spec\.js/,
+      use: { viewport: { width: 1280, height: 800 }, hasTouch: false }
+    },
+    {
+      name: 'mobile-chromium',
+      testMatch: /.*mobile\.spec\.js/,
+      use: {
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true
+      }
+    }
+  ],
   webServer: {
     command: 'npx vite preview --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173',

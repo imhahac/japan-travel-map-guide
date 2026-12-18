@@ -53,11 +53,23 @@ function emitVersionJsonPlugin() {
     },
     closeBundle() {
       const distSwPath = new URL('./dist/sw.js', import.meta.url)
+      const distAssetsDir = new URL('./dist/assets', import.meta.url)
       if (fs.existsSync(distSwPath)) {
+        let assetUrls = []
+        if (fs.existsSync(distAssetsDir)) {
+          assetUrls = fs
+            .readdirSync(distAssetsDir)
+            .filter((name) => /\.(js|mjs|css)$/.test(name))
+            .map((name) => `./assets/${name}`)
+        }
         const swContent = fs.readFileSync(distSwPath, 'utf8')
         const updated = swContent
           .replace(/japan-map-shell-[^']+/, `japan-map-shell-${pkg.version}-${BUILD_HASH}`)
           .replace(/japan-map-data-[^']+/, `japan-map-data-${pkg.version}-${BUILD_HASH}`)
+          .replace(
+            /const PRECACHE_ASSET_URLS = \[\];/,
+            `const PRECACHE_ASSET_URLS = ${JSON.stringify(assetUrls)};`
+          )
         fs.writeFileSync(distSwPath, updated, 'utf8')
       }
     }

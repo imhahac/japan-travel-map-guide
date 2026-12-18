@@ -5,6 +5,7 @@
 import { escapeHtml } from './sanitize.js';
 import { calculateDistance } from './geo.js';
 import { SCHEDULE_SLOTS, SCHEDULE_SLOT_LABELS } from './collectionsStorage.js';
+import { buildGoogleMapSearchUrl } from './navigation.js';
 
 export function optimizeGroupRouteOrder(state, groupId, spotsById, startPoint = null, targetDay = 'all') {
   const group = state.groups.find((g) => g.id === groupId);
@@ -228,7 +229,7 @@ export function formatGroupAsItineraryText(group, spotsById) {
       const phoneText = spot.phone ? `｜TEL: ${spot.phone}` : '';
       const gmapUrl = spot.lat && spot.lng
         ? `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`
-        : spot.googleMapUrl || '';
+        : spot.googleMapUrl || buildGoogleMapSearchUrl(spot);
       lines.push(`${idx + 1}. ${slotText}${spot.name}${stationText}${phoneText}`);
       if (spot.address) lines.push(`   📍 ${spot.address}`);
       if (note) lines.push(`   📝 ${note}`);

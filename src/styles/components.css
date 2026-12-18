@@ -1,12 +1,12 @@
 /* Search & Filter Toolbar */
 .sidebar-header {
-  padding: 0.55rem 0.85rem;
+  padding: 0.48rem 0.78rem;
   border-bottom: 1px solid var(--border);
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  max-height: 56%;
+  gap: 0.34rem;
+  max-height: 48%;
   overflow-y: auto;
   flex-shrink: 0;
 }
@@ -221,7 +221,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary);
+  color: var(--primary-text);
   margin: 0 auto 0.75rem auto;
 }
 
@@ -258,7 +258,7 @@
   padding: 0.7rem 1rem;
   background: var(--bg-card);
   border: 1.5px solid var(--primary);
-  color: var(--primary);
+  color: var(--primary-text);
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.84rem;
@@ -545,9 +545,16 @@
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
+  max-width: calc(100% - 118px);
   display: flex;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   z-index: 2;
+}
+
+.mobile-route-inline-num,
+.mobile-card-meta-badges {
+  display: none;
 }
 
 .badge-brand {

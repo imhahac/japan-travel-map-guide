@@ -130,7 +130,7 @@ export default function MapFloatingControls({
           title="在地圖手動插針建立自訂私房點（或桌機右鍵／手機長按地圖）"
           aria-label="手動插針建立私房點"
         >
-          <MapPinPlus size={18} color={isPinDropMode ? '#ffffff' : '#7c3aed'} />
+          <MapPinPlus size={18} color={isPinDropMode ? '#ffffff' : 'var(--pin-accent, #7c3aed)'} />
         </button>
       )}
 
@@ -140,7 +140,7 @@ export default function MapFloatingControls({
         title="定位我的目前位置"
         aria-label="定位我的目前位置"
       >
-        <Locate size={18} color="var(--primary)" />
+        <Locate size={18} color="var(--primary-text)" />
       </button>
       <button className="map-control-btn" onClick={onResetJapan} title="重設地圖檢視全日本">
         <RotateCcw size={16} />

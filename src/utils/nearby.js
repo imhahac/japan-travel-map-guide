@@ -2,6 +2,12 @@
  * Phase 2: 旅途現場「我附近有什麼」GPS 工具與三段式底部抽屜狀態機
  */
 
+export const MOBILE_BREAKPOINT_PX = 860;
+
+export function isMobileViewport() {
+  return typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+}
+
 export const NEARBY_RADIUS_OPTIONS = [
   { meters: 500, label: '500m (約6分)' },
   { meters: 1000, label: '1km (約12分)' },

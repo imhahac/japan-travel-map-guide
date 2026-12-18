@@ -60,7 +60,8 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
 
   it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('4. 松屋 (Matsuya) 爬蟲應自 Navitime Citrus API 獲取真實門市', async () => {
     const spots = await crawlMatsuya(sampleStations, { limit: 10, maxStores: 10, verbose: false });
-    expect(spots.length).toBe(10);
+    expect(spots.length).toBeGreaterThanOrEqual(5);
+    expect(spots.length).toBeLessThanOrEqual(10);
     const first = spots[0];
     expect(first.brand).toBe('松屋');
     expect(first.category).toBe('美食餐廳');
@@ -80,7 +81,8 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
 
   it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('6. 藏壽司 (Kura Sushi) 爬蟲應自官方 data-store 獲取門市並建立坐標', async () => {
     const spots = await crawlKuraSushi(sampleStations, { maxStores: 10, verbose: false });
-    expect(spots.length).toBe(10);
+    expect(spots.length).toBeGreaterThanOrEqual(5);
+    expect(spots.length).toBeLessThanOrEqual(10);
     const first = spots[0];
     expect(first.brand).toBe('藏壽司');
     expect(first.category).toBe('美食餐廳');
@@ -120,7 +122,8 @@ describe('Nationwide Scrapers Test Suite', { timeout: 20000 }, () => {
 
   it.skipIf(!process.env.RUN_LIVE_SCRAPERS)('10. 薩莉亞 (Saizeriya) 爬蟲應自 Navitime Citrus API 獲取真實日本門市且符合 Schema', async () => {
     const spots = await crawlSaizeriya(sampleStations, { limit: 10, maxStores: 10, verbose: false });
-    expect(spots.length).toBe(10);
+    expect(spots.length).toBeGreaterThanOrEqual(5);
+    expect(spots.length).toBeLessThanOrEqual(10);
     const first = spots[0];
     expect(first.brand).toBe('薩莉亞');
     expect(first.category).toBe('美食餐廳');

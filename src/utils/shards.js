@@ -37,7 +37,12 @@ export const SHARD_DEFINITIONS = [
     label: '東海・甲信越・北陸',
     region: '東海・甲信越・北陸',
     prefectures: ['愛知縣', '靜岡縣', '岐阜縣', '三重縣', '山梨縣', '長野縣', '新潟縣', '富山縣', '石川縣', '福井縣'],
-    bounds: { south: 33.7, north: 38.6, west: 135.4, east: 140.0 }
+    // 細分主體與靜岡東岸/伊豆南延子框，避開東京都心重疊（省下東京首屏 15.5MB 併載）又不漏熱海/伊東
+    bounds: { south: 33.7, north: 38.6, west: 135.4, east: 139.0 },
+    boundsBoxes: [
+      { south: 33.7, north: 38.6, west: 135.4, east: 139.0 },
+      { south: 34.55, north: 35.25, west: 138.9, east: 139.18 }
+    ]
   },
   {
     id: 'kinki',
@@ -108,10 +113,13 @@ export function getShardsForViewport(viewport) {
   const { north, south, east, west } = viewport;
   const matched = [];
   for (const shard of SHARD_DEFINITIONS) {
-    const b = shard.bounds;
-    const latOverlap = !(north < b.south || south > b.north);
-    const lngOverlap = !(east < b.west || west > b.east);
-    if (latOverlap && lngOverlap) {
+    const boxes = shard.boundsBoxes || [shard.bounds];
+    const hit = boxes.some((b) => {
+      const latOverlap = !(north < b.south || south > b.north);
+      const lngOverlap = !(east < b.west || west > b.east);
+      return latOverlap && lngOverlap;
+    });
+    if (hit) {
       matched.push(shard.id);
     }
   }

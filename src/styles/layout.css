@@ -71,7 +71,7 @@
   align-items: center;
   gap: 0.35rem;
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.35rem 0.75rem;
@@ -186,7 +186,7 @@
 
 .desktop-sidebar-toggle:hover {
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .mobile-drawer-header-bar {
@@ -221,3 +221,67 @@
   background: var(--bg-card);
 }
 
+
+
+/* Version Info Popover & Dark Mode MapLibre Attribution Fix */
+.version-popover-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.app-version-badge {
+  cursor: pointer;
+}
+
+.version-info-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 260px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.version-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.version-popover-row > span:first-child {
+  color: var(--text-muted);
+}
+
+.version-popover-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.2rem;
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib {
+  background: rgba(15, 23, 42, 0.82) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib a {
+  color: #93c5fd !important;
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib-button {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+  color: #e2e8f0 !important;
+}

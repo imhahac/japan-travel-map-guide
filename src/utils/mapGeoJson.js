@@ -211,6 +211,31 @@ export const JAPAN_OFFLINE_OUTLINE_GEOJSON = {
   ]
 };
 
+export const JAPAN_OFFLINE_STATIONS_GEOJSON = {
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', properties: { name: '東京站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [139.7671, 35.6812] } },
+    { type: 'Feature', properties: { name: '新宿站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [139.7003, 35.6896] } },
+    { type: 'Feature', properties: { name: '渋谷站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [139.7016, 35.6580] } },
+    { type: 'Feature', properties: { name: '上野站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [139.7774, 35.7141] } },
+    { type: 'Feature', properties: { name: '横浜站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [139.6223, 35.4658] } },
+    { type: 'Feature', properties: { name: '札幌站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [141.3508, 43.0687] } },
+    { type: 'Feature', properties: { name: '仙台站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [140.8824, 38.2601] } },
+    { type: 'Feature', properties: { name: '名古屋站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [136.8815, 35.1709] } },
+    { type: 'Feature', properties: { name: '京都站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [135.7588, 34.9858] } },
+    { type: 'Feature', properties: { name: '大阪/梅田', kind: 'hub' }, geometry: { type: 'Point', coordinates: [135.4959, 34.7025] } },
+    { type: 'Feature', properties: { name: '難波站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [135.5019, 34.6645] } },
+    { type: 'Feature', properties: { name: '広島站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [132.4754, 34.3977] } },
+    { type: 'Feature', properties: { name: '博多站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [130.4207, 33.5897] } },
+    { type: 'Feature', properties: { name: '縣廳前/那霸', kind: 'hub' }, geometry: { type: 'Point', coordinates: [127.6793, 26.2143] } },
+    { type: 'Feature', properties: { name: 'NRT 成田機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [140.3929, 35.7720] } },
+    { type: 'Feature', properties: { name: 'HND 羽田機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [139.7798, 35.5494] } },
+    { type: 'Feature', properties: { name: 'KIX 關西機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [135.2442, 34.4347] } },
+    { type: 'Feature', properties: { name: 'CTS 新千歲機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [141.6923, 42.7752] } },
+    { type: 'Feature', properties: { name: 'OKA 那霸機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [127.6464, 26.2064] } }
+  ]
+};
+
 export function buildOfflineFallbackStyle(isDark = false) {
   return {
     version: 8,
@@ -218,6 +243,10 @@ export function buildOfflineFallbackStyle(isDark = false) {
       'jp-offline-land': {
         type: 'geojson',
         data: JAPAN_OFFLINE_OUTLINE_GEOJSON
+      },
+      'jp-offline-stations': {
+        type: 'geojson',
+        data: JAPAN_OFFLINE_STATIONS_GEOJSON
       }
     },
     layers: [
@@ -235,6 +264,17 @@ export function buildOfflineFallbackStyle(isDark = false) {
         paint: {
           'fill-color': isDark ? '#1e293b' : '#f8fafc',
           'fill-outline-color': isDark ? '#475569' : '#94a3b8'
+        }
+      },
+      {
+        id: 'offline-stations-circle',
+        type: 'circle',
+        source: 'jp-offline-stations',
+        paint: {
+          'circle-radius': ['case', ['==', ['get', 'kind'], 'airport'], 5.5, 4.2],
+          'circle-color': ['case', ['==', ['get', 'kind'], 'airport'], '#f59e0b', '#2563eb'],
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': isDark ? '#0f172a' : '#ffffff'
         }
       }
     ]

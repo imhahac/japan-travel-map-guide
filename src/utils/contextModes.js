@@ -46,11 +46,14 @@ export function spotMatchesContextScene(spot, sceneId = 'all') {
   if (!spot) return false;
 
   if (sceneId === 'late_night') {
-    if (spot.category === '便利商店') return true;
-    if (/24小時|24時間/.test(`${spot.openingHours || ''} ${spot.notes || ''} ${(spot.tags || []).join(' ')}`)) {
+    const hours = String(spot.openingHours || '').trim();
+    const hasExplicitHours = /[～~-]/.test(hours);
+    if (/24小時|24時間/.test(`${hours} ${spot.notes || ''} ${(spot.tags || []).join(' ')}`)) {
       return true;
     }
-    if (hasLateNightClosing(spot.openingHours)) return true;
+    if (hasLateNightClosing(hours)) return true;
+    if (hasExplicitHours) return false;
+    if (spot.category === '便利商店') return true;
     if (/唐吉訶德|一蘭|すき家|松屋|なか卯|吉野家/.test(spot.brand || '')) return true;
     return false;
   }

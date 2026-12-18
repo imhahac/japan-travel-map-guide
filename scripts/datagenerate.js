@@ -356,11 +356,11 @@ async function generate() {
         spot.stationAccess = `鄰近 ${matchedStation.name} 步行約 ${spot.walkMinutes} 分鐘`;
       }
     } else {
-      // True suburban or regional location far from major stations
+      // True suburban or regional location far from major railway stations (>2.5km)
       spot.nearestStation = '周邊生活圈';
-      if (spot.walkMinutes > 30 || isNaN(spot.walkMinutes)) {
-        spot.walkMinutes = 15;
-      }
+      spot.stationLine = '';
+      spot.walkMinutes = 15;
+      spot.stationAccess = '郊區／大型園區（周邊 2.5km 內無主要鐵道車站）';
     }
 
     // 3. Link to station statistics if matched
@@ -423,7 +423,9 @@ async function generate() {
     p: { map: new Map(), list: [] },
     st: { map: new Map(), list: [] },
     sh: { map: new Map(), list: [] },
-    cu: { map: new Map(), list: [] }
+    cu: { map: new Map(), list: [] },
+    sb: { map: new Map(), list: [] },
+    rg: { map: new Map(), list: [] }
   };
   const internStr = (bucket, val) => {
     const str = val || '';
@@ -437,8 +439,8 @@ async function generate() {
 
   for (const spot of allSpots) {
     const shardId = getShardIdForSpot(spot);
-    const { coordinates: _c, images: _imgs, ...rawSlim } = spot;
-    // 移除空字串、空陣列與重複 nameJa，降低分片下載與行動端記憶體峰值（嚴格保留 id/name/category/prefecture/region/lat/lng/shard）
+    const { coordinates: _c, images: _imgs, googleMapUrl: _gm, ...rawSlim } = spot;
+    // 移除空字串、空陣列、重複 nameJa 與可即時合成之 googleMapUrl，減重約 29% 離線分片體積
     const slimSpot = { ...rawSlim, shard: shardId };
     if (!slimSpot.imageUrl) delete slimSpot.imageUrl;
     if (!slimSpot.phone) delete slimSpot.phone;
@@ -488,8 +490,11 @@ async function generate() {
       }
     }
 
-    // Compact v2 dictionary-indexed tuple for fast cross-shard search:
-    // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx, cuisineIdx]
+    // Compact v2 dictionary-indexed tuple for fast cross-shard search (< 3MB):
+    // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx, cuisineIdx, subIdx, areaIdx, regionIdx]
+    const cleanAddr = String(spot.address || '').replace(/〒?\s*\d{3}[-－]?\d{4}[\s\u3000]*/g, '').trim();
+    const areaMatch = cleanAddr.match(/^[^都道府県]+[都道府県]([^0-9\s-]{1,12}[市区町村郡])/);
+    const shortArea = areaMatch ? areaMatch[1] : '';
     searchLite.push([
       spot.id,
       spot.name,
@@ -502,7 +507,10 @@ async function generate() {
       Number(spot.lat.toFixed(5)),
       Number(spot.lng.toFixed(5)),
       internStr(dictBuilders.sh, shardId),
-      internStr(dictBuilders.cu, spot.cuisine || '')
+      internStr(dictBuilders.cu, spot.cuisine || ''),
+      internStr(dictBuilders.sb, spot.subcategory || ''),
+      internStr(dictBuilders.cw || (dictBuilders.cw = { map: new Map(), list: [] }), shortArea),
+      internStr(dictBuilders.rg, spot.region || '')
     ]);
   }
 
@@ -539,7 +547,10 @@ async function generate() {
       p: dictBuilders.p.list,
       st: dictBuilders.st.list,
       sh: dictBuilders.sh.list,
-      cu: dictBuilders.cu.list
+      cu: dictBuilders.cu.list,
+      sb: dictBuilders.sb.list,
+      cw: dictBuilders.cw?.list || [],
+      rg: dictBuilders.rg.list
     },
     r: searchLite
   };

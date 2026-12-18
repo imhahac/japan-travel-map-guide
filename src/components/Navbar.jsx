@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { MapPin, Moon, Sun, Sparkles, Heart, CheckCircle2, RefreshCw, ArrowUpCircle, Languages, Calculator } from 'lucide-react';
+import { MapPin, Moon, Sun, Sparkles, Heart, RefreshCw, ArrowUpCircle, Languages, Calculator, ReceiptText } from 'lucide-react';
 import { checkStaticVersion, applyStaticUpdate } from '../utils/versionCheck.js';
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.0';
@@ -15,7 +15,9 @@ export default function Navbar({
   showFavoritesOnly = false,
   onToggleFavoritesOnly,
   onOpenPhrasebook,
-  onOpenCurrencyModal
+  onOpenCurrencyModal,
+  onOpenReceiptModal,
+  receiptsCount = 0
 }) {
   const [versionState, setVersionState] = useState({
     status: 'idle', // 'idle' | 'checking' | 'latest' | 'update_available' | 'error'
@@ -23,6 +25,7 @@ export default function Navbar({
     remoteBuildHash: BUILD_HASH,
     remoteBuildTime: BUILD_TIME
   });
+  const [isVersionPopoverOpen, setIsVersionPopoverOpen] = useState(false);
   const lastCheckedRef = useRef(0);
 
   const runVersionCheck = useCallback(async () => {
@@ -71,15 +74,17 @@ export default function Navbar({
           <div>
             <h1 className="brand-title">
               <span>日本在地導覽地圖</span>
-              <span
-                className="app-version-badge"
-                title={`版本 v${APP_VERSION} · ${buildMetaText}`}
-              >
-                v{APP_VERSION}
-              </span>
-              <span className="build-status-strip desktop-only" title={buildMetaText}>
-                <span className="build-meta-code">#{BUILD_HASH}</span>
-                {versionState.status === 'update_available' ? (
+              <span className="version-popover-anchor">
+                <button
+                  type="button"
+                  className="app-version-badge"
+                  onClick={() => setIsVersionPopoverOpen((prev) => !prev)}
+                  title={`版本 v${APP_VERSION} · ${buildMetaText}（點擊查看版本資訊與檢查更新）`}
+                  aria-expanded={isVersionPopoverOpen}
+                >
+                  v{APP_VERSION}
+                </button>
+                {versionState.status === 'update_available' && (
                   <button
                     type="button"
                     className="version-status-pill update"
@@ -89,22 +94,34 @@ export default function Navbar({
                     <ArrowUpCircle size={12} />
                     <span>發現新版，點此更新</span>
                   </button>
-                ) : versionState.status === 'latest' ? (
-                  <span className="version-status-pill latest">
-                    <CheckCircle2 size={12} />
-                    <span>已是最新靜態版本</span>
-                  </span>
-                ) : null}
-                <button
-                  type="button"
-                  className={`version-refresh-btn ${versionState.status === 'checking' ? 'spinning' : ''}`}
-                  onClick={runVersionCheck}
-                  disabled={versionState.status === 'checking'}
-                  title={`檢查靜態部署更新（${buildMetaText}）`}
-                  aria-label="檢查最新靜態版本"
-                >
-                  <RefreshCw size={12} />
-                </button>
+                )}
+                {isVersionPopoverOpen && (
+                  <div className="version-info-popover" role="dialog" aria-label="靜態建置與離線版本資訊">
+                    <div className="version-popover-row">
+                      <span>目前版本</span>
+                      <strong>v{APP_VERSION} ({buildMetaText})</strong>
+                    </div>
+                    <div className="version-popover-row">
+                      <span>部署狀態</span>
+                      <span>
+                        {versionState.status === 'update_available'
+                          ? `有新版 v${versionState.remoteVersion}`
+                          : versionState.status === 'checking'
+                            ? '檢查中…'
+                            : '已是最新靜態版本'}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-action btn-secondary version-popover-btn"
+                      onClick={runVersionCheck}
+                      disabled={versionState.status === 'checking'}
+                    >
+                      <RefreshCw size={12} className={versionState.status === 'checking' ? 'spinning' : ''} />
+                      <span>檢查靜態部署更新</span>
+                    </button>
+                  </div>
+                )}
               </span>
             </h1>
             <p className="brand-subtitle">
@@ -136,6 +153,22 @@ export default function Navbar({
             >
               <Calculator size={15} />
               <span className="desktop-only">退稅／試算</span>
+            </button>
+          )}
+
+          {onOpenReceiptModal && (
+            <button
+              type="button"
+              onClick={onOpenReceiptModal}
+              className="nav-phrase-btn"
+              title="2026/11 離境退稅收據紀錄本（追蹤待過海關核驗與退稅入帳）"
+              aria-label="開啟退稅收據紀錄本"
+            >
+              <ReceiptText size={15} />
+              <span className="desktop-only">收據本</span>
+              {receiptsCount > 0 && (
+                <span className="nav-fav-count">{receiptsCount}</span>
+              )}
             </button>
           )}
 

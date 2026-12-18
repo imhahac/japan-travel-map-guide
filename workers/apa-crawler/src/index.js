@@ -66,15 +66,37 @@ function cleanHotelName(raw) {
     .trim();
 }
 
+function normalizePrefectureLabel(rawPref = '') {
+  if (!rawPref) return '';
+  const s = String(rawPref).trim();
+  if (/東京都/.test(s)) return '東京都';
+  if (/京都府/.test(s)) return '京都府';
+  if (/大阪府/.test(s)) return '大阪府';
+  if (/北海道/.test(s)) return '北海道';
+  return s.replace(/県$/, '縣').replace(/静岡/, '靜岡').replace(/広島/, '廣島').replace(/徳島/, '德島').replace(/鹿児島/, '鹿兒島').replace(/沖縄/, '沖繩');
+}
+
+function constantTimeEqual(a, b) {
+  const left = String(a || '');
+  const right = String(b || '');
+  const maxLen = Math.max(left.length, right.length);
+  let diff = left.length ^ right.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (i < left.length ? left.charCodeAt(i) : 0) ^ (i < right.length ? right.charCodeAt(i) : 0);
+  }
+  return diff === 0;
+}
+
 /**
  * 1. 爬取 APA 飯店全日本官方真實門牌地址與經緯度 (三層分類標準化)
  */
-async function crawlApaHotels(targetRegionSlug = '') {
+async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
   const hotels = [];
   const seenCodes = new Set();
   const regions = targetRegionSlug
     ? APA_REGIONS.filter((r) => r.slug === targetRegionSlug)
     : APA_REGIONS;
+  let geocodeCount = 0;
 
   for (const reg of regions) {
     try {
@@ -89,6 +111,7 @@ async function crawlApaHotels(targetRegionSlug = '') {
       let match;
 
       while ((match = regex.exec(text)) !== null) {
+        if (geocodeCount >= maxGeocodeRequests) break;
         const no = match[1];
         if (seenCodes.has(no)) continue;
         seenCodes.add(no);
@@ -99,9 +122,10 @@ async function crawlApaHotels(targetRegionSlug = '') {
         const address = match[5].replace(/\[?地図を見る\]?/, '').replace(/\(.*?\)/g, '').trim();
 
         const prefMatch = address.match(PREFECTURE_REGEX) || name.match(PREFECTURE_REGEX);
-        const prefecture = prefMatch ? prefMatch[1] : (reg.region === '關東' ? '東京都' : '日本各地');
+        const prefecture = normalizePrefectureLabel(prefMatch ? prefMatch[1] : '') || (reg.region === '關東' ? '東京都' : '日本各地');
 
-        // GSI 高精度地理編碼（若無法取得有效座標則略過，不退回東京車站）
+        // GSI 高精度地理編碼（若無法取得有效座標則略過，不退回東京車站；受單次 Worker 子請求配額保護）
+        geocodeCount += 1;
         const coord = await geocodeAddressWithGSI(address);
         if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) {
           continue;
@@ -329,7 +353,7 @@ export default {
 
       const expectedToken = env.CRAWLER_API_TOKEN;
       const authHeader = request.headers.get('Authorization') || '';
-      if (!expectedToken || authHeader !== `Bearer ${expectedToken}`) {
+      if (!expectedToken || !constantTimeEqual(authHeader, `Bearer ${expectedToken}`)) {
         return new Response(JSON.stringify({
           success: false,
           error: 'Unauthorized: 缺少或無效的 CRAWLER_API_TOKEN'
@@ -341,9 +365,10 @@ export default {
 
       const syncToSheet = url.searchParams.get('sync') !== 'false';
       const regionSlug = url.searchParams.get('region') || '';
+      const maxGeocode = Math.min(80, Math.max(5, parseInt(url.searchParams.get('limit') || env.MAX_GEOCODE || '40', 10) || 40));
       const startTime = Date.now();
 
-      const hotels = await crawlApaHotels(regionSlug);
+      const hotels = await crawlApaHotels(regionSlug, maxGeocode);
       let syncResult = null;
 
       if (syncToSheet && gasWebhookUrl) {
@@ -400,7 +425,9 @@ export default {
       return;
     }
 
-    const hotels = await crawlApaHotels();
+    const dayIdx = new Date().getUTCDay();
+    const targetRegion = APA_REGIONS[dayIdx % APA_REGIONS.length]?.slug || 'shutoken';
+    const hotels = await crawlApaHotels(targetRegion, 40);
     console.log(`[Cloudflare Cron] 抓取到 ${hotels.length} 間 APA 門市，開始寫入 Google Sheet...`);
     const res = await syncToGoogleSheet(
       gasWebhookUrl,

@@ -76,7 +76,10 @@ export function useMapFilters({
     sharedPreview
   ]);
 
-  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedCuisine}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${contextScene}|${openNowOnly}|${includeUnknownHours}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`;
+  const viewportScopePart = syncWithMapBounds
+    ? `|${Math.round((mapViewport?.center?.lat || 0) * 100)}|${Math.round((mapViewport?.center?.lng || 0) * 100)}`
+    : '';
+  const filterScopeKey = `${selectedCategory}|${selectedSubcategory}|${selectedBrand}|${selectedCuisine}|${selectedRegion}|${selectedPrefecture}|${walkFilter}|${selectedFeatures.join(',')}|${contextScene}|${openNowOnly}|${includeUnknownHours}|${searchQuery}|${showFavoritesOnly}|${selectedStation?.name || ''}|${externalPin?.id || ''}${viewportScopePart}`;
   const [limitState, setLimitState] = useState({ key: filterScopeKey, limit: 100 });
   const visibleLimit = limitState.key === filterScopeKey ? limitState.limit : 100;
 

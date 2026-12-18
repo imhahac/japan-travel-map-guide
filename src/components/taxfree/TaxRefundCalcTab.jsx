@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Trash2, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, CheckCircle2, Info, AlertTriangle, ReceiptText } from 'lucide-react';
 import {
   TAX_FREE_PLATFORMS,
   TAX_FREE_BRAND_RULES,
@@ -28,6 +28,8 @@ const RULE_GROUPS = [
 
 export default function TaxRefundCalcTab({
   spotName = '',
+  todayJst = '',
+  receiptsCount = 0,
   selectedRuleId,
   onSelectRuleId,
   customFeePct,
@@ -51,7 +53,9 @@ export default function TaxRefundCalcTab({
   basket,
   onAddToBasket,
   onRemoveBasketItem,
-  onClearBasket
+  onClearBasket,
+  onSaveReceipt,
+  onOpenReceiptModal
 }) {
   const matchedRule = TAX_FREE_BRAND_RULES.find((r) => r.id === selectedRuleId) || CUSTOM_TAX_FREE_RULE;
   const activeFeeType = matchedRule.id === 'custom' ? 'percent' : matchedRule.feeType;
@@ -101,106 +105,7 @@ export default function TaxRefundCalcTab({
 
   return (
     <div className="taxfree-tab-panel">
-      {/* 商家手續費規則選單 */}
-      <div className="currency-field">
-        <span>套用商家退稅手續費規格（{activePlatform.name}）</span>
-        <select
-          value={matchedRule.id}
-          onChange={(e) => onSelectRuleId(e.target.value)}
-          aria-label="選擇商家退稅手續費規格"
-        >
-          {RULE_GROUPS.map((grp) => {
-            const opts = TAX_FREE_BRAND_RULES.filter(grp.filter);
-            if (opts.length === 0) return null;
-            return (
-              <optgroup key={grp.label} label={grp.label}>
-                {opts.map((rule) => {
-                  const feeTxt =
-                    rule.feeType === 'fixed_jpy'
-                      ? `定額 ¥${rule.feeValue}`
-                      : `${rule.feeValue}%`;
-                  return (
-                    <option key={rule.id} value={rule.id}>
-                      {rule.name}（{feeTxt}）
-                    </option>
-                  );
-                })}
-              </optgroup>
-            );
-          })}
-          <option value="custom">⚙️ 手動自訂退稅系統手續費 (%)</option>
-        </select>
-      </div>
-
-      {matchedRule.id === 'custom' && (
-        <div className="currency-field">
-          <span>自訂系統手續費百分比 (%)</span>
-          <input
-            type="number"
-            min="0"
-            max="15"
-            step="0.1"
-            value={customFeePct}
-            onChange={(e) => onChangeCustomFeePct(e.target.value)}
-          />
-        </div>
-      )}
-
-      {/* 領款方式選擇 + 防呆提示 */}
-      <div className="currency-field">
-        <span>選擇離境領款方式（實拿金額影響）</span>
-        <div className="currency-pill-group">
-          <button
-            type="button"
-            className={`btn-action ${payoutMethod === 'card_jcb_mc' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => onChangePayoutMethod('card_jcb_mc')}
-          >
-            💳 JCB / Master (最推)
-          </button>
-          <button
-            type="button"
-            className={`btn-action ${payoutMethod === 'card_visa' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => onChangePayoutMethod('card_visa')}
-          >
-            💳 VISA 卡
-          </button>
-          <button
-            type="button"
-            className={`btn-action ${payoutMethod === 'airport_cash' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => onChangePayoutMethod('airport_cash')}
-          >
-            💴 機場現金 (~1%+)
-          </button>
-        </div>
-      </div>
-
-      {matchedRule.feeNote && (
-        <div className={`taxfree-rule-callout ${matchedRule.zeroFeeEligible ? 'is-zero' : ''}`}>
-          <Info size={14} className="taxfree-callout-icon" />
-          <div>
-            <strong>{matchedRule.name}</strong>：{matchedRule.feeNote}
-            {matchedRule.altPlatformNote && (
-              <div className="taxfree-alt-note">※ {matchedRule.altPlatformNote}</div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {payoutMethod === 'airport_cash' && !effectiveResult.supportsAirportCash && (
-        <div className="taxfree-warn-banner">
-          <AlertTriangle size={14} />
-          <span>此門市採 <strong>{activePlatform.name}</strong>，不提供機場現金櫃檯領取，請綁定信用卡或行動支付收款。</span>
-        </div>
-      )}
-
-      {payoutMethod === 'card_visa' && effectiveResult.visaPenaltyJpy > 0 && (
-        <div className="taxfree-warn-banner">
-          <AlertTriangle size={14} />
-          <span>J-TaxRefund 退至 VISA 卡會額外扣約 <strong>USD 0.7（約 ¥105）</strong>；建議結帳照刷高回饋卡，退稅改綁 JCB / Master。</span>
-        </div>
-      )}
-
-      {/* 金額與匯率輸入區 */}
+      {/* 結帳櫃檯優先區：金額・稅率・淨退稅結果（390px 手機首屏即見） */}
       <div className="currency-grid-2">
         <label className="currency-field">
           <span>日圓金額 (JPY)</span>
@@ -306,6 +211,139 @@ export default function TaxRefundCalcTab({
         </div>
       </div>
 
+      {(onSaveReceipt || onOpenReceiptModal) && (
+        <div className="taxfree-save-receipt-bar">
+          {onSaveReceipt && (
+            <button
+              type="button"
+              className="btn-action btn-primary"
+              disabled={effectiveResult.effectiveIncluded <= 0}
+              onClick={() => onSaveReceipt(effectiveResult)}
+            >
+              <ReceiptText size={14} />
+              <span>存入退稅收據本（{matchedRule.name}）</span>
+            </button>
+          )}
+          {onOpenReceiptModal && (
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={onOpenReceiptModal}
+            >
+              <span>檢視收據本{receiptsCount > 0 ? ` (${receiptsCount})` : ''}</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* 商家手續費規則選單 */}
+      <div className="currency-field">
+        <span>套用商家退稅手續費規格（{activePlatform.name}）</span>
+        <select
+          value={matchedRule.id}
+          onChange={(e) => onSelectRuleId(e.target.value)}
+          aria-label="選擇商家退稅手續費規格"
+        >
+          {RULE_GROUPS.map((grp) => {
+            const opts = TAX_FREE_BRAND_RULES.filter(grp.filter);
+            if (opts.length === 0) return null;
+            return (
+              <optgroup key={grp.label} label={grp.label}>
+                {opts.map((rule) => {
+                  const feeTxt =
+                    rule.feeType === 'fixed_jpy'
+                      ? `定額 ¥${rule.feeValue}`
+                      : `${rule.feeValue}%`;
+                  return (
+                    <option key={rule.id} value={rule.id}>
+                      {rule.name}（{feeTxt}）
+                    </option>
+                  );
+                })}
+              </optgroup>
+            );
+          })}
+          <option value="custom">⚙️ 手動自訂退稅系統手續費 (%)</option>
+        </select>
+      </div>
+
+      {matchedRule.id === 'custom' && (
+        <div className="currency-field">
+          <span>自訂系統手續費百分比 (%)</span>
+          <input
+            type="number"
+            min="0"
+            max="15"
+            step="0.1"
+            value={customFeePct}
+            onChange={(e) => onChangeCustomFeePct(e.target.value)}
+          />
+        </div>
+      )}
+
+      {/* 領款方式選擇 + 防呆提示 */}
+      <div className="currency-field">
+        <span>選擇離境領款方式（實拿金額影響）</span>
+        <div className="currency-pill-group">
+          <button
+            type="button"
+            className={`btn-action ${payoutMethod === 'card_jcb_mc' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => onChangePayoutMethod('card_jcb_mc')}
+          >
+            💳 JCB / Master (最推)
+          </button>
+          <button
+            type="button"
+            className={`btn-action ${payoutMethod === 'card_visa' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => onChangePayoutMethod('card_visa')}
+          >
+            💳 VISA 卡
+          </button>
+          <button
+            type="button"
+            className={`btn-action ${payoutMethod === 'airport_cash' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => onChangePayoutMethod('airport_cash')}
+          >
+            💴 機場現金 (~1%+)
+          </button>
+        </div>
+      </div>
+
+      {matchedRule.feeNote && (
+        <div className={`taxfree-rule-callout ${matchedRule.zeroFeeEligible ? 'is-zero' : ''}`}>
+          <Info size={14} className="taxfree-callout-icon" />
+          <div>
+            <strong>{matchedRule.name}</strong>：{matchedRule.feeNote}
+            {matchedRule.altPlatformNote && (
+              <div className="taxfree-alt-note">※ {matchedRule.altPlatformNote}</div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {activePlatform.id === 'jprefund' && (
+        <div className="taxfree-warn-banner">
+          <AlertTriangle size={14} />
+          <span>
+            此商家採 <strong>JPrefund (Smart Detax)</strong>：無論退刷或機場領現，出發／結帳前皆強制註冊並上傳護照綁定信用卡。
+          </span>
+        </div>
+      )}
+
+      {payoutMethod === 'airport_cash' && !effectiveResult.supportsAirportCash && (
+        <div className="taxfree-warn-banner">
+          <AlertTriangle size={14} />
+          <span>此門市採 <strong>{activePlatform.name}</strong>，不提供機場現金櫃檯領取，請綁定信用卡或行動支付收款。</span>
+        </div>
+      )}
+
+      {payoutMethod === 'card_visa' && effectiveResult.visaPenaltyJpy > 0 && (
+        <div className="taxfree-warn-banner">
+          <AlertTriangle size={14} />
+          <span>J-TaxRefund 退至 VISA 卡會額外扣約 <strong>USD 0.7（約 ¥105）</strong>；建議結帳照刷高回饋卡，退稅改綁 JCB / Master。</span>
+        </div>
+      )}
+
       {/* 手續費逐項拆解與刷卡費 */}
       <div className="currency-fee-row">
         <span>
@@ -333,7 +371,9 @@ export default function TaxRefundCalcTab({
       {/* ¥5,000 同店當日湊單進度條與混合稅率購物籃 */}
       <div className="taxfree-progress-card">
         <div className="taxfree-progress-header">
-          <strong>同店當日退稅門檻進度 (¥5,000 未稅)</strong>
+          <strong>
+            同店當日門檻進度 ({matchedRule.brandMatch || matchedRule.name} · {todayJst || '當日'})
+          </strong>
           {effectiveResult.remainingForTaxFree === 0 ? (
             <span className="taxfree-ok">
               <CheckCircle2 size={14} /> 已達 ¥5,000（未稅）免稅門檻

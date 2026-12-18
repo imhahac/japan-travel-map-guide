@@ -10,10 +10,21 @@ import {
   Plane,
   Train,
   Utensils,
-  ExternalLink
+  ExternalLink,
+  Luggage
 } from 'lucide-react';
 import { NEARBY_RADIUS_OPTIONS, isLowAccuracy } from '../utils/nearby.js';
 import { buildTabelogStationSearchUrl } from '../utils/navigation.js';
+
+const AIRPORT_CITY_TERMINALS = {
+  NRT: ['日暮里站', '上野站', '東京站', '品川站', '新宿站'],
+  HND: ['品川站', '濱松町站', '東京站', '新宿站'],
+  KIX: ['難波站', '天王寺站', '京都站', '新大阪站'],
+  CTS: ['札幌站'],
+  OKA: ['縣廳前站', '牧志站', '旭橋站'],
+  FUK: ['博多站', '天神站'],
+  NGO: ['名古屋站']
+};
 
 export default function SidebarBanners({
   sharedPreview,
@@ -40,6 +51,7 @@ export default function SidebarBanners({
   onToggleNearby,
   selectedStation,
   onClearStation,
+  onSelectStationByName,
   externalPins = [],
   onClearExternalPins
 }) {
@@ -116,7 +128,10 @@ export default function SidebarBanners({
                     className="route-optimize-btn"
                     onClick={() => {
                       const map = new Map(combinedSpots.map((s) => [s.id, s]));
-                      onOptimizeRoute(map, selectedStation, selectedRouteDay);
+                      const hotelAnchor = (activeGroup?.spotIds || [])
+                        .map((id) => map.get(id))
+                        .find((s) => s && s.category === '飯店' && typeof s.lat === 'number' && typeof s.lng === 'number');
+                      onOptimizeRoute(map, hotelAnchor || selectedStation, selectedRouteDay);
                     }}
                     title="依距離自動排列目前檢視天數之最順路線"
                   >
@@ -271,7 +286,22 @@ export default function SidebarBanners({
               🚆 進市區接駁：{selectedStation.transitSummary}
             </div>
           )}
-          <div className="station-banner-footer">
+          {selectedStation.code && AIRPORT_CITY_TERMINALS[selectedStation.code] && onSelectStationByName && (
+            <div className="airport-city-jump-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.3rem', marginTop: '0.15rem' }}>
+              <span style={{ fontSize: '0.7rem', opacity: 0.85, fontWeight: 700 }}>直達市區：</span>
+              {AIRPORT_CITY_TERMINALS[selectedStation.code].map((hubName) => (
+                <button
+                  key={hubName}
+                  type="button"
+                  className="chip-mini-btn"
+                  onClick={() => onSelectStationByName(hubName)}
+                >
+                  {hubName}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="station-banner-footer" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <a
               href={buildTabelogStationSearchUrl(selectedStation)}
               target="_blank"
@@ -280,6 +310,17 @@ export default function SidebarBanners({
             >
               <Utensils size={12} />
               <span>Tabelog 看此區高分美食</span>
+              <ExternalLink size={11} />
+            </a>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedStation.nameJa || selectedStation.name} コインロッカー`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="station-tabelog-link"
+              title="於 Google Maps 搜尋該站附近投幣式寄物櫃位置"
+            >
+              <Luggage size={12} />
+              <span>找附近寄物櫃 (Coin Locker)</span>
               <ExternalLink size={11} />
             </a>
           </div>

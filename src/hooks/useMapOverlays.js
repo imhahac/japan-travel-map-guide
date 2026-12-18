@@ -7,7 +7,8 @@ import {
   createExternalPinElement,
   createRouteWaypointElement,
   createUserGpsElement,
-  buildSpotPopupHtml
+  buildSpotPopupHtml,
+  attachPopupImageFallback
 } from '../utils/mapMarkers.js';
 
 const EMPTY_FC = { type: 'FeatureCollection', features: [] };
@@ -248,5 +249,6 @@ export function useMapOverlays({
       .setLngLat([selectedSpot.lng, selectedSpot.lat])
       .setHTML(buildSpotPopupHtml(selectedSpot, selectedStationRef.current))
       .addTo(map);
+    attachPopupImageFallback(popupRef.current);
   }, [selectedSpot, mapRef, popupRef, selectedStationRef, mapRetryCount]);
 }

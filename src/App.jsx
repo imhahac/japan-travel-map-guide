@@ -13,8 +13,9 @@ import { PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
 import AIRPORTS_DATA from './data/airports.json';
 import { getShardIdForSpot, getShardsForViewport } from './utils/shards.js';
 import { calculateDistance } from './utils/geo.js';
-import { resolveDrawerSnap, cycleDrawerSnapOnTap, getViewportForPoint } from './utils/nearby.js';
+import { resolveDrawerSnap, cycleDrawerSnapOnTap, getViewportForPoint, isMobileViewport } from './utils/nearby.js';
 import { MAX_COMPARE_HOTELS } from './utils/hotelCompare.js';
+import { useTaxReceipts } from './hooks/useTaxReceipts.js';
 import { useShardData } from './hooks/useShardData.js';
 import { useCollectionsState } from './hooks/useCollectionsState.js';
 import { useNearbyGps } from './hooks/useNearbyGps.js';
@@ -29,6 +30,14 @@ export default function App() {
   const [embedPreview, setEmbedPreview] = useState(null);
   const [phrasebookModal, setPhrasebookModal] = useState(null);
   const [currencyModal, setCurrencyModal] = useState(null);
+  const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
+  const {
+    taxReceipts,
+    handleSaveTaxReceipt,
+    handleToggleTaxReceiptFlag,
+    handleRemoveTaxReceipt,
+    handleClearTaxReceipts
+  } = useTaxReceipts();
   const [manualPinCoords, setManualPinCoords] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
   const [isCollectionsModalOpen, setIsCollectionsModalOpen] = useState(false);
@@ -43,13 +52,11 @@ export default function App() {
     }
   });
   const [mobileDrawerSnap, setMobileDrawerSnap] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth <= 860 ? 'peek' : 'full'
+    isMobileViewport() ? 'peek' : 'full'
   );
   const isMobileDrawerPeek = mobileDrawerSnap === 'peek';
   const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState(false);
-  const [isFiltersExpanded, setIsFiltersExpanded] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth > 860 : true
-  );
+  const [isFiltersExpanded, setIsFiltersExpanded] = useState(() => !isMobileViewport());
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [mapViewport, setMapViewport] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
@@ -164,7 +171,7 @@ export default function App() {
       f?.setSelectedRegion('全部地區');
       f?.setSelectedPrefecture('全部都道府縣');
       f?.setHasUserInteracted(true);
-      if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      if (isMobileViewport()) {
         setMobileDrawerSnap('half');
       }
     },
@@ -232,6 +239,7 @@ export default function App() {
     userLocation,
     nearbyRadius,
     selectedCategory,
+    selectedSubcategory,
     selectedBrand,
     selectedCuisine,
     selectedRegion,
@@ -292,7 +300,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isCollectionsModalOpen || isCompareModalOpen) return;
+      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isReceiptModalOpen || isCollectionsModalOpen || isCompareModalOpen) return;
       if (selectedSpot) {
         if (selectedSpot.isExternal) setExternalPin(null);
         setSelectedSpot(null);
@@ -302,7 +310,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isCollectionsModalOpen, isCompareModalOpen]);
+  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isReceiptModalOpen, isCollectionsModalOpen, isCompareModalOpen]);
 
   const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
@@ -436,7 +444,7 @@ export default function App() {
     setSelectedSpot(spot);
     if (!spot) return;
     setHasUserInteracted(true);
-    if (typeof window !== 'undefined' && window.innerWidth > 860) {
+    if (!isMobileViewport()) {
       setMobileDrawerSnap('full');
     }
     setTimeout(() => {
@@ -489,6 +497,16 @@ export default function App() {
     setSelectedStation(st);
     setHasUserInteracted(true);
   }, [setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setSelectedRegion, setSelectedPrefecture, setSelectedStation, setHasUserInteracted, setExternalPin, setExternalPins]);
+
+  const handleSelectStationByName = useCallback((stationName) => {
+    if (!stationName) return;
+    const st = stations.find((s) => s.name === stationName || s.nameJa === stationName);
+    if (!st) return;
+    handleSelectStation(st);
+    if (st.lat && st.lng) {
+      mapControlsRef.current?.flyTo?.(st.lat, st.lng, 14);
+    }
+  }, [stations, handleSelectStation]);
 
   const handleSelectPrefectureAndFly = useCallback((pref, reg) => {
     setShowFavoritesOnly(false);
@@ -554,7 +572,7 @@ export default function App() {
     setSelectedCuisine('all');
     setSelectedFeatures([]);
     setHasUserInteracted(true);
-    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+    if (isMobileViewport()) {
       setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
     }
   }, [selectedCategory, showFavoritesOnly, hasNonCategoryFilter, setSelectedCategory, setSelectedSubcategory, setSelectedBrand, setSelectedCuisine, setSelectedFeatures, setHasUserInteracted, setShowFavoritesOnly, setIsRouteMode]);
@@ -567,7 +585,7 @@ export default function App() {
       setSharedPreview(null);
       setHasUserInteracted(true);
       setSyncWithMapBounds(false);
-      if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      if (isMobileViewport()) {
         setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
       }
       const idsToLoad = activeGroup?.spotIds || [];
@@ -604,7 +622,7 @@ export default function App() {
     setCollectionsState((prev) => ({ ...prev, activeGroupId: g.id }));
     setShowFavoritesOnly(true);
     setHasUserInteracted(true);
-    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+    if (isMobileViewport()) {
       setMobileDrawerSnap((prev) => (prev === 'peek' ? 'half' : prev));
     }
     if (g.spotIds.length < 2) setIsRouteMode(false);
@@ -675,6 +693,8 @@ return (
           initialTab: 'calc'
         })
       }
+      onOpenReceiptModal={() => setIsReceiptModalOpen(true)}
+      receiptsCount={taxReceipts.length}
     />
 
     <div className="main-content">
@@ -810,6 +830,7 @@ return (
               onCloseSharedPreview={() => handleCloseSharedPreview(() => setHasUserInteracted(false))}
               onImportSharedPreview={() => handleImportSharedPreview(() => setShowFavoritesOnly(true))}
               onOpenCollectionsModal={() => setIsCollectionsModalOpen(true)}
+              onSelectStationByName={handleSelectStationByName}
               onSelectSpot={handleSelectSpot}
               onHoverSpot={setHoveredSpotId}
               onToggleFavorite={handleToggleFavorite}
@@ -1033,6 +1054,21 @@ return (
           showToast(`已切換至「${brandId}」門市篩選`);
         }}
         onCloseCurrencyModal={() => setCurrencyModal(null)}
+        isReceiptModalOpen={isReceiptModalOpen}
+        receipts={taxReceipts}
+        onSaveReceipt={handleSaveTaxReceipt}
+        onToggleReceiptFlag={handleToggleTaxReceiptFlag}
+        onRemoveReceipt={handleRemoveTaxReceipt}
+        onClearReceipts={handleClearTaxReceipts}
+        onOpenReceiptModal={() => setIsReceiptModalOpen(true)}
+        onCloseReceiptModal={() => setIsReceiptModalOpen(false)}
+        onOpenCurrencyFromReceipt={() =>
+          setCurrencyModal({
+            spotName: activeSelectedSpot?.name || '',
+            spotBrand: activeSelectedSpot?.brand || '',
+            initialTab: 'calc'
+          })
+        }
         showToast={showToast}
       />
     </div>

@@ -54,7 +54,7 @@ function getCategoryPlaceholderMeta(spot) {
     };
   }
   if (spot.category === '美食餐廳') {
-    const isRamen = spot.subcategory === '日式拉麵' || /拉麵|ラーメン|神座|一蘭|一風堂|六厘舎|舎鈴|AFURI/.test(spot.brand || spot.name || '');
+    const isRamen = spot.subcategory === '拉麵' || spot.subcategory === '日式拉麵' || /拉麵|ラーメン|神座|一蘭|一風堂|六厘舎|舎鈴|AFURI/.test(spot.brand || spot.name || '');
     return {
       gradient: isRamen
         ? 'linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #ea580c 100%)'
@@ -284,9 +284,20 @@ export default function SpotCard({
       <div className="card-body">
         <div>
           <h3 className="card-title">
+            {routeIndex !== null && <span className="mobile-route-inline-num">{routeIndex + 1}</span>}
             <span>{spot.name}</span>
             {isVisited && <span className="mobile-visited-inline-badge">✓ 已去過</span>}
           </h3>
+          {(isZeroTaxFee || distText || spot.walkMinutes) && (
+            <div className="mobile-card-meta-badges">
+              {isZeroTaxFee && <span className="mobile-meta-zero-tf">💎 0%退稅費</span>}
+              {distText ? (
+                <span className="mobile-meta-dist">📍 {distText}</span>
+              ) : spot.walkMinutes ? (
+                <span className="mobile-meta-walk">🚶 {spot.walkMinutes}分</span>
+              ) : null}
+            </div>
+          )}
           {spot.nameJa && spot.nameJa !== spot.name && (
             <p className="card-subtext">{spot.nameJa}</p>
           )}
@@ -322,15 +333,22 @@ export default function SpotCard({
           </div>
         )}
 
-        {spot.tags && (
-          <div className="card-tags">
-            {(Array.isArray(spot.tags) ? spot.tags : spot.tags.split(/[,，]/)).map((t, i) => (
-              <span key={i} className="tag-chip">
-                {t.trim()}
-              </span>
-            ))}
-          </div>
-        )}
+        {spot.tags && (() => {
+          const parsedTags = (Array.isArray(spot.tags) ? spot.tags : spot.tags.split(/[,，]/))
+            .map((t) => String(t || '').trim())
+            .filter(Boolean);
+          if (parsedTags.length === 0) return null;
+          const visibleTags = parsedTags.slice(0, 3);
+          const extraCount = parsedTags.length - visibleTags.length;
+          return (
+            <div className="card-tags">
+              {visibleTags.map((t, i) => (
+                <span key={i} className="tag-chip">{t}</span>
+              ))}
+              {extraCount > 0 && <span className="tag-chip tag-chip-more">+{extraCount}</span>}
+            </div>
+          );
+        })()}
 
         {routeIndex !== null && (
           <div className="route-card-controls" onClick={(e) => e.stopPropagation()}>
