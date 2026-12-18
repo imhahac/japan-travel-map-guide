@@ -35,6 +35,7 @@ import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sa
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
 import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
+import { TAX_FREE_PLATFORMS, matchTaxFreeBrandRule } from '../constants/taxFreeGuide.js';
 import HotelSupplyBundleCard from './HotelSupplyBundleCard.jsx';
 
 export default function SpotInspector({
@@ -82,6 +83,8 @@ export default function SpotInspector({
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeTelHref = sanitizeTelHref(spot.phone);
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
+  const taxFreeRule = spot.category === '購物藥妝' ? matchTaxFreeBrandRule(spot) : null;
+  const taxFreePlatform = taxFreeRule ? TAX_FREE_PLATFORMS[taxFreeRule.platformId] : null;
 
   return (
     <div className="selected-spot-inspector">
@@ -242,6 +245,34 @@ export default function SpotInspector({
           onBatchAddToGroup={onBatchAddToGroup}
         />
 
+        {taxFreeRule && (
+          <div className={`inspector-taxfree-card ${taxFreeRule.zeroFeeEligible ? 'is-zero' : ''}`}>
+            <div className="inspector-taxfree-head">
+              <strong>
+                🧾 {taxFreePlatform?.name || '退稅系統'} · 手續費{' '}
+                {taxFreeRule.zeroFeeEligible
+                  ? '0%'
+                  : taxFreeRule.feeType === 'fixed_jpy'
+                    ? `定額 ¥${taxFreeRule.feeValue}`
+                    : `${taxFreeRule.feeValue}%`}
+              </strong>
+              {onOpenCurrencyModal && (
+                <button
+                  type="button"
+                  className="inspector-taxfree-btn"
+                  onClick={() => onOpenCurrencyModal(spot, 'calc')}
+                >
+                  試算＆避坑 →
+                </button>
+              )}
+            </div>
+            <p className="inspector-taxfree-note">{taxFreeRule.feeNote}</p>
+            {taxFreeRule.couponSummary && (
+              <div className="inspector-taxfree-coupon">🎟️ {taxFreeRule.couponSummary}</div>
+            )}
+          </div>
+        )}
+
         {/* Personal Short Note for Saved / Shared Spot */}
         {sharedPreview?.notes?.[spot.id] ? (
           <div className="inspector-note-readonly">
@@ -375,11 +406,11 @@ export default function SpotInspector({
               <button
                 type="button"
                 className="btn-action btn-secondary"
-                onClick={() => onOpenCurrencyModal(spot)}
-                title="離線計算含/未稅日幣換算與 ¥5,000 免稅湊單"
+                onClick={() => onOpenCurrencyModal(spot, 'calc')}
+                title="離線計算新制實拿淨退稅、手續費與 ¥5,000 湊單"
               >
                 <Calculator size={14} />
-                <span>免稅試算</span>
+                <span>退稅／試算</span>
               </button>
             )}
           </div>

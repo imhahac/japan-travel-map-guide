@@ -18,7 +18,7 @@ describe('Phase 4 Acceptance Tests: Contextual Features, 7 Airports & Verified D
   it('1. 脈絡化標籤快篩應依分類精準提供對應選項，不在 all 全域顯示誤導性標籤', () => {
     expect(getContextualFeatureDefs('all')).toHaveLength(0);
     expect(getContextualFeatureDefs('飯店').map((f) => f.id)).toEqual(['free_breakfast', 'public_bath', 'parking']);
-    expect(getContextualFeatureDefs('購物藥妝').map((f) => f.id)).toEqual(['tax_free', '24h', 'parking']);
+    expect(getContextualFeatureDefs('購物藥妝').map((f) => f.id)).toEqual(['tax_free', 'zero_tax_fee', '24h', 'parking']);
     expect(getContextualFeatureDefs('美食餐廳').map((f) => f.id)).toEqual(['24h']);
 
     const toyoko = { name: '東橫INN 新宿', tags: ['免費早餐', '附停車場'] };

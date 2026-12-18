@@ -668,7 +668,13 @@ return (
       showFavoritesOnly={showFavoritesOnly}
       onToggleFavoritesOnly={handleToggleFavoritesOnly}
       onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
-      onOpenCurrencyModal={() => setCurrencyModal({ spotName: activeSelectedSpot?.name || '' })}
+      onOpenCurrencyModal={() =>
+        setCurrencyModal({
+          spotName: activeSelectedSpot?.name || '',
+          spotBrand: activeSelectedSpot?.brand || '',
+          initialTab: 'calc'
+        })
+      }
     />
 
     <div className="main-content">
@@ -823,7 +829,13 @@ return (
               onOpenTaxiCard={(sp) => setTaxiCardSpot(sp)}
               onOpenEmbedPreview={(sp, mode) => setEmbedPreview({ spot: sp, mode: mode || 'streetview' })}
               onOpenPhrasebook={(sp) => setPhrasebookModal({ spot: sp })}
-              onOpenCurrencyModal={(sp) => setCurrencyModal({ spotName: sp?.name || '' })}
+              onOpenCurrencyModal={(sp, tab = 'calc') =>
+                setCurrencyModal({
+                  spotName: sp?.name || '',
+                  spotBrand: sp?.brand || '',
+                  initialTab: tab
+                })
+              }
               onFocusNearestFiltered={handleFocusNearestFiltered}
               onResetAllFilters={handleResetAllFilters}
             />
@@ -1000,6 +1012,26 @@ return (
         phrasebookModal={phrasebookModal}
         onClosePhrasebook={() => setPhrasebookModal(null)}
         currencyModal={currencyModal}
+        onSelectTaxFreeBrandOnMap={(brandId) => {
+          if (!brandId) return;
+          setShowFavoritesOnly(false);
+          setIsRouteMode(false);
+          setSelectedStation(null);
+          setSelectedRegion('全部地區');
+          setSelectedPrefecture('全部都道府縣');
+          setSearchQuery('');
+          setExternalPin(null);
+          setExternalPins([]);
+          setSelectedCategory('購物藥妝');
+          setSelectedSubcategory('all');
+          setSelectedCuisine('all');
+          setSelectedFeatures([]);
+          setSelectedBrand(brandId);
+          setHasUserInteracted(true);
+          setIsDesktopSidebarCollapsed(false);
+          setCurrencyModal(null);
+          showToast(`已切換至「${brandId}」門市篩選`);
+        }}
         onCloseCurrencyModal={() => setCurrencyModal(null)}
         showToast={showToast}
       />

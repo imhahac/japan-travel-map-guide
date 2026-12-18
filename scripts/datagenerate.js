@@ -162,7 +162,14 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     imageUrl: row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '',
     images: Array.isArray(row.images) ? row.images : (row.ImageUrl ? [row.ImageUrl] : []),
     tags: tags,
-    features: extractSpotFeatures({ name: cleanName, tags, openingHours: rawHours, notes: notesVal }),
+    features: extractSpotFeatures({
+      name: cleanName,
+      category,
+      brand,
+      tags,
+      openingHours: rawHours,
+      notes: notesVal
+    }),
     notes: notesVal
   };
 }
@@ -209,6 +216,8 @@ async function generate() {
     ['3coins_seed.json', '購物藥妝', '3COINS spots'],
     ['loft_seed.json', '購物藥妝', 'LOFT spots'],
     ['daiso_seed.json', '購物藥妝', 'DAISO spots'],
+    ['taxfree_shopping_seed.json', '購物藥妝', 'tax-free friendly chains, outlets & sports stores'],
+    ['alpen_seed.json', '購物藥妝', 'Alpen Group (Sports DEPO / GOLF5 / Outdoors) spots'],
     ['custom_spots.json', '美食餐廳', 'custom spots']
   ];
 
@@ -258,7 +267,7 @@ async function generate() {
 
   const allSpots = Array.from(spotById.values()).map((s) => {
     const merged = mergeSpotEnrichments(s, osmCache, placeIdCache);
-    merged.features = extractSpotFeatures(merged);
+    merged.features = extractSpotFeatures(merged, { forceRecompute: true });
     return merged;
   });
   if (skippedCount > 0) {

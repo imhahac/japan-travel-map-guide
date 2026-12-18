@@ -20,11 +20,13 @@ export const SUBCATEGORIES_MAP = {
   ],
   購物藥妝: [
     { id: 'all', label: '全部購物' },
-    { id: '生活雜貨', label: '生活文具雜貨' },
-    { id: '流行服飾', label: '流行服飾配件' },
-    { id: '平價百貨', label: '百円平價百貨' },
     { id: '藥妝量販', label: '綜合藥妝量販' },
-    { id: '3C家電', label: '3C數位家電' }
+    { id: 'Outlet・大型商場', label: 'Outlet・商場百貨' },
+    { id: '鞋履・運動', label: '鞋履・運動戶外' },
+    { id: '3C家電', label: '3C數位家電' },
+    { id: '流行服飾', label: '流行服飾配件' },
+    { id: '生活雜貨', label: '生活文具雜貨' },
+    { id: '平價百貨', label: '百円平價百貨' }
   ],
   美食餐廳: [
     { id: 'all', label: '全部美食' },
@@ -112,6 +114,154 @@ export const BRANDS_REGISTRY = [
     dotBg: '#3b82f6',
     activeBg: '#eff6ff',
     activeText: '#1d4ed8'
+  },
+  {
+    id: '大國藥妝',
+    label: '大國藥妝 (0%退稅)',
+    shortLabel: '大國藥妝',
+    category: '購物藥妝',
+    subcategory: '藥妝量販',
+    aliases: ['大國藥妝', 'ダイコクドラッグ', 'Daikoku', 'Daikoku Drug'],
+    color: '#16a34a',
+    dotBg: '#16a34a',
+    activeBg: '#dcfce7',
+    activeText: '#166534'
+  },
+  {
+    id: '札幌藥妝',
+    label: '札幌藥妝 (0%退稅)',
+    shortLabel: '札幌藥妝',
+    category: '購物藥妝',
+    subcategory: '藥妝量販',
+    aliases: ['札幌藥妝', 'サツドラ', 'Satudora'],
+    color: '#0284c7',
+    dotBg: '#0284c7',
+    activeBg: '#e0f2fe',
+    activeText: '#0369a1'
+  },
+
+  // ── 購物藥妝 (Outlet・大型商場) ──
+  {
+    id: '三井 Outlet Park',
+    label: '三井 Outlet Park',
+    shortLabel: '三井Outlet',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['三井 Outlet Park', '三井Outlet', '三井アウトレットパーク'],
+    color: '#7c3aed',
+    dotBg: '#7c3aed',
+    activeBg: '#f3e8ff',
+    activeText: '#6b21a8'
+  },
+  {
+    id: 'LaLaport',
+    label: 'LaLaport',
+    shortLabel: 'LaLaport',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['LaLaport', 'ららぽーと', '三井購物園區 LaLaport'],
+    color: '#9333ea',
+    dotBg: '#9333ea',
+    activeBg: '#faf5ff',
+    activeText: '#7e22ce'
+  },
+  {
+    id: 'AEON 永旺夢樂城',
+    label: 'AEON 永旺夢樂城',
+    shortLabel: 'AEON Mall',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['AEON 永旺夢樂城', 'AEON', 'AEON Mall', 'AEON MALL', 'イオンモール'],
+    color: '#a21caf',
+    dotBg: '#a21caf',
+    activeBg: '#fdf4ff',
+    activeText: '#86198f'
+  },
+  {
+    id: '沖繩 PARCO CITY',
+    label: '沖繩 PARCO CITY',
+    shortLabel: 'PARCO CITY',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['沖繩 PARCO CITY', 'PARCO CITY', 'サンエー浦添西海岸 PARCO CITY'],
+    color: '#db2777',
+    dotBg: '#db2777',
+    activeBg: '#fdf2f8',
+    activeText: '#be185d'
+  },
+  {
+    id: '沖繩 ASHIBINAA',
+    label: '沖繩 ASHIBINAA',
+    shortLabel: 'ASHIBINAA',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['沖繩 ASHIBINAA', '沖繩 OUTLET ASHIBINAA', 'あしびなー'],
+    color: '#e11d48',
+    dotBg: '#e11d48',
+    activeBg: '#fff1f2',
+    activeText: '#be123c'
+  },
+  {
+    id: '多慶屋',
+    label: '多慶屋 (0%退稅)',
+    shortLabel: '多慶屋',
+    category: '購物藥妝',
+    subcategory: 'Outlet・大型商場',
+    aliases: ['多慶屋', '多慶屋 TAKEYA1（御徒町本店）', 'TAKEYA'],
+    color: '#6d28d9',
+    dotBg: '#6d28d9',
+    activeBg: '#ede9fe',
+    activeText: '#5b21b6'
+  },
+
+  // ── 購物藥妝 (鞋履・運動戶外) ──
+  {
+    id: 'ABC-MART GRAND STAGE',
+    label: 'ABC-MART GS',
+    shortLabel: 'ABC-MART GS',
+    category: '購物藥妝',
+    subcategory: '鞋履・運動',
+    aliases: ['ABC-MART GRAND STAGE', 'GRAND STAGE', 'ABC-MART'],
+    color: '#0f766e',
+    dotBg: '#0d9488',
+    activeBg: '#ccfbf1',
+    activeText: '#115e59'
+  },
+  {
+    id: 'Super Sports Xebio',
+    label: 'Super Sports Xebio',
+    shortLabel: 'Xebio 運動',
+    category: '購物藥妝',
+    subcategory: '鞋履・運動',
+    aliases: ['Super Sports Xebio', 'Xebio', 'スーパースポーツゼビオ'],
+    color: '#0369a1',
+    dotBg: '#0284c7',
+    activeBg: '#e0f2fe',
+    activeText: '#075985'
+  },
+  {
+    id: '鬼塚虎',
+    label: '鬼塚虎 (Onitsuka)',
+    shortLabel: '鬼塚虎',
+    category: '購物藥妝',
+    subcategory: '鞋履・運動',
+    aliases: ['鬼塚虎', 'Onitsuka Tiger', 'Onitsuka', 'オニツカタイガー', 'ジ・オニツカ'],
+    color: '#b45309',
+    dotBg: '#d97706',
+    activeBg: '#fef3c7',
+    activeText: '#92400e'
+  },
+  {
+    id: 'Alpen',
+    label: 'Alpen 運動用品',
+    shortLabel: 'Alpen',
+    category: '購物藥妝',
+    subcategory: '鞋履・運動',
+    aliases: ['Alpen', 'Alpen 運動用品', 'アルペン', 'スポーツデポ', 'Sports DEPO', 'ゴルフ５', 'ゴルフ5', 'GOLF5'],
+    color: '#0d9488',
+    dotBg: '#14b8a6',
+    activeBg: '#ccfbf1',
+    activeText: '#115e59'
   },
 
   // ── 購物藥妝 (3C數位家電) ──
@@ -773,21 +923,35 @@ export function determineSubcategory(category, brand = '', name = '') {
   }
 
   if (category === '購物藥妝') {
-    if (/UNIQLO|優衣庫|ユニクロ|服飾|GU/i.test(brand) || /UNIQLO|優衣庫|ユニクロ/i.test(name)) {
+    if (
+      /ABC[- ]?MART|GRAND\s*STAGE|Xebio|ゼビオ|Alpen|アルペン|Sports\s*DEPO|スポーツデポ|ゴルフ[5５]|鬼塚虎|Onitsuka/i.test(brand) ||
+      (!brand && /ABC[- ]?MART|GRAND\s*STAGE|ゼビオ|スポーツデポ|オニツカタイガー/i.test(name))
+    ) {
+      return '鞋履・運動';
+    }
+    if (/UNIQLO|優衣庫|ユニクロ|服飾|^GU$/i.test(brand) || (!brand && /UNIQLO|優衣庫|ユニクロ/i.test(name))) {
       return '流行服飾';
     }
-    if (/DAISO|大創|ダイソー|百円|百元|Standard Products|THREEPPY/i.test(brand) || /DAISO|大創|ダイソー/i.test(name)) {
+    if (/DAISO|大創|ダイソー|百円|百元|Standard Products|THREEPPY/i.test(brand) || (!brand && /DAISO|大創|ダイソー/i.test(name))) {
       return '平價百貨';
     }
-    if (/MUJI|無印良品|LOFT|ロフト|3COINS|スリーコインズ|生活雜貨|文具/i.test(brand) || /MUJI|無印良品|LOFT|ロフト|3COINS/i.test(name)) {
+    if (/MUJI|無印良品|LOFT|ロフト|3COINS|スリーコインズ|生活雜貨|文具/i.test(brand) || (!brand && /MUJI|無印良品|LOFT|ロフト|3COINS/i.test(name))) {
       return '生活雜貨';
     }
-    // 3C 數位家電檢驗
     if (
-      /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ/i.test(brand) ||
-      /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ/i.test(name)
+      /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ|山田電機|LABI/i.test(brand) ||
+      (!brand && /Bic|Camera|友都八喜|Yodobashi|Kojima|Sofmap|ビック|ヨドバシ|コジマ|ソフマップ/i.test(name))
     ) {
       return '3C家電';
+    }
+    if (/唐吉訶德|Don\s*Quijote|ドン・キホーテ|松本清|マツモトキヨシ|大國藥妝|ダイコク|札幌藥妝|サツドラ|SUGI|SUNDRUG|鶴羽/i.test(brand)) {
+      return '藥妝量販';
+    }
+    if (
+      /三井\s*Outlet|三井アウトレット|LaLaport|ららぽーと|AEON|イオンモール|PARCO\s*CITY|ASHIBINAA|あしびなー|多慶屋|TAKEYA/i.test(brand) ||
+      /三井アウトレット|ららぽーと|イオンモール|PARCO\s*CITY|あしびなー|多慶屋/i.test(name)
+    ) {
+      return 'Outlet・大型商場';
     }
     return '藥妝量販';
   }

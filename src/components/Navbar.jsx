@@ -131,11 +131,11 @@ export default function Navbar({
               type="button"
               onClick={onOpenCurrencyModal}
               className="nav-phrase-btn"
-              title="離線日幣匯率與 ¥5,000 免稅門檻試算器"
-              aria-label="開啟日幣與免稅試算器"
+              title="2026/11 日本新制退稅中心・匯率淨額試算與 0% 免手續費名店"
+              aria-label="開啟日幣與退稅攻略中心"
             >
               <Calculator size={15} />
-              <span className="desktop-only">免稅試算</span>
+              <span className="desktop-only">退稅／試算</span>
             </button>
           )}
 

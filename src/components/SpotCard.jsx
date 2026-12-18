@@ -23,7 +23,7 @@ import { buildWalkingNavUrl, buildGoogleMapSearchUrl } from '../utils/navigation
 import { calculateDistance } from '../utils/geo.js';
 import { sanitizeHttpUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { formatDistanceWalk } from '../utils/nearby.js';
-import { evaluateJapanOpenStatus } from '../utils/features.js';
+import { evaluateJapanOpenStatus, extractSpotFeatures } from '../utils/features.js';
 import {
   SCHEDULE_SLOTS,
   SCHEDULE_SLOT_LABELS,
@@ -118,6 +118,8 @@ export default function SpotCard({
 }) {
   const [failedImgUrl, setFailedImgUrl] = useState('');
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
+  const spotFeatures = spot.category === '購物藥妝' ? extractSpotFeatures(spot) : [];
+  const isZeroTaxFee = spotFeatures.includes('zero_tax_fee');
   const scheduleConflict = routeIndex !== null ? checkScheduleConflict(spot, scheduleEntry) : null;
 
   // Calculate distance from GPS location (Nearby Mode) or selected station
@@ -182,6 +184,11 @@ export default function SpotCard({
             </span>
           )}
           <span className="badge-brand">{spot.brand || spot.category}</span>
+          {isZeroTaxFee && (
+            <span className="badge-zero-taxfee" title="2026 新制 0% 免退稅系統手續費友善門市">
+              💎 0%退稅費
+            </span>
+          )}
           {spot.cuisine && (
             <span className="badge-cuisine">🍽️ {spot.cuisine}</span>
           )}

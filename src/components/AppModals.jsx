@@ -41,6 +41,7 @@ export default function AppModals({
   phrasebookModal,
   onClosePhrasebook,
   currencyModal,
+  onSelectTaxFreeBrandOnMap,
   onCloseCurrencyModal,
   showToast
 }) {
@@ -148,8 +149,12 @@ export default function AppModals({
         <ErrorBoundary compact title="免稅試算器載入失敗" onClose={onCloseCurrencyModal}>
           <Suspense fallback={null}>
             <CurrencyTaxModal
+              key={`${currencyModal.spotBrand || currencyModal.spotName || 'global'}-${currencyModal.initialTab || 'calc'}`}
               isOpen={Boolean(currencyModal)}
               spotName={currencyModal.spotName || ''}
+              spotBrand={currencyModal.spotBrand || ''}
+              initialTab={currencyModal.initialTab || 'calc'}
+              onSelectBrandOnMap={onSelectTaxFreeBrandOnMap}
               onClose={onCloseCurrencyModal}
             />
           </Suspense>

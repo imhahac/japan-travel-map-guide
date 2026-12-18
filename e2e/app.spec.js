@@ -9,7 +9,7 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await expect(page.locator('.brand-title')).toContainText('日本在地導覽地圖');
-    await expect(page.locator('.nav-spots-badge')).toContainText('23,');
+    await expect(page.locator('.nav-spots-badge')).toContainText(/2[4-9],\d{3}\s*處地標/);
 
     // Click category card "飯店旅館" -> sidebar enters results list
     await page.locator('.welcome-cat-card').first().click();
@@ -81,11 +81,15 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.phrasebook-modal-card')).toBeHidden();
 
-    // Open CurrencyTaxModal
-    await page.locator('button[aria-label="開啟日幣與免稅試算器"]').click();
+    // Open CurrencyTaxModal (2026/11 退稅中心三合一)
+    await page.locator('button[aria-label="開啟日幣與退稅攻略中心"]').click();
     await expect(page.locator('.currency-modal-card')).toBeVisible();
     await page.locator('.currency-modal-card input[type="number"]').first().fill('5500');
     await expect(page.locator('.taxfree-ok')).toBeVisible();
+    await page.getByRole('tab', { name: /系統與避坑 Tips/ }).click();
+    await expect(page.getByText(/四大退稅公司/)).toBeVisible();
+    await page.getByRole('tab', { name: /0%名店＆優惠券/ }).click();
+    await expect(page.getByText(/多慶屋 TAKEYA/)).toBeVisible();
     await page.keyboard.press('Escape');
 
     expect(pageErrors).toEqual([]);
@@ -122,7 +126,44 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await context.setOffline(true);
     await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
     const hasRoot = await page.locator('#root').count();
-    expect(hasRoot).toBe(1);
+    await expect(hasRoot).toBe(1);
     await context.setOffline(false);
+  });
+
+  test('5. Shopping Taxonomy v2 (Outlet/Sports subcategories), zero_tax_fee filter & Takeya rule card', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/?cat=%E8%B3%BC%E7%89%A9%E8%97%A5%E5%A6%9D', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.subcategory-rail')).toBeVisible({ timeout: 15_000 });
+
+    // Confirm 7 shopping subcategories including Outlet・商場百貨 and 鞋履・運動戶外
+    await expect(page.locator('.subcategory-rail button:has-text("Outlet・商場百貨")')).toBeVisible();
+    await expect(page.locator('.subcategory-rail button:has-text("鞋履・運動戶外")')).toBeVisible();
+
+    // Switch to Outlet・商場百貨 and select 多慶屋
+    await page.locator('.subcategory-rail button:has-text("Outlet・商場百貨")').click();
+    const takeyaChip = page.locator('.brand-chip-btn:has-text("多慶屋")');
+    await expect(takeyaChip).toBeVisible();
+    await takeyaChip.click();
+    const offBoundsBtn = page.locator('button:has-text("關閉視野同步"), button:has-text("全覽")').first();
+    if (await offBoundsBtn.isVisible().catch(() => false)) {
+      await offBoundsBtn.click();
+    }
+
+    const card = page.locator('.sidebar .spot-card:has-text("多慶屋")').first();
+    await expect(card).toBeVisible({ timeout: 10_000 });
+    await card.click();
+
+    await expect(page.locator('.inspector-taxfree-card')).toBeVisible();
+    await expect(page.locator('.inspector-taxfree-card')).toContainText('手續費 0%');
+
+    await page.locator('.inspector-taxfree-btn').click();
+    await expect(page.locator('.currency-modal-card')).toBeVisible();
+    await expect(page.locator('.currency-modal-card')).toContainText('多慶屋');
+    await page.keyboard.press('Escape');
+
+    expect(pageErrors).toEqual([]);
   });
 });

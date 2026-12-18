@@ -1,6 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, Calculator, Plus, Trash2, CheckCircle2, Info } from 'lucide-react';
+import { X, Calculator, BookOpen, Store, ExternalLink } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
+import {
+  TAX_FREE_SOURCE_UPDATED,
+  TAX_FREE_SOURCES,
+  matchTaxFreeBrandRule
+} from '../constants/taxFreeGuide.js';
+import TaxRefundCalcTab from './taxfree/TaxRefundCalcTab.jsx';
+import TaxFreeTipsTab from './taxfree/TaxFreeTipsTab.jsx';
+import TaxFreeDirectoryTab from './taxfree/TaxFreeDirectoryTab.jsx';
 
 const FX_STORAGE_KEY = 'japan_guide_jpy_fx_rate_v1';
 const BASKET_STORAGE_KEY = 'japan_guide_taxfree_basket_v1';
@@ -28,14 +36,27 @@ function loadInitialBasket() {
 }
 
 /**
- * 100% 離線日幣匯率與 ¥5,000 免稅門檻累計試算器
+ * 100% 離線日本 2026/11 新制退稅攻略中心・日幣淨額試算與友善免稅名店索引
  */
-export default function CurrencyTaxModal({ isOpen, spotName = '', onClose }) {
+export default function CurrencyTaxModal({
+  isOpen,
+  spotName = '',
+  spotBrand = '',
+  initialTab = 'calc',
+  onSelectBrandOnMap,
+  onClose
+}) {
   const cardRef = useRef(null);
+  const [activeTab, setActiveTab] = useState(initialTab || 'calc');
+  const [selectedRuleId, setSelectedRuleId] = useState(
+    () => matchTaxFreeBrandRule(spotBrand || spotName)?.id || 'donki'
+  );
+  const [customFeePct, setCustomFeePct] = useState('1.5');
+  const [payoutMethod, setPayoutMethod] = useState('card_jcb_mc');
   const [jpyInput, setJpyInput] = useState('5500');
   const [fxRateInput, setFxRateInput] = useState(loadInitialRate);
   const [currencyLabel, setCurrencyLabel] = useState('TWD');
-  const [taxRate, setTaxRate] = useState(10); // 10% general or 8% food/drinks
+  const [taxRate, setTaxRate] = useState(10);
   const [priceIncludesTax, setPriceIncludesTax] = useState(true);
   const [cardFeePct, setCardFeePct] = useState(1.5);
   const [itemLabel, setItemLabel] = useState('');
@@ -78,32 +99,15 @@ export default function CurrencyTaxModal({ isOpen, spotName = '', onClose }) {
 
   if (!isOpen) return null;
 
-  const amount = Math.min(100_000_000, Math.max(0, Number(jpyInput) || 0));
-  const rate = Math.min(10, Math.max(0.01, Number(fxRateInput) || 0.215));
-  const multiplier = 1 + taxRate / 100;
-
-  const taxExcludedJpy = priceIncludesTax ? Math.round(amount / multiplier) : Math.round(amount);
-  const taxIncludedJpy = priceIncludesTax ? Math.round(amount) : Math.round(amount * multiplier);
-  const taxRefundSavedJpy = Math.max(0, taxIncludedJpy - taxExcludedJpy);
-
-  const basketExcludedSum = basket.reduce((acc, item) => acc + item.taxExcludedJpy, 0);
-  const effectiveExcludedTotal = basket.length > 0 ? basketExcludedSum : taxExcludedJpy;
-  const remainingForTaxFree = Math.max(0, 5000 - effectiveExcludedTotal);
-  const progressPct = Math.min(100, Math.round((effectiveExcludedTotal / 5000) * 100));
-
-  const feeFactor = 1 + Math.max(0, Number(cardFeePct) || 0) / 100;
-  const convertedTaxed = Math.round(taxIncludedJpy * rate * feeFactor);
-  const convertedTaxFree = Math.round(taxExcludedJpy * rate * feeFactor);
-
-  const handleAddToBasket = () => {
-    if (taxExcludedJpy <= 0) return;
+  const handleAddToBasket = (singleIncludedJpy, singleExcludedJpy) => {
+    if (singleExcludedJpy <= 0) return;
     setBasket((prev) => [
       ...prev.slice(0, 29),
       {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         label: itemLabel.trim() || spotName || `商品 #${prev.length + 1}`,
-        jpy: taxIncludedJpy,
-        taxExcludedJpy,
+        jpy: singleIncludedJpy,
+        taxExcludedJpy: singleExcludedJpy,
         taxRate
       }
     ]);
@@ -112,186 +116,131 @@ export default function CurrencyTaxModal({ isOpen, spotName = '', onClose }) {
 
   return (
     <div
-      className="modal-backdrop"
+      className="phrasebook-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="日幣匯率與免稅 ¥5,000 試算器"
-      onClick={onClose}
+      aria-labelledby="currency-tax-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      }}
     >
-      <div ref={cardRef} className="currency-modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="collections-modal-header">
-          <div className="collections-modal-title-wrap">
-            <Calculator size={18} color="var(--primary-text)" />
+      <div className="currency-modal-card currency-modal-wide" ref={cardRef}>
+        <div className="phrasebook-header">
+          <div className="phrasebook-title-wrap">
+            <Calculator size={18} color="var(--primary)" />
             <div>
-              <h3>免稅門檻與日幣試算器（離線可用）</h3>
-              <p>{spotName ? `正在逛「${spotName}」・快速確認退稅與刷卡折合` : '支援未稅／含稅換算、10%／8% 稅率與 ¥5,000 湊單統計'}</p>
+              <h3 id="currency-tax-title">匯率與新制退稅攻略中心</h3>
+              <p>
+                {spotName ? `目前門市：${spotName}` : '2026/11 事後退稅淨額試算・系統規範・免手續費名店（100% 離線）'}
+              </p>
             </div>
           </div>
-          <button type="button" className="inspector-close-btn" onClick={onClose} aria-label="關閉試算器">
-            <X size={18} />
+          <button
+            type="button"
+            className="inspector-close-btn"
+            onClick={onClose}
+            aria-label="關閉視窗"
+          >
+            <X size={16} />
+          </button>
+        </div>
+
+        {/* 頂部 3 分頁膠囊切換列 */}
+        <div className="taxfree-tabs-bar" role="tablist" aria-label="匯率與退稅攻略分頁">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'calc'}
+            className={`taxfree-tab-btn ${activeTab === 'calc' ? 'active' : ''}`}
+            onClick={() => setActiveTab('calc')}
+          >
+            <Calculator size={14} />
+            <span>淨退稅試算</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'tips'}
+            className={`taxfree-tab-btn ${activeTab === 'tips' ? 'active' : ''}`}
+            onClick={() => setActiveTab('tips')}
+          >
+            <BookOpen size={14} />
+            <span>系統與避坑 Tips</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'directory'}
+            className={`taxfree-tab-btn ${activeTab === 'directory' ? 'active' : ''}`}
+            onClick={() => setActiveTab('directory')}
+          >
+            <Store size={14} />
+            <span>0%名店＆優惠券</span>
           </button>
         </div>
 
         <div className="currency-modal-body">
-          <div className="currency-grid-2">
-            <label className="currency-field">
-              <span>商品標價（¥ 日圓）</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min="0"
-                step="100"
-                value={jpyInput}
-                onChange={(e) => setJpyInput(e.target.value)}
-              />
-            </label>
-            <label className="currency-field">
-              <span>參考匯率（1 JPY → {currencyLabel}）</span>
-              <div className="currency-rate-wrap">
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  min="0.01"
-                  max="5"
-                  step="0.001"
-                  value={fxRateInput}
-                  onChange={(e) => setFxRateInput(e.target.value)}
-                />
-                <select
-                  aria-label="選擇目標幣別"
-                  value={currencyLabel}
-                  onChange={(e) => {
-                    const next = e.target.value;
-                    setCurrencyLabel(next);
-                    if (next === 'HKD') setFxRateInput('0.052');
-                    else if (next === 'TWD') setFxRateInput('0.215');
-                  }}
+          {activeTab === 'calc' && (
+            <TaxRefundCalcTab
+              spotName={spotName}
+              selectedRuleId={selectedRuleId}
+              onSelectRuleId={setSelectedRuleId}
+              customFeePct={customFeePct}
+              onChangeCustomFeePct={setCustomFeePct}
+              payoutMethod={payoutMethod}
+              onChangePayoutMethod={setPayoutMethod}
+              jpyInput={jpyInput}
+              onChangeJpyInput={setJpyInput}
+              fxRateInput={fxRateInput}
+              onChangeFxRateInput={setFxRateInput}
+              currencyLabel={currencyLabel}
+              onChangeCurrencyLabel={setCurrencyLabel}
+              taxRate={taxRate}
+              onChangeTaxRate={setTaxRate}
+              priceIncludesTax={priceIncludesTax}
+              onChangePriceIncludesTax={setPriceIncludesTax}
+              cardFeePct={cardFeePct}
+              onChangeCardFeePct={setCardFeePct}
+              itemLabel={itemLabel}
+              onChangeItemLabel={setItemLabel}
+              basket={basket}
+              onAddToBasket={handleAddToBasket}
+              onRemoveBasketItem={(id) => setBasket((prev) => prev.filter((item) => item.id !== id))}
+              onClearBasket={() => setBasket([])}
+            />
+          )}
+
+          {activeTab === 'tips' && <TaxFreeTipsTab />}
+
+          {activeTab === 'directory' && (
+            <TaxFreeDirectoryTab
+              onApplyRuleToCalc={(ruleId) => {
+                setSelectedRuleId(ruleId);
+                setActiveTab('calc');
+              }}
+              onSelectBrandOnMap={onSelectBrandOnMap}
+            />
+          )}
+
+          {/* 統一來源與基準日期註腳 */}
+          <div className="taxfree-sources-footer">
+            <span>
+              資料基準：{TAX_FREE_SOURCE_UPDATED}（實際退稅淨額與政策以現場櫃台及系統商公告為準）· 參考：
+            </span>
+            <div className="taxfree-source-links">
+              {TAX_FREE_SOURCES.map((src) => (
+                <a
+                  key={src.id}
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${src.publisher}：${src.title}`}
                 >
-                  <option value="TWD">TWD 台幣</option>
-                  <option value="HKD">HKD 港幣</option>
-                </select>
-              </div>
-            </label>
-          </div>
-
-          <div className="currency-toggles-row">
-            <div className="currency-pill-group" role="group" aria-label="日本消費稅率">
-              <button
-                type="button"
-                className={`nearby-radius-pill ${taxRate === 10 ? 'active' : ''}`}
-                onClick={() => setTaxRate(10)}
-              >
-                一般藥妝家電 10%
-              </button>
-              <button
-                type="button"
-                className={`nearby-radius-pill ${taxRate === 8 ? 'active' : ''}`}
-                onClick={() => setTaxRate(8)}
-              >
-                外帶食品飲料 8%
-              </button>
+                  <span>{src.title.split('・')[0]}</span>
+                  <ExternalLink size={10} />
+                </a>
+              ))}
             </div>
-            <div className="currency-pill-group" role="group" aria-label="標價含稅模式">
-              <button
-                type="button"
-                className={`nearby-radius-pill ${priceIncludesTax ? 'active' : ''}`}
-                onClick={() => setPriceIncludesTax(true)}
-              >
-                標價已含稅 (税込)
-              </button>
-              <button
-                type="button"
-                className={`nearby-radius-pill ${!priceIncludesTax ? 'active' : ''}`}
-                onClick={() => setPriceIncludesTax(false)}
-              >
-                標價未含稅 (税抜)
-              </button>
-            </div>
-          </div>
-
-          <div className="currency-result-cards">
-            <div className="currency-result-box">
-              <small>含稅應付金額</small>
-              <strong>¥{taxIncludedJpy.toLocaleString()}</strong>
-              <span>約 {currencyLabel} ${convertedTaxed.toLocaleString()}</span>
-            </div>
-            <div className="currency-result-box highlight">
-              <small>免稅金額（現省 ¥{taxRefundSavedJpy.toLocaleString()}）</small>
-              <strong>¥{taxExcludedJpy.toLocaleString()}</strong>
-              <span>約 {currencyLabel} ${convertedTaxFree.toLocaleString()}</span>
-            </div>
-          </div>
-
-          <div className="currency-fee-row">
-            <span>海外刷卡手續費設定：</span>
-            {[0, 1.5, 2.2].map((pct) => (
-              <button
-                key={pct}
-                type="button"
-                className={`walk-pill-btn ${cardFeePct === pct ? 'active' : ''}`}
-                onClick={() => setCardFeePct(pct)}
-              >
-                {pct === 0 ? '免手續費' : `+${pct}%`}
-              </button>
-            ))}
-          </div>
-
-          <div className="taxfree-progress-card">
-            <div className="taxfree-progress-header">
-              <span>
-                {remainingForTaxFree === 0 ? (
-                  <strong className="taxfree-ok"><CheckCircle2 size={14} /> 已達 ¥5,000（未稅）免稅門檻！</strong>
-                ) : (
-                  <span>距 ¥5,000 免稅門檻還差 <strong>¥{remainingForTaxFree.toLocaleString()}</strong>（未稅）</span>
-                )}
-              </span>
-              <span>{progressPct}%</span>
-            </div>
-            <div className="taxfree-progress-bar">
-              <div className="taxfree-progress-fill" style={{ width: `${progressPct}%` }} />
-            </div>
-
-            <div className="taxfree-basket-add">
-              <input
-                type="text"
-                placeholder="品名（選填，如：合利他命、抹茶）"
-                value={itemLabel}
-                onChange={(e) => setItemLabel(e.target.value)}
-              />
-              <button type="button" className="btn-action btn-secondary" onClick={handleAddToBasket}>
-                <Plus size={13} />
-                <span>加入湊單計算</span>
-              </button>
-            </div>
-
-            {basket.length > 0 && (
-              <div className="taxfree-basket-list">
-                <div className="taxfree-basket-head">
-                  <span>已累計 {basket.length} 件（未稅合計 ¥{basketExcludedSum.toLocaleString()}）</span>
-                  <button type="button" className="reset-inline-btn" onClick={() => setBasket([])}>清空</button>
-                </div>
-                {basket.map((item) => (
-                  <div key={item.id} className="taxfree-basket-row">
-                    <span>{item.label} ({item.taxRate}%)</span>
-                    <div className="taxfree-basket-row-right">
-                      <span>未稅 ¥{item.taxExcludedJpy.toLocaleString()}</span>
-                      <button
-                        type="button"
-                        aria-label={`移除 ${item.label}`}
-                        onClick={() => setBasket((prev) => prev.filter((x) => x.id !== item.id))}
-                      >
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="taxfree-tips-note">
-            <Info size={14} />
-            <span>須出示本人<strong>實體護照正本</strong>（不收影本／照片）；含稅達 ¥5,500（10%）或 ¥5,400（8%）即符合同店當日免稅門檻，消耗品退稅密封袋離境前不可拆封。</span>
           </div>
         </div>
       </div>

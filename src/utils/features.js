@@ -1,6 +1,7 @@
 /**
- * Phase 4: 脈絡化旅途實用標籤快篩（嚴格依官方/現有資料萃取，不臆測不造假）
+ * Phase 4 & v0.6: 脈絡化旅途實用標籤快篩（嚴格依官方/現有資料萃取，不臆測不造假）
  */
+import { matchTaxFreeBrandRule } from '../constants/taxFreeGuide.js';
 
 export const TRAVEL_FEATURES = {
   free_breakfast: {
@@ -20,6 +21,12 @@ export const TRAVEL_FEATURES = {
     label: '🛂 免稅 (Tax-Free)',
     shortLabel: '免稅',
     regex: /免稅|免税|Tax[- ]?Free/i
+  },
+  zero_tax_fee: {
+    id: 'zero_tax_fee',
+    label: '💎 0%免手續費退稅',
+    shortLabel: '0%退稅費',
+    regex: /0%手續費退稅|0%免手續費/i
   },
   '24h': {
     id: '24h',
@@ -43,19 +50,24 @@ export const TRAVEL_FEATURES = {
 
 export const CONTEXTUAL_FEATURES_BY_CATEGORY = {
   '飯店': ['free_breakfast', 'public_bath', 'parking'],
-  '購物藥妝': ['tax_free', '24h', 'parking'],
+  '購物藥妝': ['tax_free', 'zero_tax_fee', '24h', 'parking'],
   '美食餐廳': ['24h'],
   '米其林餐廳': ['online_booking'],
   '便利商店': ['24h']
 };
 
-export function extractSpotFeatures(spot) {
+export function extractSpotFeatures(spot, { forceRecompute = false } = {}) {
   if (!spot) return [];
-  if (Array.isArray(spot.features)) return spot.features;
+  if (!forceRecompute && Array.isArray(spot.features)) return spot.features;
 
   const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : String(spot.tags || '');
   const hoursStr = String(spot.openingHours || '');
-  const text = `${spot.name || ''} ${tagsStr} ${hoursStr} ${spot.notes || ''}`;
+  const cleanNotes = String(spot.notes || '').replace(
+    /(?:無|非|未提供|不提供|不適用|沒有)[^\n，。；、]{0,6}免[稅税]|無退[稅税]/gi,
+    ''
+  );
+  const text = `${spot.name || ''} ${tagsStr} ${hoursStr} ${cleanNotes}`;
+  const tagsAndName = `${spot.name || ''} ${tagsStr}`;
   const found = [];
 
   for (const [id, def] of Object.entries(TRAVEL_FEATURES)) {
@@ -63,6 +75,24 @@ export function extractSpotFeatures(spot) {
       found.push(id);
     }
   }
+
+  // 依據新制退稅規則補齊 0% 免手續費門市特徵（限定 購物藥妝，且對 selected_stores 僅於 tags/name 明確標註免稅門市才打標）
+  if (spot.category === '購物藥妝') {
+    const rule = matchTaxFreeBrandRule(spot);
+    if (rule) {
+      const hasExplicitTaxFreeTag = TRAVEL_FEATURES.tax_free.regex.test(tagsAndName);
+      if (rule.taxFreeScope === 'all_stores' && !found.includes('tax_free')) {
+        found.push('tax_free');
+      }
+      const isEligibleZeroStore =
+        rule.zeroFeeEligible &&
+        (rule.taxFreeScope === 'all_stores' || hasExplicitTaxFreeTag);
+      if (isEligibleZeroStore && !found.includes('zero_tax_fee')) {
+        found.push('zero_tax_fee');
+      }
+    }
+  }
+
   return found;
 }
 

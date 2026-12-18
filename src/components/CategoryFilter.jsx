@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   LayoutGrid,
   BedDouble,
@@ -43,17 +43,22 @@ export default function CategoryFilter({
   onSelectCuisine = () => {},
   cuisineCounts = {}
 }) {
+  const filterScopeKey = `${currentCategory}:${currentSubcategory}`;
+  const [expandedScopeKey, setExpandedScopeKey] = useState('');
+  const showAllBrands = expandedScopeKey === filterScopeKey;
+
   // 1. 動態計算當前可選的 Tier 2 子分類清單
   const availableSubcategories = SUBCATEGORIES_MAP[currentCategory] || [
     { id: 'all', label: '全部業態' },
     { id: '商務飯店', label: '商務飯店' },
-    { id: '藥妝量販', label: '綜合藥妝' },
+    { id: '藥妝量販', label: '綜合藥妝量販' },
+    { id: 'Outlet・大型商場', label: 'Outlet・商場百貨' },
+    { id: '鞋履・運動', label: '鞋履・運動戶外' },
     { id: '3C家電', label: '3C數位家電' },
     { id: '拉麵', label: '日式拉麵' },
     { id: '牛丼', label: '平價牛丼' },
     { id: '壽司', label: '迴轉壽司' },
     { id: '定食', label: '和風定食' },
-    { id: '咖啡', label: '喫茶咖啡' },
     { id: '連鎖超商', label: '連鎖超商' }
   ];
 
@@ -74,7 +79,16 @@ export default function CategoryFilter({
     allBrandLabel = '全部飯店品牌';
     allBrandCount = categoryCounts['飯店'] || 0;
   } else if (currentCategory === '購物藥妝') {
-    allBrandLabel = currentSubcategory === '3C家電' ? '全部 3C 品牌' : (currentSubcategory === '藥妝量販' ? '全部藥妝品牌' : '全部購物品牌');
+    const shoppingAllLabels = {
+      '3C家電': '全部 3C 品牌',
+      '藥妝量販': '全部藥妝品牌',
+      'Outlet・大型商場': '全部 Outlet・商場',
+      '鞋履・運動': '全部鞋履・運動',
+      '流行服飾': '全部服飾品牌',
+      '生活雜貨': '全部雜貨品牌',
+      '平價百貨': '全部平價百貨'
+    };
+    allBrandLabel = shoppingAllLabels[currentSubcategory] || '全部購物品牌';
     allBrandCount = currentSubcategory !== 'all' ? (subcategoryCounts[currentSubcategory] || 0) : (categoryCounts['購物藥妝'] || 0);
   } else if (currentCategory === '美食餐廳') {
     allBrandLabel = currentSubcategory !== 'all' ? `全部${currentSubcategory}品牌` : '全部美食品牌';
@@ -122,12 +136,38 @@ export default function CategoryFilter({
       ]
     : [];
 
+  const hasBrandCounts = Object.keys(brandCounts || {}).length > 0;
+  let rankedBrandItems = matchedBrands.map(b => ({
+    ...b,
+    totalCount: getBrandTotal(b),
+    isSelectedBrand: currentBrand === b.id || isBrandMatch(currentBrand, b.id)
+  }));
+
+  if (hasBrandCounts) {
+    rankedBrandItems = rankedBrandItems
+      .filter(b => b.totalCount > 0 || b.isSelectedBrand)
+      .sort((a, b) => {
+        if (a.isSelectedBrand !== b.isSelectedBrand) return a.isSelectedBrand ? -1 : 1;
+        return b.totalCount - a.totalCount;
+      });
+  }
+
+  const canCollapseShoppingBrands =
+    currentCategory === '購物藥妝' &&
+    currentSubcategory === 'all' &&
+    rankedBrandItems.length > 10;
+
+  const visibleBrandItems =
+    canCollapseShoppingBrands && !showAllBrands
+      ? rankedBrandItems.slice(0, 8)
+      : rankedBrandItems;
+  const hiddenBrandCount = canCollapseShoppingBrands
+    ? Math.max(0, rankedBrandItems.length - visibleBrandItems.length)
+    : 0;
+
   const displayBrandChips = [
     { id: 'all', label: allBrandLabel, isAll: true, totalCount: allBrandCount },
-    ...matchedBrands.map(b => ({
-      ...b,
-      totalCount: getBrandTotal(b)
-    }))
+    ...visibleBrandItems
   ];
 
   const activeTier3Chips = isCuisineMode ? displayCuisineChips : displayBrandChips;
@@ -386,6 +426,26 @@ export default function CategoryFilter({
               </button>
             );
           })}
+          {!isCuisineMode && canCollapseShoppingBrands && (
+            <button
+              type="button"
+              className="brand-chip-btn brand-expand-toggle"
+              onClick={() => setExpandedScopeKey((prev) => (prev === filterScopeKey ? '' : filterScopeKey))}
+              style={{
+                borderRadius: '16px',
+                padding: '0.22rem 0.65rem',
+                fontSize: '0.74rem',
+                fontWeight: 700,
+                border: '1px dashed var(--primary, #00489d)',
+                background: 'var(--primary-light, #eff6ff)',
+                color: 'var(--primary-text, #00489d)',
+                cursor: 'pointer',
+                flexShrink: 0
+              }}
+            >
+              {showAllBrands ? '收合品牌 ▲' : `+ 展開全部 ${rankedBrandItems.length} 家 (還有 ${hiddenBrandCount})`}
+            </button>
+          )}
         </div>
         </div>
       )}
