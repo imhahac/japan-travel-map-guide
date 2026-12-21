@@ -149,17 +149,30 @@ function doPost(e) {
       if (!query) {
         return jsonResponse({ success: false, error: 'Missing query' });
       }
-      const res = Maps.newGeocoder().setRegion('jp').setLanguage('ja').geocode(query);
-      if (res && res.status === 'OK' && res.results && res.results.length > 0) {
-        const top = res.results[0];
-        return jsonResponse({
-          success: true,
-          lat: top.geometry.location.lat,
-          lng: top.geometry.location.lng,
-          address: top.formatted_address || ''
-        });
+      try {
+        const res = Maps.newGeocoder().setRegion('jp').setLanguage('ja').geocode(query);
+        if (res && res.status === 'OK' && res.results && res.results.length > 0) {
+          const top = res.results[0];
+          return jsonResponse({
+            success: true,
+            lat: top.geometry.location.lat,
+            lng: top.geometry.location.lng,
+            address: top.formatted_address || ''
+          });
+        }
+        const status = res ? String(res.status || '') : 'NO_RESPONSE';
+        if (/OVER_QUERY_LIMIT|RESOURCE_EXHAUSTED/i.test(status)) {
+          return jsonResponse({ success: false, error: 'Quota exceeded', status: 'OVER_QUERY_LIMIT' });
+        }
+        return jsonResponse({ success: false, error: 'Not found', status: status });
+      } catch (geoErr) {
+        const msg = String(geoErr && geoErr.message ? geoErr.message : geoErr);
+        if (/(單日叫用|次數過多|too many times|OVER_QUERY_LIMIT|RESOURCE_EXHAUSTED|quota)/i.test(msg)) {
+          return jsonResponse({ success: false, error: 'Quota exceeded', status: 'OVER_QUERY_LIMIT' });
+        }
+        console.error('[GAS Geocode Error]', geoErr);
+        return jsonResponse({ success: false, error: 'Geocode service error', status: 'SERVICE_ERROR' });
       }
-      return jsonResponse({ success: false, error: 'Not found', status: res ? res.status : 'NO_RESPONSE' });
     }
 
     lock.waitLock(30000);

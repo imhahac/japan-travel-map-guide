@@ -1,19 +1,19 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **版本：`v0.5.0`**（2026-12-21 最新擴充：新增 Super Hotel・Dormy Inn・御宿 野乃 5 大飯店品牌）
+> **版本：`v0.5.0`**（2026-12-21 最新擴充：Tabelog 百名店擴增至 **1,796 筆上架 / 1,797 筆種子**、Super Hotel・Dormy Inn・御宿 野乃 5 大飯店品牌、`354` 座權威車站與 GAS Webhook 安全加固）
 >
 > **專為赴日自由行旅人打造的「車站生活圈 × 美食評選 × 2026/11 新制退稅實戰 PWA 導覽地圖」**。搭載 **MapLibre GL 6 + OpenFreeMap 60fps 3D 向量地圖引擎**（含 WebGL context lost 恢復、離線列島＋車站輪廓向量備援、Strict CSP 無行內腳本）、8 大區按需分片＋`search_lite.json` v2 字典壓縮極速載入、**2026/11 日本事後退稅攻略中心與獨立「退稅收據紀錄本」**、**英文／羅馬拼音模糊搜尋**、**三態日本時間 (JST) 即時營業狀態**、**「深夜／雨天／機場快線」一鍵情境快篩**、**100% 離線日語指差溝通卡**、**飯店黃金三角 4 維度 PK 比較**，以及 **多日行程 Day 1～14 排程與純向量成就圖卡匯出**。
 >
-> **完整收錄全日本 24,567 處通過日本國土範圍與門牌驗證的真實地標、349 座權威物理車站與 7 大國際機場**（其中 **10,401 筆**含結構化營業時間、**15,435 筆**含電話）。
+> **完整收錄全日本 25,442 處通過日本國土範圍與門牌驗證的真實地標、354 座權威物理車站與 7 大國際機場**（其中 **10,400 筆**含結構化營業時間、**15,433 筆**含電話）。
 
 ![Version](https://img.shields.io/badge/Version-v0.5.0-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%206%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20JSON%20%2B%20Google%20Sheets-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-24%2C567-orange?style=flat-square)
-![Hubs](https://img.shields.io/badge/Hubs-349%20Stations%20%2B%207%20Airports-red?style=flat-square)
-![Vitest](https://img.shields.io/badge/Vitest-41%20Files%20%2F%20258%20Passed-brightgreen?style=flat-square)
-![Playwright](https://img.shields.io/badge/Playwright%20E2E-9%2F9%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-25%2C442-orange?style=flat-square)
+![Hubs](https://img.shields.io/badge/Hubs-354%20Stations%20%2B%207%20Airports-red?style=flat-square)
+![Vitest](https://img.shields.io/badge/Vitest-42%20Files%20%2F%20266%20Passed-brightgreen?style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright%20E2E-10%2F10%20Desktop%20%26%20Mobile*-brightgreen?style=flat-square)
 ![Lint](https://img.shields.io/badge/Oxlint-0%20Errors%20%2F%200%20Warnings-brightgreen?style=flat-square)
 
 ---
@@ -30,17 +30,17 @@
 
 ## 📊 全國已收錄地標與分類統計（實測數據）
 
-全站總計 **24,567 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區**）：
+全站總計 **25,442 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區**）：
 
 | Tier 1 大類 | 收錄筆數 | 主要內容與來源 |
 | :--- | :---: | :--- |
-| **飯店旅館 (`飯店`)** | **921 間** | **5 大日本連鎖品牌**：東橫 INN (347)、APA 飯店 (287)、Super Hotel 超級酒店 (182)、Dormy Inn 多米飯店 (90)、御宿 野乃 Onyado Nono (15) |
-| **在地美食 (`美食餐廳`)** | **12,119 間** | 吉野家 (1,284 官方門市)、すき家、松屋、薩莉亞、客美多咖啡、丸亀製麺 (912)、なか卯 (445)、はなまるうどん (427)、しゃぶ葉 (342)、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、天丼てんや (147)、神座拉麵 (128)、六厘舎/舎鈴 (84)、Wendy's (77)、敘敘苑 (68)、ねぎし (52)、藍瓶咖啡 (26)、Shake Shack (19)、AFURI (16) 等 *(14 份種子合併去重)* |
+| **飯店旅館 (`飯店`)** | **921 間** | **5 大日本連鎖品牌**：東橫 INN (347，含官方日文 `nameJa` 與 `〒` 完整地址)、APA 飯店 (287，已校正 10 館偏移／錯縣座標)、Super Hotel 超級酒店 (182)、Dormy Inn 多米飯店 (90)、御宿 野乃 Onyado Nono (15) |
+| **在地美食 (`美食餐廳`)** | **12,118 間** | 吉野家 (1,284 官方門市)、すき家、松屋、薩莉亞、客美多咖啡、丸亀製麺 (912)、なか卯 (445)、はなまるうどん (427)、しゃぶ葉 (342)、壽司郎、藏壽司、はま寿司、大戶屋、やよい軒、天丼てんや (147)、神座拉麵 (128)、六厘舎/舎鈴 (84)、Wendy's (77)、敘敘苑 (68)、ねぎし (52)、藍瓶咖啡 (26)、Shake Shack (19)、AFURI (16) 等 *(14 份種子合併去重)* |
 | **米其林餐廳 (`米其林餐廳`)** | **1,068 間** | 日本米其林指南官方三星 / 二星 / 一星 / 必比登推介 / 米其林入選（含 27 類料理類型與 `¥` 價位） |
-| **Tabelog 名店 (`Tabelog名店`)** | **919 間** | The Tabelog Award 2026（金/銀/銅賞）與 食べログ百名店精準門牌門市 |
-| **購物藥妝 (`購物藥妝`)** | **7,943 間** | **7 大子分類**：平價百貨 (DAISO 3,661)、生活雜貨 (無印良品 767 / 3COINS 394 / LOFT 193)、藥妝量販 (1,201，含大國 130 / 札幌 194 / 松本清 / 唐吉訶德)、流行服飾 (UNIQLO 788)、**鞋履・運動 (766，含 Alpen 集團 431 / Xebio 175 / ABC-MART GRAND STAGE 116 / 鬼塚虎 44)**、3C家電 (124，含 Bic Camera / 友都八喜)、**Outlet・大型商場 (49，含 三井 Outlet Park 14 / LaLaport 20 / AEON 12 / 多慶屋 / ASHIBINAA / PARCO CITY)** |
+| **Tabelog 名店 (`Tabelog名店`)** | **1,796 間** | The Tabelog Award 2026（金 35 / 銀 105 / 銅 404）與 食べログ百名店（1,252：含烘焙麵包 275 / 東京 95、拉麵 216、中華 112、燒肉 103、咖哩 98、甜點 95、和菓子 94、漢堡 92、炸豬排 74、燒鳥 67 等）；`tabelog_seed.json` 為 1,797 筆，`tabelog_pending.json` 尚餘 **5,461 筆**待配額補齊 |
+| **購物藥妝 (`購物藥妝`)** | **7,942 間** | **7 大子分類**：平價百貨 (DAISO 3,661)、生活雜貨 (無印良品 767 / 3COINS 394 / LOFT 193)、藥妝量販 (1,201，含大國 130 / 札幌 194 / 松本清 / 唐吉訶德)、流行服飾 (UNIQLO 788)、**鞋履・運動 (766，含 Alpen 集團 431 / Xebio 175 / ABC-MART GRAND STAGE 116 / 鬼塚虎 44)**、3C家電 (124，含 Bic Camera / 友都八喜)、**Outlet・大型商場 (49，含 三井 Outlet Park 14 / LaLaport 20 / AEON 12 / 多慶屋 / ASHIBINAA / PARCO CITY)** |
 | **便利商店 (`便利商店`)** | **1,597 間** | 7-Eleven 全日本車站生活圈 (1,574) ＋ 站前精選 (23) |
-| **全站總計** | **24,567 筆** | **6 大領域、349 座權威物理車站、7 大國際機場、8 區按需分片** |
+| **全站總計** | **25,442 筆** | **6 大領域、354 座權威物理車站、7 大國際機場、8 區按需分片** |
 
 ---
 
@@ -72,10 +72,10 @@ npm install
 npm run dev
 
 # 3. 靜態檢查、全部測試與生產建置
-npx oxlint src/ workers/ gas/ scripts/datagenerate.js scripts/sync_to_sheet.js # 0 errors, 0 warnings
-npm test              # Vitest 41 份測試檔 / 258 項測試通過 (9 live-scraper 預設略過)
+npx oxlint src/ workers/ gas/ scripts/datagenerate.js scripts/sync_to_sheet.js scripts/scrapers/crawl_tabelog.js # 0 errors, 0 warnings (74 files)
+npm test              # Vitest 42 份測試檔 / 266 項測試通過 (9 live-scraper 預設略過)
 npm run build         # 執行 datagenerate.js 重產 8 分片並打包 dist/
-npm run test:e2e      # Playwright 桌面 (8) + 手機 hasTouch:true (1) 共 9 項 E2E 全過
+npm run test:e2e      # Playwright 桌面 + 手機 hasTouch:true 共 10 項 E2E（註：最後一次 10/10 實測於本輪 Tabelog 資料擴編前之 24,565 筆版本）
 ```
 
 ---

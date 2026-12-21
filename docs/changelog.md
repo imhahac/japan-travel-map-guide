@@ -4,7 +4,27 @@
 
 ---
 
-## [v0.5.0] - 2026-12-21（最新擴充：日本 5 大連鎖飯店版圖完成・Super Hotel / Dormy Inn / 御宿野乃）
+## [v0.5.0] - 2026-12-21（最新擴編：Tabelog 百名店大擴編至 1,796 筆・車站塌縮修復・v3 全面體檢）
+
+### 🏆 Tabelog 百名店擴編與座標精準守門（`919` → `1,808` → 清理後 `1,797` 種子 / `1,796` 上架）
+- **補抓烘焙麵包與東京熱門百名店**：
+  - 透過新版 GAS Geocoding 代理完成 `bread_tokyo`/`bread_east`/`bread_west`（`百名店・烘焙麵包` 上架 **275 筆**，含 **東京都 95 筆**）與 `sweets_tokyo`、`wagashi_tokyo`、`curry_tokyo`、`yakiniku_tokyo`、`chinese_tokyo`、`tonkatsu`、`hamburger` 等批次定位（消耗單日配額約 `968 / ~1,000` 次）。
+  - 全站達 **25,442 筆**、`354` 座權威物理車站（全數含官方日文 `nameJa`）、`meta_index.json` `80.4 KB`、`search_lite.json` `3026.4 KB`。
+  - `tabelog_pending.json` 尚餘 **5,461 筆**（`5,378` 筆尚未查詢、`83` 筆已失敗快取；其中 `ramen_tokyo` 尚缺 74 筆未查，待 PST 午夜 / 台灣時間 16:00 配額重置後分批補齊）。
+- **根治 Geocoder 車站中心點塌縮 Bug (`scripts/scrapers/crawl_tabelog.js`)**：
+  - 由 `coordinate_integrity.test.js` 攔截兩組車站中心點疊加異常（`二重橋前駅` 6 間、`乃木坂駅` 5 間，共 11 筆）。
+  - 查詢前移除 `areaText` 內的 `\S+駅`，並新增規則拒絕回傳地址以 `駅` 結尾之結果（歸為 `imprecise_address`）；將 11 筆異常移回 `tabelog_pending.json` 並清除對應快取。
+- **品質與測試現況**：
+  - `npm run build` 通過、`oxlint`（74 檔）**0 警告 0 錯誤**、Vitest 達 **42 份測試檔 / 266 項通過**（9 項 live-scraper 預設略過）。
+  - Playwright E2E **10/10** 於本輪 Tabelog 資料擴編前之 `24,565` 筆版本驗證通過（本次僅變更爬蟲與種子資料，未異動前端 UI）。
+
+### 🛡️ v3 多視角全面體檢與資料根治（Phase 0 ～ Phase 3）
+- **飯店地址與座標精準校正**：東橫 INN **347 / 347** 館補齊官方日文 `nameJa` 與 `〒` 地址；APA 飯店修正 **10 館**錯縣／偏移座標；`taxfree_chains` 修正函館 3 間大國藥妝（`青森縣` → `北海道`）。
+- **新版 GAS Webhook 安全加固實測 7/7 通過**：驗證未授權 `doGet` 不外洩 `sheetSummary`、禁用 GET `getQueue`、錯誤密鑰攔截、禁用白名單外分類、SSRF 本機網址阻擋、單批超過 500 列拒絕。
+
+---
+
+## [v0.5.0] - 2026-12-21（日本 5 大連鎖飯店版圖完成・Super Hotel / Dormy Inn / 御宿野乃）
 
 ### 🏨 全國連鎖商務與溫泉飯店擴編（+287 間真實驗證館別，飯店總數達 921 間）
 - **新增 Super Hotel（超級酒店 / スーパーホテル）官方爬蟲 (`scripts/scrapers/crawl_superhotel.js` → `superhotel_seed.json`, 182 間)**：

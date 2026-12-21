@@ -540,7 +540,19 @@ async function geocodeViaGasProxy(query, prefecture, gasUrl, secret) {
     err.isQuotaExceeded = true;
     throw err;
   }
-  if (!data || data.error || typeof data.lat !== 'number' || typeof data.lng !== 'number') {
+  if (!data || typeof data !== 'object') {
+    throw new Error('GAS Geocode returned empty or invalid JSON');
+  }
+  if (data.error) {
+    const errText = String(data.error);
+    const statusText = String(data.status || '');
+    const isRealNotFound = /^not found$/i.test(errText) && (!statusText || /^ZERO_RESULTS$/i.test(statusText));
+    if (isRealNotFound) {
+      return null;
+    }
+    throw new Error(`GAS Geocode error: ${errText}${statusText ? ` (${statusText})` : ''}`);
+  }
+  if (typeof data.lat !== 'number' || typeof data.lng !== 'number') {
     return null;
   }
   return {
@@ -582,7 +594,8 @@ export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
     return { status: 'skipped_no_provider', geo: null };
   }
 
-  const areaHint = record.areaText || record.prefecture || '';
+  const cleanArea = String(record.areaText || '').replace(/\S+駅/g, '').trim();
+  const areaHint = cleanArea || record.prefecture || '';
   const query = `${record.nameJa} ${areaHint} 日本`.replace(/\s+/g, ' ').trim();
 
   let geo = null;
@@ -605,6 +618,11 @@ export async function geocodeTabelogRecord(record, cache = {}, options = {}) {
 
   if (!isPrefectureConsistent(record.prefecture, geo.address)) {
     return { status: 'prefecture_mismatch', geo: null, address: geo.address };
+  }
+
+  // 攔截 Geocoder 退回至車站中心點（例：「...丸の内２丁目２ 二重橋前駅」），避免多間名店誤疊於同站點
+  if (/駅\s*$/.test(String(geo.address || '').trim())) {
+    return { status: 'imprecise_address', geo: null, address: geo.address };
   }
 
   if (!isPreciseJapaneseAddress(geo.address)) {
@@ -760,6 +778,7 @@ export async function runTabelogCrawl({
   let osmMatched = 0;
   let mismatchSkipped = 0;
   let failedSkipped = 0;
+  let consecutiveErrors = 0;
 
   for (const rec of merged) {
     const cached = cache[rec.tabelogId];
@@ -800,12 +819,25 @@ export async function runTabelogCrawl({
       if (result.status === 'geocoded' && result.geo) {
         geo = result.geo;
         cache[rec.tabelogId] = geo;
+        consecutiveErrors = 0;
       } else if (result.status === 'quota_exceeded') {
         if (verbose) {
-          console.warn(`  ⚠️ 定位服務已達單日配額上限 (${result.error})，立即停止本次查詢（待每日 PST 午夜 / 台灣 16:00 重置後接續）。`);
+          console.warn(`  ⚠️ 定位服務已達單日配額上限 (${result.error})，立即停止本次查詢（待配額重置後接續）。`);
         }
         apiCalls = geocodeLimit;
+      } else if (result.status === 'error') {
+        consecutiveErrors += 1;
+        if (verbose) {
+          console.warn(`  ⚠️ 定位服務發生錯誤 (${consecutiveErrors}/3): ${result.error}`);
+        }
+        if (consecutiveErrors >= 3) {
+          if (verbose) {
+            console.warn('  🛑 連續 3 次定位服務錯誤（可能舊版 GAS 遮蔽了配額錯誤或暫時異常），停止後續查詢且不寫入失敗快取。');
+          }
+          apiCalls = geocodeLimit;
+        }
       } else if (result.status === 'prefecture_mismatch' || result.status === 'imprecise_address' || result.status === 'not_found') {
+        consecutiveErrors = 0;
         if (result.status === 'prefecture_mismatch') mismatchSkipped += 1;
         cache[rec.tabelogId] = {
           failed: true,
