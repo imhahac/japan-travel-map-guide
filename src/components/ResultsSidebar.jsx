@@ -188,6 +188,7 @@ export default function ResultsSidebar({
             onNavigateSpot={onNavigateSpot}
             isCompared={Boolean(activeSelectedSpot && compareIdSet.has(activeSelectedSpot.id))}
             onToggleCompare={onToggleCompareHotel}
+            onSelectSpot={onSelectSpot}
           />
         </div>
       </div>

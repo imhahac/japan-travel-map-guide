@@ -5,6 +5,8 @@
  * - 備援來源：fawazahmed0/exchange-api via jsDelivr (零速率限制開源匯率 CDN)
  */
 
+import { sanitizeHttpUrl } from './sanitize.js';
+
 export const FX_LIVE_CACHE_KEY = 'japan_guide_jpy_live_fx_v1';
 export const FX_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 小時快取以符合主來源公平使用政策
 
@@ -153,7 +155,7 @@ export async function fetchLiveJpyRates({
         },
         sourceId: 'er_api',
         sourceLabel: FX_PROVIDER_META.er_api.label,
-        sourceUrl: erJson.provider || FX_PROVIDER_META.er_api.url,
+        sourceUrl: sanitizeHttpUrl(erJson.provider) || FX_PROVIDER_META.er_api.url,
         updatedAtLabel: formatUtcDateLabel(erJson.time_last_update_utc),
         fetchedAt: now
       };

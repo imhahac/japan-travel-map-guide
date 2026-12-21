@@ -4,7 +4,27 @@
 
 ---
 
-## [v0.5.0] - 2026-12-18（最新修訂：2026/11 退稅攻略升級・安全加固・全量資料核驗）
+## [v0.5.0] - 2026-12-21（最新擴充：日本 5 大連鎖飯店版圖完成・Super Hotel / Dormy Inn / 御宿野乃）
+
+### 🏨 全國連鎖商務與溫泉飯店擴編（+287 間真實驗證館別，飯店總數達 921 間）
+- **新增 Super Hotel（超級酒店 / スーパーホテル）官方爬蟲 (`scripts/scrapers/crawl_superhotel.js` → `superhotel_seed.json`, 182 間)**：
+  - 解析官方資料庫 `hotel_js.php` 與單館 JSON-LD `@type: "Hotel"`，自動過濾越南／緬甸海外館與已標記閉館門市（如 `omiya` 大宮西口閉館）。
+  - 根治官網 JSON-LD 經緯度寫反（`lat > 100 && lng <= 50`）問題，並以國土地理院 GSI API 交叉驗證校正 10 館座標、補齊無連字號電話與 Check-in/out 時段；全館主動帶入 `免費早餐` 與 `大浴場／天然溫泉／Welcome Bar` 特徵標籤 (`TRAVEL_FEATURES.free_breakfast`)。
+- **新增 Dormy Inn（多米飯店）& 御宿 野乃（Onyado Nono）官方爬蟲 (`scripts/scrapers/crawl_dormyinn.js` → `dormyinn_seed.json`, 105 間)**：
+  - 依用戶規劃將共立飯店集團拆分為 **`Dormy Inn`（90 間）** 與獨立第 5 品牌 **`御宿野乃`（`御宿 野乃`, 15 間）**；排除首爾海外分館（`gangnam`、`insadong`）與閉館館別，設定 `proximityThresholdMeters: 0` 保留札幌本館／ANNEX 等雙棟鄰近門市，並針對超過 500m 之預設 Embed 座標以 GSI 校正 5 館（含長崎新地／PREMIUM 長崎駅前）。
+  - 統一清洗 `〒` 後方都道府縣空白與御殿場 `TEL/FAX` 行內雜訊，補齊天然溫泉／大浴場／三溫暖／夜鳴きそば免費拉麵標籤 (`TRAVEL_FEATURES.public_bath`)。
+- **Code Review 深度加固與 Bug 根治**：
+  - 移除 `crawl_superhotel.js` 之 `vm.runInNewContext`，改採純靜態平衡大括號 JSON 解析避免遠端腳本執行風險；清除 24 間 Super Hotel 簡體中文／重複品牌名並格式化長濱館電話 (`0749-62-9000`)。
+  - 修復 `evaluateJapanOpenStatus` (`src/utils/features.js`) 將飯店 `Check-in 15:00 / Check-out 11:00` 誤判為非營業時段 (JST) 並被「現在營業中」篩選誤殺之 Bug。
+  - 升級 `crawl_dormyinn.js` 解析官方高畫質 CDN 實拍圖（排除 YouTube／募集橫幅／`580_330` 宣傳圖），實拍覆蓋率由 12 間提升至 **87 / 105**；以 GSI 拆開博多雙館重複中點座標、移除標題 `- 最低価格保証` 並保留預約中心電話備註。
+  - `Super Hotel` 品牌圖釘色由 `#ca8a04`（與唐吉訶德撞色）改為 `#65a30d`，卡片顯示 `御宿 野乃` 友善標籤，並清除 `crawl_taxfree_chains.js` 未使用的 `BROWSER_UA` 變數。
+- **管線、篩選與共用爬蟲模組重構**：
+  - 於 `crawler_utils.js` 抽取並共用 `isValidJpCoord`、`geocodeAddressViaGsi`、`runPool`（與 `crawl_taxfree_chains.js` 共用零重複）；於 `taxonomy.js`、`search.js`（新增 `superhotel`/`dormy`/`dormyinn`/`nono`/`onyado`/`lavista` 別名）、`mapGeoJson.js`、`mapMarkers.js` 與 `SpotCard.jsx` 註冊 3 個獨立品牌色與卡片漸層；`datagenerate.js` 整合後全站達 **24,567 筆**（`search_lite.json` `2938.1 KB`）。
+  - 新增 `tests/unit/hotel_chains_v070.test.js`（6 項），全站 Vitest 達 **41 份測試檔 / 258 項通過**（9 項需 `RUN_LIVE_SCRAPERS=1` 預設略過），Playwright 桌面＋手機 E2E **9/9 全過**，`oxlint` **0 警告 0 錯誤**，並已完成 Google Sheet「飯店」分頁 182＋105 筆批次寫入。
+
+---
+
+## [v0.5.0] - 2026-12-18（2026/11 退稅攻略升級・安全加固・全量資料核驗）
 
 ### 🧾 2026/11 日本新制退稅系統升級與購物通路擴編
 - **獨立「退稅收據紀錄本」工具視窗 (`TaxReceiptModal.jsx`、`taxReceiptsStorage.js`、`useTaxReceipts.js`)**：

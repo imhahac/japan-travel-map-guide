@@ -40,6 +40,8 @@
     "crawl:yoshinoya": "node scripts/scrapers/crawl_yoshinoya.js",
     "crawl:7eleven": "node scripts/scrapers/crawl_7eleven.js",
     "crawl:michelin": "node scripts/scrapers/crawl_michelin.js",
+    "crawl:superhotel": "node scripts/scrapers/crawl_superhotel.js",
+    "crawl:dormyinn": "node scripts/scrapers/crawl_dormyinn.js",
     "sync:sheet": "node scripts/sync_to_sheet.js",
     "test": "vitest run",
     "test:scrapers:live": "RUN_LIVE_SCRAPERS=1 vitest run tests/unit/nationwide_scrapers.test.js",

@@ -276,6 +276,12 @@
   color: #fde68a;
 }
 
+[data-theme='dark'] .route-optimize-btn:hover {
+  background: rgba(217, 119, 6, 0.36);
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
 [data-theme='dark'] .sidebar-scroll-top-btn {
   background: rgba(59, 130, 246, 0.9);
   border-color: rgba(147, 197, 253, 0.4);
@@ -343,7 +349,11 @@
   border-color: var(--border) !important;
 }
 
-[data-theme='dark'] .welcome-cat-icon,
+[data-theme='dark'] .welcome-cat-icon {
+  background: color-mix(in srgb, var(--cat-color, #60a5fa) 22%, transparent) !important;
+  color: var(--cat-color, #93c5fd) !important;
+}
+
 [data-theme='dark'] .welcome-cat-count {
   background: rgba(59, 130, 246, 0.16) !important;
   color: #93c5fd !important;

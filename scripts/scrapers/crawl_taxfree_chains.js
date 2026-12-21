@@ -12,9 +12,12 @@ import { fileURLToPath } from 'url';
 import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
-  formatSpotRecord
+  formatSpotRecord,
+  isValidJpCoord,
+  geocodeAddressViaGsi,
+  runPool
 } from './crawler_utils.js';
-import { validateSpot, validateSpotsBatch, JAPAN_BOUNDS } from '../core/validator.js';
+import { validateSpot, validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -22,62 +25,6 @@ const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '../..');
 const STATIONS_PATH = path.join(PROJECT_ROOT, 'src/data/stations.json');
 const OUTPUT_PATH = path.join(PROJECT_ROOT, 'src/data/taxfree_shopping_seed.json');
-
-const BROWSER_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-
-function isValidJpCoord(lat, lng) {
-  return (
-    Number.isFinite(lat) &&
-    Number.isFinite(lng) &&
-    lat >= JAPAN_BOUNDS.minLat &&
-    lat <= JAPAN_BOUNDS.maxLat &&
-    lng >= JAPAN_BOUNDS.minLng &&
-    lng <= JAPAN_BOUNDS.maxLng
-  );
-}
-
-async function geocodeAddressViaGsi(address = '') {
-  const cleaned = String(address || '')
-    .replace(/〒?\s*\d{3}[-－]?\d{4}[\s\u3000]*/g, '')
-    .replace(/\s+\S*(ビル|階|F|Ｆ|\d+F).*$/i, '')
-    .trim();
-  if (!cleaned) return null;
-  try {
-    const res = await fetch(
-      `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(cleaned)}`,
-      { signal: AbortSignal.timeout(7000), headers: { 'User-Agent': BROWSER_UA } }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) return null;
-    const [lng, lat] = data[0]?.geometry?.coordinates || [];
-    if (isValidJpCoord(lat, lng)) {
-      return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
-    }
-  } catch {
-    // ignore transient GSI errors
-  }
-  return null;
-}
-
-async function runPool(items, concurrency, fn) {
-  const results = [];
-  let idx = 0;
-  const workers = Array.from({ length: concurrency }, async () => {
-    while (idx < items.length) {
-      const i = idx++;
-      try {
-        results[i] = await fn(items[i], i);
-      } catch (err) {
-        results[i] = null;
-        console.warn('[runPool error]', err.message);
-      }
-    }
-  });
-  await Promise.all(workers);
-  return results;
-}
 
 // -------------------------------------------------------------------------
 // 1. 札幌藥妝 (Satudora) - https://shop.satudora.co.jp/all/

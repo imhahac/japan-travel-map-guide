@@ -77,12 +77,16 @@ function getCategoryPlaceholderMeta(spot) {
       label: spot.brand || '便利商店'
     };
   }
+  const HOTEL_GRADIENTS = {
+    APA飯店: 'linear-gradient(135deg, #92400e 0%, #d97706 100%)',
+    'Super Hotel': 'linear-gradient(135deg, #3f6212 0%, #65a30d 100%)',
+    'Dormy Inn': 'linear-gradient(135deg, #115e59 0%, #0d9488 100%)',
+    御宿野乃: 'linear-gradient(135deg, #881337 0%, #9f1239 100%)'
+  };
   return {
-    gradient: spot.brand === 'APA飯店'
-      ? 'linear-gradient(135deg, #92400e 0%, #d97706 100%)'
-      : 'linear-gradient(135deg, #003575 0%, #00489d 60%, #1a68d1 100%)',
+    gradient: HOTEL_GRADIENTS[spot.brand] || 'linear-gradient(135deg, #003575 0%, #00489d 60%, #1a68d1 100%)',
     Icon: BedDouble,
-    label: spot.brand || '商務飯店'
+    label: spot.brand === '御宿野乃' ? '御宿 野乃' : (spot.brand || '商務飯店')
   };
 }
 
@@ -201,7 +205,7 @@ export default function SpotCard({
             const price = tagsArr.find((t) => /^¥{1,4}$/.test(t));
             return price ? <span className="badge-price">{price}</span> : null;
           })()}
-          {spot.walkMinutes && !distText && (
+          {Number.isFinite(spot.walkMinutes) && !distText && (
             <span className="badge-walk">
               步行 {spot.walkMinutes} 分
             </span>
@@ -288,12 +292,12 @@ export default function SpotCard({
             <span>{spot.name}</span>
             {isVisited && <span className="mobile-visited-inline-badge">✓ 已去過</span>}
           </h3>
-          {(isZeroTaxFee || distText || spot.walkMinutes) && (
+          {(isZeroTaxFee || distText || Number.isFinite(spot.walkMinutes)) && (
             <div className="mobile-card-meta-badges">
               {isZeroTaxFee && <span className="mobile-meta-zero-tf">💎 0%退稅費</span>}
               {distText ? (
                 <span className="mobile-meta-dist">📍 {distText}</span>
-              ) : spot.walkMinutes ? (
+              ) : Number.isFinite(spot.walkMinutes) ? (
                 <span className="mobile-meta-walk">🚶 {spot.walkMinutes}分</span>
               ) : null}
             </div>

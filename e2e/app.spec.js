@@ -9,7 +9,7 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await expect(page.locator('.brand-title')).toContainText('日本在地導覽地圖');
-    await expect(page.locator('.nav-spots-badge')).toContainText(/2[4-9],\d{3}\s*處地標/);
+    await expect(page.locator('.nav-spots-badge')).toContainText(/\d{2},\d{3}\s*處地標/);
 
     // Click category card "飯店旅館" -> sidebar enters results list
     await page.locator('.welcome-cat-card').first().click();
@@ -226,18 +226,16 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await expect(page.locator('.tax-receipt-row button:has-text("海關已核驗")')).toBeVisible();
     await page.locator('button[aria-label="關閉收據紀錄本"]').click();
 
-    // Hotel PK Compare modal with 2 hotels
+    // Hotel PK Compare modal with 2 hotels (no silent skip)
     await page.goto('/?cat=%E9%A3%AF%E5%BA%97', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
     const compareBtns = page.locator('.sidebar .spot-card button[title*="比較"], .sidebar .spot-card button[aria-label*="比較"]');
-    const count = await compareBtns.count();
-    if (count >= 2) {
-      await compareBtns.nth(0).click();
-      await compareBtns.nth(1).click();
-      await expect(page.locator('.compare-tray-go')).toBeEnabled();
-      await page.locator('.compare-tray-go').click();
-      await expect(page.locator('[aria-labelledby*="compare"], .compare-modal-card, .hotel-compare-modal')).toBeVisible({ timeout: 8_000 });
-    }
+    await expect(compareBtns.nth(1)).toBeVisible({ timeout: 8_000 });
+    await compareBtns.nth(0).click();
+    await compareBtns.nth(1).click();
+    await expect(page.locator('.compare-tray-go')).toBeEnabled();
+    await page.locator('.compare-tray-go').click();
+    await expect(page.locator('[aria-labelledby*="compare"], .compare-modal-card, .hotel-compare-modal')).toBeVisible({ timeout: 8_000 });
 
     expect(pageErrors).toEqual([]);
   });
@@ -256,10 +254,13 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await favBtns.nth(1).click();
     await favBtns.nth(2).click();
 
-    // Assign Day 1 via Inspector on first spot
+    // Assign Day 1 via Inspector on first spot and confirm it persists back in the card!
     await page.locator('.sidebar .spot-card .card-title').first().click();
     await expect(page.locator('.spot-schedule-inline-editor')).toBeVisible();
     await page.locator('.spot-schedule-inline-editor select[aria-label="設定行程天數"]').selectOption('1');
+    await expect(page.locator('.spot-schedule-inline-editor select[aria-label="設定行程天數"]')).toHaveValue('1');
+    await page.locator('.spot-schedule-inline-editor select[aria-label="設定行程時段"]').selectOption('morning');
+    await expect(page.locator('.spot-schedule-inline-editor select[aria-label="設定行程時段"]')).toHaveValue('morning');
     await page.locator('.inspector-back-list-btn').click();
 
     // Switch to favorites + toggle Route mode + verify optimizer & export modal
@@ -268,6 +269,7 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.locator('.route-mode-toggle-btn').click();
     await expect(page.locator('.route-optimize-btn')).toBeVisible();
     await page.locator('.route-optimize-btn').click();
+    await expect(page.locator('.route-day-pill:has-text("Day 1")').first()).toBeVisible();
 
     await page.locator('.collections-manage-btn').click();
     await expect(page.locator('button:has-text("複製 LINE 文字行程")')).toBeVisible();
@@ -275,12 +277,30 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await expect(page.locator('button:has-text("匯出 GPX")')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // Toggle MapFloatingControls 3D button if present
-    const btn3d = page.locator('.map-floating-controls button[title*="3D"], .map-floating-controls button[aria-label*="3D"]').first();
-    if (await btn3d.isVisible().catch(() => false)) {
-      await btn3d.click();
-    }
+    // Toggle MapFloatingControls 3D button (assert aria-pressed flips)
+    const btn3d = page.locator('.map-floating-panel button[aria-label*="3D"]').first();
+    await expect(btn3d).toBeVisible();
+    await btn3d.click();
+    await expect(btn3d).toHaveAttribute('aria-pressed', 'true');
 
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('9. New hotel chains (Super Hotel, Dormy Inn, 御宿野乃) filter & Japanese address check', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/?cat=%E9%A3%AF%E5%BA%97&brand=%E5%BE%A1%E5%AE%BF%E9%87%8E%E4%B9%83', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.sidebar .spot-card .card-title').first()).toContainText(/御宿\s*野乃/);
+
+    await page.goto('/?cat=%E9%A3%AF%E5%BA%97&brand=Super%20Hotel', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.sidebar .spot-card .card-title').first()).toContainText(/Super Hotel/i);
+
+    await page.goto('/?cat=%E9%A3%AF%E5%BA%97&brand=Dormy%20Inn', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
     expect(pageErrors).toEqual([]);
   });
 });

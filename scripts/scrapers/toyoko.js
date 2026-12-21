@@ -5,9 +5,6 @@
  * 抓取全日本東橫 INN 官方列表、詳細座標、交通步行資訊與官方照片。
  */
 
-import fs from 'fs';
-import path from 'path';
-import { execSync } from 'child_process';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 
@@ -69,12 +66,16 @@ export function formatStationName(stationStr, hotelName) {
   return cleaned + '站';
 }
 
-export function fetchHotelDetail(hotelCode) {
+export async function fetchHotelDetail(hotelCode) {
   try {
-    const url = `https://www.toyoko-inn.com/api/trpc/public.hotels.byId?batch=1&input=${encodeURIComponent(JSON.stringify({ "0": { "json": { hotelCode } } }))}`;
-    const cmd = `curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "${url}"`;
-    const res = execSync(cmd, { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
-    const json = JSON.parse(res);
+    const safeCode = encodeURIComponent(String(hotelCode || '').replace(/[^a-zA-Z0-9_-]/g, ''));
+    const url = `https://www.toyoko-inn.com/api/trpc/public.hotels.byId?batch=1&input=${encodeURIComponent(JSON.stringify({ "0": { "json": { hotelCode: safeCode } } }))}`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
     return json[0]?.result?.data?.json || null;
   } catch (err) {
     console.warn(`[WARN] 無法取得旅館 ${hotelCode} 詳細資訊:`, err.message);
@@ -112,7 +113,7 @@ export async function processToyokoHotels(rawRegionGroups, detailGetter = fetchH
 
   const finalHotels = [];
   for (const h of japanHotels) {
-    const detail = detailGetter(h.hotelCode);
+    const detail = await detailGetter(h.hotelCode);
     const ta = Array.isArray(detail?.trainAccess) && detail.trainAccess.length > 0 ? detail.trainAccess[0] : null;
 
     const stationName = formatStationName(ta?.station, h.name);

@@ -84,7 +84,7 @@ export default function MapFloatingControls({
                 onClick={() => onSelectStyle(p.id)}
                 style={{
                   background: effectiveStyleKey === p.id ? 'var(--primary-light)' : 'transparent',
-                  color: effectiveStyleKey === p.id ? 'var(--primary)' : 'var(--text-main)',
+                  color: effectiveStyleKey === p.id ? 'var(--primary-text)' : 'var(--text-main)',
                   border: 'none',
                   textAlign: 'left',
                   padding: '0.45rem 0.6rem',
@@ -110,6 +110,7 @@ export default function MapFloatingControls({
         onClick={onToggle3D}
         title={is3DMode ? '切換回 2D 平面視角' : '切換為 3D 立體建築視角'}
         aria-label="切換 2D / 3D 視角"
+        aria-pressed={is3DMode}
       >
         <span>{is3DMode ? '2D' : '3D'}</span>
       </button>
@@ -129,6 +130,7 @@ export default function MapFloatingControls({
           onClick={onTogglePinDrop}
           title="在地圖手動插針建立自訂私房點（或桌機右鍵／手機長按地圖）"
           aria-label="手動插針建立私房點"
+          aria-pressed={isPinDropMode}
         >
           <MapPinPlus size={18} color={isPinDropMode ? '#ffffff' : 'var(--pin-accent, #7c3aed)'} />
         </button>
@@ -142,13 +144,13 @@ export default function MapFloatingControls({
       >
         <Locate size={18} color="var(--primary-text)" />
       </button>
-      <button className="map-control-btn" onClick={onResetJapan} title="重設地圖檢視全日本">
+      <button className="map-control-btn" onClick={onResetJapan} title="重設地圖檢視全日本" aria-label="重設地圖檢視全日本">
         <RotateCcw size={16} />
       </button>
-      <button className="map-control-btn map-zoom-btn" onClick={onZoomIn} title="放大">
+      <button className="map-control-btn map-zoom-btn" onClick={onZoomIn} title="放大" aria-label="放大地圖">
         <ZoomIn size={18} />
       </button>
-      <button className="map-control-btn map-zoom-btn" onClick={onZoomOut} title="縮小">
+      <button className="map-control-btn map-zoom-btn" onClick={onZoomOut} title="縮小" aria-label="縮小地圖">
         <ZoomOut size={18} />
       </button>
     </div>

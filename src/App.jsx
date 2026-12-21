@@ -322,7 +322,11 @@ export default function App() {
 
   const handleCopyAddress = useCallback((address) => {
     if (!address) return;
-    navigator.clipboard?.writeText(address).then(() => {
+    if (!navigator.clipboard?.writeText) {
+      showToast('此瀏覽器環境不支援自動複製，請手動選取地址');
+      return;
+    }
+    navigator.clipboard.writeText(address).then(() => {
       setCopiedAddress(true);
       showToast('已複製地址至剪貼簿');
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
@@ -339,7 +343,7 @@ export default function App() {
     if (spot.isExternal || spot.isCustom) {
       const gmapsUrl = typeof spot.lat === 'number' && typeof spot.lng === 'number'
         ? `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`
-        : spot.officialUrl || '';
+        : (spot.referenceUrl || spot.bookingUrl || '');
       if (!gmapsUrl) {
         showToast('自訂私房點請使用「管理 / 分享 QR」整組分享');
         return;
@@ -405,16 +409,17 @@ export default function App() {
 
   const handleToggleCompareHotel = useCallback((hotel) => {
     if (!hotel?.id) return;
-    setCompareHotels((prev) => {
-      if (prev.some((h) => h.id === hotel.id)) return prev.filter((h) => h.id !== hotel.id);
-      if (prev.length >= MAX_COMPARE_HOTELS) {
-        showToast(`最多可同時比較 ${MAX_COMPARE_HOTELS} 間飯店，請先移出其中一間`);
-        return prev;
-      }
-      showToast(`已加入 PK 比較 (${prev.length + 1}/${MAX_COMPARE_HOTELS})：${hotel.name}`);
-      return [...prev, hotel];
-    });
-  }, [showToast]);
+    if (compareHotels.some((h) => h.id === hotel.id)) {
+      setCompareHotels((prev) => prev.filter((h) => h.id !== hotel.id));
+      return;
+    }
+    if (compareHotels.length >= MAX_COMPARE_HOTELS) {
+      showToast(`最多可同時比較 ${MAX_COMPARE_HOTELS} 間飯店，請先移出其中一間`);
+      return;
+    }
+    showToast(`已加入 PK 比較 (${compareHotels.length + 1}/${MAX_COMPARE_HOTELS})：${hotel.name}`);
+    setCompareHotels((prev) => (prev.some((h) => h.id === hotel.id) || prev.length >= MAX_COMPARE_HOTELS ? prev : [...prev, hotel]));
+  }, [compareHotels, showToast]);
 
   const handleOpenCompareModal = useCallback(async () => {
     if (compareHotels.length < 2) return;
@@ -433,12 +438,17 @@ export default function App() {
   const handleRequestManualPin = useCallback((coords) => {
     if (!coords) return;
     const { lat, lng } = coords;
-    if (lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+    if (lat < 24 || lat > 46 || lng < 122 || lng > 146.5) {
       showToast('僅支援於日本國土範圍內建立私房點');
       return;
     }
     setManualPinCoords({ lat, lng });
   }, [showToast]);
+
+  const selectScrollTimerRef = useRef(null);
+  useEffect(() => () => {
+    if (selectScrollTimerRef.current) clearTimeout(selectScrollTimerRef.current);
+  }, []);
 
   const handleSelectSpot = useCallback((spot) => {
     setSelectedSpot(spot);
@@ -447,7 +457,8 @@ export default function App() {
     if (!isMobileViewport()) {
       setMobileDrawerSnap('full');
     }
-    setTimeout(() => {
+    if (selectScrollTimerRef.current) clearTimeout(selectScrollTimerRef.current);
+    selectScrollTimerRef.current = setTimeout(() => {
       const el = document.getElementById(`spot-card-${spot.id}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
@@ -1037,6 +1048,7 @@ return (
           if (!brandId) return;
           setShowFavoritesOnly(false);
           setIsRouteMode(false);
+          setIsNearbyMode(false);
           setSelectedStation(null);
           setSelectedRegion('全部地區');
           setSelectedPrefecture('全部都道府縣');
@@ -1050,6 +1062,7 @@ return (
           setSelectedBrand(brandId);
           setHasUserInteracted(true);
           setIsDesktopSidebarCollapsed(false);
+          setMobileDrawerSnap('half');
           setCurrencyModal(null);
           showToast(`已切換至「${brandId}」門市篩選`);
         }}

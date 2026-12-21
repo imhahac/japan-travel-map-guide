@@ -7,6 +7,18 @@
 
 import { calculateDistance } from './geo.js';
 
+function normalizeAddressForDedupe(addr = '') {
+  return String(addr || '')
+    .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/[ー−‐－]/g, '-')
+    .replace(/番地/g, '-')
+    .replace(/丁目/g, '-')
+    .replace(/号/g, '')
+    .replace(/[\s\u3000]+/g, '')
+    .replace(/(?:ビル|階|\d+F).*$/i, '')
+    .toLowerCase();
+}
+
 /**
  * 產生景點唯一複合識別鍵
  * @param {object} spot 
@@ -61,18 +73,25 @@ export function deduplicateSpots(spots, proximityOrOptions = 50) {
       for (let i = 0; i < uniqueSpots.length; i++) {
         const existing = uniqueSpots[i];
         if (existing.brand === spot.brand) {
-          // 若兩者均有地址且地址明確不同，不視為空間重複
-          if (spot.address && existing.address && spot.address.trim() !== existing.address.trim()) {
+          // 若兩者均有地址且正規化後地址明確不同，不視為空間重複
+          const a1 = normalizeAddressForDedupe(spot.address);
+          const a2 = normalizeAddressForDedupe(existing.address);
+          if (a1 && a2 && a1 !== a2) {
+            continue;
+          }
+          if (!Number.isFinite(existing.lat) || !Number.isFinite(existing.lng) || !Number.isFinite(spot.lat) || !Number.isFinite(spot.lng)) {
             continue;
           }
           const dist = calculateDistance(existing.lat, existing.lng, spot.lat, spot.lng);
           if (dist <= proximityThresholdMeters) {
             isSpatialDuplicate = true;
             duplicateCount++;
-            // 保留資訊更豐富的一方（例如較完整的電話或圖片）
+            // 保留資訊更豐富的一方（例如較完整的電話、圖片、營業時間或 GooglePlaceId）
             if (!existing.phone && spot.phone) existing.phone = spot.phone;
             if (!existing.imageUrl && spot.imageUrl) existing.imageUrl = spot.imageUrl;
             if (!existing.bookingUrl && spot.bookingUrl) existing.bookingUrl = spot.bookingUrl;
+            if (!existing.openingHours && spot.openingHours) existing.openingHours = spot.openingHours;
+            if (!existing.googlePlaceId && spot.googlePlaceId) existing.googlePlaceId = spot.googlePlaceId;
             break;
           }
         }

@@ -371,7 +371,7 @@ export const PHRASEBOOK_CATEGORIES = [
       },
       {
         id: 'shop-seal-bag',
-        zh: '可以把「馬上要用的」和「免稅封袋商品」分開結帳嗎？',
+        zh: '（2026/11 前舊制）可以把「馬上要用的」和「免稅商品」分開結帳嗎？（新制統一離境核驗退稅）',
         ja: '今すぐ使うものと免税品は、分けてお会計できますか？',
         romaji: 'Ima sugu tsukau mono to menzeihin wa, wakete okaikei dekimasu ka?'
       },
@@ -458,6 +458,24 @@ export const PHRASEBOOK_CATEGORIES = [
         zh: '請問最近的派出所（交番）在哪裡？我要申報遺失物',
         ja: '一番近い交番（警察）はどこですか？落とし物の届出をしたいです。',
         romaji: 'Ichiban chikai kōban (keisatsu) wa doko desu ka? Otoshimono no todokede o shitai desu.'
+      },
+      {
+        id: 'emerg-disaster-shelter',
+        zh: '發生地震（颱風）了，請問最近的避難場所在哪裡？電車有停駛嗎？',
+        ja: '地震（台風）です。一番近い避難場所はどこですか？電車は止まっていますか？',
+        romaji: 'Jishin (taifū) desu. Ichiban chikai hinan basho wa doko desu ka? Densha wa tomatte imasu ka?'
+      },
+      {
+        id: 'emerg-hotlines-tw-hk',
+        zh: '緊急專線：日本警察 110｜救護 119｜醫療諮詢 #7119｜JNTO 24H 英語中文 050-3816-2787｜台灣駐日急難 080-1009-7179（東京）・090-8794-4568（大阪）｜香港入境處 +852 1868',
+        ja: '緊急通報：警察110・救急119・医療相談#7119・JNTO 050-3816-2787',
+        romaji: 'Keisatsu hyaku-tō / Kyūkyū hyaku-jūkyū / #7119 / JNTO 050-3816-2787'
+      },
+      {
+        id: 'emerg-dietary-vegan',
+        zh: '我吃素（不吃肉與魚高湯），請問這道菜有不含肉類／魚貝類的嗎？',
+        ja: 'ベジタリアンです（肉・魚・だしは食べられません）。肉や魚介を使わない料理はありますか？',
+        romaji: 'Bejitarian desu (niku・sakana・dashi wa taberaremasen). Niku ya gyokai o tsukawanai ryōri wa arimasu ka?'
       }
     ]
   }

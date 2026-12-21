@@ -147,10 +147,10 @@ export function buildFilterUrlSearch({
   if (selectedCategory && selectedCategory !== 'all' && VALID_CATEGORIES.has(selectedCategory)) {
     params.set('cat', selectedCategory);
   }
-  if (selectedSubcategory && selectedSubcategory !== 'all') {
+  if (selectedSubcategory && selectedSubcategory !== 'all' && VALID_SUBCATEGORIES.has(selectedSubcategory)) {
     params.set('sub', cleanParam(selectedSubcategory, 30));
   }
-  if (selectedBrand && selectedBrand !== 'all') {
+  if (selectedBrand && selectedBrand !== 'all' && VALID_BRANDS.has(selectedBrand)) {
     params.set('brand', cleanParam(selectedBrand, 40));
   }
   if (selectedCuisine && selectedCuisine !== 'all' && VALID_CUISINES.has(selectedCuisine)) {
@@ -159,7 +159,7 @@ export function buildFilterUrlSearch({
   if (selectedRegion && selectedRegion !== '全部地區' && VALID_REGIONS.has(selectedRegion)) {
     params.set('region', selectedRegion);
   }
-  if (selectedPrefecture && selectedPrefecture !== '全部都道府縣') {
+  if (selectedPrefecture && selectedPrefecture !== '全部都道府縣' && VALID_PREFECTURES.has(selectedPrefecture)) {
     params.set('pref', cleanParam(selectedPrefecture, 20));
   }
   if (walkFilter && walkFilter !== 'all' && VALID_WALK.has(String(walkFilter))) {

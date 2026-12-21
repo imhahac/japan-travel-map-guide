@@ -21,8 +21,9 @@ describe('Geo Core Module Tests', () => {
       expect(dist).toBeLessThan(7000);
     });
 
-    it('遇無效輸入時應安全返回 0', () => {
-      expect(calculateDistance(undefined, 139.7, 35.6, 139.7)).toBe(0);
+    it('遇無效輸入時應安全返回 Infinity（避免誤判半徑內）', () => {
+      expect(calculateDistance(undefined, 139.7, 35.6, 139.7)).toBe(Infinity);
+      expect(isWithinRadius(undefined, 139.7, 35.6, 139.7, 1000)).toBe(false);
     });
   });
 

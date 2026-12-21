@@ -80,6 +80,7 @@ export function useExternalSpotSearch({
     setSidebarExternalResults([]);
     setSidebarExternalError('');
     if (!trimmed) return;
+    setIsNearbyMode(false);
     f?.setShowFavoritesOnly(false);
     f?.setIsRouteMode(false);
     f?.setSelectedStation(null);
@@ -115,7 +116,7 @@ export function useExternalSpotSearch({
         if (reqId === searchRequestIdRef.current) setIsSidebarSearchingExternal(false);
       }
     }
-  }, [spotsRef, mapViewportRef, mapControlsRef, filtersRef, ensureSearchLiteLoadedRef, ensureShardsLoadedRef, showToast]);
+  }, [spotsRef, mapViewportRef, mapControlsRef, filtersRef, setIsNearbyMode, ensureSearchLiteLoadedRef, ensureShardsLoadedRef, showToast]);
 
   return {
     externalPin,

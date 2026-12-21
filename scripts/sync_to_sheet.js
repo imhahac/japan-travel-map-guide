@@ -45,7 +45,15 @@ const TARGET_CONFIGS = {
   ],
   hotel: [
     { file: 'src/data/toyoko_seed.json', sheetName: '飯店', label: '東橫 INN' },
-    { file: 'src/data/apa_seed.json', sheetName: '飯店', label: 'APA 飯店' }
+    { file: 'src/data/apa_seed.json', sheetName: '飯店', label: 'APA 飯店' },
+    { file: 'src/data/superhotel_seed.json', sheetName: '飯店', label: 'Super Hotel' },
+    { file: 'src/data/dormyinn_seed.json', sheetName: '飯店', label: 'Dormy Inn / 御宿野乃' }
+  ],
+  superhotel: [
+    { file: 'src/data/superhotel_seed.json', sheetName: '飯店', label: 'Super Hotel' }
+  ],
+  dormyinn: [
+    { file: 'src/data/dormyinn_seed.json', sheetName: '飯店', label: 'Dormy Inn / 御宿野乃' }
   ],
   uniqlo: [
     { file: 'src/data/uniqlo_seed.json', sheetName: '購物藥妝', label: 'UNIQLO 優衣庫 (788門市)' }
@@ -161,6 +169,8 @@ const TARGET_CONFIGS = {
   all: [
     { file: 'src/data/toyoko_seed.json', sheetName: '飯店', label: '東橫 INN' },
     { file: 'src/data/apa_seed.json', sheetName: '飯店', label: 'APA 飯店' },
+    { file: 'src/data/superhotel_seed.json', sheetName: '飯店', label: 'Super Hotel' },
+    { file: 'src/data/dormyinn_seed.json', sheetName: '飯店', label: 'Dormy Inn / 御宿野乃' },
     { file: 'src/data/shopping_seed.json', sheetName: '購物藥妝', label: '購物藥妝基礎 (Bic Camera/唐吉訶德/松本清)' },
     { file: 'src/data/uniqlo_seed.json', sheetName: '購物藥妝', label: 'UNIQLO 優衣庫 (788門市)' },
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
@@ -300,7 +310,11 @@ export async function runSync(options = {}) {
   }
 
   console.log('=== Japan Travel Map Guide: Google Sheet 同步工具 ===');
-  console.log(`目標網址: ${webhookUrl.slice(0, 50)}...`);
+  try {
+    console.log(`目標端點: ${new URL(webhookUrl).hostname}`);
+  } catch {
+    console.log('目標端點: [configured]');
+  }
 
   let tasks = [];
   if (customFile) {
@@ -324,6 +338,10 @@ export async function runSync(options = {}) {
     console.log(`  • ${r.label} -> 「${r.sheetName}」: 成功 ${r.count || 0} / ${r.total || 0} 筆`);
   });
   console.log('==================================================\n');
+  const hasFailure = results.some((r) => !r.success);
+  if (hasFailure) {
+    process.exitCode = 1;
+  }
   return results;
 }
 

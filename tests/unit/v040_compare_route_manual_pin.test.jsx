@@ -79,7 +79,7 @@ describe('v0.4.0 Hotel 500m Compare, Manual Drop Pin & Route Mode Tests', () => 
 
     // Invalid out-of-Japan coordinates rejected
     const badRes = addManualPinToGroup(state, gId, { name: '海外點', lat: 25.03, lng: 121.56 });
-    expect(badRes).toBe(state);
+    expect(badRes).toEqual({ state, spot: null });
 
     const r1 = addManualPinToGroup(state, gId, {
       name: '巷弄隱藏拉麵',

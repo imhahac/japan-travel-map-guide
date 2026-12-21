@@ -38,10 +38,8 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Lint & Test Before Build
-        run: |
-          npx oxlint src/
-          npm test
+      - name: Lint All Project Directories
+        run: npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/
 
       - name: Build Project (Fetches Google Sheets Data & Runs Vite)
         run: npm run build
@@ -55,6 +53,9 @@ jobs:
           GID_CONVENIENCE: ${{ vars.GID_CONVENIENCE || secrets.GID_CONVENIENCE }}
           GID_SHOPPING: ${{ vars.GID_SHOPPING || secrets.GID_SHOPPING }}
           VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY || '' }}
+
+      - name: Run Tests Against Freshly Built Data
+        run: npm test
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

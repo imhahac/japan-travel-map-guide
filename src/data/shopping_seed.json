@@ -14196,32 +14196,6 @@
     "notes": "營業時間: 9:00～21:30。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。"
   },
   {
-    "id": "donki-99999150",
-    "category": "購物藥妝",
-    "brand": "唐吉訶德",
-    "name": "唐吉訶德 アピタ長久手店",
-    "nameJa": "アピタ長久手店",
-    "region": "中部",
-    "prefecture": "愛知縣",
-    "nearestStation": "愛知縣主要車站",
-    "stationLine": "JR / 私鐵",
-    "stationAccess": "鄰近 愛知縣主要車站 步行約 5 分鐘",
-    "walkMinutes": 5,
-    "address": "愛知県長久手市戸田谷901番地1",
-    "coordinates": "35.172568, 137.038261",
-    "lat": 35.172568,
-    "lng": 137.038261,
-    "phone": "0570-009-396",
-    "bookingUrl": "https://www.donki.com/store/shop_detail.php?shop_id=99999150",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E3%82%A2%E3%83%94%E3%82%BF%E9%95%B7%E4%B9%85%E6%89%8B%E5%BA%97",
-    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "免稅 (Tax-Free), 生活量販",
-    "notes": "營業時間: 9:00～21:30。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。"
-  },
-  {
     "id": "donki-9999957",
     "category": "購物藥妝",
     "brand": "唐吉訶德",
@@ -14623,7 +14597,7 @@
     "stationLine": "JR / 私鐵",
     "stationAccess": "鄰近 愛知縣主要車站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "愛知県愛知県稲沢市天池五反田町1番地(アピタ稲沢店内１F)",
+    "address": "稲沢市天池五反田町1番地(アピタ稲沢店内１F)",
     "coordinates": "35.252234, 136.771536",
     "lat": 35.252234,
     "lng": 136.771536,

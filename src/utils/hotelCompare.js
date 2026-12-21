@@ -120,6 +120,7 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
     shoppingBrandCount
   });
 
+  const spotFeatures = extractSpotFeatures(hotel, { forceRecompute: true });
   return {
     hotel,
     walkMinutes,
@@ -134,7 +135,7 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
     isAirportHub: nearbyAirportHubStation,
     goldenScore,
     bestForLabel,
-    features: extractSpotFeatures(hotel)
+    features: spotFeatures
   };
 }
 

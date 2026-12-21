@@ -18,9 +18,18 @@
 
   .nav-phrase-btn,
   .nav-fav-btn {
+    position: relative;
     height: 30px;
     padding: 0 0.42rem !important;
     font-size: 0.72rem;
+  }
+
+  .nav-phrase-btn::after,
+  .nav-fav-btn::after,
+  .theme-toggle-btn::after {
+    content: '';
+    position: absolute;
+    inset: -7px -4px;
   }
 
   .brand-badge {
@@ -48,6 +57,7 @@
   }
 
   .theme-toggle-btn {
+    position: relative;
     width: 34px !important;
     height: 34px !important;
   }

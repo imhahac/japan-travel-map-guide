@@ -89,6 +89,42 @@ export const BRANDS_REGISTRY = [
     activeBg: '#fef3c7',
     activeText: '#92400e'
   },
+  {
+    id: 'Super Hotel',
+    label: 'Super Hotel',
+    shortLabel: 'Super Hotel',
+    category: '飯店',
+    subcategory: '商務飯店',
+    aliases: ['Super Hotel', 'スーパーホテル', '超級酒店', 'SuperHotel'],
+    color: '#65a30d',
+    dotBg: '#65a30d',
+    activeBg: '#ecfccb',
+    activeText: '#3f6212'
+  },
+  {
+    id: 'Dormy Inn',
+    label: 'Dormy Inn',
+    shortLabel: 'Dormy Inn',
+    category: '飯店',
+    subcategory: '商務飯店',
+    aliases: ['Dormy Inn', 'ドーミーイン', '多米飯店', 'dormy', 'LA VISTA', 'ラビスタ', 'global cabin'],
+    color: '#0d9488',
+    dotBg: '#0d9488',
+    activeBg: '#ccfbf1',
+    activeText: '#115e59'
+  },
+  {
+    id: '御宿野乃',
+    label: '御宿 野乃',
+    shortLabel: '御宿 野乃',
+    category: '飯店',
+    subcategory: '商務飯店',
+    aliases: ['御宿野乃', '御宿 野乃', 'Onyado Nono', '天然温泉 御宿 野乃', '野乃'],
+    color: '#9f1239',
+    dotBg: '#9f1239',
+    activeBg: '#ffe4e6',
+    activeText: '#881337'
+  },
 
   // ── 購物藥妝 (綜合藥妝量販) ──
   {
@@ -918,7 +954,7 @@ export function isBrandMatch(spotBrand, filterBrand) {
  * 依據 Category, Brand, Name 精確判斷 Tier 2 子分類
  */
 export function determineSubcategory(category, brand = '', name = '') {
-  if (category === '飯店' || /東橫|APA|Hotel|飯店/i.test(brand)) {
+  if (category === '飯店' || /東橫|APA|Super Hotel|Dormy|御宿|野乃|Hotel|飯店/i.test(brand)) {
     return '商務飯店';
   }
 

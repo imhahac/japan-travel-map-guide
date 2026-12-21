@@ -27,6 +27,25 @@ export default function Navbar({
   });
   const [isVersionPopoverOpen, setIsVersionPopoverOpen] = useState(false);
   const lastCheckedRef = useRef(0);
+  const versionWrapRef = useRef(null);
+
+  useEffect(() => {
+    if (!isVersionPopoverOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsVersionPopoverOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (versionWrapRef.current && !versionWrapRef.current.contains(e.target)) {
+        setIsVersionPopoverOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [isVersionPopoverOpen]);
 
   const runVersionCheck = useCallback(async () => {
     lastCheckedRef.current = Date.now();
@@ -74,7 +93,7 @@ export default function Navbar({
           <div>
             <h1 className="brand-title">
               <span>日本在地導覽地圖</span>
-              <span className="version-popover-anchor">
+              <span className="version-popover-anchor" ref={versionWrapRef}>
                 <button
                   type="button"
                   className="app-version-badge"

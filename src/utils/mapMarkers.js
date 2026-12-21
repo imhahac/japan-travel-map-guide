@@ -4,6 +4,7 @@
 
 import { escapeHtml, sanitizeHttpUrl } from './sanitize.js';
 import { buildWalkingNavUrl, buildTabelogSpotSearchUrl, isTabelogUrl } from './navigation.js';
+import { evaluateJapanOpenStatus } from './features.js';
 
 export function createStationPinElement() {
   const el = document.createElement('div');
@@ -109,6 +110,21 @@ export function buildSpotPopupHtml(spot) {
     brandBg = '#fef3c7';
     brandTextColor = '#92400e';
     actionLabel = '🏨 官方預約';
+  } else if (spot.brand === 'Super Hotel') {
+    brandColor = '#65a30d';
+    brandBg = '#ecfccb';
+    brandTextColor = '#3f6212';
+    actionLabel = '🏨 官方預約';
+  } else if (spot.brand === 'Dormy Inn') {
+    brandColor = '#0d9488';
+    brandBg = '#ccfbf1';
+    brandTextColor = '#115e59';
+    actionLabel = '♨️ 官方預約';
+  } else if (spot.brand === '御宿野乃') {
+    brandColor = '#9f1239';
+    brandBg = '#ffe4e6';
+    brandTextColor = '#881337';
+    actionLabel = '♨️ 官方預約';
   } else if (spot.brand === '唐吉訶德') {
     brandColor = '#ca8a04';
     brandBg = '#fef9c3';
@@ -135,9 +151,9 @@ export function buildSpotPopupHtml(spot) {
     brandTextColor = '#991b1b';
     actionLabel = '🍲 官方菜單';
   } else if (spot.brand === '一蘭拉麵') {
-    brandColor = '#16a34a';
-    brandBg = '#dcfce7';
-    brandTextColor = '#166534';
+    brandColor = '#b91c1c';
+    brandBg = '#fee2e2';
+    brandTextColor = '#991b1b';
     actionLabel = '🍜 官方菜單';
   } else if (spot.brand === '客美多咖啡') {
     brandColor = '#78350f';
@@ -164,6 +180,11 @@ export function buildSpotPopupHtml(spot) {
     brandBg = '#f3e8ff';
     brandTextColor = '#7e22ce';
     actionLabel = '🛍️ 查看詳情';
+  } else if (spot.category === 'Tabelog名店') {
+    brandColor = '#b45309';
+    brandBg = '#fef3c7';
+    brandTextColor = '#92400e';
+    actionLabel = '🏆 查看 Tabelog';
   } else if (spot.category === '米其林餐廳') {
     brandColor = '#991b1b';
     brandBg = '#fee2e2';
@@ -185,16 +206,25 @@ export function buildSpotPopupHtml(spot) {
     ? (Array.isArray(spot.tags) ? spot.tags : spot.tags.split(/[,，]/)).slice(0, 3)
     : [];
 
+  const brandLabel = spot.brand === '御宿野乃' ? '御宿 野乃' : (spot.brand || spot.category);
+  const openInfo = evaluateJapanOpenStatus(spot.openingHours);
+  const popupCtaText = /#(?:ca8a04|eab308|65a30d|d97706)/i.test(brandColor) ? '#0f172a' : '#ffffff';
+
   return `
     <div class="map-spot-popup">
       ${safeImageUrl ? `
-        <img src="${escapeHtml(safeImageUrl)}" class="map-spot-popup-img" />
+        <img src="${escapeHtml(safeImageUrl)}" alt="${escapeHtml(spot.name || brandLabel)}" class="map-spot-popup-img" />
       ` : ''}
       <div class="map-spot-popup-meta">
         <span class="map-spot-popup-brand" style="background: ${brandBg}; color: ${brandTextColor};">
-          ${escapeHtml(spot.brand || spot.category)}
+          ${escapeHtml(brandLabel)}
         </span>
-        ${Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) > 0 ? `
+        ${openInfo.label ? `
+          <span class="map-spot-popup-walk" style="background: ${openInfo.status === 'closed' ? '#fee2e2' : '#dcfce7'}; color: ${openInfo.status === 'closed' ? '#991b1b' : '#166534'};">
+            ${escapeHtml(openInfo.label)}
+          </span>
+        ` : ''}
+        ${Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) >= 0 ? `
           <span class="map-spot-popup-walk">
             步行 ${Number(spot.walkMinutes)} 分
           </span>
@@ -229,7 +259,7 @@ export function buildSpotPopupHtml(spot) {
           </a>
         ` : ''}
         ${safeBookingUrl ? `
-          <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${brandColor};">
+          <a href="${escapeHtml(safeBookingUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${brandColor}; color: ${popupCtaText};">
             ${actionLabel}
           </a>
         ` : ''}

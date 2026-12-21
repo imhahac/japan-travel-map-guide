@@ -76,7 +76,7 @@ export async function applyStaticUpdate() {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k.startsWith('japan-map-shell-'))
+          .filter((k) => k.startsWith('japan-map-shell-') || k.startsWith('japan-map-data-'))
           .map((k) => caches.delete(k))
       );
     }

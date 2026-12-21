@@ -6,8 +6,7 @@
  */
 
 import { findNearestStation } from '../core/geo.js';
-import { validateSpotsBatch } from '../core/validator.js';
-import { deduplicateSpots } from '../core/dedupe.js';
+import { JAPAN_BOUNDS } from '../core/validator.js';
 import { normalizeOpeningHoursText, extractHoursFromLegacyNotes } from '../core/enrichment_merger.js';
 
 export const JAPAN_PREFECTURES = [
@@ -108,8 +107,70 @@ const BRAND_IMAGE_MAP = {
   'ABC-MART GRAND STAGE': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
   'Super Sports Xebio': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
   '鬼塚虎': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
-  'Alpen': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80'
+  'Alpen': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+  'Super Hotel': 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+  'Dormy Inn': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80',
+  '御宿野乃': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80'
 };
+
+export function isValidJpCoord(lat, lng) {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= JAPAN_BOUNDS.minLat &&
+    lat <= JAPAN_BOUNDS.maxLat &&
+    lng >= JAPAN_BOUNDS.minLng &&
+    lng <= JAPAN_BOUNDS.maxLng
+  );
+}
+
+export async function geocodeAddressViaGsi(address = '') {
+  const cleaned = String(address || '')
+    .replace(/〒?\s*\d{3}[-－]?\d{4}[\s\u3000]*/g, '')
+    .replace(/\s+\S*(ビル|階|F|Ｆ|\d+F).*$/i, '')
+    .trim();
+  if (!cleaned) return null;
+  try {
+    const res = await fetch(
+      `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(cleaned)}`,
+      {
+        signal: AbortSignal.timeout(7000),
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+        }
+      }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) return null;
+    const [lng, lat] = data[0]?.geometry?.coordinates || [];
+    if (isValidJpCoord(lat, lng)) {
+      return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+    }
+  } catch {
+    // ignore transient GSI errors
+  }
+  return null;
+}
+
+export async function runPool(items, concurrency, fn) {
+  const results = [];
+  let idx = 0;
+  const workers = Array.from({ length: concurrency }, async () => {
+    while (idx < items.length) {
+      const i = idx++;
+      try {
+        results[i] = await fn(items[i], i);
+      } catch (err) {
+        results[i] = null;
+        console.warn('[runPool error]', err.message);
+      }
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
 
 export function formatSpotRecord(raw, stationsList = []) {
   const lat = typeof raw.lat === 'number' ? raw.lat : parseFloat(raw.lat);

@@ -436,7 +436,7 @@ export default function MapSearchBar({
           ref={inputRef}
           type="text"
           className="map-search-input"
-          placeholder="搜尋地圖：車站、店名、品牌、地區（如 新宿 一蘭、淺草、東橫INN）"
+          placeholder="搜尋車站、店名、品牌或地區…"
           aria-label="搜尋地圖地標、車站、品牌或地區"
           value={inputValue}
           onChange={(e) => {

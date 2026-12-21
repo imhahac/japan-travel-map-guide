@@ -7,13 +7,15 @@
 
 export const VALID_CATEGORIES = ['飯店', '購物藥妝', '美食餐廳', '便利商店', '米其林餐廳', 'Tabelog名店'];
 
-// 日本國土經緯度邊界盒（含沖繩至北海道）
+// 日本國土經緯度邊界盒（含沖繩至北海道根室，對齊 datagenerate 與測試）
 export const JAPAN_BOUNDS = {
   minLat: 24.0,
   maxLat: 46.0,
   minLng: 122.0,
-  maxLng: 154.0
+  maxLng: 146.5
 };
+
+const DUPLICATE_PREF_REGEX = /(北海道|東京都|大阪府|京都府|青森[県縣]|岩手[県縣]|宮城[県縣]|秋田[県縣]|山形[県縣]|福島[県縣]|茨城[県縣]|栃木[県縣]|群馬[県縣]|埼玉[県縣]|千葉[県縣]|神奈川[県縣]|新潟[県縣]|富山[県縣]|石川[県縣]|福井[県縣]|山梨[県縣]|長野[県縣]|岐阜[県縣]|静岡[県縣]|愛知[県縣]|三重[県縣]|滋賀[県縣]|兵庫[県縣]|奈良[県縣]|和歌山[県縣]|鳥取[県縣]|島根[県縣]|岡山[県縣]|広島[県縣]|山口[県縣]|徳島[県縣]|香川[県縣]|愛媛[県縣]|高知[県縣]|福岡[県縣]|佐賀[県縣]|長崎[県縣]|熊本[県縣]|大分[県縣]|宮崎[県縣]|鹿児島[県縣]|沖縄[県縣])\s*\1/;
 
 /**
  * 驗證單筆景點/門市資料格式
@@ -42,6 +44,15 @@ export function validateSpot(spot) {
 
   if (!spot.address || typeof spot.address !== 'string' || !spot.address.trim()) {
     errors.push('地址 (address) 為必填且不可為空');
+  } else if (DUPLICATE_PREF_REGEX.test(spot.address)) {
+    errors.push(`地址含重複都道府縣字首: ${spot.address}`);
+  }
+
+  for (const urlField of ['bookingUrl', 'googleMapUrl', 'imageUrl', 'officialUrl']) {
+    const val = spot[urlField];
+    if (val && typeof val === 'string' && !/^https?:\/\//i.test(val.trim())) {
+      errors.push(`${urlField} 僅允許 http(s) 網址，收到: ${val}`);
+    }
   }
 
   // 2. 經緯度數值與日本邊界驗證

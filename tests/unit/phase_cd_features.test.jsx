@@ -194,7 +194,7 @@ describe('Phase C/D 新增功能模組單元測試', () => {
 
     expect(screen.getByText(/深夜購物提醒/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('設定行程天數'), { target: { value: '2' } });
-    expect(onUpdateSchedule).toHaveBeenCalledWith('donki-shinjuku-1', 2, '');
+    expect(onUpdateSchedule).toHaveBeenCalledWith('donki-shinjuku-1', { day: 2, slot: '' });
   });
 
   it('6. extractPostalAndAddr 應忽略特約停車場【提携P2】與最大料金噪音，精準解析館本體地址', () => {
@@ -225,7 +225,7 @@ describe('Phase C/D 新增功能模組單元測試', () => {
     const liveRes = await fetchLiveJpyRates({ fetchImpl: primaryMock, force: true, now: 1_000_000 });
     expect(liveRes.status).toBe('live');
     expect(liveRes.sourceLabel).toBe('Rates By Exchange Rate API');
-    expect(liveRes.sourceUrl).toBe('https://www.exchangerate-api.com');
+    expect(liveRes.sourceUrl).toBe('https://www.exchangerate-api.com/');
     expect(liveRes.rates.TWD).toBe(0.2048);
     expect(loadCachedFxRates()?.rates?.USD).toBe(0.00619);
 

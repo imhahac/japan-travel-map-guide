@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import http from 'http';
+import https from 'https';
 import dns from 'dns/promises';
 import net from 'net';
 import * as cheerio from 'cheerio';
@@ -48,6 +50,8 @@ async function validateSafeHttpUrl(rawUrl, lookupFn = dns.lookup) {
   if (PRIVATE_HOST_REGEX.test(host) || isPrivateOrReservedIp(host)) {
     throw new Error(`基於安全防護，禁止存取內部網路位址: ${parsed.hostname}`);
   }
+  let resolvedIp = null;
+  let resolvedFamily = 4;
   if (!net.isIP(host) && typeof lookupFn === 'function') {
     const records = await lookupFn(host, { all: true });
     for (const rec of records || []) {
@@ -55,8 +59,15 @@ async function validateSafeHttpUrl(rawUrl, lookupFn = dns.lookup) {
         throw new Error(`基於安全防護，DNS 解析指向內部網路位址: ${rec.address}`);
       }
     }
+    if (records && records.length > 0) {
+      resolvedIp = records[0].address;
+      resolvedFamily = records[0].family || (net.isIP(resolvedIp) === 6 ? 6 : 4);
+    }
+  } else if (net.isIP(host)) {
+    resolvedIp = host;
+    resolvedFamily = net.isIP(host);
   }
-  return parsed.href;
+  return { href: parsed.href, resolvedIp, resolvedFamily };
 }
 
 const args = process.argv.slice(2);
@@ -80,7 +91,8 @@ async function geocodeAddress(address) {
     const cleanAddr = address.replace(/^〒\d{3}-\d{4}\s*/, '').trim();
     const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cleanAddr)}&countrycodes=jp&limit=1`;
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'JapanTravelMapGuide/1.0 (contact: info@example.com)' }
+      headers: { 'User-Agent': 'JapanTravelMapGuide/1.0 (contact: info@example.com)' },
+      signal: AbortSignal.timeout(10000)
     });
     const data = await res.json();
     if (data && data.length > 0) {
@@ -95,28 +107,58 @@ async function geocodeAddress(address) {
   return null;
 }
 
+function requestPinnedHttp(targetUrl, resolvedIp, resolvedFamily, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(targetUrl);
+    const mod = u.protocol === 'https:' ? https : http;
+    const req = mod.request(
+      u,
+      {
+        method: 'GET',
+        timeout: timeoutMs,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+        },
+        lookup: resolvedIp
+          ? (_hostname, _opts, cb) => cb(null, resolvedIp, resolvedFamily)
+          : undefined
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode || 0,
+            headers: res.headers || {},
+            body: Buffer.concat(chunks).toString('utf8')
+          });
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy(new Error(`Request timeout after ${timeoutMs}ms`));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
 async function fetchSafeHtml(rawUrl, options = {}) {
   const maxRedirects = 5;
-  let currentUrl = await validateSafeHttpUrl(rawUrl, options.lookupFn);
+  let validated = await validateSafeHttpUrl(rawUrl, options.lookupFn);
   for (let hop = 0; hop <= maxRedirects; hop++) {
-    const res = await fetch(currentUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-      },
-      redirect: 'manual',
-      signal: AbortSignal.timeout(15000)
-    });
+    const res = await requestPinnedHttp(validated.href, validated.resolvedIp, validated.resolvedFamily, 15000);
     if (res.status >= 300 && res.status < 400) {
-      const location = res.headers.get('location');
+      const location = res.headers.location;
       if (!location) throw new Error(`HTTP ${res.status} redirect missing Location`);
-      const nextUrl = new URL(location, currentUrl).href;
-      currentUrl = await validateSafeHttpUrl(nextUrl, options.lookupFn);
+      const nextUrl = new URL(location, validated.href).href;
+      validated = await validateSafeHttpUrl(nextUrl, options.lookupFn);
       continue;
     }
-    if (!res.ok) {
+    if (res.status < 200 || res.status >= 300) {
       throw new Error(`HTTP ${res.status}`);
     }
-    return await res.text();
+    return { html: res.body, finalUrl: validated.href };
   }
   throw new Error('Too many redirects');
 }
@@ -124,7 +166,8 @@ async function fetchSafeHtml(rawUrl, options = {}) {
 async function scrapeUrl(url, category = '飯店', options = {}) {
   let safeUrl;
   try {
-    safeUrl = await validateSafeHttpUrl(url, options.lookupFn);
+    const validated = await validateSafeHttpUrl(url, options.lookupFn);
+    safeUrl = validated.href;
   } catch (e) {
     console.error('URL 安全驗證失敗:', e.message);
     return null;
@@ -134,7 +177,9 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
 
   let html = '';
   try {
-    html = await fetchSafeHtml(safeUrl, options);
+    const fetched = await fetchSafeHtml(safeUrl, options);
+    html = fetched.html;
+    safeUrl = fetched.finalUrl;
   } catch (e) {
     console.error('抓取網頁失敗:', e.message);
     return null;
@@ -150,7 +195,9 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
       if (parsed['@type'] || parsed['@graph']) {
         schemaData = parsed['@graph'] ? parsed['@graph'][0] : parsed;
       }
-    } catch (_) {}
+    } catch {
+      // ignore invalid JSON-LD block
+    }
   });
 
   // 2. Extract OpenGraph & meta
@@ -211,9 +258,11 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
     }
   }
 
-  // Skip if coordinates could not be resolved
-  if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng)) || !lat || !lng) {
-    console.warn(`[WARN] 無法取得有效經緯度，略過寫入: ${safeUrl}`);
+  // Skip if coordinates could not be resolved or outside Japan bounds
+  const numLat = Number(lat);
+  const numLng = Number(lng);
+  if (!Number.isFinite(numLat) || !Number.isFinite(numLng) || numLat < 24 || numLat > 46 || numLng < 122 || numLng > 146.5) {
+    console.warn(`[WARN] 無法取得有效日本境內經緯度，略過寫入: ${safeUrl}`);
     return null;
   }
 
@@ -242,15 +291,15 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
     stationAccess: `鄰近 ${nearestStation} 步行約 ${walkMinutes} 分鐘`,
     walkMinutes: walkMinutes,
     address: address || '日本在地',
-    coordinates: `${lat}, ${lng}`,
-    lat: Number(lat),
-    lng: Number(lng),
+    coordinates: `${numLat}, ${numLng}`,
+    lat: numLat,
+    lng: numLng,
     phone: phone,
-    bookingUrl: url,
-    googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
+    bookingUrl: safeUrl,
+    googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${numLat},${numLng}`,
     imageUrl: schemaData?.image?.[0] || ogImage || '',
     tags: category,
-    notes: ogDesc.slice(0, 100) || `透過爬蟲自動匯入 (${url})`
+    notes: ogDesc.slice(0, 100) || `透過爬蟲自動匯入 (${safeUrl})`
   };
 
   console.log('✅ 解析結果:', spot);
@@ -282,7 +331,7 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
   const customPath = path.join(dataDir, 'custom_spots.json');
   let customSpots = [];
   if (fs.existsSync(customPath)) {
-    try { customSpots = JSON.parse(fs.readFileSync(customPath, 'utf8')); } catch (_) {}
+    try { customSpots = JSON.parse(fs.readFileSync(customPath, 'utf8')); } catch { customSpots = []; }
   }
   customSpots.push(spot);
   fs.writeFileSync(customPath, JSON.stringify(customSpots, null, 2), 'utf8');
@@ -301,27 +350,43 @@ async function handleQueue() {
     const res = await fetch(GAS_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'getQueue', secret: WEBHOOK_SECRET })
+      body: JSON.stringify({ action: 'getQueue', secret: WEBHOOK_SECRET }),
+      signal: AbortSignal.timeout(15000)
     });
+    if (!res.ok) throw new Error(`getQueue HTTP ${res.status}`);
     const data = await res.json();
+    if (data.success === false) throw new Error(data.error || 'getQueue failed');
     const queue = data.queue || [];
     console.log(`待爬清單共 ${queue.length} 筆`);
+    let failedCount = 0;
     for (const item of queue) {
       const scraped = await scrapeUrl(item.url, item.category);
       if (!scraped) {
-        console.warn(`⚠️ 爬取失敗或略過，保留 PENDING 狀態: ${item.url}`);
+        failedCount += 1;
+        console.warn(`⚠️ 爬取失敗或略過，保留待處理狀態: ${item.url}`);
         continue;
       }
       // Mark as done only when scrape succeeded
-      await fetch(GAS_WEBHOOK_URL, {
+      const markRes = await fetch(GAS_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'markQueueDone', url: item.url, secret: WEBHOOK_SECRET })
+        body: JSON.stringify({ action: 'markQueueDone', url: item.url, secret: WEBHOOK_SECRET }),
+        signal: AbortSignal.timeout(15000)
       });
+      const markJson = markRes.ok ? await markRes.json().catch(() => null) : null;
+      if (!markRes.ok || !markJson?.success) {
+        failedCount += 1;
+        console.warn(`⚠️ 標記 DONE 失敗: ${item.url}`);
+        continue;
+      }
       console.log(`已標記 ${item.url} 為 DONE`);
+    }
+    if (failedCount > 0) {
+      process.exitCode = 1;
     }
   } catch (err) {
     console.error('讀取待爬清單失敗:', err.message);
+    process.exit(1);
   }
 }
 

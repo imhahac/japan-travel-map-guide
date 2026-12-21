@@ -14,11 +14,19 @@ on:
         type: choice
         options:
           - all
+          - hotel
           - apa
           - toyoko
+          - superhotel
+          - dormyinn
           - shopping
+          - taxfree_chains
+          - alpen
           - dining
+          - michelin
+          - tabelog
           - convenience
+          - 7eleven
 
 jobs:
   sync:
@@ -48,5 +56,5 @@ jobs:
             echo "::error::未提供 GAS_WEBHOOK_URL！請在執行時輸入或至 Settings -> Secrets 設定 GAS_WEBHOOK_URL。"
             exit 1
           fi
-          node scripts/sync_to_sheet.js "$TARGET_URL" --target="$TARGET"
+          GAS_WEBHOOK_URL="$TARGET_URL" node scripts/sync_to_sheet.js --target="$TARGET"
 

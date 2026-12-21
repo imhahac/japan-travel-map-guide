@@ -10,7 +10,8 @@
  * 4. 點選左側齒輪選「網頁應用程式 (Web app)」：
  *    - 說明：Japan Map Webhook
  *    - 執行身分：我 (Me)
- *    - 誰可以存取：任何人 (Anyone)  <- 重要！這樣 GitHub Actions / 爬蟲才能免金鑰直接寫入
+ *    - 誰可以存取：任何人 (Anyone)
+ *    - 必設指令碼屬性 (Script Properties)：WEBHOOK_SECRET（Fail-Closed 驗證）
  * 5. 點擊「部署」，並複製產生的「網頁應用程式網址 (Web App URL)」。
  * 6. 將此網址設定至專案的環境變數 `GAS_WEBHOOK_URL` 即可！
  */
@@ -178,7 +179,13 @@ function doPost(e) {
         sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#f3f4f6');
       }
 
-      const rows = Array.isArray(postData.rows) ? postData.rows : [postData.row || postData];
+      const rawRows = Array.isArray(postData.rows) ? postData.rows : [postData.row || postData];
+      if (rawRows.length > 500) {
+        return jsonResponse({ success: false, error: 'Too many rows in single batch (max 500)' });
+      }
+      const rows = rawRows.filter(function (item) {
+        return item && typeof item === 'object';
+      });
       const existingData = sheet.getDataRange().getValues();
       const headerRow = existingData[0] || [];
       if (headerRow.length < HEADERS.length || !headerRow[18] || !headerRow[19]) {
@@ -294,8 +301,12 @@ function doPost(e) {
 
     if (action === 'addQueue') {
       const url = String(postData.url || '').trim();
-      if (!/^https?:\/\//i.test(url)) {
-        return jsonResponse({ success: false, error: 'Invalid URL: only http/https allowed' });
+      if (!/^https?:\/\//i.test(url) || /^https?:\/\/(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?|0\.0\.0\.0)/i.test(url)) {
+        return jsonResponse({ success: false, error: 'Invalid or disallowed URL' });
+      }
+      const category = String(postData.category || '飯店').trim();
+      if (!ALLOWED_SHEETS.has(category)) {
+        return jsonResponse({ success: false, error: 'Forbidden queue category: ' + category });
       }
       let queueSheet = ss.getSheetByName('待爬清單');
       if (!queueSheet) {
@@ -303,7 +314,6 @@ function doPost(e) {
         queueSheet.appendRow(QUEUE_HEADERS);
         queueSheet.getRange(1, 1, 1, QUEUE_HEADERS.length).setFontWeight('bold').setBackground('#fef3c7');
       }
-      const category = postData.category || '飯店';
       queueSheet.appendRow([
         sanitizeCellValue(url),
         sanitizeCellValue(category),
@@ -331,7 +341,8 @@ function doPost(e) {
 
     return jsonResponse({ success: false, error: 'Unknown action: ' + action });
   } catch (err) {
-    return jsonResponse({ success: false, error: err.toString() });
+    console.error('[GAS Webhook Error]', err);
+    return jsonResponse({ success: false, error: 'Internal server error' });
   } finally {
     if (hasLock) lock.releaseLock();
   }

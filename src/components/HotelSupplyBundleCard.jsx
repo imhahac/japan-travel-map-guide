@@ -4,9 +4,45 @@ import { PackageCheck } from 'lucide-react';
 export default function HotelSupplyBundleCard({
   bundle,
   sharedPreview = null,
-  onBatchAddToGroup
+  onBatchAddToGroup,
+  onSelectSpot
 }) {
   if (!bundle || !bundle.hasAnyNearby) return null;
+
+  const renderSupplyItem = (iconLabel, item) => (
+    <li>
+      {onSelectSpot ? (
+        <button
+          type="button"
+          className="supply-item-btn"
+          onClick={() => onSelectSpot(item.spot)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            width: '100%',
+            background: 'transparent',
+            border: 'none',
+            padding: 0,
+            color: 'inherit',
+            font: 'inherit',
+            cursor: 'pointer',
+            textAlign: 'left'
+          }}
+        >
+          <span className="supply-kind">{iconLabel}</span>
+          <span className="supply-name">{item.spot.name}</span>
+          <span className="supply-dist">{item.distMeters}m</span>
+        </button>
+      ) : (
+        <>
+          <span className="supply-kind">{iconLabel}</span>
+          <span className="supply-name">{item.spot.name}</span>
+          <span className="supply-dist">{item.distMeters}m</span>
+        </>
+      )}
+    </li>
+  );
 
   return (
     <div className="hotel-supply-bundle-card">
@@ -27,27 +63,9 @@ export default function HotelSupplyBundleCard({
         )}
       </div>
       <ul className="hotel-supply-list">
-        {bundle.nearestConvenience && (
-          <li>
-            <span className="supply-kind">🏪 超商</span>
-            <span className="supply-name">{bundle.nearestConvenience.spot.name}</span>
-            <span className="supply-dist">{bundle.nearestConvenience.distMeters}m</span>
-          </li>
-        )}
-        {bundle.nearestDrugstore && (
-          <li>
-            <span className="supply-kind">💊 藥妝</span>
-            <span className="supply-name">{bundle.nearestDrugstore.spot.name}</span>
-            <span className="supply-dist">{bundle.nearestDrugstore.distMeters}m</span>
-          </li>
-        )}
-        {bundle.diningPick && (
-          <li>
-            <span className="supply-kind">{bundle.nearestLateNight ? '🌙 宵夜' : '🍽️ 餐飲'}</span>
-            <span className="supply-name">{bundle.diningPick.spot.name}</span>
-            <span className="supply-dist">{bundle.diningPick.distMeters}m</span>
-          </li>
-        )}
+        {bundle.nearestConvenience && renderSupplyItem('🏪 超商', bundle.nearestConvenience)}
+        {bundle.nearestDrugstore && renderSupplyItem('💊 藥妝', bundle.nearestDrugstore)}
+        {bundle.diningPick && renderSupplyItem(bundle.nearestLateNight ? '🌙 宵夜' : '🍽️ 餐飲', bundle.diningPick)}
       </ul>
     </div>
   );

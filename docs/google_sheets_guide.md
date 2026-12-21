@@ -1,6 +1,6 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
-> **適用版本**：`v0.5.0`（2026-12-18 最新修訂，對應全站 24,280 筆驗證資料與 20 欄標準結構）
+> **適用版本**：`v0.5.0`（2026-12-21 最新修訂，對應全站 24,567 筆驗證資料與 20 欄標準結構）
 >
 > **目標**：完整說明 Google Sheets 與 [`gas/Code.gs`](file:///workspaces/japan-travel-map-guide/gas/Code.gs) 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**常數時間密鑰比對與 Fail-Closed 防護**、**HTTP(S) URL 消毒**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 
@@ -25,7 +25,7 @@
 2. **`購物藥妝`**：全國生活、免稅通路、Outlet 與運動用品門市（大創 DAISO 3,661、UNIQLO 788、無印良品 767、3COINS 394、LOFT 193、基礎藥妝/3C 1,001，加上新免稅通路 `taxfree_shopping_seed.json` 708 與 `alpen_seed.json` 431 筆）。
 3. **`米其林餐廳`**：日本米其林指南（三星、二星、一星、必比登推介、米其林入選，合計 1,068 間）。
 4. **`Tabelog名店`**：The Tabelog Award 2026 金/銀/銅賞與食べログ百名店精準門牌門市（919 間）。
-5. **`飯店`**：連鎖商務飯店（東橫 INN 347 間、APA 飯店 287 間，含既有擴充列共 681 列）。
+5. **`飯店`**：連鎖商務與溫泉飯店（東橫 INN 347 間、APA 飯店 287 間、Super Hotel 182 間、Dormy Inn 90 間、御宿 野乃 15 間，小計 921 間官方現役門市）。
 6. **`便利商店`**：7-Eleven 全日本車站生活圈 (1,574) ＋ 站前三大超商精選 (23)，共 1,597 筆。
 7. **`待爬清單`**：供貼入自訂日本官網門市網址的佇列分頁（僅接受 `http://` / `https://` 公開網址）。
 
@@ -92,7 +92,9 @@ ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | S
 # 全量同步所有分類
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=all --batch-size=150
 
-# 單獨同步特定目標（包含本次新免稅/運動/Outlet 通路與 Alpen 集團）
+# 單獨同步特定目標（包含飯店擴編與免稅/運動/Outlet 通路）
+GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=superhotel
+GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=dormyinn
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=taxfree_chains
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=alpen
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=shopping --batch-size=150
@@ -103,11 +105,14 @@ GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --targe
 
 ## 六、最新實測 Google 試算表驗證統計
 
-於 `2026-12-18` 完成最近一次重新同步並驗證完畢：
+於 `2026-12-21` 完成最新連鎖飯店分批寫入並驗證完畢：
+- **`superhotel`（Super Hotel 超級酒店 182 門市）**：**182 / 182 筆** 寫入 `飯店` 成功。
+- **`dormyinn`（Dormy Inn 90 ＋ 御宿 野乃 15，共 105 門市）**：**105 / 105 筆** 寫入 `飯店` 成功。
+
+先前於 `2026-12-18` 完成免稅通路同步並驗證：
 - **`taxfree_chains`（708 門市，含修正後三井 Outlet 14 / LaLaport 20 / Xebio 175 / ABC-MART 116 / 大國 130 / 札幌 194 / 鬼塚虎 44 / AEON 12 / 單館 3）**：**708 / 708 筆** 寫入 `購物藥妝` 成功。
 - **`alpen`（Alpen / Sports DEPO / GOLF5 / Outdoors 431 門市）**：**431 / 431 筆** 寫入 `購物藥妝` 成功。
-- 透過遠端 Webhook 實測回報之試算表列數快照（注：貼上最新加固版 `gas/Code.gs` 重新部署後，`doGet` 將隱藏未授權 `sheetSummary`）：
-  - `飯店`: **681** ｜ `Tabelog名店`: **919** ｜ `米其林餐廳`: **1,068** ｜ `便利商店`: **1,597** ｜ `美食餐廳`: **12,245** ｜ `購物藥妝`: **9,634**
+- 強化版 `gas/Code.gs` 已關閉未授權 `doGet` 之 `sheetSummary` 列數暴露；以上同步結果皆直接由 `sync_to_sheet.js` 與 Webhook 回傳之實際寫入筆數核對確認。
 
 ---
 

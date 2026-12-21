@@ -8,7 +8,8 @@ import {
   Trash2,
   ExternalLink,
   Calculator,
-  PlaneTakeoff
+  PlaneTakeoff,
+  Download
 } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 import { TAX_FREE_PLATFORMS } from '../constants/taxFreeGuide.js';
@@ -209,6 +210,44 @@ export default function TaxReceiptModal({
               ))}
             </div>
             <div className="tax-receipt-toolbar-actions">
+              {receipts.length > 0 && (
+                <button
+                  type="button"
+                  className="btn-action btn-secondary tax-receipt-mini-btn"
+                  onClick={() => {
+                    const csvCell = (val) => {
+                      const s = String(val ?? '');
+                      const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+                      return `"${safe.replaceAll('"', '""')}"`;
+                    };
+                    const header = ['日期(JST)', '店名', '退稅平台', '含稅JPY', '預估淨退稅JPY', '領取方式', '海關核驗', '已入帳'];
+                    const lines = [header.map(csvCell).join(',')];
+                    for (const r of receipts) {
+                      lines.push([
+                        r.dateKey || '',
+                        r.storeName || '',
+                        TAX_FREE_PLATFORMS[r.platformId]?.name || r.platformId || '',
+                        r.grossJpy ?? r.taxIncludedJpy ?? 0,
+                        r.netRefundJpy ?? 0,
+                        PAYOUT_LABELS[r.payoutMethod] || r.payoutMethod || '',
+                        r.customsChecked ? '是' : '否',
+                        r.refundReceived ? '是' : '否'
+                      ].map(csvCell).join(','));
+                    }
+                    const blob = new Blob([`\uFEFF${lines.join('\n')}`], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `japan-taxfree-receipts-${getTodayJstDateKey()}.csv`;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                  }}
+                  title="匯出退稅收據 CSV 備份檔"
+                >
+                  <Download size={13} />
+                  <span>匯出 CSV</span>
+                </button>
+              )}
               {onOpenCalc && (
                 <button
                   type="button"

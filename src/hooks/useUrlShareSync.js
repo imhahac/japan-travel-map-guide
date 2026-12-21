@@ -44,14 +44,22 @@ export function useUrlShareSync({
     setSyncWithMapBounds
   } = filters;
 
+  useEffect(() => {
+    if (selectedSpot?.id && pendingUrlSpotIdRef.current && pendingUrlSpotIdRef.current !== selectedSpot.id) {
+      pendingUrlSpotIdRef.current = '';
+    }
+  }, [selectedSpot?.id]);
+
   // 1. Parse #share=... URL hash
   useEffect(() => {
     let cancelled = false;
+    let shareSeq = 0;
     const parseShareHash = async () => {
       const hash = window.location.hash || '';
       if (!hash.startsWith('#share=')) return;
+      const mySeq = ++shareSeq;
       const decoded = await decodeSharedCollection(hash.slice('#share='.length));
-      if (cancelled) return;
+      if (cancelled || mySeq !== shareSeq) return;
       if (!decoded) {
         showToast('分享連結格式無效或已損毀');
         return;
@@ -63,9 +71,9 @@ export function useUrlShareSync({
       setSyncWithMapBounds(false);
 
       const targetShards = decoded.shards.length > 0 ? decoded.shards : await resolveShardsForSpotIds(decoded.spotIds);
-      if (cancelled) return;
+      if (cancelled || mySeq !== shareSeq) return;
       const merged = await ensureShardsLoaded(targetShards);
-      if (cancelled) return;
+      if (cancelled || mySeq !== shareSeq) return;
       const sharedCustomList = Object.values(decoded.customSpots || {});
       const matched = [
         ...merged.filter((s) => decoded.spotIds.includes(s.id)),
@@ -151,7 +159,7 @@ export function useUrlShareSync({
           if (customMatch.lat && customMatch.lng) mapControlsRef.current?.flyTo?.(customMatch.lat, customMatch.lng, 16);
         } else {
           ensureSearchLiteLoaded().then(async (lite) => {
-            if (cancelled) return;
+            if (cancelled || pendingUrlSpotIdRef.current !== urlState.spotId) return;
             const target = lite?.find((s) => s.id === urlState.spotId);
             if (!target) {
               pendingUrlSpotIdRef.current = '';
@@ -160,7 +168,7 @@ export function useUrlShareSync({
               return;
             }
             const merged = await ensureShardsLoaded([target.shard || getShardIdForSpot(target)]);
-            if (cancelled) return;
+            if (cancelled || pendingUrlSpotIdRef.current !== urlState.spotId) return;
             pendingUrlSpotIdRef.current = '';
             const fullSpot = merged.find((s) => s.id === urlState.spotId) || target;
             setSelectedSpot(fullSpot);

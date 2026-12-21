@@ -70,7 +70,7 @@ const ROMAJI_TO_JA_ALIASES = {
   osaka: '大阪',
   namba: '難波',
   umeda: '梅田',
-  shinsaibashi: '心斎橋',
+  shinsaibashi: '心齋橋',
   dotonbori: '道頓堀',
   tennoji: '天王寺',
   kobe: '神戶',
@@ -83,9 +83,15 @@ const ROMAJI_TO_JA_ALIASES = {
   sendai: '仙台',
   hiroshima: '廣島',
   okinawa: '沖繩',
-  naha: '那覇',
+  naha: '那霸',
   toyoko: '東橫inn',
   apa: 'apa飯店',
+  superhotel: 'super hotel',
+  dormy: 'dormy inn',
+  dormyinn: 'dormy inn',
+  nono: '御宿野乃',
+  onyado: '御宿野乃',
+  lavista: 'dormy inn',
   ichiran: '一蘭',
   ippudo: '一風堂',
   sukiya: 'すき家',
@@ -99,7 +105,7 @@ const ROMAJI_TO_JA_ALIASES = {
   yayoiken: 'やよい軒',
   komeda: '客美多',
   saizeriya: '薩莉亞',
-  marugame: '丸亀製麺',
+  marugame: '丸龜製麵',
   hanamaru: 'はなまるうどん',
   tenya: 'てんや',
   donki: '唐吉訶德',
@@ -172,9 +178,9 @@ const PREF_REPLACE_MAP = [
   [/鹿児島/g, '鹿兒島'],
   [/徳島/g, '德島'],
   [/埼玉/g, '埼玉'],
-  [/大阪(?!府)/g, '大阪府'],
-  [/東京(?!都)/g, '東京都'],
-  [/京都(?!府)/g, '京都府']
+  [/^大阪(?!府)/g, '大阪府'],
+  [/^東京(?!都)/g, '東京都'],
+  [/^京都(?!府)/g, '京都府']
 ];
 
 const REGION_ALIAS_MAP = {

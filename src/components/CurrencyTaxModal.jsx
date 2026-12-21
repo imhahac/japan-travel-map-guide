@@ -252,7 +252,7 @@ export default function CurrencyTaxModal({
       <div className="currency-modal-card currency-modal-wide" ref={cardRef}>
         <div className="phrasebook-header">
           <div className="phrasebook-title-wrap">
-            <Calculator size={18} color="var(--primary)" />
+            <Calculator size={18} color="var(--primary-text)" />
             <div>
               <h3 id="currency-tax-title">匯率與新制退稅攻略中心</h3>
               <p>

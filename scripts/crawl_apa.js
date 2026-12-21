@@ -15,7 +15,6 @@
 import fs from 'fs';
 import path from 'path';
 import * as cheerio from 'cheerio';
-import { findNearestStation } from './core/geo.js';
 import { validateSpotsBatch } from './core/validator.js';
 import { deduplicateSpots } from './core/dedupe.js';
 import { APA_HOTELS_SEED, buildApaHotels } from './scrapers/apa.js';
@@ -168,9 +167,9 @@ export async function runApaCrawler() {
   if (syncToSheet) {
     console.log('\n📡 開始執行 Google Sheet 同步...');
     const syncScript = path.resolve('scripts/sync_to_sheet.js');
-    const { execSync } = await import('child_process');
+    const { execFileSync } = await import('child_process');
     try {
-      execSync(`node "${syncScript}" --target=apa`, { stdio: 'inherit' });
+      execFileSync('node', [syncScript, '--target=apa'], { stdio: 'inherit' });
     } catch (e) {
       console.error('Google Sheet 同步失敗:', e.message);
     }

@@ -4,6 +4,20 @@
  * - 統一嚴格使用 MapLibre 標準 [lng, lat] 座標順序
  */
 
+import { BRANDS_REGISTRY } from '../constants/taxonomy.js';
+
+const BRAND_PIN_COLOR_MAP = BRANDS_REGISTRY.reduce((acc, b) => {
+  if (b?.id && b?.color) acc[b.id] = b.color;
+  return acc;
+}, {});
+
+const TABELOG_PIN_COLORS = {
+  'Award 金賞': '#d97706',
+  'Award 銀賞': '#475569',
+  'Award 銅賞': '#92400e',
+  百名店: '#b45309'
+};
+
 export function buildRasterStyle(tiles, attribution, maxZoom = 18) {
   return {
     version: 8,
@@ -75,6 +89,9 @@ export function getSpotPinColor(spot) {
   if (spot.isCustom || spot.category === '自訂私房點') return '#7c3aed';
   const b = spot.brand;
   if (b === 'APA飯店') return '#d97706';
+  if (b === 'Super Hotel') return '#65a30d';
+  if (b === 'Dormy Inn') return '#0d9488';
+  if (b === '御宿野乃') return '#9f1239';
   if (b === '唐吉訶德') return '#ca8a04';
   if (b === '松本清') return '#2563eb';
   if (b === '吉野家' || b === '舎鈴') return '#ea580c';
@@ -102,6 +119,9 @@ export function getSpotPinColor(spot) {
   if (b === '米其林一星') return '#dc2626';
   if (b === '必比登推介') return '#be123c';
   if (b === '米其林入選') return '#7c2d12';
+  if (TABELOG_PIN_COLORS[b]) return TABELOG_PIN_COLORS[b];
+  if (BRAND_PIN_COLOR_MAP[b]) return BRAND_PIN_COLOR_MAP[b];
+  if (spot.category === 'Tabelog名店') return '#b45309';
   if (spot.category === '米其林餐廳') return '#991b1b';
   if (spot.category === '美食餐廳') return '#ea580c';
   if (spot.category === '便利商店') return '#16a34a';
@@ -232,7 +252,9 @@ export const JAPAN_OFFLINE_STATIONS_GEOJSON = {
     { type: 'Feature', properties: { name: 'HND 羽田機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [139.7798, 35.5494] } },
     { type: 'Feature', properties: { name: 'KIX 關西機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [135.2442, 34.4347] } },
     { type: 'Feature', properties: { name: 'CTS 新千歲機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [141.6923, 42.7752] } },
-    { type: 'Feature', properties: { name: 'OKA 那霸機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [127.6464, 26.2064] } }
+    { type: 'Feature', properties: { name: 'OKA 那霸機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [127.6464, 26.2064] } },
+    { type: 'Feature', properties: { name: 'FUK 福岡機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [130.4510, 33.5859] } },
+    { type: 'Feature', properties: { name: 'NGO 中部國際機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [136.8054, 34.8584] } }
   ]
 };
 

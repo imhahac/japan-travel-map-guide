@@ -405,9 +405,11 @@ export function checkScheduleConflict(spot, scheduleEntry) {
 
   const raw = String(spot.openingHours).trim();
   if (!raw || /24小時|24時間|24\/7/.test(raw)) return null;
-  if (/[※註注]|不定休|賣完|售完|L\.?O\.?/i.test(raw)) return null;
+  if (/[※註注]|不定休|賣完|售完/i.test(raw)) return null;
 
-  const rangeMatches = [...raw.matchAll(/(\d{1,2}):(\d{2})\s*[～~-]\s*(\d{1,2}):(\d{2})/g)];
+  // 先剝除括號內之 L.O. / ラストオーダー 備註，避免無法檢測主營業時間衝突
+  const cleanedHours = raw.replace(/[（(]?\s*(?:L\.?O\.?|ラストオーダー)[^）),，/／]*[）)]?/gi, '');
+  const rangeMatches = [...cleanedHours.matchAll(/(\d{1,2}):(\d{2})\s*[～〜~-]\s*(\d{1,2}):(\d{2})/g)];
   if (rangeMatches.length === 0) return null;
 
   const isInsideAny = rangeMatches.some((m) => {
@@ -464,17 +466,17 @@ export function reorderSpotInGroup(state, groupId, spotId, direction) {
 
 export function addManualPinToGroup(state, groupId, pinInput) {
   if (!pinInput || typeof pinInput.lat !== 'number' || typeof pinInput.lng !== 'number') {
-    return state;
+    return { state, spot: null };
   }
   const lat = Number(pinInput.lat);
   const lng = Number(pinInput.lng);
-  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
-    return state;
+  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146.5) {
+    return { state, spot: null };
   }
 
   const targetGroupId = groupId || state.activeGroupId || state.groups[0]?.id;
   if (!state.groups.some((g) => g.id === targetGroupId)) {
-    return state;
+    return { state, spot: null };
   }
   const id = `custom-pin-${Math.round(lat * 10000)}-${Math.round(lng * 10000)}-${Date.now().toString(36).slice(-4)}`;
   const cleanSpot = sanitizeCustomSpotRecord({
@@ -485,7 +487,7 @@ export function addManualPinToGroup(state, groupId, pinInput) {
     address: pinInput.address || '',
     referenceUrl: pinInput.referenceUrl || ''
   });
-  if (!cleanSpot) return state;
+  if (!cleanSpot) return { state, spot: null };
 
   let next = toggleSpotInGroup(state, targetGroupId, cleanSpot.id, cleanSpot);
   if (pinInput.note) {
@@ -497,24 +499,24 @@ export function addManualPinToGroup(state, groupId, pinInput) {
   };
 }
 
-export function exportCollectionsJson(state) {
-  return JSON.stringify(
-    {
-      app: 'japan-travel-map-guide',
-      version: 3,
-      exportedAt: new Date().toISOString(),
-      customSpots: state.customSpots || {},
-      visitedIds: state.visitedIds || [],
-      groups: state.groups.map((g) => ({
-        name: g.name,
-        spotIds: g.spotIds,
-        notes: g.notes || {},
-        schedule: g.schedule || {}
-      }))
-    },
-    null,
-    2
-  );
+export function exportCollectionsJson(state, extra = {}) {
+  const payload = {
+    app: 'japan-travel-map-guide',
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    customSpots: state.customSpots || {},
+    visitedIds: state.visitedIds || [],
+    groups: state.groups.map((g) => ({
+      name: g.name,
+      spotIds: g.spotIds,
+      notes: g.notes || {},
+      schedule: g.schedule || {}
+    }))
+  };
+  if (Array.isArray(extra?.taxReceipts)) {
+    payload.taxReceipts = extra.taxReceipts;
+  }
+  return JSON.stringify(payload, null, 2);
 }
 
 export function mergeImportedCollectionsJson(currentState, rawJsonText) {
@@ -600,7 +602,7 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
 }
 
 export function toggleVisitedSpot(state, spotId) {
-  if (!spotId || typeof spotId !== 'string') return state;
+  if (!isSafeRecordId(spotId)) return state;
   const current = Array.isArray(state.visitedIds) ? state.visitedIds : [];
   const exists = current.includes(spotId);
   return {

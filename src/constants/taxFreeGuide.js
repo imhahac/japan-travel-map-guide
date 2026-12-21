@@ -245,7 +245,7 @@ export const TAX_FREE_BRAND_RULES = [
     couponSummary: '10% 退稅 + 優惠券折扣',
     couponUrl: 'https://linshibi.com/?p=20443',
     zeroFeeEligible: true,
-    inMapBrandId: 'Sofmap'
+    inMapBrandId: 'Sofmap (ソフマップ)'
   },
   {
     id: 'daikoku',
@@ -730,7 +730,7 @@ export const TAX_FREE_BRAND_RULES = [
     couponSummary: '部分信用卡如刷卡另有活動折抵，需比價評估',
     couponUrl: 'https://linshibi.com/?p=53059',
     zeroFeeEligible: false,
-    inMapBrandId: '友都八喜'
+    inMapBrandId: '友都八喜 (Yodobashi)'
   },
   {
     id: 'department-23',
@@ -918,6 +918,7 @@ export function matchTaxFreeBrandRule(spotOrBrand) {
   for (const rule of TAX_FREE_BRAND_RULES) {
     if (rule.brandMatch && clean(rule.brandMatch) === target) return rule;
     if (Array.isArray(rule.aliases)) {
+      if (rule.id === 'biccamera' && /kojima|コジマ/.test(target)) continue;
       for (const alias of rule.aliases) {
         const ca = clean(alias);
         if (!ca) continue;
@@ -947,7 +948,7 @@ export function computeNetTaxRefund({
   cardFeePct = 1.5,
   basketItems = null
 }) {
-  const safeRate = Math.min(10, Math.max(0.01, Number(fxRate) || 0.215));
+  const safeRate = Math.min(10, Math.max(0.0001, Number(fxRate) || 0.215));
   const safeCardFactor = 1 + Math.max(0, Number(cardFeePct) || 0) / 100;
 
   let effectiveIncluded = Math.max(0, Math.round(Number(taxIncludedJpy) || 0));

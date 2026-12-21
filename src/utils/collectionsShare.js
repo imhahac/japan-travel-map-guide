@@ -40,8 +40,8 @@ async function compressBytes(inputBytes) {
   try {
     const cs = new CompressionStream('deflate-raw');
     const writer = cs.writable.getWriter();
-    writer.write(inputBytes);
-    writer.close();
+    writer.write(inputBytes).catch(() => {});
+    writer.close().catch(() => {});
     const res = new Response(cs.readable);
     const buf = await res.arrayBuffer();
     return new Uint8Array(buf);
@@ -57,8 +57,8 @@ async function decompressBytes(compressedBytes) {
   try {
     const ds = new DecompressionStream('deflate-raw');
     const writer = ds.writable.getWriter();
-    writer.write(compressedBytes);
-    writer.close();
+    writer.write(compressedBytes).catch(() => {});
+    writer.close().catch(() => {});
     const reader = ds.readable.getReader();
     const chunks = [];
     let totalBytes = 0;

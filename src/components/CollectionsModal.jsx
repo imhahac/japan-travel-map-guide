@@ -33,6 +33,7 @@ import {
 } from '../utils/achievementCard.js';
 import { ALL_SHARD_IDS } from '../utils/shards.js';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
+import { loadTaxReceipts } from '../utils/taxReceiptsStorage.js';
 
 export default function CollectionsModal({
   isOpen,
@@ -77,6 +78,8 @@ export default function CollectionsModal({
 
   useEffect(() => {
     if (!isOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose?.();
     };
@@ -92,7 +95,10 @@ export default function CollectionsModal({
         }
       }).catch(() => {});
     }
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose, collectionsState?.visitedIds, resolveShardsForSpotIds, ensureShardsLoaded]);
 
   const activeGroup = collectionsState?.groups?.find(
@@ -199,9 +205,9 @@ export default function CollectionsModal({
   };
 
   const handleExportJson = () => {
-    const content = exportCollectionsJson(collectionsState);
+    const content = exportCollectionsJson(collectionsState, { taxReceipts: loadTaxReceipts() });
     triggerDownload(content, `japan-map-collections-${new Date().toISOString().slice(0, 10)}.json`, 'application/json;charset=utf-8');
-    onNotify?.('已下載口袋名單 JSON 備份檔');
+    onNotify?.('已下載口袋名單與退稅收據 JSON 備份檔');
   };
 
   const buildExportSpotsMap = async () => {

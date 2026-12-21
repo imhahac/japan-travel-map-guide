@@ -78,6 +78,7 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
           type="text"
           className="search-input"
           placeholder="搜尋車站 (例如: 新宿、札幌、博多、東京)..."
+          aria-label="搜尋車站生活圈"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -88,7 +89,7 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
           onKeyDown={handleKeyDown}
         />
         {query && (
-          <button className="search-clear-btn" onClick={handleClear} title="清除搜尋">
+          <button type="button" className="search-clear-btn" onClick={handleClear} title="清除搜尋" aria-label="清除搜尋">
             <X size={16} />
           </button>
         )}

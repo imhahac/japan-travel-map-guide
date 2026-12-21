@@ -24,6 +24,13 @@ export default function TaxFreeTipsTab() {
             </div>
           ))}
         </div>
+        <div className="taxfree-rule-callout" style={{ marginTop: '0.65rem' }}>
+          <CheckCircle2 size={15} className="taxfree-callout-icon" />
+          <div>
+            <strong>消耗品・託運液體・¥50 萬限額實戰：</strong>
+            2026/11 起改為「出境確認後退款」，原則取消一般品／消耗品封袋區分與 ¥50 萬日圓上限；但<strong>超過 100ml 液體／化妝品仍須於報到前裝入託運行李</strong>（先保留單據與護照備海關端末機抽驗），且務必保留各店掃碼退稅收據直到實際入帳。
+          </div>
+        </div>
       </section>
 
       {/* 2. 四大主力系統行前註冊 vs 領現規範 */}

@@ -9,7 +9,6 @@
 import fs from 'fs';
 import path from 'path';
 import * as cheerio from 'cheerio';
-import { findNearestStation } from './core/geo.js';
 import { validateSpotsBatch } from './core/validator.js';
 import { deduplicateSpots } from './core/dedupe.js';
 import { MATSUKIYO_STORES_SEED, buildMatsukiyoStores } from './scrapers/matsumoto.js';
@@ -149,8 +148,11 @@ async function run() {
   const syncArg = process.argv.includes('--sync');
   const gasUrl = process.env.GAS_WEBHOOK_URL || process.argv.find(a => a.startsWith('http'));
   if (syncArg && gasUrl) {
-    const { execSync } = await import('child_process');
-    execSync(`node scripts/sync_to_sheet.js "${gasUrl}" --target=shopping`, { stdio: 'inherit' });
+    const { execFileSync } = await import('child_process');
+    execFileSync('node', ['scripts/sync_to_sheet.js', '--target=shopping'], {
+      stdio: 'inherit',
+      env: { ...process.env, GAS_WEBHOOK_URL: gasUrl }
+    });
   }
 }
 

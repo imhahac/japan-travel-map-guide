@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import CategoryFilter from '../../src/components/CategoryFilter.jsx';
 import RegionHierarchyFilter from '../../src/components/RegionHierarchyFilter.jsx';
+import SpotInspector from '../../src/components/SpotInspector.jsx';
 import { filterSpots } from '../unit/filter.test.js';
 
 describe('App Filter & Multi-tier Navigation Integration Tests', () => {
@@ -306,15 +307,33 @@ describe('App Filter & Multi-tier Navigation Integration Tests', () => {
       expect(spot.lat).not.toBe(35.691603);
     }, 15000);
 
-    it('地圖選中商家時，左側欄應醒目展示「地圖選取商家資訊」看板，避免誤會', async () => {
-      // 驗證 SpotInspector 模組中包含明確的選中商家 Inspector 結構（已自 App.jsx 模組化抽離）
-      const fs = await import('fs');
-      const path = await import('path');
-      const inspectorCode = fs.readFileSync(path.resolve('src/components/SpotInspector.jsx'), 'utf8');
-      expect(inspectorCode).toContain('selected-spot-inspector');
-      expect(inspectorCode).toContain('📍 地圖選取商家');
-      expect(inspectorCode).toContain('步行導航');
-      expect(inspectorCode).toContain('前往官網');
+    it('地圖選中商家時，左側欄應醒目展示「地圖選取商家資訊」看板，並正確渲染操作按鈕', () => {
+      render(
+        <SpotInspector
+          spot={{
+            id: 'test-spot-1',
+            name: '測試拉麵店',
+            category: '美食餐廳',
+            brand: '一蘭拉麵',
+            address: '東京都新宿区新宿3-34-11',
+            nearestStation: '新宿站',
+            stationAccess: '鄰近 新宿站 步行約 3 分鐘',
+            walkMinutes: 3,
+            lat: 35.6909,
+            lng: 139.7019,
+            bookingUrl: 'https://ichiran.com/',
+            tags: '拉麵'
+          }}
+          isInActiveGroup
+          activeGroup={{ id: 'default', name: '我的收藏', spotIds: ['test-spot-1'], notes: {}, schedule: {} }}
+          onUpdateSchedule={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+      expect(screen.getByText(/地圖選取商家/)).toBeInTheDocument();
+      expect(screen.getByText('步行導航')).toBeInTheDocument();
+      expect(screen.getByText('前往官網')).toBeInTheDocument();
+      expect(screen.getByLabelText('設定行程天數')).toBeInTheDocument();
     });
   });
 });

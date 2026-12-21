@@ -19,7 +19,7 @@ const WALKING_SPEED_MPM = 80;       // 日本不動產公定步行速度：80公
  */
 export function calculateDistance(lat1, lon1, lat2, lon2) {
   if (!Number.isFinite(lat1) || !Number.isFinite(lon1) || !Number.isFinite(lat2) || !Number.isFinite(lon2)) {
-    return 0;
+    return Infinity;
   }
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
@@ -27,7 +27,8 @@ export function calculateDistance(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const clampedA = Math.min(1, Math.max(0, a));
+  const c = 2 * Math.atan2(Math.sqrt(clampedA), Math.sqrt(1 - clampedA));
   return Math.round(EARTH_RADIUS_METERS * c);
 }
 
@@ -53,7 +54,7 @@ export function calculateWalkingMinutes(straightDistanceMeters, detourFactor = D
  * @returns {{station: object|null, distanceMeters: number, walkMinutes: number, isWithin500m: boolean, note: string}}
  */
 export function findNearestStation(lat, lng, stations, maxRadiusMeters = 10000) {
-  if (!Array.isArray(stations) || stations.length === 0 || lat === undefined || lng === undefined) {
+  if (!Array.isArray(stations) || stations.length === 0 || !Number.isFinite(lat) || !Number.isFinite(lng)) {
     return {
       station: null,
       distanceMeters: 0,

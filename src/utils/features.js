@@ -40,6 +40,36 @@ export const TRAVEL_FEATURES = {
     shortLabel: '附停車場',
     regex: /停車場|駐車場/i
   },
+  sauna: {
+    id: 'sauna',
+    label: '🧖 三溫暖',
+    shortLabel: '三溫暖',
+    regex: /三溫暖|サウナ/i
+  },
+  late_night_ramen: {
+    id: 'late_night_ramen',
+    label: '🍜 免費宵夜拉麵',
+    shortLabel: '免費宵夜',
+    regex: /夜鳴きそば/i
+  },
+  welcome_bar: {
+    id: 'welcome_bar',
+    label: '🍷 Welcome Bar',
+    shortLabel: 'Welcome Bar',
+    regex: /Welcome\s*Bar/i
+  },
+  tatami: {
+    id: 'tatami',
+    label: '🌿 榻榻米和風',
+    shortLabel: '榻榻米',
+    regex: /榻榻米|畳/i
+  },
+  atm: {
+    id: 'atm',
+    label: '🏧 ATM 提款',
+    shortLabel: 'ATM',
+    regex: /\bATM\b|Seven\s*Bank/i
+  },
   online_booking: {
     id: 'online_booking',
     label: '📅 可線上訂位',
@@ -49,11 +79,11 @@ export const TRAVEL_FEATURES = {
 };
 
 export const CONTEXTUAL_FEATURES_BY_CATEGORY = {
-  '飯店': ['free_breakfast', 'public_bath', 'parking'],
+  '飯店': ['free_breakfast', 'public_bath', 'sauna', 'late_night_ramen', 'welcome_bar', 'tatami', 'parking'],
   '購物藥妝': ['tax_free', 'zero_tax_fee', '24h', 'parking'],
   '美食餐廳': ['24h'],
   '米其林餐廳': ['online_booking'],
-  '便利商店': ['24h']
+  '便利商店': ['24h', 'atm']
 };
 
 export function extractSpotFeatures(spot, { forceRecompute = false } = {}) {
@@ -63,7 +93,7 @@ export function extractSpotFeatures(spot, { forceRecompute = false } = {}) {
   const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : String(spot.tags || '');
   const hoursStr = String(spot.openingHours || '');
   const cleanNotes = String(spot.notes || '').replace(
-    /(?:無|非|未提供|不提供|不適用|沒有)[^\n，。；、]{0,6}免[稅税]|無退[稅税]/gi,
+    /(?:無|非|未提供|不提供|不適用|沒有)[^\n，。；、]{0,8}(?:免[稅税]|退[稅税]|停車場|駐車場|大浴場|三溫暖|免費早餐|無料朝食|朝食無料)|無退[稅税]/gi,
     ''
   );
   const text = `${spot.name || ''} ${tagsStr} ${hoursStr} ${cleanNotes}`;
@@ -126,7 +156,7 @@ const JP_NATIONAL_HOLIDAYS = new Set([
   '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23'
 ]);
 
-const HARD_AMBIGUOUS_REGEX = /(施設に準|館內施設|休館|休業いたします|臨時休業|売り切れ|售完|以門市|以現場|未定)/i;
+const HARD_AMBIGUOUS_REGEX = /(施設に準|館內施設|休館|休業いたします|臨時休業|売り切れ|售完|以門市|以現場|未定|check[- ]?in|check[- ]?out|チェックイン|チェックアウト|入住|退房)/i;
 const IRREGULAR_HOLIDAY_NOTE_REGEX = /(不定休|※)/;
 const CLOSING_SOON_WINDOW_MINS = 30;
 
@@ -183,7 +213,7 @@ function normalizeDayToken(ch) {
 function matchesDaySpec(dayPrefix, dayIndex, isHoliday = false) {
   if (!dayPrefix) return true;
   if (/每日|年中無休|全日|Mo-Su/i.test(dayPrefix)) return true;
-  if (isHoliday && /祝休|祝公休/.test(dayPrefix)) return false;
+  if (isHoliday && /祝休|祝公休|祝除|除祝/.test(dayPrefix)) return false;
   if (isHoliday && /祝日|祭日|祝/.test(dayPrefix)) return true;
   if (/平日/.test(dayPrefix)) return !isHoliday && dayIndex >= 1 && dayIndex <= 5;
   if (/週末|六日|六・日|土日/.test(dayPrefix)) {
@@ -255,7 +285,7 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
   let matchedOpenResult = null;
 
   for (const seg of segments) {
-    const fixedHolidayMatch = seg.match(/(?:定休日|公休|休診)[:：]?\s*([^0-9/／]+)/);
+    const fixedHolidayMatch = seg.match(/(?:定休日|公休|休診)[:：]?\s*([^0-9/／(（]+)/);
     if (fixedHolidayMatch && !/\d{1,2}:\d{2}/.test(seg)) {
       if (matchesDaySpec(fixedHolidayMatch[1].trim(), clock.dayIndex, clock.isHoliday)) {
         isClosedToday = true;
@@ -264,7 +294,7 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
     }
 
     const dayPrefixMatch = seg.match(
-      /^([一二三四五六日月火水木金土祝祭・,、～〜~\-\s]|平日|週末假日|週末|國定假日|祝日|年中無休)+(?=\s|\d|$)/
+      /^(?:[一二三四五六日月火水木金土祝祭・,、～〜~\-\s]|平日|週末假日|週末|國定假日|祝日|年中無休|[（(][^）)]*[）)])+(?=\s|\d|$)/
     );
     const dayPrefix = dayPrefixMatch ? dayPrefixMatch[0].trim() : '';
     const body = dayPrefix ? seg.slice(dayPrefixMatch[0].length).trim() : seg;

@@ -35,6 +35,7 @@ import {
 import { sanitizeHttpUrl, cleanReferenceUrl, sanitizeTelHref } from '../utils/sanitize.js';
 import { MAX_NOTE_LEN, MAX_CUSTOM_URL_LEN } from '../utils/collections.js';
 import {
+  MAX_SCHEDULE_DAY,
   SCHEDULE_SLOTS,
   SCHEDULE_SLOT_LABELS,
   checkScheduleConflict
@@ -71,7 +72,8 @@ export default function SpotInspector({
   canNavigateNext = false,
   onNavigateSpot,
   isCompared = false,
-  onToggleCompare
+  onToggleCompare,
+  onSelectSpot
 }) {
   const [urlDraft, setUrlDraft] = useState(spot?.referenceUrl || '');
   const [urlError, setUrlError] = useState('');
@@ -250,6 +252,7 @@ export default function SpotInspector({
           bundle={hotelSupplyBundle}
           sharedPreview={sharedPreview}
           onBatchAddToGroup={onBatchAddToGroup}
+          onSelectSpot={onSelectSpot}
         />
 
         {taxFreeRule && (
@@ -274,8 +277,8 @@ export default function SpotInspector({
               )}
             </div>
             <p className="inspector-taxfree-note">{taxFreeRule.feeNote}</p>
-            {/24小時|24時間|24H|唐吉訶德/.test(`${spot.openingHours || ''} ${spot.notes || ''} ${spot.tags || ''} ${spot.brand || ''}`) && (
-              <p className="inspector-taxfree-note" style={{ color: '#b45309', fontWeight: 600 }}>
+            {/24小時|24時間|24H|24\/7/i.test(`${spot.openingHours || ''} ${spot.notes || ''} ${spot.tags || ''}`) && (
+              <p className="inspector-taxfree-note is-midnight-warning">
                 ⏰ 深夜購物提醒：24H 門市之「一類醫藥品藥師駐店」與部分獨立退稅櫃檯可能於 21:00～22:00 停止受理，深夜結帳前請先確認現場標示。
               </p>
             )}
@@ -316,11 +319,11 @@ export default function SpotInspector({
                     value={entry.day || ''}
                     onChange={(e) => {
                       const nextDay = e.target.value ? Number(e.target.value) : null;
-                      onUpdateSchedule(spot.id, nextDay, nextDay ? (entry.slot || '') : '');
+                      onUpdateSchedule(spot.id, { day: nextDay, slot: nextDay ? (entry.slot || '') : '' });
                     }}
                   >
                     <option value="">不限日</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((d) => (
+                    {Array.from({ length: MAX_SCHEDULE_DAY }, (_, i) => i + 1).map((d) => (
                       <option key={d} value={d}>
                         Day {d}
                       </option>
@@ -330,7 +333,7 @@ export default function SpotInspector({
                     aria-label="設定行程時段"
                     value={entry.slot || ''}
                     disabled={!entry.day}
-                    onChange={(e) => onUpdateSchedule(spot.id, entry.day, e.target.value)}
+                    onChange={(e) => onUpdateSchedule(spot.id, { day: entry.day, slot: e.target.value })}
                   >
                     <option value="">全天 / 不限時段</option>
                     {SCHEDULE_SLOTS.map((sl) => (

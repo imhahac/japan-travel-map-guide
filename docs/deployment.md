@@ -1,7 +1,7 @@
 # 專案部署與維運手冊 (Deployment & Operations Manual)
 
 > **目標**：提供最詳盡、零猜測（零通靈）的部署與維運指南。依本手冊可完成 **GitHub Pages + Cloudflare Pages 雙軌網站部署**、Node 24 GitHub Actions 工作流、Google Apps Script (GAS) 同步、Playwright 雙端 E2E 驗證與全國爬蟲維運。  
-> **更新日期**：2026-12-18
+> **更新日期**：2026-12-21
 
 ---
 
@@ -21,12 +21,12 @@
 - **目前版本**：`v0.5.0`（`vite.config.js` 建置時自動注入版本號、Git Build Hash 與台北時間並產出 `dist/version.json`，且於 `closeBundle()` 自動將實測編譯出的 `./assets/*` 路徑寫入 `dist/sw.js` `PRECACHE_ASSET_URLS`）
 - **前端核心**：React 19 + Vite 8 + MapLibre GL 6 + OpenFreeMap 3D 向量地圖 + PWA
 - **運行環境**：Node.js >= 20.x（GitHub Actions 全面使用 Node 24）
-- **品質檢驗**：Vitest 5（**40 份測試檔、251 項通過 / 9 項即時外部爬蟲預設略過**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`）+ **Playwright E2E 雙專案（`desktop-chromium` 8 項 ＋ `mobile-chromium` `hasTouch: true` 1 項，共 9 / 9 全過）**
+- **品質檢驗**：Vitest 5（**41 份測試檔、258 項通過 / 9 項即時外部爬蟲預設略過**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`）+ **Playwright E2E 雙專案（`desktop-chromium` 8 項 ＋ `mobile-chromium` `hasTouch: true` 1 項，共 9 / 9 全過）**
 - **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）與 `X-Frame-Options: SAMEORIGIN`
 - **雙軌主機代管**：
   - **GitHub Pages**（`imhahac.github.io/japan-travel-map-guide/`）
   - **Cloudflare Pages**（`japan-travel-map-guide.pages.dev`，透過 `cloudflare/wrangler-action@v4` 部署，搭配 `public/_headers` 管理快取與安全標頭）
-- **資料規模**：**24,280 筆**日本全國精準地標（飯店 634、購物藥妝 7,943、在地美食 12,119、米其林餐廳 1,068、Tabelog 名店 919、便利商店 1,597）、**349 座**權威物理車站、**7 大國際機場**，切分為 **8 區按需分片 JSON**
+- **資料規模**：**24,567 筆**日本全國精準地標（飯店 921、購物藥妝 7,943、在地美食 12,119、米其林餐廳 1,068、Tabelog 名店 919、便利商店 1,597）、**349 座**權威物理車站、**7 大國際機場**，切分為 **8 區按需分片 JSON**
 
 ---
 
@@ -43,7 +43,7 @@ npm run dev
 
 # 3. 靜態檢查、單元整合測試、生產建置與 E2E 實機瀏覽器測試
 npx oxlint src/ workers/ gas/ scripts/datagenerate.js scripts/sync_to_sheet.js
-npm test        # Vitest 40 份測試檔 / 251 項測試通過
+npm test        # Vitest 41 份測試檔 / 258 項測試通過 (9 live-scraper 預設略過)
 npm run build   # 執行 scripts/datagenerate.js 重產分片並打包 dist/ (注意：Playwright 會預覽 dist/)
 npm run test:e2e # Playwright 桌面 (8) + 手機真實觸控 hasTouch:true (1) 共 9 項全過
 ```
@@ -67,7 +67,7 @@ npm run test:e2e # Playwright 桌面 (8) + 手機真實觸控 hasTouch:true (1) 
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **24,280 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
+即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **24,567 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
 
 | 變數名稱 | 存放位置 | 必要性 | 說明與範例 |
 | :--- | :---: | :---: | :--- |
@@ -109,6 +109,8 @@ npm run test:e2e # Playwright 桌面 (8) + 手機真實觸控 hasTouch:true (1) 
 node scripts/scrapers/crawl_taxfree_chains.js
 
 # 2. 全國連鎖與專賣品牌爬蟲
+npm run crawl:superhotel     # Super Hotel 超級酒店 (182 間)
+npm run crawl:dormyinn       # Dormy Inn (90) + 御宿 野乃 (15)
 npm run crawl:nationwide     # 全國連鎖品牌總管線
 npm run crawl:michelin       # 米其林指南日本餐廳 (1,068 間)
 npm run crawl:daiso          # 大創百貨 DAISO 全日本分店 (3,661 間)
@@ -125,6 +127,8 @@ npm run generate
 
 # 5. Google 試算表全量或指定分類同步（內建 75s 逾時、退避重試與筆記保護）
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=all --batch-size=150
+GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=superhotel
+GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=dormyinn
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=taxfree_chains
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=alpen
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --target=tabelog

@@ -417,7 +417,8 @@
   border-radius: 20px;
   border: 3px solid #0f172a;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
+  max-height: 90dvh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
 }

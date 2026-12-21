@@ -731,6 +731,7 @@
 
 .currency-pill-group {
   display: flex;
+  flex-wrap: wrap;
   flex: 1 1 200px;
   gap: 0.35rem;
 }

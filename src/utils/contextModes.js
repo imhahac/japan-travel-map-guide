@@ -34,7 +34,7 @@ export const AIRPORT_EXPRESS_HUB_STATIONS = new Set([
 function hasLateNightClosing(openingHours = '') {
   if (!openingHours) return false;
   if (/24小時|24時間|24\/7|翌/.test(openingHours)) return true;
-  const endMatches = [...openingHours.matchAll(/[～~-]\s*(\d{1,2}):\d{2}/g)];
+  const endMatches = [...openingHours.matchAll(/[～〜~-]\s*(\d{1,2}):\d{2}/g)];
   return endMatches.some((m) => {
     const h = parseInt(m[1], 10);
     return h >= 23 || h <= 4;
@@ -47,7 +47,7 @@ export function spotMatchesContextScene(spot, sceneId = 'all') {
 
   if (sceneId === 'late_night') {
     const hours = String(spot.openingHours || '').trim();
-    const hasExplicitHours = /[～~-]/.test(hours);
+    const hasExplicitHours = /[～〜~-]/.test(hours);
     if (/24小時|24時間/.test(`${hours} ${spot.notes || ''} ${(spot.tags || []).join(' ')}`)) {
       return true;
     }

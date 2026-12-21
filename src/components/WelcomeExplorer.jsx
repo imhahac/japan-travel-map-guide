@@ -6,7 +6,7 @@ const QUICK_CATEGORIES = [
     id: '飯店',
     name: '飯店旅館',
     icon: BedDouble,
-    desc: '東橫 INN、APA 等車站商務旅館',
+    desc: '東橫 INN、APA、Super Hotel、Dormy Inn 等',
     color: '#00489d',
     bg: '#eff6ff',
     border: '#bfdbfe'

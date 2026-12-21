@@ -42,7 +42,10 @@ async function geocodeAddressWithGSI(address) {
     if (!clean || clean.length < 3) return null;
 
     const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(clean)}`;
-    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(8000)
+    });
     if (!res.ok) return null;
     const list = await res.json();
     if (list && list.length > 0 && list[0].geometry?.coordinates) {
@@ -101,16 +104,42 @@ async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
   for (const reg of regions) {
     try {
       const res = await fetch(`https://r.jina.ai/https://www.apahotel.com/hotel/${reg.slug}/`, {
-        headers: { 'User-Agent': USER_AGENT }
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(12000)
       });
       if (!res.ok) continue;
 
       const text = await res.text();
-      // 正則比對官方格式：No. (\d+) [飯店名] ... 〒(郵遞區號) ... 地址
-      const regex = /No\.\s*(\d+)\s*\[?\s*(アパ[^\]\r\n]+)\]?[\s\S]*?〒(\d{3}-\d{4})\s*([\r\n]+)?([^\r\n]+?)(?:\s*\[?地図を見る\]?)?[\r\n]/g;
-      let match;
+      // 行邊界限定解析官方格式，避免 [\s\S]*? ReDoS 回溯
+      const lines = text.split(/\r?\n/);
+      const regex = /No\.\s*(\d+)\s*\[?\s*(アパ[^\]\r\n]+)\]?[^\r\n〒]{0,120}〒(\d{3}-\d{4})\s*([^\r\n]+?)(?:\s*\[?地図を見る\]?)?$/;
+      let pendingHeader = null;
+      const matches = [];
+      for (const line of lines) {
+        const inlineM = line.match(regex);
+        if (inlineM) {
+          matches.push([inlineM[0], inlineM[1], inlineM[2], inlineM[3], '', inlineM[4]]);
+          pendingHeader = null;
+          continue;
+        }
+        const headM = line.match(/No\.\s*(\d+)\s*\[?\s*(アパ[^\]\r\n]+)\]?/);
+        if (headM) {
+          pendingHeader = { no: headM[1], name: headM[2], dist: 0 };
+          continue;
+        }
+        if (pendingHeader) {
+          pendingHeader.dist += 1;
+          const addrM = line.match(/〒(\d{3}-\d{4})\s*([^\r\n]+?)(?:\s*\[?地図を見る\]?)?$/);
+          if (addrM) {
+            matches.push(['', pendingHeader.no, pendingHeader.name, addrM[1], '', addrM[2]]);
+            pendingHeader = null;
+          } else if (pendingHeader.dist > 5) {
+            pendingHeader = null;
+          }
+        }
+      }
 
-      while ((match = regex.exec(text)) !== null) {
+      for (const match of matches) {
         if (geocodeCount >= maxGeocodeRequests) break;
         const no = match[1];
         if (seenCodes.has(no)) continue;
@@ -150,15 +179,15 @@ async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
           nameJa: name,
           region: reg.region,
           prefecture: prefecture,
-          nearestStation: '鄰近主要車站',
-          stationAccess: '出站步行便利',
-          walkMinutes: 4,
+          nearestStation: '周邊生活圈',
+          stationAccess: '',
+          walkMinutes: null,
           address: address ? `〒${postal} ${address}` : `${prefecture}分店`,
           coordinates: `${lat.toFixed(6)}, ${lng.toFixed(6)}`,
           lat: lat,
           lng: lng,
-          phone: '0570-000-111',
-          bookingUrl: `https://www.apahotel.com/hotel/`,
+          phone: '',
+          bookingUrl: 'https://www.apahotel.com/hotel/',
           googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
           imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
           tags: tags.join(', '),
@@ -180,12 +209,13 @@ async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50, we
   if (!webhookUrl) {
     return { success: false, message: '未設定 GAS_WEBHOOK_URL，跳過寫入' };
   }
+  const safeBatchSize = Math.max(1, Math.min(200, Number.parseInt(String(batchSize), 10) || 50));
 
   let totalSynced = 0;
   const errors = [];
 
-  for (let i = 0; i < rows.length; i += batchSize) {
-    const chunk = rows.slice(i, i + batchSize);
+  for (let i = 0; i < rows.length; i += safeBatchSize) {
+    const chunk = rows.slice(i, i + safeBatchSize);
     try {
       const res = await fetch(webhookUrl, {
         method: 'POST',
@@ -365,25 +395,27 @@ export default {
 
       const syncToSheet = url.searchParams.get('sync') !== 'false';
       const regionSlug = url.searchParams.get('region') || '';
-      const maxGeocode = Math.min(80, Math.max(5, parseInt(url.searchParams.get('limit') || env.MAX_GEOCODE || '40', 10) || 40));
+      const maxGeocode = Math.min(40, Math.max(5, Number.parseInt(url.searchParams.get('limit') || env.MAX_GEOCODE || '35', 10) || 35));
       const startTime = Date.now();
 
       const hotels = await crawlApaHotels(regionSlug, maxGeocode);
       let syncResult = null;
+      const safeBatchSize = Math.max(1, Math.min(200, Number.parseInt(env.BATCH_SIZE || '50', 10) || 50));
 
       if (syncToSheet && gasWebhookUrl) {
         syncResult = await syncToGoogleSheet(
           gasWebhookUrl,
           '飯店',
           hotels,
-          parseInt(env.BATCH_SIZE || '50', 10),
+          safeBatchSize,
           env.WEBHOOK_SECRET || ''
         );
       }
 
+      const overallSuccess = !syncResult || syncResult.success !== false;
       return new Response(JSON.stringify({
-        success: true,
-        message: 'APA 飯店雲端爬取與三層分類處理完成',
+        success: overallSuccess,
+        message: overallSuccess ? 'APA 飯店雲端爬取與三層分類處理完成' : 'APA 飯店爬取完成，但 Google Sheet 同步部分失敗',
         executionDurationMs: Date.now() - startTime,
         totalCrawled: hotels.length,
         taxonomy: {
@@ -394,6 +426,7 @@ export default {
         syncResult,
         sample: hotels.slice(0, 3)
       }, null, 2), {
+        status: overallSuccess ? 200 : 502,
         headers: { 'Content-Type': 'application/json; charset=utf-8' }
       });
     }

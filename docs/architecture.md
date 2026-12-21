@@ -1,7 +1,7 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（24,280 筆驗證地標、349 座權威物理車站、7 大國際機場、6 大領域＋購物 7 子類＋27 類料理類型、8 分片＋`search_lite.json` v2 15 欄字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本）  
-> **更新日期**：2026-12-18  
+> **版本**：`v0.5.0`（24,567 筆驗證地標、349 座權威物理車站、7 大國際機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 分片＋`search_lite.json` v2 15 欄字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本）  
+> **更新日期**：2026-12-21  
 > **維護人員**：`imhahac`
 
 ---
@@ -26,8 +26,8 @@ graph TD
     end
 
     subgraph ShardedStaticData["靜態分片輸出 public/data"]
-        C1["meta_index.json (70.9 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 349 車站"]
-        C2["search_lite.json (2898.4 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
+        C1["meta_index.json (71.1 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 349 車站"]
+        C2["search_lite.json (2938.1 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
         C3["shards/*.json (8 分片): tokyo / kanto_other / hokkaido / tohoku / chubu / kinki / chugoku_shikoku / kyushu_okinawa"]
     end
 
@@ -112,7 +112,7 @@ src/
 ```mermaid
 flowchart LR
     T1["Tier 1 六大領域"] --> T2["Tier 2 子分類 / 榮譽等級"] --> T3["Tier 3 動態晶片列"]
-    T1 --> C1["飯店旅館 (634) / 購物藥妝 7子類 (7,943) / 在地美食 (12,119) / 便利商店 (1,597)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
+    T1 --> C1["飯店旅館 5品牌 (921) / 購物藥妝 7子類 (7,943) / 在地美食 (12,119) / 便利商店 (1,597)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
     T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (919)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
 ```
 - **購物藥妝 7 子分類與商場優先序**：於 `determineSubcategory` 嚴格規定館內品牌（如 `UNIQLO ららぽーとTOKYO-BAY店` → `流行服飾`、`DAISO イオンモール幕張新都心店` → `平價百貨`）優先歸屬自身業態，僅商場／Outlet 本體或無專營品牌歸類才判定為 `Outlet・大型商場`，確保跨門市不誤標。
@@ -128,7 +128,7 @@ flowchart LR
 
 ## 四、全端資安防護與靜態分片規範
 
-- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），24,280 筆總索引體積維持 `2898.4 KB`（`meta_index.json` `70.9 KB`）。
+- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），24,567 筆總索引體積維持 `2938.1 KB`（`meta_index.json` `71.1 KB`）。
 - **嚴格 Content Security Policy (`public/_headers`)**：限制 `script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`，並全面移除 Popup `<img>` 之行內 `onerror`，改由 `attachPopupImageFallback` 掛載 DOM 事件；Canvas 成就圖卡純向量繪製防止跨域污染。
 - **WebGL 與離線矢量車站圖層**：`webglcontextlost` 恢復機制＋國土地理院 `gsi_pale` 備援＋無網路時啟用 `buildOfflineFallbackStyle`（含日本列島多邊形與 `offline-stations-circle` 主要車站／機場圓點，零外部字體依賴）。
 - **GAS Webhook 與 Worker 強化 (`gas/Code.gs`、`workers/apa-crawler/src/index.js`)**：常數時間密鑰比較、停用 GET `getQueue` 暴露秘密與未授權 `sheetSummary` 列數回傳、`upsert` URL 欄位強制 `http(s)://` 檢查、公式注入中和與 Worker `maxGeocodeRequests` 子請求配額保護。

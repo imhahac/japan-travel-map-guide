@@ -91,8 +91,8 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const lat = !isNaN(latLng[0]) ? latLng[0] : parseFloat(row.lat);
   const lng = !isNaN(latLng[1]) ? latLng[1] : parseFloat(row.lng);
 
-  // 嚴格守門：拒絕缺漏或超出日本國土範圍的座標（不再靜默回退至東京車站）
-  if (isNaN(lat) || isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+  // 嚴格守門：拒絕缺漏或超出日本國土範圍的座標（對齊 validator.js maxLng: 146.5）
+  if (isNaN(lat) || isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146.5) {
     return null;
   }
 
@@ -101,8 +101,9 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     ? rawTags.split(/[,，]/).map(t => t.trim()).filter(Boolean)
     : (Array.isArray(rawTags) ? rawTags : []);
 
-  const parsedWalk = parseInt(row.WalkMinutes || row.walkMinutes || 5, 10);
-  const walkMin = Number.isFinite(parsedWalk) && parsedWalk > 0 ? parsedWalk : 5;
+  const rawWalk = row.WalkMinutes ?? row.walkMinutes;
+  const parsedWalk = rawWalk === '' || rawWalk === null || rawWalk === undefined ? NaN : parseInt(rawWalk, 10);
+  const walkMin = Number.isFinite(parsedWalk) && parsedWalk >= 0 ? parsedWalk : null;
   const category = row.Category || row.category || fallbackCategory;
   const brand = row.Brand || row.brand || '';
   const { cleanName, status, statusNote } = sanitizeClosureStatus(row.Name || row.name || '未命名地點', row.Notes || row.notes || '');
@@ -192,6 +193,8 @@ async function generate() {
   const seedSources = [
     ['toyoko_seed.json', '飯店', 'Toyoko Inn hotels'],
     ['apa_seed.json', '飯店', 'APA hotels'],
+    ['superhotel_seed.json', '飯店', 'Super Hotel hotels'],
+    ['dormyinn_seed.json', '飯店', 'Dormy Inn & Onyado Nono hotels'],
     ['shopping_seed.json', '購物藥妝', 'shopping & drugstore spots'],
     ['dining_seed.json', '美食餐廳', 'dining & restaurant spots'],
     ['matsufuji_seed.json', '美食餐廳', 'Matsufuji (六厘舎 / 舎鈴) spots'],
@@ -350,7 +353,8 @@ async function generate() {
       } else {
         spot.stationLine = matchedStation.line || spot.stationLine;
         const calcMin = calculateWalkingMinutes(existingDist);
-        if (!spot.walkMinutes || spot.walkMinutes > 8) {
+        // 500m 內之車站共構／改札直結門市（實測 1~2 分）保留官方分鐘數；其餘強制以權威座標重算
+        if (!(existingDist <= 500 && Number.isFinite(spot.walkMinutes) && spot.walkMinutes >= 1 && spot.walkMinutes <= 2)) {
           spot.walkMinutes = calcMin;
         }
         spot.stationAccess = `鄰近 ${matchedStation.name} 步行約 ${spot.walkMinutes} 分鐘`;
@@ -377,9 +381,39 @@ async function generate() {
 
   console.log(`📍 Stations linked spots: ${stationLinkedCount}, Suburban/regional spots: ${suburbanCount}`);
 
+  // Traditional Chinese station label -> Japanese station label for Coin Locker / Google Maps queries
+  const ZH_TO_JA_STATION_CHARS = [
+    ['濱', '浜'], ['橫', '横'], ['廣', '広'], ['淺', '浅'], ['澀', '渋'],
+    ['澤', '沢'], ['櫻', '桜'], ['邊', '辺'], ['縣', '県'], ['廳', '庁'], ['霸', '覇'],
+    ['歲', '歳'], ['齋', '斎'], ['關', '関'], ['島', '島'], ['兒', '児'], ['鐵', '鉄'],
+    ['國', '国'], ['體', '体'], ['樂', '楽'], ['驛', '駅'],
+    ['豐', '豊'], ['條', '条'], ['寶', '宝'], ['灣', '湾'], ['繪', '絵'], ['萬', '万'],
+    ['橋', '橋'], ['壽', '寿'], ['榮', '栄'], ['學', '学'], ['藥', '薬'], ['靜', '静'],
+    ['鴨', '鴨'], ['鶴', '鶴'], ['巢', '巣'], ['總', '総'], ['奧', '奥'], ['藏', '蔵'],
+    ['站', '駅']
+  ];
+  const toJapaneseStationName = (zhName = '') => {
+    let out = String(zhName || '').trim();
+    if (!out) return '';
+    const EXACT_MAP = {
+      '濱松町站': '浜松町駅', '縣廳前站': '県庁前駅', '惠比壽站': '恵比寿駅',
+      '澀谷站': '渋谷駅', '淺草站': '浅草駅', '橫濱站': '横浜駅', '廣島站': '広島駅',
+      '新千歲站': '新千歳駅', '千歲站': '千歳駅', '關西機場站': '関西空港駅',
+      '關西機場': '関西空港', '那霸機場': '那覇空港', '福岡機場': '福岡空港',
+      '心齋橋站': '心斎橋駅', '天王寺站': '天王寺駅', '龜戶站': '亀戸駅',
+      '戶越站': '戸越駅', '錦糸町站': '錦糸町駅', '兩國站': '両国駅'
+    };
+    if (EXACT_MAP[out]) return EXACT_MAP[out];
+    for (const [zh, ja] of ZH_TO_JA_STATION_CHARS) {
+      out = out.replaceAll(zh, ja);
+    }
+    return out;
+  };
+
   // Only export genuine stations with spots or registered in master
   const stations = Array.from(stationStats.values())
     .filter(st => !isInvalidStationName(st.name) && (st.count > 0 || PRECISE_STATION_COORDS[st.name]))
+    .map(st => ({ ...st, nameJa: st.nameJa || toJapaneseStationName(st.name) }))
     .sort((a, b) => b.count - a.count);
 
   console.log(`Generated ${stations.length} physically verified stations for smart search & radius filtering.`);

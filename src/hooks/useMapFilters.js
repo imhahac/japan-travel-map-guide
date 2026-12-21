@@ -174,6 +174,10 @@ export function useMapFilters({
 /**
  * 依篩選條件、GPS 距離與地圖視野計算真實過濾及排序結果
  */
+function readOpenNowClock() {
+  return new Date();
+}
+
 export function useFilteredSpots({
   combinedSpots,
   filters,
@@ -239,6 +243,7 @@ export function useFilteredSpots({
   const { filteredSpots, unknownHoursExcludedCount } = useMemo(() => {
     if (isExternalPinsOnlyMode) return { filteredSpots: [], unknownHoursExcludedCount: 0 };
     let excludedUnknown = 0;
+    const filterNow = openNowOnly ? readOpenNowClock() : null;
     const baseFiltered = combinedSpots
       .map((spot) => {
         let dist = Infinity;
@@ -266,11 +271,16 @@ export function useFilteredSpots({
         if (selectedCuisine !== 'all' && spot.cuisine !== selectedCuisine) return false;
         if (selectedRegion !== '全部地區' && normalizeRegion(spot.region, spot.prefecture) !== selectedRegion) return false;
         if (selectedPrefecture !== '全部都道府縣' && normalizePrefecture(spot.prefecture, spot.address, spot.name) !== selectedPrefecture) return false;
-        if (walkFilter !== 'all' && spot.walkMinutes > parseInt(walkFilter, 10)) return false;
+        if (walkFilter !== 'all') {
+          const maxWalk = parseInt(walkFilter, 10);
+          if (typeof spot.walkMinutes !== 'number' || !Number.isFinite(spot.walkMinutes) || spot.walkMinutes > maxWalk) {
+            return false;
+          }
+        }
         if (selectedFeatures.length > 0 && !spotMatchesFeatures(spot, selectedFeatures)) return false;
         if (contextScene !== 'all' && !spotMatchesContextScene(spot, contextScene)) return false;
         if (openNowOnly) {
-          const jstStatus = evaluateJapanOpenStatus(spot.openingHours).status;
+          const jstStatus = evaluateJapanOpenStatus(spot.openingHours, filterNow).status;
           if (jstStatus === 'unknown') {
             excludedUnknown++;
             if (!includeUnknownHours) return false;
@@ -289,7 +299,7 @@ export function useFilteredSpots({
         if (isNearbyMode && userLocation) return a.distanceToUser - b.distanceToUser;
         if (isExternalPinRadiusMode) return a.distanceToExternal - b.distanceToExternal;
         if (selectedStation) return a.currentDistance - b.currentDistance;
-        return (a.walkMinutes || 5) - (b.walkMinutes || 5);
+        return (a.walkMinutes ?? 99) - (b.walkMinutes ?? 99);
       });
     return { filteredSpots: baseFiltered, unknownHoursExcludedCount: excludedUnknown };
   }, [
@@ -352,7 +362,7 @@ export function useFilteredSpots({
         if (effectiveSortMode === 'center' && mapViewport?.center && a.distanceToCenter !== b.distanceToCenter) {
           return a.distanceToCenter - b.distanceToCenter;
         }
-        return (a.walkMinutes || 5) - (b.walkMinutes || 5);
+        return (a.walkMinutes ?? 99) - (b.walkMinutes ?? 99);
       });
   }, [filteredSpots, syncWithMapBounds, mapViewport, isNearbyMode, sharedPreview, isRouteMode, showFavoritesOnly, isExternalPinRadiusMode, selectedStation, effectiveSortMode]);
 
