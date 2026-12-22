@@ -12,11 +12,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "新宿西口 東京都新宿区西新宿1-6-1新宿エルタワーB2",
+    "address": "東京都新宿区西新宿1-6-1新宿エルタワーB2",
     "coordinates": "35.69215, 139.6974",
     "lat": 35.69215,
     "lng": 139.6974,
-    "phone": "203-3348-2255",
+    "phone": "03-3348-2255",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -41,7 +41,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "新宿西口 東京都新宿区西新宿1-14-16114ビル1F",
+    "address": "東京都新宿区西新宿1-14-16114ビル1F",
     "coordinates": "35.68929, 139.69672",
     "lat": 35.68929,
     "lng": 139.69672,
@@ -70,7 +70,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "新宿西口 東京都新宿区西新宿1-16-5菊水ビル2F",
+    "address": "東京都新宿区西新宿1-16-5菊水ビル2F",
     "coordinates": "35.68885, 139.69779",
     "lat": 35.68885,
     "lng": 139.69779,
@@ -99,7 +99,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "新宿3丁目 (旧名:セゾンプラザ店) 東京都新宿区新宿3-4-8京王フレンテ新宿3丁目 7F",
+    "address": "東京都新宿区新宿3-4-8京王フレンテ新宿3丁目 7F",
     "coordinates": "35.69096, 139.7053",
     "lat": 35.69096,
     "lng": 139.7053,
@@ -128,7 +128,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "新宿東口 東京都新宿区歌舞伎町１丁目サブナード１号 ※新宿サブナード駐車場の駐車サービス有",
+    "address": "東京都新宿区歌舞伎町１丁目サブナード１号",
     "coordinates": "35.6937, 139.7008",
     "lat": 35.6937,
     "lng": 139.7008,
@@ -142,7 +142,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：新宿東口 東京都新宿区歌舞伎町１丁目サブナード１号 ※新宿サブナード駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：東京都新宿区歌舞伎町１丁目サブナード１号。"
   },
   {
     "id": "dining-negishi----------6",
@@ -157,7 +157,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "新宿歌舞伎町 東京都新宿区歌舞伎町1-6-3 石塚ビル2F",
+    "address": "東京都新宿区歌舞伎町1-6-3 石塚ビル2F",
     "coordinates": "35.69357, 139.70245",
     "lat": 35.69357,
     "lng": 139.70245,
@@ -186,7 +186,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "新宿東口 広告掲載はこちら 東京都新宿区新宿3-25-10當山ビル B1階",
+    "address": "東京都新宿区新宿3-25-10當山ビル B1階",
     "coordinates": "35.692544699999985, 139.7020794",
     "lat": 35.692544699999985,
     "lng": 139.7020794,
@@ -200,7 +200,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：新宿東口 広告掲載はこちら 東京都新宿区新宿3-25-10當山ビル B1階。"
+    "notes": "ねぎし 日本全國門市，地址：東京都新宿区新宿3-25-10當山ビル B1階。"
   },
   {
     "id": "dining-negishi-------------------8",
@@ -215,7 +215,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "新宿南口 広告掲載はこちら 東京都渋谷区千駄ケ谷5-24-2タカシマヤ タイムズスクエア 13F ※タカシマヤ タイムズスクエア駐車場の駐車サービス有",
+    "address": "東京都渋谷区千駄ケ谷5-24-2タカシマヤ タイムズスクエア 13F",
     "coordinates": "35.68715, 139.7021",
     "lat": 35.68715,
     "lng": 139.7021,
@@ -229,7 +229,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：新宿南口 広告掲載はこちら 東京都渋谷区千駄ケ谷5-24-2タカシマヤ タイムズスクエア 13F ※タカシマヤ タイムズスクエア駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：東京都渋谷区千駄ケ谷5-24-2タカシマヤ タイムズスクエア 13F。"
   },
   {
     "id": "dining-negishi---------9",
@@ -244,11 +244,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 澀谷站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "渋谷 東京都渋谷区道玄坂2-29-8道玄坂センタービルB1",
+    "address": "東京都渋谷区道玄坂2-29-8道玄坂センタービルB1",
     "coordinates": "35.6592, 139.6979",
     "lat": 35.6592,
     "lng": 139.6979,
-    "phone": "103-3770-0227",
+    "phone": "03-3770-0227",
     "openingHours": "11:00～22:30",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -267,17 +267,17 @@
     "brand": "ねぎし",
     "name": "ねぎし 渋谷センター街店",
     "nameJa": "ねぎし 渋谷センター街店",
-    "region": "其他",
-    "prefecture": "其他",
+    "region": "關東",
+    "prefecture": "東京都",
     "nearestStation": "澀谷站",
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 澀谷站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "渋谷 渋谷区宇田川町28-1高山ランド第15ビル B1",
+    "address": "東京都渋谷区宇田川町28-1高山ランド第15ビル B1",
     "coordinates": "35.66043450767588, 139.69835950000004",
     "lat": 35.66043450767588,
     "lng": 139.69835950000004,
-    "phone": "103-6427-0021",
+    "phone": "03-6427-0021",
     "openingHours": "11:00～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -302,11 +302,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 澀谷站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "渋谷 東京都渋谷区神南1-20-12遠山ビルB1",
+    "address": "東京都渋谷区神南1-20-12遠山ビルB1",
     "coordinates": "35.6622, 139.69953",
     "lat": 35.6622,
     "lng": 139.69953,
-    "phone": "103-5784-6687",
+    "phone": "03-5784-6687",
     "openingHours": "11:00～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -331,7 +331,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 澀谷站 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "神宮前5丁目 東京都渋谷区神宮前5-50-5青山NSビル2F",
+    "address": "東京都渋谷区神宮前5-50-5青山NSビル2F",
     "coordinates": "35.66304, 139.71016",
     "lat": 35.66304,
     "lng": 139.71016,
@@ -360,7 +360,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 京溜池山王站 步行約 6 分鐘",
     "walkMinutes": 6,
-    "address": "神宮前4丁目 東京都渋谷区神宮前4-32-13 JPR神宮前432ビル3F",
+    "address": "東京都渋谷区神宮前4-32-13 JPR神宮前432ビル3F",
     "coordinates": "35.6696, 139.70663",
     "lat": 35.6696,
     "lng": 139.70663,
@@ -389,7 +389,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大崎站 步行約 12 分鐘",
     "walkMinutes": 12,
-    "address": "五反田ゆうぽうと通り 東京都品川区西五反田1-26-7カノウビル2F",
+    "address": "東京都品川区西五反田1-26-7カノウビル2F",
     "coordinates": "35.62409, 139.72275",
     "lat": 35.62409,
     "lng": 139.72275,
@@ -418,11 +418,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 有樂町站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "東京国際フォーラム前 東京都千代田区丸の内3-6-1",
+    "address": "東京都千代田区丸の内3-6-1",
     "coordinates": "35.6765, 139.76475",
     "lat": 35.6765,
     "lng": 139.76475,
-    "phone": "103-6268-0707",
+    "phone": "03-6268-0707",
     "openingHours": "11:00～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -447,7 +447,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 日本橋站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "東京駅八重洲地下街 広告掲載 東京都中央区八重洲2-1八重洲地下2番通り ※八重洲(東・西)駐車場の駐車サービス有",
+    "address": "東京都中央区八重洲2-1八重洲地下2番通り",
     "coordinates": "35.6794, 139.7711",
     "lat": 35.6794,
     "lng": 139.7711,
@@ -461,7 +461,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：東京駅八重洲地下街 広告掲載 東京都中央区八重洲2-1八重洲地下2番通り ※八重洲(東・西)駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：東京都中央区八重洲2-1八重洲地下2番通り。"
   },
   {
     "id": "dining-negishi------------17",
@@ -476,11 +476,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 銀座站 步行約 2 分鐘",
     "walkMinutes": 2,
-    "address": "銀座3丁目 東京都中央区銀座3-2-12銀座偕成ビルB1",
+    "address": "東京都中央区銀座3-2-12銀座偕成ビルB1",
     "coordinates": "35.67305, 139.76477",
     "lat": 35.67305,
     "lng": 139.76477,
-    "phone": "103-5579-9000",
+    "phone": "03-5579-9000",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -505,11 +505,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 永田町站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "赤坂見附駅 東京都港区赤坂３-9-18BIC赤坂ビルB1",
+    "address": "東京都港区赤坂３-9-18BIC赤坂ビルB1",
     "coordinates": "35.67757, 139.7362",
     "lat": 35.67757,
     "lng": 139.7362,
-    "phone": "103-6441-0835",
+    "phone": "03-6441-0835",
     "openingHours": "11:00～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -534,11 +534,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 神田站 步行約 2 分鐘",
     "walkMinutes": 2,
-    "address": "神田 東京都千代田区内神田3-20-7TC第33神田駅前ビルB1",
+    "address": "東京都千代田区内神田3-20-7TC第33神田駅前ビルB1",
     "coordinates": "35.69273, 139.7709",
     "lat": 35.69273,
     "lng": 139.7709,
-    "phone": "103-6206-8711",
+    "phone": "03-6206-8711",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -563,7 +563,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 末廣町站 步行約 2 分鐘",
     "walkMinutes": 2,
-    "address": "秋葉原 東京都千代田区外神田3-16-14エスポワール3F",
+    "address": "東京都千代田区外神田3-16-14エスポワール3F",
     "coordinates": "35.70218, 139.7714",
     "lat": 35.70218,
     "lng": 139.7714,
@@ -592,7 +592,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 龜戶站 步行約 20 分鐘",
     "walkMinutes": 20,
-    "address": "錦糸町駅テルミナ2 東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー ※テルミナ駐車場の駐車サービス有",
+    "address": "東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー",
     "coordinates": "35.697, 139.8132",
     "lat": 35.697,
     "lng": 139.8132,
@@ -606,7 +606,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：錦糸町駅テルミナ2 東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー ※テルミナ駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー。"
   },
   {
     "id": "dining-negishi------------22",
@@ -621,7 +621,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 西船橋站 步行約 38 分鐘",
     "walkMinutes": 38,
-    "address": "船橋 広告掲載はこちら 千葉県船橋市本町7-1-1 船橋ショッピングセンター3F ※シャポー船橋の駐車サービス有",
+    "address": "千葉県船橋市本町7-1-1 船橋ショッピングセンター3F",
     "coordinates": "35.70151885819631, 139.98502907963282",
     "lat": 35.70151885819631,
     "lng": 139.98502907963282,
@@ -635,7 +635,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：船橋 広告掲載はこちら 千葉県船橋市本町7-1-1 船橋ショッピングセンター3F ※シャポー船橋の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：千葉県船橋市本町7-1-1 船橋ショッピングセンター3F。"
   },
   {
     "id": "dining-negishi---------tokyobay--23",
@@ -650,7 +650,7 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "船橋 広告掲載はこちら 千葉県船橋市浜町2-1-1北館3階 (区画N30180号室) ※ららぽーとTOKYO-BAYの駐車サービス有",
+    "address": "千葉県船橋市浜町2-1-1北館3階 (区画N30180号室)",
     "coordinates": "35.686139200000014, 139.9901153",
     "lat": 35.686139200000014,
     "lng": 139.9901153,
@@ -664,7 +664,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：船橋 広告掲載はこちら 千葉県船橋市浜町2-1-1北館3階 (区画N30180号室) ※ららぽーとTOKYO-BAYの駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：千葉県船橋市浜町2-1-1北館3階 (区画N30180号室)。"
   },
   {
     "id": "dining-negishi----------24",
@@ -679,7 +679,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 上野站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "上野駅広小路口 広告掲載 東京都台東区上野6-14-7Delicious Plaza 2F",
+    "address": "東京都台東区上野6-14-7Delicious Plaza 2F",
     "coordinates": "35.71135, 139.7756",
     "lat": 35.71135,
     "lng": 139.7756,
@@ -693,7 +693,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：上野駅広小路口 広告掲載 東京都台東区上野6-14-7Delicious Plaza 2F。"
+    "notes": "ねぎし 日本全國門市，地址：東京都台東区上野6-14-7Delicious Plaza 2F。"
   },
   {
     "id": "dining-negishi--------b1--25",
@@ -708,11 +708,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 上野站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "上野駅広小路口 東京都台東区上野6-14-7Delicious Plaza B1",
+    "address": "東京都台東区上野6-14-7Delicious Plaza B1",
     "coordinates": "35.71135, 139.77555",
     "lat": 35.71135,
     "lng": 139.77555,
-    "phone": "103-3834-7320",
+    "phone": "03-3834-7320",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -737,7 +737,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 末廣町站 步行約 9 分鐘",
     "walkMinutes": 9,
-    "address": "御徒町 広告掲載はこちら 東京都台東区上野3-27-12吉池本店ビル8F",
+    "address": "東京都台東区上野3-27-12吉池本店ビル8F",
     "coordinates": "35.70706658845923, 139.77481180577885",
     "lat": 35.70706658845923,
     "lng": 139.77481180577885,
@@ -751,7 +751,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：御徒町 広告掲載はこちら 東京都台東区上野3-27-12吉池本店ビル8F。"
+    "notes": "ねぎし 日本全國門市，地址：東京都台東区上野3-27-12吉池本店ビル8F。"
   },
   {
     "id": "dining-negishi------------27",
@@ -766,7 +766,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 綾瀨站 步行約 37 分鐘",
     "walkMinutes": 37,
-    "address": "北千住 広告掲載はこちら 東京都足立区千住3丁目92北千住マルイ9階 ※北千住マルイ駐車場の駐車サービス有",
+    "address": "東京都足立区千住3丁目92北千住マルイ9階",
     "coordinates": "35.75073676563383, 139.8035121665431",
     "lat": 35.75073676563383,
     "lng": 139.8035121665431,
@@ -780,7 +780,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：北千住 広告掲載はこちら 東京都足立区千住3丁目92北千住マルイ9階 ※北千住マルイ駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：東京都足立区千住3丁目92北千住マルイ9階。"
   },
   {
     "id": "dining-negishi-------------------------28",
@@ -795,11 +795,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 池袋站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "池袋サンシャイン60通り 東京都豊島区東池袋1-29-4成田ビルB1",
+    "address": "東京都豊島区東池袋1-29-4成田ビルB1",
     "coordinates": "35.73023, 139.71624",
     "lat": 35.73023,
     "lng": 139.71624,
-    "phone": "103-5928-0788",
+    "phone": "03-5928-0788",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -824,11 +824,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 池袋站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "池袋サンシャイン60通り 東京都豊島区東池袋1-11-1オーク東池袋ビルB1",
+    "address": "東京都豊島区東池袋1-11-1オーク東池袋ビルB1",
     "coordinates": "35.7297, 139.71443",
     "lat": 35.7297,
     "lng": 139.71443,
-    "phone": "103-5985-1188",
+    "phone": "03-5985-1188",
     "openingHours": "11:00～22:30",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -853,7 +853,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 東新宿站 步行約 26 分鐘",
     "walkMinutes": 26,
-    "address": "高田馬場 東京都新宿区高田馬場2-18-11稲門ビル2F",
+    "address": "東京都新宿区高田馬場2-18-11稲門ビル2F",
     "coordinates": "35.7136, 139.7049",
     "lat": 35.7136,
     "lng": 139.7049,
@@ -882,7 +882,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 赤羽站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "赤羽 東京都北区赤羽1-14-1Tスクエアビル4F",
+    "address": "東京都北区赤羽1-14-1Tスクエアビル4F",
     "coordinates": "35.77925803261938, 139.72113050492817",
     "lat": 35.77925803261938,
     "lng": 139.72113050492817,
@@ -911,7 +911,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大宮站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "大宮 広告掲載はこちら 埼玉県さいたま市大宮区錦町630LUMINE大宮ルミネ２/4F ※ルミネ大宮駐車場の駐車サービス有",
+    "address": "埼玉県さいたま市大宮区錦町630LUMINE大宮ルミネ２/4F",
     "coordinates": "35.906007069324936, 139.62349041735126",
     "lat": 35.906007069324936,
     "lng": 139.62349041735126,
@@ -925,7 +925,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 車站步行3分內",
-    "notes": "ねぎし 日本全國門市，地址：大宮 広告掲載はこちら 埼玉県さいたま市大宮区錦町630LUMINE大宮ルミネ２/4F ※ルミネ大宮駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：埼玉県さいたま市大宮区錦町630LUMINE大宮ルミネ２/4F。"
   },
   {
     "id": "dining-negishi-----------33",
@@ -940,7 +940,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 京立川站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "立川駅北口 広告掲載はこちら 東京都立川市曙町2-5-17 イノタケビル5階",
+    "address": "東京都立川市曙町2-5-17 イノタケビル5階",
     "coordinates": "35.700111075755416, 139.41335438756727",
     "lat": 35.700111075755416,
     "lng": 139.41335438756727,
@@ -954,7 +954,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：立川駅北口 広告掲載はこちら 東京都立川市曙町2-5-17 イノタケビル5階。"
+    "notes": "ねぎし 日本全國門市，地址：東京都立川市曙町2-5-17 イノタケビル5階。"
   },
   {
     "id": "dining-negishi-----------34",
@@ -969,7 +969,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 西荻窪站 步行約 29 分鐘",
     "walkMinutes": 29,
-    "address": "吉祥寺 東京都武蔵野市吉祥寺本町1-11-30ダイアパレス吉祥寺2F",
+    "address": "東京都武蔵野市吉祥寺本町1-11-30ダイアパレス吉祥寺2F",
     "coordinates": "35.705, 139.5803",
     "lat": 35.705,
     "lng": 139.5803,
@@ -998,7 +998,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 西荻窪站 步行約 30 分鐘",
     "walkMinutes": 30,
-    "address": "吉祥寺公園口 東京都武蔵野市吉祥寺南町1-1-2徳竹南口ビルB1",
+    "address": "東京都武蔵野市吉祥寺南町1-1-2徳竹南口ビルB1",
     "coordinates": "35.7028, 139.5794",
     "lat": 35.7028,
     "lng": 139.5794,
@@ -1027,7 +1027,7 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "中野 東京都中野区中野5-66-3東京キムラビル2F",
+    "address": "東京都中野区中野5-66-3東京キムラビル2F",
     "coordinates": "35.70763, 139.66535",
     "lat": 35.70763,
     "lng": 139.66535,
@@ -1056,7 +1056,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 橫濱站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "横浜駅西口 横浜市西区南幸2-7-1銀座屋ビル２F",
+    "address": "横浜市西区南幸2-7-1銀座屋ビル２F",
     "coordinates": "35.46448, 139.61875",
     "lat": 35.46448,
     "lng": 139.61875,
@@ -1085,11 +1085,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 橫濱站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "横浜駅西口 横浜市西区南幸1-5-1相鉄ジョイナスB1 ※相鉄ジョイナス駐車場の駐車サービス有",
+    "address": "横浜市西区南幸1-5-1相鉄ジョイナスB1",
     "coordinates": "35.465485, 139.620763",
     "lat": 35.465485,
     "lng": 139.620763,
-    "phone": "1045-594-8887",
+    "phone": "045-594-8887",
     "openingHours": "11:00～23:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -1099,7 +1099,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 車站步行3分內",
-    "notes": "ねぎし 日本全國門市，地址：横浜駅西口 横浜市西区南幸1-5-1相鉄ジョイナスB1 ※相鉄ジョイナス駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：横浜市西区南幸1-5-1相鉄ジョイナスB1。"
   },
   {
     "id": "dining-negishi-----------39",
@@ -1114,11 +1114,11 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 橫濱站 步行約 2 分鐘",
     "walkMinutes": 2,
-    "address": "横浜駅東口 横浜市西区高島2-16横浜ポルタB1 ※横浜ポルタ駐車場の駐車サービス有",
+    "address": "横浜市西区高島2-16横浜ポルタB1",
     "coordinates": "35.46499, 139.62293",
     "lat": 35.46499,
     "lng": 139.62293,
-    "phone": "1045-620-5671",
+    "phone": "045-620-5671",
     "openingHours": "11:00～23:00",
     "googlePlaceId": "",
     "bookingUrl": "",
@@ -1128,7 +1128,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 車站步行3分內",
-    "notes": "ねぎし 日本全國門市，地址：横浜駅東口 横浜市西区高島2-16横浜ポルタB1 ※横浜ポルタ駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：横浜市西区高島2-16横浜ポルタB1。"
   },
   {
     "id": "dining-negishi----------40",
@@ -1143,7 +1143,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新橫濱站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "新横浜駅 横浜市港北区篠原町2937番地 新横浜中央ビル CUBICPLAZA 新横浜 1F ぐるめストリート ※新横浜中央ビル一般駐車場、新横浜高架下第一駐車場、新横浜高架下第二駐車場の駐車サービス有",
+    "address": "横浜市港北区篠原町2937番地 新横浜中央ビル CUBICPLAZA 新横浜 1F ぐるめストリート",
     "coordinates": "35.50842, 139.61873",
     "lat": 35.50842,
     "lng": 139.61873,
@@ -1157,7 +1157,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 車站步行3分內",
-    "notes": "ねぎし 日本全國門市，地址：新横浜駅 横浜市港北区篠原町2937番地 新横浜中央ビル CUBICPLAZA 新横浜 1F ぐるめストリート ※新横浜中央ビル一般駐車場、新横浜高架下第一駐車場、新横浜高架下第二駐車場の駐車サービス有。"
+    "notes": "ねぎし 日本全國門市，地址：横浜市港北区篠原町2937番地 新横浜中央ビル CUBICPLAZA 新横浜 1F ぐるめストリート。"
   },
   {
     "id": "dining-negishi-----------41",
@@ -1172,7 +1172,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 川崎站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "川崎 広告掲載はこちら 神奈川県川崎市川崎区駅前本町26-1 アトレ川崎7階",
+    "address": "神奈川県川崎市川崎区駅前本町26-1 アトレ川崎7階",
     "coordinates": "35.529500610953065, 139.69791422694885",
     "lat": 35.529500610953065,
     "lng": 139.69791422694885,
@@ -1186,7 +1186,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：川崎 広告掲載はこちら 神奈川県川崎市川崎区駅前本町26-1 アトレ川崎7階。"
+    "notes": "ねぎし 日本全國門市，地址：神奈川県川崎市川崎区駅前本町26-1 アトレ川崎7階。"
   },
   {
     "id": "dining-negishi------------42",
@@ -1201,7 +1201,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大阪站 步行約 8 分鐘",
     "walkMinutes": 8,
-    "address": "大阪 広告掲載はこちら 大阪府大阪市北区大深町１−１ 8階",
+    "address": "大阪府大阪市北区大深町１−１ 8階",
     "coordinates": "34.701486517384176, 135.49072196298712",
     "lat": 34.701486517384176,
     "lng": 135.49072196298712,
@@ -1215,7 +1215,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：大阪 広告掲載はこちら 大阪府大阪市北区大深町１−１ 8階。"
+    "notes": "ねぎし 日本全國門市，地址：大阪府大阪市北区大深町１−１ 8階。"
   },
   {
     "id": "dining-negishi------------43",
@@ -1230,7 +1230,7 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 三宮站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "兵庫 広告掲載はこちら 兵庫県神戸市中央区三宮町1-10-1さんちか10番街",
+    "address": "兵庫県神戸市中央区三宮町1-10-1さんちか10番街",
     "coordinates": "34.69390554741223, 135.19094535839034",
     "lat": 34.69390554741223,
     "lng": 135.19094535839034,
@@ -1244,7 +1244,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：兵庫 広告掲載はこちら 兵庫県神戸市中央区三宮町1-10-1さんちか10番街。"
+    "notes": "ねぎし 日本全國門市，地址：兵庫県神戸市中央区三宮町1-10-1さんちか10番街。"
   },
   {
     "id": "dining-negishi---------------44",
@@ -1259,12 +1259,12 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 14 分鐘",
     "walkMinutes": 14,
-    "address": "西新宿 東京都新宿区西新宿7-17-7廣田ビル1階10:30～21:00 (L.O.20:30) .recicon12 { margin-top: 10px; }",
+    "address": "東京都新宿区西新宿7-17-7廣田ビル1階 .recicon12 { margin-top: 10px; }",
     "coordinates": "35.696797597639865, 139.69710350190272",
     "lat": 35.696797597639865,
     "lng": 139.69710350190272,
     "phone": "070-1307-1463",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E8%A5%BF%E6%96%B0%E5%AE%BF%E5%BA%97%20%E8%A5%BF%E6%96%B0%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF7-17-7%E5%BB%A3%E7%94%B0%E3%83%93%E3%83%AB1%E9%9A%8E10%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)%20.recicon12%20%7B%20margin-top%3A%2010px%3B%20%7D",
@@ -1288,12 +1288,12 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "阿佐ヶ谷 広告掲載 東京都杉並区阿佐ヶ谷南2-40-1アルーク阿佐ヶ谷･区画4 10:30～21:00 (L.O.20:30)",
+    "address": "東京都杉並区阿佐ヶ谷南2-40-1アルーク阿佐ヶ谷･区画4",
     "coordinates": "35.705050900000046, 139.63973569999996",
     "lat": 35.705050900000046,
     "lng": 139.63973569999996,
     "phone": "03-6383-0381",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%E5%BA%97%20%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%20%E5%BA%83%E5%91%8A%E6%8E%B2%E8%BC%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%E5%8D%972-40-1%E3%82%A2%E3%83%AB%E3%83%BC%E3%82%AF%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%EF%BD%A5%E5%8C%BA%E7%94%BB4%2010%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1302,7 +1302,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 外帶外送專門",
-    "notes": "ねぎし 日本全國門市，地址：阿佐ヶ谷 広告掲載 東京都杉並区阿佐ヶ谷南2-40-1アルーク阿佐ヶ谷･区画4 10:30～21:00 (L.O.20:30)。"
+    "notes": "ねぎし 日本全國門市，地址：東京都杉並区阿佐ヶ谷南2-40-1アルーク阿佐ヶ谷･区画4。"
   },
   {
     "id": "dining-negishi----------------46",
@@ -1317,12 +1317,12 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大山站 步行約 3 分鐘",
     "walkMinutes": 3,
-    "address": "板橋 広告掲載 東京都板橋区大山東町60-15-1 通販商品(全品)を店頭販売してます10:30～21:00 (L.O.20:30) .lineup { line-height: 10px; }",
+    "address": "東京都板橋区大山東町60-15-1 .lineup { line-height: 10px; }",
     "coordinates": "35.74936990000002, 139.70186819999998",
     "lat": 35.74936990000002,
     "lng": 139.70186819999998,
-    "phone": "60-15-1030",
-    "openingHours": "",
+    "phone": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E5%A4%A7%E5%B1%B1%E9%A7%85%E5%89%8D%E5%BA%97%20%E6%9D%BF%E6%A9%8B%20%E5%BA%83%E5%91%8A%E6%8E%B2%E8%BC%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%A4%A7%E5%B1%B1%E6%9D%B1%E7%94%BA60-15-1%20%E9%80%9A%E8%B2%A9%E5%95%86%E5%93%81(%E5%85%A8%E5%93%81)%E3%82%92%E5%BA%97%E9%A0%AD%E8%B2%A9%E5%A3%B2%E3%81%97%E3%81%A6%E3%81%BE%E3%81%9910%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)%20.lineup%20%7B%20line-height%3A%2010px%3B%20%7D",
@@ -1331,7 +1331,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 外帶外送專門, 車站步行3分內",
-    "notes": "ねぎし 日本全國門市，地址：板橋 広告掲載 東京都板橋区大山東町60-15-1 通販商品(全品)を店頭販売してます10:30～21:00 (L.O.20:30) .lineup { line-height: 10px; }。"
+    "notes": "ねぎし 日本全國門市，地址：東京都板橋区大山東町60-15-1 .lineup { line-height: 10px; }。"
   },
   {
     "id": "dining-negishi----------------47",
@@ -1340,18 +1340,18 @@
     "brand": "ねぎし",
     "name": "ねぎし デリキッチン渋谷３丁目店",
     "nameJa": "ねぎし デリキッチン渋谷３丁目店",
-    "region": "其他",
-    "prefecture": "其他",
+    "region": "關東",
+    "prefecture": "東京都",
     "nearestStation": "澀谷站",
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 澀谷站 步行約 5 分鐘",
     "walkMinutes": 5,
-    "address": "渋谷駅東口 渋谷区渋谷3-17-4山口ビル新館2F 10:30～21:00 (L.O.20:30)",
+    "address": "東京都渋谷区渋谷3-17-4山口ビル新館2F",
     "coordinates": "35.65662929999999, 139.70452199999997",
     "lat": 35.65662929999999,
     "lng": 139.70452199999997,
     "phone": "03-3486-5160",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E6%B8%8B%E8%B0%B7%EF%BC%93%E4%B8%81%E7%9B%AE%E5%BA%97%20%E6%B8%8B%E8%B0%B7%E9%A7%85%E6%9D%B1%E5%8F%A3%20%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-17-4%E5%B1%B1%E5%8F%A3%E3%83%93%E3%83%AB%E6%96%B0%E9%A4%A82F%2010%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1375,12 +1375,12 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 後樂園站 步行約 12 分鐘",
     "walkMinutes": 12,
-    "address": "本郷三丁目 東京都文京区本郷2-40-13 本郷コーポレイション1F 10:30～21:00 (L.O.20:30)",
+    "address": "東京都文京区本郷2-40-13 本郷コーポレイション1F",
     "coordinates": "35.70706882432489, 139.7601738114032",
     "lat": 35.70706882432489,
     "lng": 139.7601738114032,
     "phone": "03-6240-0027",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E6%9C%AC%E9%83%B73%E4%B8%81%E7%9B%AE%E5%BA%97%20%E6%9C%AC%E9%83%B7%E4%B8%89%E4%B8%81%E7%9B%AE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%9C%AC%E9%83%B72-40-13%20%E6%9C%AC%E9%83%B7%E3%82%B3%E3%83%BC%E3%83%9D%E3%83%AC%E3%82%A4%E3%82%B7%E3%83%A7%E3%83%B31F%2010%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1404,12 +1404,12 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 新宿站 步行約 19 分鐘",
     "walkMinutes": 19,
-    "address": "代々木駅西口 広告掲載 東京都渋谷区千駄ヶ谷 4-27-12 みすずビル2階 10:30～21:00 (L.O.20:30)",
+    "address": "東京都渋谷区千駄ヶ谷 4-27-12 みすずビル2階",
     "coordinates": "35.67994538268999, 139.70526085303442",
     "lat": 35.67994538268999,
     "lng": 139.70526085303442,
     "phone": "03-6804-3140",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E4%BB%A3%E3%80%85%E6%9C%A8%E5%BA%97%20%E4%BB%A3%E3%80%85%E6%9C%A8%E9%A7%85%E8%A5%BF%E5%8F%A3%20%E5%BA%83%E5%91%8A%E6%8E%B2%E8%BC%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7%204-27-12%20%E3%81%BF%E3%81%99%E3%81%9A%E3%83%93%E3%83%AB2%E9%9A%8E%2010%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1418,7 +1418,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 外帶外送專門",
-    "notes": "ねぎし 日本全國門市，地址：代々木駅西口 広告掲載 東京都渋谷区千駄ヶ谷 4-27-12 みすずビル2階 10:30～21:00 (L.O.20:30)。"
+    "notes": "ねぎし 日本全國門市，地址：東京都渋谷区千駄ヶ谷 4-27-12 みすずビル2階。"
   },
   {
     "id": "dining-negishi----------------50",
@@ -1433,12 +1433,12 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "三軒茶屋 東京都世田谷区下馬2-20-2マガザン三軒茶屋B1 10:30～21:00 (L.O.20:30)",
+    "address": "東京都世田谷区下馬2-20-2マガザン三軒茶屋B1",
     "coordinates": "35.64068861066032, 139.6744296211736",
     "lat": 35.64068861066032,
     "lng": 139.6744296211736,
     "phone": "03-6413-8107",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B%E5%BA%97%20%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E4%B8%8B%E9%A6%AC2-20-2%E3%83%9E%E3%82%AC%E3%82%B6%E3%83%B3%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8BB1%2010%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1462,12 +1462,12 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 西荻窪站 步行約 41 分鐘",
     "walkMinutes": 41,
-    "address": "上石神井駅南口 広告掲載 東京都練馬区上石神井1-2-45西武新宿線｢上石神井駅｣構内南口10:30～21:00 (L.O.20:30)",
+    "address": "東京都練馬区上石神井1-2-45西武新宿線｢上石神井駅｣構内南口",
     "coordinates": "35.72597595336776, 139.59213400911122",
     "lat": 35.72597595336776,
     "lng": 139.59213400911122,
     "phone": "03-6279-7663",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E4%B8%8A%E7%9F%B3%E7%A5%9E%E4%BA%95%E9%A7%85%E5%BA%97%20%E4%B8%8A%E7%9F%B3%E7%A5%9E%E4%BA%95%E9%A7%85%E5%8D%97%E5%8F%A3%20%E5%BA%83%E5%91%8A%E6%8E%B2%E8%BC%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E4%B8%8A%E7%9F%B3%E7%A5%9E%E4%BA%951-2-45%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BF%E7%B7%9A%EF%BD%A2%E4%B8%8A%E7%9F%B3%E7%A5%9E%E4%BA%95%E9%A7%85%EF%BD%A3%E6%A7%8B%E5%86%85%E5%8D%97%E5%8F%A310%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",
@@ -1476,7 +1476,7 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食, 外帶外送專門",
-    "notes": "ねぎし 日本全國門市，地址：上石神井駅南口 広告掲載 東京都練馬区上石神井1-2-45西武新宿線｢上石神井駅｣構内南口10:30～21:00 (L.O.20:30)。"
+    "notes": "ねぎし 日本全國門市，地址：東京都練馬区上石神井1-2-45西武新宿線｢上石神井駅｣構内南口。"
   },
   {
     "id": "dining-negishi--------------52",
@@ -1491,12 +1491,12 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "練馬 東京都練馬区豊玉北5-30-9穂積 1階10:30～21:00 (L.O.20:30)",
+    "address": "東京都練馬区豊玉北5-30-9穂積 1階",
     "coordinates": "35.73615171171533, 139.65416292544697",
     "lat": 35.73615171171533,
     "lng": 139.65416292544697,
     "phone": "03-6914-9098",
-    "openingHours": "",
+    "openingHours": "10:30～21:00 (L.O.20:30)",
     "googlePlaceId": "",
     "bookingUrl": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97%20%E3%83%87%E3%83%AA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E7%B7%B4%E9%A6%AC%E5%BA%97%20%E7%B7%B4%E9%A6%AC%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E8%B1%8A%E7%8E%89%E5%8C%975-30-9%E7%A9%82%E7%A9%8D%201%E9%9A%8E10%3A30%EF%BD%9E21%3A00%20(L.O.20%3A30)",

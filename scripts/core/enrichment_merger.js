@@ -216,7 +216,8 @@ export function isStoreNameCompatible(spotName = '', candidateName = '') {
   const a = norm(spotName);
   const b = norm(candidateName);
   if (!a || !b || a.length < 2 || b.length < 2) return false;
-  if (a === b || a.includes(b) || b.includes(a)) return true;
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a))) return true;
 
   // Bigram overlap for Japanese shop names with minor suffix variance
   const bigrams = (str) => {

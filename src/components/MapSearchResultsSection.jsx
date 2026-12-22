@@ -197,7 +197,9 @@ export default function MapSearchResultsSection({
                     <span className="item-secondary-text">
                       {s.brand || s.category}
                       {s.nearestStation ? ` · ${s.nearestStation}` : ''}
-                      {s.walkMinutes ? ` (步行${s.walkMinutes}分)` : ''}
+                      {s.nearestStation !== '周邊生活圈' && Number.isFinite(s.walkMinutes) && s.walkMinutes > 0
+                        ? ` (步行${s.walkMinutes}分)`
+                        : ''}
                     </span>
                   </div>
                 </div>

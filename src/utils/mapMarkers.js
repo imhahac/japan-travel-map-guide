@@ -224,19 +224,21 @@ export function buildSpotPopupHtml(spot) {
             ${escapeHtml(openInfo.label)}
           </span>
         ` : ''}
-        ${Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) >= 0 ? `
+        ${spot.nearestStation !== '周邊生活圈' && typeof spot.walkMinutes === 'number' && Number.isFinite(spot.walkMinutes) && spot.walkMinutes > 0 ? `
           <span class="map-spot-popup-walk">
-            步行 ${Number(spot.walkMinutes)} 分
+            步行 ${spot.walkMinutes} 分
           </span>
         ` : ''}
       </div>
       <div class="map-spot-popup-title">
         ${escapeHtml(spot.name)}
       </div>
+      ${(spot.stationAccess || spot.nearestStation) ? `
       <div class="map-spot-popup-station" style="color: var(--primary-text, ${brandColor});">
         <span>🚉</span>
         <span>${escapeHtml(spot.stationAccess || spot.nearestStation)}</span>
       </div>
+      ` : ''}
       <div class="map-spot-popup-address">
         📍 ${escapeHtml(spot.address || spot.prefecture)}
       </div>
@@ -250,11 +252,11 @@ export function buildSpotPopupHtml(spot) {
           🚶 步行導航
         </a>
         ${safeRefUrl ? `
-          <a href="${escapeHtml(safeRefUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${isTabelogUrl(safeRefUrl) ? '#d97706' : '#7c3aed'};">
+          <a href="${escapeHtml(safeRefUrl)}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: ${isTabelogUrl(safeRefUrl) ? '#d97706' : '#7c3aed'}; color: ${isTabelogUrl(safeRefUrl) ? '#0f172a' : '#ffffff'};">
             ${isTabelogUrl(safeRefUrl) ? '🍽️ 開啟 Tabelog' : '🔗 參考連結'}
           </a>
         ` : showTabelogBtn ? `
-          <a href="${tabelogUrl}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: #d97706;">
+          <a href="${tabelogUrl}" target="_blank" rel="noopener noreferrer" class="map-spot-popup-cta-btn" style="background: #d97706; color: #0f172a;">
             🍽️ Tabelog
           </a>
         ` : ''}

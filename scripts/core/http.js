@@ -53,9 +53,12 @@ export async function safeFetch(url, options = {}) {
 
       // 若遇到 429 Too Many Requests 或 5xx Server Error 則進行重試
       if (response.status === 429 || (response.status >= 500 && response.status <= 599)) {
-        const delay = retryDelayMs * Math.pow(2, attempt - 1);
-        console.warn(`[HTTP] 請求 ${url} 回應狀態 ${response.status}，第 ${attempt}/${maxRetries} 次重試於 ${delay}ms 後...`);
-        await new Promise(r => setTimeout(r, delay));
+        lastError = new Error(`HTTP ${response.status} ${response.statusText || ''}`.trim());
+        if (attempt < maxRetries) {
+          const delay = retryDelayMs * Math.pow(2, attempt - 1);
+          console.warn(`[HTTP] 請求 ${url} 回應狀態 ${response.status}，第 ${attempt}/${maxRetries} 次重試於 ${delay}ms 後...`);
+          await new Promise(r => setTimeout(r, delay));
+        }
         continue;
       }
 
@@ -63,9 +66,11 @@ export async function safeFetch(url, options = {}) {
     } catch (err) {
       clearTimeout(timer);
       lastError = err;
-      const delay = retryDelayMs * Math.pow(2, attempt - 1);
-      console.warn(`[HTTP] 請求 ${url} 發生錯誤 (${err.message})，第 ${attempt}/${maxRetries} 次重試於 ${delay}ms 後...`);
-      await new Promise(r => setTimeout(r, delay));
+      if (attempt < maxRetries) {
+        const delay = retryDelayMs * Math.pow(2, attempt - 1);
+        console.warn(`[HTTP] 請求 ${url} 發生錯誤 (${err.message})，第 ${attempt}/${maxRetries} 次重試於 ${delay}ms 後...`);
+        await new Promise(r => setTimeout(r, delay));
+      }
     }
   }
 

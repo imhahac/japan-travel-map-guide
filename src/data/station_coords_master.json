@@ -471,14 +471,6 @@
     "line": "埼玉高速鉄道",
     "source": "heartrails_railway"
   },
-  "京溜池山王站": {
-    "lat": 35.669326,
-    "lng": 139.702779,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "Metro Ginza line",
-    "source": "osm_photon_station"
-  },
   "府中站": {
     "lat": 35.672245,
     "lng": 139.4799,
@@ -1023,14 +1015,6 @@
     "line": "南海本線",
     "source": "heartrails_railway"
   },
-  "三宮站": {
-    "lat": 34.694563,
-    "lng": 135.195306,
-    "prefecture": "兵庫縣",
-    "region": "近畿",
-    "line": "ポートアイランド線",
-    "source": "heartrails_railway"
-  },
   "北上站": {
     "lat": 39.281196,
     "lng": 141.121221,
@@ -1295,14 +1279,6 @@
     "line": "JR両毛線",
     "source": "heartrails_railway"
   },
-  "橋站": {
-    "lat": 36.383399,
-    "lng": 139.072833,
-    "prefecture": "群馬縣",
-    "region": "關東",
-    "line": "JR両毛線",
-    "source": "heartrails_railway"
-  },
   "埼玉岩槻站": {
     "lat": 35.950239,
     "lng": 139.693197,
@@ -1327,44 +1303,12 @@
     "line": "つくばエクスプレス線",
     "source": "heartrails_railway"
   },
-  "京茅場町站": {
-    "lat": 35.679752,
-    "lng": 139.780005,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "東京メトロ日比谷線",
-    "source": "heartrails_railway"
-  },
-  "京福生站": {
-    "lat": 35.742456,
-    "lng": 139.327763,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR青梅線",
-    "source": "heartrails_railway"
-  },
-  "京秋川站": {
-    "lat": 35.727998,
-    "lng": 139.286715,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR五日市線",
-    "source": "heartrails_railway"
-  },
   "姬路站": {
     "lat": 34.827659,
     "lng": 134.690769,
     "prefecture": "兵庫縣",
     "region": "近畿",
     "line": "JR姫新線",
-    "source": "heartrails_railway"
-  },
-  "條站": {
-    "lat": 34.431394,
-    "lng": 132.743909,
-    "prefecture": "廣島縣",
-    "region": "中國・四國",
-    "line": "JR山陽本線",
     "source": "heartrails_railway"
   },
   "德山站": {
@@ -1439,30 +1383,6 @@
     "line": "JR内房線",
     "source": "heartrails_railway"
   },
-  "京站": {
-    "lat": 35.681391,
-    "lng": 139.766103,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR中央線",
-    "source": "heartrails_railway"
-  },
-  "京山手線大塚站": {
-    "lat": 35.731412,
-    "lng": 139.728584,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR山手線",
-    "source": "heartrails_railway"
-  },
-  "京赤羽站": {
-    "lat": 35.778026,
-    "lng": 139.720928,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR京浜東北線",
-    "source": "heartrails_railway"
-  },
   "久留米站": {
     "lat": 35.760445,
     "lng": 139.533739,
@@ -1479,22 +1399,6 @@
     "line": "JR京浜東北線",
     "source": "heartrails_railway"
   },
-  "富士山三島站": {
-    "lat": 35.126253,
-    "lng": 138.911133,
-    "prefecture": "靜岡縣",
-    "region": "東海・甲信越・北陸",
-    "line": "JR東海道本線",
-    "source": "heartrails_railway"
-  },
-  "富士山沼津站": {
-    "lat": 35.103011,
-    "lng": 138.860104,
-    "prefecture": "靜岡縣",
-    "region": "東海・甲信越・北陸",
-    "line": "JR御殿場線",
-    "source": "heartrails_railway"
-  },
   "丸之內站": {
     "lat": 35.173098,
     "lng": 136.898113,
@@ -1509,14 +1413,6 @@
     "prefecture": "愛知縣",
     "region": "東海・甲信越・北陸",
     "line": "名鉄三河線",
-    "source": "heartrails_railway"
-  },
-  "大阪鶴橋站": {
-    "lat": 34.665264,
-    "lng": 135.530133,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "JR大阪環状線",
     "source": "heartrails_railway"
   },
   "帶廣站": {
@@ -1559,38 +1455,6 @@
     "line": "東京メトロ東西線",
     "source": "heartrails_railway"
   },
-  "京鶯谷站": {
-    "lat": 35.721484,
-    "lng": 139.778015,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR京浜東北線",
-    "source": "heartrails_railway"
-  },
-  "京上野田原町站": {
-    "lat": 35.709897,
-    "lng": 139.790897,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "東京メトロ銀座線",
-    "source": "heartrails_railway"
-  },
-  "京大塚站": {
-    "lat": 35.731412,
-    "lng": 139.728584,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR山手線",
-    "source": "heartrails_railway"
-  },
-  "京品川旗之台站": {
-    "lat": 35.604923,
-    "lng": 139.702286,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "東急大井町線",
-    "source": "heartrails_railway"
-  },
   "橫濱鶴見站": {
     "lat": 35.508387,
     "lng": 139.67614,
@@ -1615,22 +1479,6 @@
     "line": "JR琵琶湖線",
     "source": "heartrails_railway"
   },
-  "大阪門真市站": {
-    "lat": 34.73809,
-    "lng": 135.583224,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "京阪本線",
-    "source": "heartrails_railway"
-  },
-  "大阪堺站": {
-    "lat": 34.581958,
-    "lng": 135.468754,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "南海本線",
-    "source": "heartrails_railway"
-  },
   "吳站": {
     "lat": 34.244652,
     "lng": 132.557578,
@@ -1639,28 +1487,12 @@
     "line": "JR呉線",
     "source": "heartrails_railway"
   },
-  "鐵久留米站": {
-    "lat": 33.312276,
-    "lng": 130.521053,
-    "prefecture": "福岡縣",
-    "region": "九州・沖繩",
-    "line": "西鉄天神大牟田線",
-    "source": "heartrails_railway"
-  },
   "中央站": {
     "lat": 35.607354,
     "lng": 140.117809,
     "prefecture": "千葉縣",
     "region": "關東",
     "line": "京成千原線",
-    "source": "heartrails_railway"
-  },
-  "上野田原町站": {
-    "lat": 35.709897,
-    "lng": 139.790897,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "東京メトロ銀座線",
     "source": "heartrails_railway"
   },
   "御茶之水站": {
@@ -1711,14 +1543,6 @@
     "line": "JR総武線",
     "source": "heartrails_railway"
   },
-  "上站": {
-    "lat": 39.281196,
-    "lng": 141.121221,
-    "prefecture": "岩手縣",
-    "region": "東北",
-    "line": "JR北上線",
-    "source": "heartrails_railway"
-  },
   "埼玉新都心站": {
     "lat": 35.893867,
     "lng": 139.633587,
@@ -1735,36 +1559,12 @@
     "line": "京成成田空港線",
     "source": "heartrails_railway"
   },
-  "京三之輪站": {
-    "lat": 35.729623,
-    "lng": 139.791485,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "東京メトロ日比谷線",
-    "source": "heartrails_railway"
-  },
   "線王子站": {
     "lat": 35.752538,
     "lng": 139.73809,
     "prefecture": "東京都",
     "region": "關東",
     "line": "JR京浜東北線",
-    "source": "heartrails_railway"
-  },
-  "京町田站": {
-    "lat": 35.542004,
-    "lng": 139.445579,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR横浜線",
-    "source": "heartrails_railway"
-  },
-  "京八王子站": {
-    "lat": 35.655555,
-    "lng": 139.338998,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR中央線",
     "source": "heartrails_railway"
   },
   "水戶站": {
@@ -1783,14 +1583,6 @@
     "line": "JR両毛線",
     "source": "heartrails_railway"
   },
-  "京昭島站": {
-    "lat": 35.713305,
-    "lng": 139.361564,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR青梅線",
-    "source": "heartrails_railway"
-  },
   "京王線橋本站": {
     "lat": 35.594975,
     "lng": 139.344586,
@@ -1805,14 +1597,6 @@
     "prefecture": "神奈川縣",
     "region": "關東",
     "line": "JR横浜線",
-    "source": "heartrails_railway"
-  },
-  "富士山大月站": {
-    "lat": 35.613222,
-    "lng": 138.942729,
-    "prefecture": "山梨縣",
-    "region": "東海・甲信越・北陸",
-    "line": "JR中央本線",
     "source": "heartrails_railway"
   },
   "靜岡清水站": {
@@ -1831,22 +1615,6 @@
     "line": "JR和歌山線",
     "source": "heartrails_railway"
   },
-  "大阪阪急十三站": {
-    "lat": 34.720226,
-    "lng": 135.48248,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "阪急京都本線",
-    "source": "heartrails_railway"
-  },
-  "大阪淀屋橋站": {
-    "lat": 34.692456,
-    "lng": 135.501648,
-    "prefecture": "大阪府",
-    "region": "近畿",
-    "line": "京阪本線",
-    "source": "heartrails_railway"
-  },
   "神戶站": {
     "lat": 34.679453,
     "lng": 135.17822,
@@ -1863,28 +1631,12 @@
     "line": "JR牟岐線",
     "source": "heartrails_railway"
   },
-  "京立川站": {
-    "lat": 35.698202,
-    "lng": 139.413704,
-    "prefecture": "東京都",
-    "region": "關東",
-    "line": "JR中央線",
-    "source": "heartrails_railway"
-  },
   "鎌倉藤澤站": {
     "lat": 35.338882,
     "lng": 139.487293,
     "prefecture": "神奈川縣",
     "region": "關東",
     "line": "JR東海道本線",
-    "source": "heartrails_railway"
-  },
-  "名站": {
-    "lat": 35.170694,
-    "lng": 136.881637,
-    "prefecture": "愛知縣",
-    "region": "東海・甲信越・北陸",
-    "line": "JR中央本線",
     "source": "heartrails_railway"
   },
   "茅之崎站": {
@@ -1895,12 +1647,116 @@
     "line": "JR東海道本線",
     "source": "heartrails_railway"
   },
-  "茅崎站": {
-    "lat": 35.330741,
-    "lng": 139.407197,
-    "prefecture": "神奈川縣",
+  "西條站": {
+    "lat": 34.431394,
+    "lng": 132.743909,
+    "prefecture": "廣島縣",
+    "region": "中國・四國",
+    "line": "JR山陽本線",
+    "source": "heartrails_railway"
+  },
+  "西鐵久留米站": {
+    "lat": 33.312276,
+    "lng": 130.521053,
+    "prefecture": "福岡縣",
+    "region": "九州・沖繩",
+    "line": "西鉄天神大牟田線",
+    "source": "heartrails_railway"
+  },
+  "福生站": {
+    "lat": 35.742456,
+    "lng": 139.327763,
+    "prefecture": "東京都",
     "region": "關東",
-    "line": "JR東海道本線",
+    "line": "JR青梅線",
+    "source": "heartrails_railway"
+  },
+  "秋川站": {
+    "lat": 35.727998,
+    "lng": 139.286715,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "JR五日市線",
+    "source": "heartrails_railway"
+  },
+  "溜池山王站": {
+    "lat": 35.669326,
+    "lng": 139.702779,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "Metro Ginza line",
+    "source": "osm_photon_station"
+  },
+  "鶯谷站": {
+    "lat": 35.721484,
+    "lng": 139.778015,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "JR京浜東北線",
+    "source": "heartrails_railway"
+  },
+  "旗之台站": {
+    "lat": 35.604923,
+    "lng": 139.702286,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "東急大井町線",
+    "source": "heartrails_railway"
+  },
+  "三之輪站": {
+    "lat": 35.729623,
+    "lng": 139.791485,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "東京メトロ日比谷線",
+    "source": "heartrails_railway"
+  },
+  "昭島站": {
+    "lat": 35.713305,
+    "lng": 139.361564,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "JR青梅線",
+    "source": "heartrails_railway"
+  },
+  "立川站": {
+    "lat": 35.698202,
+    "lng": 139.413704,
+    "prefecture": "東京都",
+    "region": "關東",
+    "line": "JR中央線",
+    "source": "heartrails_railway"
+  },
+  "沼津站": {
+    "lat": 35.103011,
+    "lng": 138.860104,
+    "prefecture": "靜岡縣",
+    "region": "東海・甲信越・北陸",
+    "line": "JR御殿場線",
+    "source": "heartrails_railway"
+  },
+  "大月站": {
+    "lat": 35.613222,
+    "lng": 138.942729,
+    "prefecture": "山梨縣",
+    "region": "東海・甲信越・北陸",
+    "line": "JR中央本線",
+    "source": "heartrails_railway"
+  },
+  "鶴橋站": {
+    "lat": 34.665264,
+    "lng": 135.530133,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "JR大阪環状線",
+    "source": "heartrails_railway"
+  },
+  "十三站": {
+    "lat": 34.720226,
+    "lng": 135.48248,
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "line": "阪急京都本線",
     "source": "heartrails_railway"
   }
 }

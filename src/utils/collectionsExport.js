@@ -129,7 +129,11 @@ export function exportGroupToKml(group, spotsById) {
       slotLabel ? `[${slotLabel}]` : '',
       s.brand || s.category,
       s.address,
-      s.nearestStation ? `${s.nearestStation} (步行約 ${s.walkMinutes ?? '-'} 分)` : '',
+      s.nearestStation
+        ? s.nearestStation === '周邊生活圈' || !Number.isFinite(s.walkMinutes)
+          ? s.nearestStation
+          : `${s.nearestStation} (步行約 ${s.walkMinutes} 分)`
+        : '',
       s.openingHours ? `營業時間: ${s.openingHours}` : '',
       note
     ]

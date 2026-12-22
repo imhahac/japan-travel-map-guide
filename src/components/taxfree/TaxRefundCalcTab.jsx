@@ -85,7 +85,7 @@ export default function TaxRefundCalcTab({
     payoutMethod,
     visaAbsorbed: Boolean(matchedRule.visaAbsorbed),
     platformId: matchedRule.platformId,
-    fxRate: Number(fxRateInput) || 0.215,
+    fxRate: Number(fxRateInput) || 0.205,
     cardFeePct
   });
 
@@ -99,7 +99,7 @@ export default function TaxRefundCalcTab({
           payoutMethod,
           visaAbsorbed: Boolean(matchedRule.visaAbsorbed),
           platformId: matchedRule.platformId,
-          fxRate: Number(fxRateInput) || 0.215,
+          fxRate: Number(fxRateInput) || 0.205,
           cardFeePct
         })
       : singleResult;

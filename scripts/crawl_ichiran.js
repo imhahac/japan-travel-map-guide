@@ -31,7 +31,8 @@ export async function crawlAllIchiranStores(stationsList = []) {
 
   for (const area of AREAS) {
     try {
-      const res = await fetch(area.url);
+      const res = await fetch(area.url, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const html = await res.text();
       const $ = cheerio.load(html);
 
@@ -67,7 +68,8 @@ export async function crawlAllIchiranStores(stationsList = []) {
     await Promise.all(
       chunk.map(async (item) => {
         try {
-          const res = await fetch(item.url);
+          const res = await fetch(item.url, { signal: AbortSignal.timeout(15000) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const html = await res.text();
           const $ = cheerio.load(html);
 

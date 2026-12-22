@@ -33,11 +33,25 @@ export function useTaxReceipts() {
     setTaxReceipts([]);
   }, []);
 
+  const handleMergeTaxReceipts = useCallback((incoming) => {
+    if (!Array.isArray(incoming) || incoming.length === 0) return 0;
+    let added = 0;
+    setTaxReceipts((prev) => {
+      const existingIds = new Set(prev.map((r) => r.id));
+      const nextNew = incoming.filter((r) => r && r.id && !existingIds.has(r.id));
+      added = nextNew.length;
+      if (nextNew.length === 0) return prev;
+      return [...nextNew, ...prev].slice(0, 200);
+    });
+    return added;
+  }, []);
+
   return {
     taxReceipts,
     handleSaveTaxReceipt,
     handleToggleTaxReceiptFlag,
     handleRemoveTaxReceipt,
-    handleClearTaxReceipts
+    handleClearTaxReceipts,
+    handleMergeTaxReceipts
   };
 }

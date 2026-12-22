@@ -85,7 +85,7 @@ export default function MapSearchBar({
       const tag = e.target?.tagName?.toLowerCase();
       const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
       const hasOpenModal = Boolean(
-        document.querySelector('.collections-modal-backdrop, .taxi-modal-backdrop, .embed-modal-backdrop, .modal-backdrop')
+        document.querySelector('.collections-modal-backdrop, .taxi-modal-backdrop, .embed-modal-backdrop, .phrasebook-modal-backdrop, .modal-backdrop')
       );
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

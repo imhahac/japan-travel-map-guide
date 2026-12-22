@@ -29,11 +29,12 @@ export function useShardData({
   const searchLiteRef = useRef(null);
   const inFlightCountRef = useRef(0);
   const spotsCountRef = useRef(0);
+  const bgErrorWarnedRef = useRef(false);
   useEffect(() => {
     spotsCountRef.current = spots.length;
   }, [spots.length]);
 
-  // 1. 首屏僅載入輕量 meta_index.json (~66KB)，零阻塞即時渲染
+  // 1. 首屏僅載入輕量 meta_index.json (~77KB)，零阻塞即時渲染
   useEffect(() => {
     let active = true;
     loadMetaIndex()
@@ -44,12 +45,15 @@ export function useShardData({
         setIsLoadingData(false);
       })
       .catch(() => {
-        if (active) setIsLoadingData(false);
+        if (active) {
+          setIsLoadingData(false);
+          showToast?.('地標索引載入失敗，請檢查網路連線後重新整理');
+        }
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [showToast]);
 
   // 按需載入指定分片（具去重與記憶體快取）
   const ensureShardsLoaded = useCallback(async (shardIds) => {
@@ -158,7 +162,10 @@ export function useShardData({
         const merged = await loadShards(missing);
         if (!cancelled) setSpots(merged);
       } catch {
-        // Handled silently on background viewport pan
+        if (!cancelled && !bgErrorWarnedRef.current) {
+          bgErrorWarnedRef.current = true;
+          showToast?.('部分區域資料載入失敗，移動地圖後將自動重試');
+        }
       }
     })();
 
@@ -179,7 +186,8 @@ export function useShardData({
     selectedStation,
     syncWithMapBounds,
     showFavoritesOnly,
-    mapViewport
+    mapViewport,
+    showToast
   ]);
 
   return {

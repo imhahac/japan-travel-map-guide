@@ -216,8 +216,10 @@ async function run() {
             sheetName: '飯店',
             secret: process.env.WEBHOOK_SECRET || '',
             rows: chunk
-          })
+          }),
+          signal: AbortSignal.timeout(60000)
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const result = await res.json();
         console.log('  回應:', result);
       } catch (err) {

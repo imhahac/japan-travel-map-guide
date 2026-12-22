@@ -86,17 +86,17 @@
     overflow: hidden;
   }
 
-  /* 收合狀態：固定露出 68px 底部條，保持全螢幕大地圖 */
+  /* 收合狀態：固定露出 68px 底部條 + 安全區距離，保持全螢幕大地圖 */
   .sidebar.collapsed {
-    transform: translateY(calc(100% - 68px));
+    transform: translateY(calc(100% - 68px - env(safe-area-inset-bottom, 0px)));
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
   }
 
   /* Mobile Drawer Header Bar (把手 + 即時狀態條，填滿 68px Peek 高度避免裁切下方按鈕) */
   .mobile-drawer-header-bar {
     width: 100%;
-    min-height: 68px;
-    padding: 0.5rem 1rem 0.6rem 1rem;
+    min-height: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding: 0.5rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px)) 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;

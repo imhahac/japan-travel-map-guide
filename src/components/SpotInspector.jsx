@@ -105,10 +105,10 @@ export default function SpotInspector({
             }`}
           >
             <span>
-              {spot.isCustom
-                ? '⭐ 自訂私房點'
-                : spot.isExternal
-                  ? '🌐 外部地點（未收錄）'
+              {spot.isExternal
+                ? '🌐 外部地點（未收錄）'
+                : spot.isCustom
+                  ? '⭐ 自訂私房點'
                   : '📍 地圖選取商家'}
             </span>
             {!spot.isExternal && !spot.isCustom && (
@@ -203,10 +203,18 @@ export default function SpotInspector({
           <div className="inspector-station-pill">
             <Train size={13} />
             <span>
-              鄰近 <strong>{spot.nearestStation}</strong>
-              {Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) > 0
-                ? ` (步行約 ${Number(spot.walkMinutes)} 分鐘)`
-                : ''}
+              {spot.nearestStation === '周邊生活圈' ? (
+                <>
+                  <strong>{spot.nearestStation}</strong>（周邊 2.5km 內無主要鐵道車站）
+                </>
+              ) : (
+                <>
+                  鄰近 <strong>{spot.nearestStation}</strong>
+                  {Number.isFinite(Number(spot.walkMinutes)) && Number(spot.walkMinutes) > 0
+                    ? ` (步行約 ${Number(spot.walkMinutes)} 分鐘)`
+                    : ''}
+                </>
+              )}
             </span>
           </div>
         )}

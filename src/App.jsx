@@ -36,7 +36,8 @@ export default function App() {
     handleSaveTaxReceipt,
     handleToggleTaxReceiptFlag,
     handleRemoveTaxReceipt,
-    handleClearTaxReceipts
+    handleClearTaxReceipts,
+    handleMergeTaxReceipts
   } = useTaxReceipts();
   const [manualPinCoords, setManualPinCoords] = useState(null);
   const [hoveredSpotId, setHoveredSpotId] = useState(null);
@@ -112,7 +113,7 @@ export default function App() {
     handleReorderSpot,
     handleUpdateSchedule,
     handleAddManualPin
-  } = useCollectionsState(showToast);
+  } = useCollectionsState(showToast, handleMergeTaxReceipts);
 
   const {
     externalPin,

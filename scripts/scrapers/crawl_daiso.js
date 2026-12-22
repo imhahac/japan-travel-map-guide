@@ -12,9 +12,7 @@ import { fileURLToPath } from 'url';
 import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
-  formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
+  formatSpotRecord
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -215,7 +213,7 @@ export const DAISO_BENCHMARK_STORES = [
     brand: 'DAISO',
     address: '北海道札幌市中央区南2条西2-11 金市館ビル 1F～5F',
     lat: 43.05778,
-    lng: 131.35472,
+    lng: 141.35472,
     phone: '011-200-1280',
     hours: '10:00～20:30',
     tags: ['狸小路商圈', '5層大型旗艦店', '全品項']
@@ -264,7 +262,7 @@ export const DAISO_BENCHMARK_STORES = [
   }
 ];
 
-export async function crawlDaisoRaw(options = {}) {
+export async function crawlDaisoRaw() {
   console.log('[DAISO Scraper] Step 1: 從 LocationSmart 自適應四叉樹網格擷取全日本真實門市清單...');
   const storeMap = new Map();
   const SPLIT_THRESHOLD = 100;
@@ -294,7 +292,9 @@ export async function crawlDaisoRaw(options = {}) {
       shops.forEach((shop) => {
         if (shop && shop.id) storeMap.set(shop.id, shop);
       });
-    } catch (_) {}
+    } catch (err) {
+      console.warn(`[DAISO Grid Warn] (${s},${w})~(${n},${e}): ${err.message}`);
+    }
   }
 
   const step = 2.0;
@@ -338,7 +338,7 @@ export async function crawlDaisoRaw(options = {}) {
         }
 
         if (!address) {
-          address = `日本 (${s.lat.toFixed(4)}, ${s.lon.toFixed(4)})`;
+          address = '';
         }
 
         const tags = ['平價百貨', '生活日用品'];
@@ -363,7 +363,9 @@ export async function crawlDaisoRaw(options = {}) {
           openingHours: hoursText && hoursText !== '－' ? hoursText : (s.hours || ''),
           tags
         });
-      } catch (err) {}
+      } catch (err) {
+        console.warn(`[DAISO Detail Warn] shop=${s.id}: ${err.message}`);
+      }
     }));
   }
 

@@ -168,12 +168,16 @@ export default function CurrencyTaxModal({
     isManualFxRef.current = false;
     setFxMeta((prev) => ({ ...prev, isLoading: true }));
     const res = await fetchLiveJpyRates({ force: true });
-    if (!res) return;
-    setFxMeta({ ...res, isLoading: false });
-    if (res.rates?.[currencyLabel]) {
-      setFxRateInput(formatFxRateValue(res.rates[currencyLabel], currencyLabel));
+    if (!res) {
+      setFxMeta((prev) => ({ ...prev, isLoading: false }));
+      return;
     }
-  }, [currencyLabel]);
+    setFxMeta({ ...res, isLoading: false });
+    const latestCurrency = currencyLabelRef.current;
+    if (!isManualFxRef.current && res.rates?.[latestCurrency]) {
+      setFxRateInput(formatFxRateValue(res.rates[latestCurrency], latestCurrency));
+    }
+  }, []);
 
   useEffect(() => {
     try {

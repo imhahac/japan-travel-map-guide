@@ -579,7 +579,7 @@ export function searchMapEntities(
     if (isInViewport(spot, mapViewport)) {
       score += 30;
     }
-    if (spot.walkMinutes && spot.walkMinutes <= 3) {
+    if (typeof spot.walkMinutes === 'number' && spot.walkMinutes >= 0 && spot.walkMinutes <= 3) {
       score += 5;
     }
 

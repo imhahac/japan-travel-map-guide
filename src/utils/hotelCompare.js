@@ -101,11 +101,11 @@ export function computeHotelSurroundingMetrics(hotel, allSpots = [], stations = 
     }
   }
 
-  const walkMinutes = typeof hotel.walkMinutes === 'number' ? hotel.walkMinutes : null;
+  const walkMinutes = hotel.nearestStation !== '周邊生活圈' && Number.isFinite(hotel.walkMinutes) ? hotel.walkMinutes : null;
   const shoppingBrandCount = nearbyShoppingBrands.size;
 
   const trafficPts =
-    Math.min(15, Math.max(0, walkMinutes !== null ? (10 - walkMinutes) * 1.5 : 6)) +
+    Math.min(15, Math.max(0, walkMinutes !== null ? (10 - walkMinutes) * 1.5 : 0)) +
     (nearbyAirportHubStation ? 10 : 0);
   const gourmetPts = Math.min(15, foodCount * 1.5) + Math.min(10, gourmetPrestigeCount * 2.5);
   const lateNightPts = Math.min(15, lateNightCount * 2) + Math.min(10, convenienceCount * 3);

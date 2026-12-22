@@ -61,7 +61,10 @@ export async function crawlSatudora(stationsList = [], { verbose = true } = {}) 
       }
     }
   } catch (err) {
-    console.warn('[Satudora tax-free preload warn]', err.message);
+    throw new Error(`[Satudora] 免稅門市清單預載失敗，中止更新以避免洗掉既有免稅標籤: ${err.message}`, { cause: err });
+  }
+  if (taxFreeIds.size === 0) {
+    throw new Error('[Satudora] 免稅門市清單為空，中止更新以避免洗掉既有免稅標籤');
   }
 
   const rawShops = [];

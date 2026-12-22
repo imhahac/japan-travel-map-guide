@@ -205,7 +205,7 @@ export default function SpotCard({
             const price = tagsArr.find((t) => /^¥{1,4}$/.test(t));
             return price ? <span className="badge-price">{price}</span> : null;
           })()}
-          {Number.isFinite(spot.walkMinutes) && !distText && (
+          {spot.nearestStation !== '周邊生活圈' && Number.isFinite(spot.walkMinutes) && spot.walkMinutes > 0 && !distText && (
             <span className="badge-walk">
               步行 {spot.walkMinutes} 分
             </span>
@@ -292,12 +292,12 @@ export default function SpotCard({
             <span>{spot.name}</span>
             {isVisited && <span className="mobile-visited-inline-badge">✓ 已去過</span>}
           </h3>
-          {(isZeroTaxFee || distText || Number.isFinite(spot.walkMinutes)) && (
+          {(isZeroTaxFee || distText || (spot.nearestStation !== '周邊生活圈' && Number.isFinite(spot.walkMinutes) && spot.walkMinutes > 0)) && (
             <div className="mobile-card-meta-badges">
               {isZeroTaxFee && <span className="mobile-meta-zero-tf">💎 0%退稅費</span>}
               {distText ? (
                 <span className="mobile-meta-dist">📍 {distText}</span>
-              ) : Number.isFinite(spot.walkMinutes) ? (
+              ) : spot.nearestStation !== '周邊生活圈' && Number.isFinite(spot.walkMinutes) && spot.walkMinutes > 0 ? (
                 <span className="mobile-meta-walk">🚶 {spot.walkMinutes}分</span>
               ) : null}
             </div>
@@ -307,10 +307,12 @@ export default function SpotCard({
           )}
         </div>
 
+        {(spot.stationAccess || spot.nearestStation) && (
         <div className="card-station-row">
           <Train size={15} />
           <span>{spot.stationAccess || `最鄰近：${spot.nearestStation}`}</span>
         </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
           <MapPin size={13} style={{ flexShrink: 0 }} />

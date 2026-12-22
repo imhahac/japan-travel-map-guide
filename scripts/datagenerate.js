@@ -111,8 +111,9 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const subcategory = row.Subcategory || row.subcategory || determineSubcategory(category, brand, cleanName);
   const address = row.Address || row.address || '';
 
-  // 過濾誤抓之海外門市（如中國上海/蘇州薩莉亞等）
-  if (OVERSEAS_ADDRESS_REGEX.test(address) || OVERSEAS_ADDRESS_REGEX.test(cleanName)) {
+  // 過濾誤抓之海外門市（僅對地址檢測，或當地址非日本郵遞區號/都道府縣時才檢查店名，避免誤殺「錦福 香港美食」等東京餐廳）
+  const hasJapaneseAddress = /(〒?\s*\d{3}[-－]?\d{4}|北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|三重県|滋賀県|京都府|大阪府|兵庫県|奈良県|和歌山県|鳥取県|島根県|岡山県|広島県|山口県|徳島県|香川県|愛媛県|高知県|福岡県|佐賀県|長崎県|熊本県|大分県|宮崎県|鹿児島県|沖縄県)/.test(address);
+  if (OVERSEAS_ADDRESS_REGEX.test(address) || (!hasJapaneseAddress && OVERSEAS_ADDRESS_REGEX.test(cleanName))) {
     return null;
   }
 
@@ -139,7 +140,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     prefecture: canonicalPrefecture,
     nearestStation: row.NearestStation || row.nearestStation || '鄰近車站',
     stationLine: row.StationLine || row.stationLine || '',
-    stationAccess: row.StationAccess || row.stationAccess || `步行約 ${walkMin} 分鐘`,
+    stationAccess: row.StationAccess || row.stationAccess || (walkMin !== null ? `步行約 ${walkMin} 分鐘` : ''),
     walkMinutes: walkMin,
     address: row.Address || row.address || '',
     coordinates: `${lat}, ${lng}`,
@@ -363,7 +364,7 @@ async function generate() {
       // True suburban or regional location far from major railway stations (>2.5km)
       spot.nearestStation = '周邊生活圈';
       spot.stationLine = '';
-      spot.walkMinutes = 15;
+      spot.walkMinutes = null;
       spot.stationAccess = '郊區／大型園區（周邊 2.5km 內無主要鐵道車站）';
     }
 
@@ -537,7 +538,7 @@ async function generate() {
       internStr(dictBuilders.c, spot.category || ''),
       internStr(dictBuilders.p, spot.prefecture || ''),
       internStr(dictBuilders.st, spot.nearestStation || ''),
-      spot.walkMinutes || 0,
+      spot.walkMinutes !== null && Number.isFinite(spot.walkMinutes) ? spot.walkMinutes : null,
       Number(spot.lat.toFixed(5)),
       Number(spot.lng.toFixed(5)),
       internStr(dictBuilders.sh, shardId),

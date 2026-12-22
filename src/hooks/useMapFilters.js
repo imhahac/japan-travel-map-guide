@@ -279,6 +279,8 @@ export function useFilteredSpots({
         }
         if (selectedFeatures.length > 0 && !spotMatchesFeatures(spot, selectedFeatures)) return false;
         if (contextScene !== 'all' && !spotMatchesContextScene(spot, contextScene)) return false;
+        if (isNearbyMode && userLocation && spot.distanceToUser > nearbyRadius) return false;
+        if (isExternalPinRadiusMode && spot.distanceToExternal > 1000) return false;
         if (openNowOnly) {
           const jstStatus = evaluateJapanOpenStatus(spot.openingHours, filterNow).status;
           if (jstStatus === 'unknown') {
@@ -288,8 +290,6 @@ export function useFilteredSpots({
             return false;
           }
         }
-        if (isNearbyMode && userLocation && spot.distanceToUser > nearbyRadius) return false;
-        if (isExternalPinRadiusMode && spot.distanceToExternal > 1000) return false;
         return true;
       })
       .sort((a, b) => {
@@ -299,7 +299,7 @@ export function useFilteredSpots({
         if (isNearbyMode && userLocation) return a.distanceToUser - b.distanceToUser;
         if (isExternalPinRadiusMode) return a.distanceToExternal - b.distanceToExternal;
         if (selectedStation) return a.currentDistance - b.currentDistance;
-        return (a.walkMinutes ?? 99) - (b.walkMinutes ?? 99);
+        return (a.walkMinutes ?? Infinity) - (b.walkMinutes ?? Infinity);
       });
     return { filteredSpots: baseFiltered, unknownHoursExcludedCount: excludedUnknown };
   }, [

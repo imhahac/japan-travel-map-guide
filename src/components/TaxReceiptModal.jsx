@@ -224,11 +224,11 @@ export default function TaxReceiptModal({
                     const lines = [header.map(csvCell).join(',')];
                     for (const r of receipts) {
                       lines.push([
-                        r.dateKey || '',
+                        r.date || '',
                         r.storeName || '',
                         TAX_FREE_PLATFORMS[r.platformId]?.name || r.platformId || '',
-                        r.grossJpy ?? r.taxIncludedJpy ?? 0,
-                        r.netRefundJpy ?? 0,
+                        r.taxIncludedJpy ?? 0,
+                        r.estimatedNetRefundJpy ?? 0,
                         PAYOUT_LABELS[r.payoutMethod] || r.payoutMethod || '',
                         r.customsChecked ? '是' : '否',
                         r.refundReceived ? '是' : '否'

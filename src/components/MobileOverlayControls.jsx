@@ -56,7 +56,7 @@ export default function MobileOverlayControls({
             <div className="preview-card-info">
               <div className="preview-card-tags">
                 <span className="preview-badge-brand">{selectedSpot.brand || selectedSpot.category}</span>
-                {selectedSpot.walkMinutes && (
+                {selectedSpot.nearestStation !== '周邊生活圈' && Number.isFinite(selectedSpot.walkMinutes) && selectedSpot.walkMinutes > 0 && (
                   <span className="preview-badge-walk">步行 {selectedSpot.walkMinutes} 分</span>
                 )}
               </div>

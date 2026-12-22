@@ -226,7 +226,8 @@ async function syncToGoogleSheet(webhookUrl, sheetName, rows, batchSize = 50, we
           secret: webhookSecret,
           rows: chunk
         }),
-        redirect: 'follow'
+        redirect: 'follow',
+        signal: AbortSignal.timeout(30000)
       });
 
       if (!res.ok) {
@@ -462,11 +463,12 @@ export default {
     const targetRegion = APA_REGIONS[dayIdx % APA_REGIONS.length]?.slug || 'shutoken';
     const hotels = await crawlApaHotels(targetRegion, 40);
     console.log(`[Cloudflare Cron] 抓取到 ${hotels.length} 間 APA 門市，開始寫入 Google Sheet...`);
+    const safeBatchSize = Math.max(1, Math.min(200, Number.parseInt(String(env.BATCH_SIZE || '50'), 10) || 50));
     const res = await syncToGoogleSheet(
       gasWebhookUrl,
       '飯店',
       hotels,
-      parseInt(env.BATCH_SIZE || '50', 10),
+      safeBatchSize,
       env.WEBHOOK_SECRET || ''
     );
     console.log(`[Cloudflare Cron] 同步結果:`, JSON.stringify(res));

@@ -164,7 +164,10 @@ function doPost(e) {
         if (/OVER_QUERY_LIMIT|RESOURCE_EXHAUSTED/i.test(status)) {
           return jsonResponse({ success: false, error: 'Quota exceeded', status: 'OVER_QUERY_LIMIT' });
         }
-        return jsonResponse({ success: false, error: 'Not found', status: status });
+        if (status === 'ZERO_RESULTS') {
+          return jsonResponse({ success: false, error: 'Not found', status: 'ZERO_RESULTS' });
+        }
+        return jsonResponse({ success: false, error: 'Geocode service error', status: status || 'SERVICE_ERROR' });
       } catch (geoErr) {
         const msg = String(geoErr && geoErr.message ? geoErr.message : geoErr);
         if (/(單日叫用|次數過多|too many times|OVER_QUERY_LIMIT|RESOURCE_EXHAUSTED|quota)/i.test(msg)) {
@@ -231,7 +234,7 @@ function doPost(e) {
           item.prefecture || item.Prefecture || '',
           item.nearestStation || item.NearestStation || '',
           item.stationAccess || item.StationAccess || '',
-          item.walkMinutes !== undefined ? item.walkMinutes : (item.WalkMinutes || ''),
+          item.walkMinutes !== undefined && item.walkMinutes !== null ? item.walkMinutes : (item.WalkMinutes ?? ''),
           item.address || item.Address || '',
           item.coordinates || item.Coordinates || '',
           item.phone || item.Phone || '',

@@ -53,7 +53,7 @@ const SHAKE_SHACK_FALLBACK_COORDS = {
   'lalaport-tokyo-bay': { lat: 35.686111, lng: 139.989722, pref: '千葉県', address: '千葉県船橋市浜町2丁目1-1 ららぽーとTOKYO-BAY 南館 1F' },
   'gotemba-outlet': { lat: 35.308056, lng: 138.966667, pref: '静岡県', address: '静岡県御殿場市深沢1312 御殿場プレミアム・アウトレット' },
   'kyoto-shijo-karasuma': { lat: 35.003611, lng: 135.759444, pref: '京都府', address: '京都府京都市中京区烏丸通蛸薬師下ル手洗水町647 大丸京都店周辺' },
-  'umeda-hanshin': { lat: 35.700833, lng: 135.498056, pref: '大阪府', address: '大阪府大阪市北区梅田1丁目13-13 阪神梅田本店 1F' },
+  'umeda-hanshin': { lat: 34.700833, lng: 135.498056, pref: '大阪府', address: '大阪府大阪市北区梅田1丁目13-13 阪神梅田本店 1F' },
   'shinsaibashi': { lat: 34.673889, lng: 135.500833, pref: '大阪府', address: '大阪府大阪市中央区心斎橋筋1丁目7-1 大丸心斎橋店 本館 1F' },
   'hakata': { lat: 33.589516, lng: 130.418503, pref: '福岡県', address: '福岡県福岡市博多区博多駅前3丁目1-1 西日本シティビル 1F' },
   'hiroshima': { lat: 34.397500, lng: 132.475278, pref: '広島県', address: '広島県広島市南区松原町2-37 ekie 1F' },

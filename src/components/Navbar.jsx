@@ -127,7 +127,9 @@ export default function Navbar({
                           ? `有新版 v${versionState.remoteVersion}`
                           : versionState.status === 'checking'
                             ? '檢查中…'
-                            : '已是最新靜態版本'}
+                            : versionState.status === 'error'
+                              ? '暫無法連線檢查'
+                              : '已是最新靜態版本'}
                       </span>
                     </div>
                     <button

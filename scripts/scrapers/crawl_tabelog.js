@@ -125,7 +125,10 @@ export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪�
         body: `data=${encodeURIComponent(ql)}`,
         signal: AbortSignal.timeout(65000)
       });
-      if (!res.ok) continue;
+      if (!res.ok) {
+        if (verbose) console.warn(`    ⚠️ [${pref}] Overpass HTTP ${res.status}，跳過該區索引`);
+        continue;
+      }
       const json = await res.json();
       const entries = [];
       for (const el of json.elements || []) {
@@ -478,6 +481,7 @@ export function isPrefectureConsistent(expectedPref = '', resolvedAddress = '') 
 
 export function isPreciseJapaneseAddress(resolvedAddress = '') {
   if (!resolvedAddress || !/\d{3}-\d{4}/.test(resolvedAddress)) return false;
+  if (/駅\s*$/.test(String(resolvedAddress).trim())) return false;
   const body = resolvedAddress.replace(/〒?\s*\d{3}-\d{4}/g, '');
   return /[0-9０-９丁目番地号−-]|上る|下る|東入|西入/.test(body);
 }
@@ -546,7 +550,7 @@ async function geocodeViaGasProxy(query, prefecture, gasUrl, secret) {
   if (data.error) {
     const errText = String(data.error);
     const statusText = String(data.status || '');
-    const isRealNotFound = /^not found$/i.test(errText) && (!statusText || /^ZERO_RESULTS$/i.test(statusText));
+    const isRealNotFound = /^not found$/i.test(errText) && /^ZERO_RESULTS$/i.test(statusText);
     if (isRealNotFound) {
       return null;
     }
@@ -796,9 +800,10 @@ export async function runTabelogCrawl({
       if (osmHit && isInsideJapan(osmHit.lat, osmHit.lng)) {
         const gsiPt = await verifyGsiCoordinates(osmHit.address);
         const gsiOk =
-          !gsiPt ||
-          !isInsideJapan(gsiPt.lat, gsiPt.lng) ||
-          (Math.abs(gsiPt.lat - osmHit.lat) <= 0.02 && Math.abs(gsiPt.lng - osmHit.lng) <= 0.025);
+          Boolean(gsiPt) &&
+          isInsideJapan(gsiPt.lat, gsiPt.lng) &&
+          Math.abs(gsiPt.lat - osmHit.lat) <= 0.02 &&
+          Math.abs(gsiPt.lng - osmHit.lng) <= 0.025;
         if (gsiOk) {
           geo = osmHit;
           cache[rec.tabelogId] = geo;
@@ -886,7 +891,9 @@ export async function runTabelogCrawl({
     }
   }
 
-  const existingSeedSpots = isPartialRun ? readJsonSafe(SEED_PATH, []) : [];
+  // 若全量模式意外抓取過少（部分網頁失敗），強制合併既有種子以防止覆蓋清空資料庫
+  const preserveExisting = isPartialRun || merged.length < 500;
+  const existingSeedSpots = preserveExisting ? readJsonSafe(SEED_PATH, []) : [];
   const mergedSeedInput = mergeSeedSpotsPreservingAward(existingSeedSpots, seedSpots);
 
   // 同棟大樓內常有多家百名店，僅依 tabelogId 去重 (0m)
@@ -896,7 +903,7 @@ export async function runTabelogCrawl({
 
   const succeededTabelogIds = new Set(validSpots.map((s) => String(s.id).replace(/^tabelog-/, '')));
   let finalPending = pending;
-  if (isPartialRun) {
+  if (preserveExisting) {
     const existingPending = readJsonSafe(PENDING_PATH, []);
     const pendingMap = new Map();
     existingPending.forEach((p) => {

@@ -48,7 +48,8 @@ export function spotMatchesContextScene(spot, sceneId = 'all') {
   if (sceneId === 'late_night') {
     const hours = String(spot.openingHours || '').trim();
     const hasExplicitHours = /[～〜~-]/.test(hours);
-    if (/24小時|24時間/.test(`${hours} ${spot.notes || ''} ${(spot.tags || []).join(' ')}`)) {
+    const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : String(spot.tags || '');
+    if (/24小時|24時間/.test(`${hours} ${spot.notes || ''} ${tagsStr}`)) {
       return true;
     }
     if (hasLateNightClosing(hours)) return true;

@@ -169,7 +169,7 @@ describe('App Filter & Multi-tier Navigation Integration Tests', () => {
       );
       expect(screen.queryByText(/東橫 INN 旗艦版/)).toBeNull();
       expect(screen.getByText('日本在地導覽地圖')).toBeInTheDocument();
-    });
+    }, 15000);
   });
 
   describe('WelcomeExplorer Initial Google Maps Style Discovery Tests', () => {

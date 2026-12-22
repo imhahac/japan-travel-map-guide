@@ -35,7 +35,7 @@ const OUTPUT_PATH = path.join(PROJECT_ROOT, 'src/data/superhotel_seed.json');
 
 const CLOSED_OR_UPCOMING_REGEX = /(閉館|閉業|閉店|休業中|開館予定|開業予定)/i;
 // 嚴格比對僅簡體字常見字元（排除台日共用漢字如 駅、宮、浜、沢、超、県、鉄）
-const SIMPLIFIED_ONLY_REGEX = /[级饭馆泽园冈东铁线国际场桥关广华阳楼层门厅县湾龙风电乐开长车书烟干导产仅亿价众优会伟传伤伦体余佣侦侧侨俩俭债倾偿储兑党兰兴养兽册写军农决况冻净凉凌减凤凭凯击划刘则刚创删别制剑剧劝办务动励劲劳势勋医协单卖卢却历厉压厌厕厢参双发变叙叠]/;
+const SIMPLIFIED_ONLY_REGEX = /[级饭馆泽园冈东铁线国际场桥关广华阳楼层门厅县湾龙风电乐开长车书烟干导产仅亿价众优会伟传伤伦体余佣侦侧侨俩俭债倾偿储兑党兰兴养兽册写军农决况冻净凉凌减凤凭凯击划刘则刚创删别制剑剧劝办务动励劲劳势勋医协单卖卢却历厉压厌厕厢参双发变叙叠宫滨见贝货马鸟鱼汉头买号乐丽门风钏岛浅国云汤龟仓叶樱户温]/;
 
 function cleanSuperHotelDisplayName(rawTw = '', rawJa = '', slug = '') {
   const cleanJa = String(rawJa || slug)

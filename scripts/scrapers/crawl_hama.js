@@ -9,6 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import * as cheerio from 'cheerio';
 import { JAPAN_PREFECTURES, fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpotsBatch } from '../core/validator.js';
@@ -37,20 +38,22 @@ export async function crawlHamaSushi(stationsList = [], options = {}) {
         const mapdata = data.mapdata || [];
         const html = data.list || '';
 
-        // Extract addresses from HTML list
-        const addresses = [];
-        const addrRegex = /<dl class="address"><dt>住所：<\/dt><dd>([^<]+)<\/dd><\/dl>/g;
-        let m;
-        while ((m = addrRegex.exec(html)) !== null) {
-          addresses.push(m[1].trim());
-        }
-
-        // Extract phone numbers
-        const phones = [];
-        const phoneRegex = /<dl class="tel"><dt>電話番号：<\/dt><dd>([^<]*)<\/dd><\/dl>/g;
-        while ((m = phoneRegex.exec(html)) !== null) {
-          phones.push(m[1].trim());
-        }
+        // Parse each <li> item with Cheerio keyed by shopclick(idx) / href to prevent parallel regex shifting
+        const $ = cheerio.load(html);
+        const listDetailsByLink = new Map();
+        const listDetailsByIdx = new Map();
+        $('li').each((liIdx, el) => {
+          const $el = $(el);
+          const addressText = $el.find('dl.address dd').first().text().trim();
+          const phoneText = $el.find('dl.tel dd').first().text().trim();
+          const detail = { address: addressText, phone: phoneText };
+          const href = ($el.find('a[href*="/jp/shop/"], a[href$=".html"]').first().attr('href') || '').trim();
+          if (href) listDetailsByLink.set(href, detail);
+          const onclick = $el.find('[onclick*="shopclick"]').attr('onclick') || '';
+          const mIdx = onclick.match(/shopclick\((\d+)\)/);
+          if (mIdx) listDetailsByIdx.set(Number(mIdx[1]), detail);
+          else listDetailsByIdx.set(liIdx, detail);
+        });
 
         for (let idx = 0; idx < mapdata.length; idx++) {
           const item = mapdata[idx];
@@ -58,10 +61,11 @@ export async function crawlHamaSushi(stationsList = [], options = {}) {
           const lng = parseFloat(item.lng);
           if (isNaN(lat) || isNaN(lng)) continue;
 
+          const matchedDetail = (item.link && listDetailsByLink.get(item.link)) || listDetailsByIdx.get(idx) || {};
           const storeName = item.name.replace(/^はま寿司\s*/, '').trim();
           const fullName = `はま寿司 ${storeName}`;
-          const address = addresses[idx] || `${pref} ${storeName}`;
-          const phone = phones[idx] || '';
+          const address = matchedDetail.address || `${pref} ${storeName}`;
+          const phone = matchedDetail.phone || '';
           const is24Hours = (item.business_hour1 || '').includes('24時間');
           const detailUrl = item.link ? `https://maps.hama-sushi.co.jp${item.link}` : 'https://maps.hama-sushi.co.jp/';
 

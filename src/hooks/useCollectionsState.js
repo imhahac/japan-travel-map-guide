@@ -18,7 +18,7 @@ import {
   optimizeGroupRouteOrder
 } from '../utils/collections.js';
 
-export function useCollectionsState(showToast) {
+export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
   const [collectionsState, setCollectionsState] = useState(loadCollectionsState);
   const [sharedPreview, setSharedPreview] = useState(null);
   const collectionsStateRef = useRef(collectionsState);
@@ -111,14 +111,19 @@ export function useCollectionsState(showToast) {
 
   const handleImportJson = useCallback((rawText) => {
     try {
-      const { state: nextState, importedGroupCount } = mergeImportedCollectionsJson(collectionsStateRef.current, rawText);
+      const { state: nextState, importedGroupCount, importedTaxReceipts } = mergeImportedCollectionsJson(collectionsStateRef.current, rawText);
       collectionsStateRef.current = nextState;
       setCollectionsState(nextState);
-      showToast?.(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
+      if (Array.isArray(importedTaxReceipts) && importedTaxReceipts.length > 0 && onMergeTaxReceipts) {
+        onMergeTaxReceipts(importedTaxReceipts);
+        showToast?.(`成功匯入 ${importedGroupCount} 個口袋名單分組與 ${importedTaxReceipts.length} 筆退稅收據`);
+      } else {
+        showToast?.(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
+      }
     } catch (err) {
       showToast?.(`匯入失敗：${err.message || 'JSON 格式錯誤'}`);
     }
-  }, [showToast]);
+  }, [showToast, onMergeTaxReceipts]);
 
   const handleUpdateNote = useCallback((spotId, val) => {
     if (!activeGroup) return;

@@ -181,17 +181,17 @@ export function formatSpotRecord(raw, stationsList = []) {
   // Station Matching
   let nearestStation = raw.nearestStation || '鄰近車站';
   let stationLine = raw.stationLine || '';
-  let walkMin = typeof raw.walkMinutes === 'number' ? raw.walkMinutes : 5;
+  let walkMin = typeof raw.walkMinutes === 'number' && Number.isFinite(raw.walkMinutes) ? raw.walkMinutes : null;
 
   if (stationsList && stationsList.length > 0) {
     const match = findNearestStation(lat, lng, stationsList, 3000);
     if (match.station) {
       nearestStation = match.station.name;
-      walkMin = match.walkMinutes || 3;
+      walkMin = match.walkMinutes ?? null;
       stationLine = match.station.lines?.[0] || 'JR / 地鐵';
     } else if (!raw.nearestStation || raw.nearestStation === '鄰近車站') {
       nearestStation = '周邊生活圈';
-      walkMin = 15;
+      walkMin = null;
     }
   }
 

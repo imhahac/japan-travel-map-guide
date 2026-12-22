@@ -9,6 +9,7 @@
 import { ALL_SHARD_IDS, getShardIdForSpot } from './shards.js';
 import { normalizePrefecture, normalizeRegion } from './search.js';
 import { cleanReferenceUrl } from './sanitize.js';
+import { normalizeTaxReceiptRecord } from './taxReceiptsStorage.js';
 
 export const COLLECTIONS_STORAGE_KEY = 'japan_guide_collections_v2';
 export const LEGACY_FAVORITES_KEY = 'japan_guide_favorites_v1';
@@ -590,6 +591,10 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
     ])
   ];
 
+  const importedTaxReceipts = Array.isArray(parsed.taxReceipts)
+    ? parsed.taxReceipts.map(normalizeTaxReceiptRecord).filter(Boolean).slice(0, 200)
+    : [];
+
   return {
     state: gcCustomSpots({
       ...currentState,
@@ -597,7 +602,8 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
       visitedIds: mergedVisited,
       groups: nextGroups
     }),
-    importedGroupCount
+    importedGroupCount,
+    importedTaxReceipts
   };
 }
 

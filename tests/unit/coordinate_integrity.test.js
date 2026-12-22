@@ -73,7 +73,11 @@ describe('全站座標精度與車站主檔完整性回歸測試', () => {
       expect(spot).toBeDefined();
       const dist = calculateDistance(spot.lat, spot.lng, bm.lat, bm.lng);
       expect(dist, `${spot.name} 偏移 ${dist}m`).toBeLessThan(bm.maxDist);
-      expect(spot.walkMinutes).toBeLessThanOrEqual(bm.maxWalk);
+      if (spot.nearestStation === '周邊生活圈') {
+        expect(spot.walkMinutes).toBeNull();
+      } else {
+        expect(spot.walkMinutes).toBeLessThanOrEqual(bm.maxWalk);
+      }
     }
   });
 });

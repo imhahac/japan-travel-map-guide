@@ -944,11 +944,11 @@ export function computeNetTaxRefund({
   payoutMethod = 'card_jcb_mc', // 'card_jcb_mc' | 'card_visa' | 'airport_cash'
   visaAbsorbed = false,
   platformId = 'j_taxrefund',
-  fxRate = 0.215,
+  fxRate = 0.205,
   cardFeePct = 1.5,
   basketItems = null
 }) {
-  const safeRate = Math.min(10, Math.max(0.0001, Number(fxRate) || 0.215));
+  const safeRate = Math.min(10, Math.max(0.0001, Number(fxRate) || 0.205));
   const safeCardFactor = 1 + Math.max(0, Number(cardFeePct) || 0) / 100;
 
   let effectiveIncluded = Math.max(0, Math.round(Number(taxIncludedJpy) || 0));

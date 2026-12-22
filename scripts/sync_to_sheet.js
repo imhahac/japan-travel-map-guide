@@ -210,17 +210,24 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
   const rawSpots = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
   const osmCache = readJsonCacheSafe(OSM_CACHE_PATH, {});
   const placeIdCache = readJsonCacheSafe(PLACE_ID_CACHE_PATH, {});
-  const spots = rawSpots.map((sp) => {
-    const withLegacy = !sp.openingHours && !sp.hours
-      ? { ...sp, openingHours: extractHoursFromLegacyNotes(sp.notes, sp.tags) }
-      : sp;
-    return mergeSpotEnrichments(withLegacy, osmCache, placeIdCache);
-  });
+  const JP_ADDR_RE = /(〒?\s*\d{3}[-－]?\d{4}|北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|三重県|滋賀県|京都府|大阪府|兵庫県|奈良県|和歌山県|鳥取県|島根県|岡山県|広島県|山口県|徳島県|香川県|愛媛県|高知県|福岡県|佐賀県|長崎県|熊本県|大分県|宮崎県|鹿児島県|沖縄県)/;
+  const OVERSEAS_ADDR_RE = /(上海市?|蘇州市?|苏州市?|杭州市?|無錫市?|无锡市?|嘉興市?|嘉兴市?|常熟市?|南通市|廣州市?|广州市?|北京市?|深圳市?|香港|台灣|台湾|新加坡|铺位|万象汇)/;
+  const spots = rawSpots
+    .filter((sp) => {
+      const addr = String(sp.address || sp.Address || '');
+      return JP_ADDR_RE.test(addr) || !OVERSEAS_ADDR_RE.test(addr);
+    })
+    .map((sp) => {
+      const withLegacy = !sp.openingHours && !sp.hours
+        ? { ...sp, openingHours: extractHoursFromLegacyNotes(sp.notes, sp.tags) }
+        : sp;
+      return mergeSpotEnrichments(withLegacy, osmCache, placeIdCache);
+    });
   console.log(`\n==================================================`);
   console.log(`📡 開始同步 [${label}] (共 ${spots.length} 筆) 至 Google Sheet「${sheetName}」分頁...`);
   console.log(`==================================================`);
 
-  const batchSize = Number.isInteger(customBatchSize) && customBatchSize > 0 ? customBatchSize : 80;
+  const batchSize = Math.min(500, Math.max(1, Number.isInteger(customBatchSize) && customBatchSize > 0 ? customBatchSize : 80));
   let successCount = 0;
   let errorCount = 0;
 

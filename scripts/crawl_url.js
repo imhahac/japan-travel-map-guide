@@ -267,8 +267,8 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
   }
 
   // 7. Nearest Station and Walking Minutes
-  let nearestStation = '車站附近';
-  let walkMinutes = 5;
+  let nearestStation = '周邊生活圈';
+  let walkMinutes = null;
   const stationMatch = $('body').text().match(/([^\s]+?(?:站|駅))(?:\s*徒[步歩]|\s*步行)?\s*(\d+)\s*分/);
   if (stationMatch) {
     nearestStation = stationMatch[1];
@@ -277,20 +277,20 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
 
   // Extract Prefecture from address
   const prefMatch = address.match(/(東京都|北海道|大阪府|京都府|.{2,3}縣|.{2,3}県)/);
-  const prefecture = prefMatch ? prefMatch[1] : '東京都';
+  const prefecture = prefMatch ? prefMatch[1] : '';
 
   const spot = {
-    id: `custom-${Date.now()}`,
+    id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     category: category,
     brand: category === '便利商店' ? (name.match(/(7-Eleven|Lawson|FamilyMart|全家)/i)?.[0] || '便利商店') : '',
     name: name,
     nameJa: schemaData?.alternateName || name,
-    region: '日本',
+    region: '',
     prefecture: prefecture,
     nearestStation: nearestStation,
-    stationAccess: `鄰近 ${nearestStation} 步行約 ${walkMinutes} 分鐘`,
+    stationAccess: walkMinutes !== null ? `鄰近 ${nearestStation} 步行約 ${walkMinutes} 分鐘` : '',
     walkMinutes: walkMinutes,
-    address: address || '日本在地',
+    address: address,
     coordinates: `${numLat}, ${numLng}`,
     lat: numLat,
     lng: numLng,
@@ -316,8 +316,10 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
           sheetName: category,
           secret: WEBHOOK_SECRET,
           rows: [spot]
-        })
+        }),
+        signal: AbortSignal.timeout(30000)
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       console.log('Google Sheet 寫入回應:', json);
     } catch (e) {

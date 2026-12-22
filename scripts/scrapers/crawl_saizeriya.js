@@ -38,9 +38,10 @@ export async function crawlSaizeriya(stationsList = [], options = {}) {
         const { lat, lng } = tokyoDatumToWgs84(rawLat, rawLng);
 
         // 僅保留日本國土範圍內門市 (排除海外如上海、廣州、台灣、香港等海外分店)
-        if (lat < 24.0 || lat > 46.0 || lng < 122.0 || lng > 154.0) continue;
+        if (lat < 24.0 || lat > 46.0 || lng < 122.0 || lng > 146.5) continue;
 
         const address = item.address_name || '';
+        if (/(上海市?|蘇州市?|苏州市?|杭州市?|無錫市?|无锡市?|嘉興市?|嘉兴市?|常熟市?|南通市|廣州市?|广州市?|北京市?|深圳市?|香港|台灣|台湾|新加坡|铺位|万象汇)/.test(address)) continue;
         const realPref = detectPrefectureFromAddress(address);
         if (realPref === '其他' && !/(都|道|府|県)/.test(address)) continue;
 

@@ -13,7 +13,8 @@ import { deduplicateSpots } from './core/dedupe.js';
 
 export async function crawlAllIppudoStores(stationsList = []) {
   console.log('[Ippudo Scraper] 開始從官網 stores.ippudo.com 抓取全日本一風堂門市樹狀目錄...');
-  const rootRes = await fetch('https://stores.ippudo.com/');
+  const rootRes = await fetch('https://stores.ippudo.com/', { signal: AbortSignal.timeout(15000) });
+  if (!rootRes.ok) throw new Error(`HTTP ${rootRes.status}`);
   const rootText = await rootRes.text();
   const rootMatch = rootText.match(/decodeURIComponent\("([^"]+)"\)/);
   if (!rootMatch) {
@@ -33,7 +34,8 @@ export async function crawlAllIppudoStores(stationsList = []) {
   for (const prefSlug of prefSlugs) {
     try {
       const url = `https://stores.ippudo.com/${encodeURI(prefSlug)}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const match = text.match(/decodeURIComponent\("([^"]+)"\)/);
       if (!match) continue;
@@ -68,7 +70,8 @@ export async function crawlAllIppudoStores(stationsList = []) {
       chunk.map(async (slug) => {
         try {
           const storeUrl = `https://stores.ippudo.com/${encodeURI(slug)}`;
-          const res = await fetch(storeUrl);
+          const res = await fetch(storeUrl, { signal: AbortSignal.timeout(15000) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const text = await res.text();
           const match = text.match(/decodeURIComponent\("([^"]+)"\)/);
           if (!match) return;

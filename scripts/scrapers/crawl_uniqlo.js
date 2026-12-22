@@ -143,7 +143,7 @@ export const UNIQLO_BENCHMARK_STORES = [
     subcategory: '流行服飾',
     brand: 'UNIQLO',
     address: '大阪府大阪市中央区心斎橋筋1-2-17 1F～4F',
-    lat: 35.67389,
+    lat: 34.67389,
     lng: 135.50056,
     phone: '06-6252-5181',
     hours: '11:00～21:00',
@@ -214,7 +214,7 @@ export const UNIQLO_BENCHMARK_STORES = [
     brand: 'UNIQLO',
     address: '北海道札幌市中央区北4条西2-1 東急百貨店さっぽろ店 7F',
     lat: 43.06694,
-    lng: 131.35278,
+    lng: 141.35278,
     phone: '011-212-2431',
     hours: '10:00～20:00',
     tags: ['札幌站前', '東急百貨直通', '免稅退稅']
