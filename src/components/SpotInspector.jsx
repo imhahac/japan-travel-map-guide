@@ -42,12 +42,18 @@ import {
 } from '../utils/collectionsStorage.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
 import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
+import { computeLivingCircleProfile } from '../utils/livingCircleScore.js';
+import { findDetourSupplies } from '../utils/detourSupply.js';
 import { TAX_FREE_PLATFORMS, matchTaxFreeBrandRule } from '../constants/taxFreeGuide.js';
 import HotelSupplyBundleCard from './HotelSupplyBundleCard.jsx';
+import LivingCircleRadar from './LivingCircleRadar.jsx';
+import DetourSupplyCard from './DetourSupplyCard.jsx';
 
 export default function SpotInspector({
   spot,
   allSpots = [],
+  stations = [],
+  savedHotels = [],
   selectedStation,
   activeGroup,
   sharedPreview,
@@ -68,6 +74,7 @@ export default function SpotInspector({
   onOpenEmbedPreview,
   onOpenPhrasebook,
   onOpenCurrencyModal,
+  onOpenLivingHelper,
   canNavigatePrev = false,
   canNavigateNext = false,
   onNavigateSpot,
@@ -77,6 +84,8 @@ export default function SpotInspector({
 }) {
   const [urlDraft, setUrlDraft] = useState(spot?.referenceUrl || '');
   const [urlError, setUrlError] = useState('');
+  const [showRadar, setShowRadar] = useState(false);
+  const [detourHotelId, setDetourHotelId] = useState('');
 
   const hotelSupplyBundle = useMemo(
     () =>
@@ -84,6 +93,27 @@ export default function SpotInspector({
         ? extractHotelSupplyBundle(spot, allSpots, 600)
         : null,
     [spot, allSpots]
+  );
+
+  const livingProfile = useMemo(
+    () =>
+      showRadar && spot?.category === '飯店' && Array.isArray(allSpots) && allSpots.length > 0
+        ? computeLivingCircleProfile(spot, allSpots, stations)
+        : null,
+    [showRadar, spot, allSpots, stations]
+  );
+
+  const activeDetourHotel = useMemo(() => {
+    if (!spot || spot.category === '飯店' || savedHotels.length === 0) return null;
+    return savedHotels.find((h) => h.id === detourHotelId) || savedHotels[0];
+  }, [spot, savedHotels, detourHotelId]);
+
+  const detourResult = useMemo(
+    () =>
+      activeDetourHotel && spot && Array.isArray(allSpots) && allSpots.length > 0
+        ? findDetourSupplies(spot, activeDetourHotel, allSpots, { maxDetourMeters: 250 })
+        : null,
+    [activeDetourHotel, spot, allSpots]
   );
 
   if (!spot) return null;
@@ -262,6 +292,55 @@ export default function SpotInspector({
           onBatchAddToGroup={onBatchAddToGroup}
           onSelectSpot={onSelectSpot}
         />
+
+        {spot.category === '飯店' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+              <button
+                type="button"
+                className="chip-mini-btn"
+                onClick={() => setShowRadar((prev) => !prev)}
+                aria-expanded={showRadar}
+              >
+                {showRadar ? '收合生活圈雷達' : '📊 7維生活圈便利度雷達'}
+              </button>
+              {onOpenLivingHelper && (
+                <button type="button" className="chip-mini-btn" onClick={() => onOpenLivingHelper(spot)}>
+                  🧰 生活圈小幫手
+                </button>
+              )}
+            </div>
+            {showRadar && livingProfile && (
+              <LivingCircleRadar
+                series={[{ label: spot.name, profile: livingProfile }]}
+                size={210}
+                showBreakdown
+                onSelectSpot={onSelectSpot}
+              />
+            )}
+          </div>
+        )}
+
+        {spot.category !== '飯店' && activeDetourHotel && detourResult && (
+          <DetourSupplyCard
+            result={detourResult}
+            hotelName={activeDetourHotel.name}
+            availableHotels={savedHotels}
+            onSelectHotel={(h) => setDetourHotelId(h.id)}
+            onSelectSpot={onSelectSpot}
+          />
+        )}
+
+        {spot.category !== '飯店' && onOpenLivingHelper && (
+          <button
+            type="button"
+            className="chip-mini-btn"
+            style={{ alignSelf: 'flex-start' }}
+            onClick={() => onOpenLivingHelper(spot)}
+          >
+            🧰 查周邊寄物櫃 / ATM / 醫院
+          </button>
+        )}
 
         {taxFreeRule && (
           <div className={`inspector-taxfree-card ${taxFreeRule.zeroFeeEligible ? 'is-zero' : ''}`}>

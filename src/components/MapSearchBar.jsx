@@ -12,7 +12,10 @@ import {
   ExternalLink
 } from 'lucide-react';
 import MapSearchResultsSection from './MapSearchResultsSection.jsx';
+import VoiceSearchButton from './VoiceSearchButton.jsx';
+import SmartQueryPreviewChips from './SmartQueryPreviewChips.jsx';
 import { searchMapEntities } from '../utils/search.js';
+import { parseSmartTravelQuery } from '../utils/smartQueryParser.js';
 import { searchExternalJapanPlaces } from '../utils/externalSearch.js';
 import {
   RECENT_STORAGE_KEY,
@@ -44,6 +47,7 @@ export default function MapSearchBar({
   onSelectBrandOrCategory,
   onSelectPrefecture,
   onSubmitKeyword,
+  onApplySmartQuery,
   onClearSearch,
   onQuickCategoryToggle,
   onToggleFavoritesOnly
@@ -124,6 +128,11 @@ export default function MapSearchBar({
       limits: { airports: 3, stations: 4, brands: 3, prefectures: 3, spots: 6 }
     });
   }, [debouncedQuery, stations, airports, searchableSpots, mapViewport]);
+
+  const parsedSmartQuery = useMemo(() => {
+    if (!debouncedQuery.trim()) return null;
+    return parseSmartTravelQuery(debouncedQuery, { stations });
+  }, [debouncedQuery, stations]);
 
   // Flatten selectable items for keyboard navigation
   const flatItems = useMemo(() => {
@@ -288,6 +297,12 @@ export default function MapSearchBar({
       if (highlightIdx >= 0 && highlightIdx < flatItems.length) {
         handleChooseItem(flatItems[highlightIdx]);
       } else if (inputValue.trim()) {
+        if (parsedSmartQuery?.isSmart && onApplySmartQuery) {
+          setIsOpen(false);
+          recordRecent({ type: 'keyword', label: inputValue.trim(), sub: '智慧條件' });
+          onApplySmartQuery(parsedSmartQuery);
+          return;
+        }
         if (flatItems.length === 0 && onSelectExternalSpot) {
           setIsOpen(true);
           handleTriggerExternalSearch();
@@ -455,6 +470,14 @@ export default function MapSearchBar({
           onKeyDown={handleKeyDown}
         />
 
+        <VoiceSearchButton
+          onTranscript={(text) => {
+            setInputValue(text);
+            setDebouncedQuery(text);
+            setIsOpen(true);
+            onSearchFocus?.();
+          }}
+        />
         {inputValue ? (
           <button
             type="button"
@@ -578,6 +601,20 @@ export default function MapSearchBar({
             </div>
           ) : !hasAnyResult ? (
             <div className="map-search-results-scroll">
+              {parsedSmartQuery?.isSmart && onApplySmartQuery && (
+                <SmartQueryPreviewChips
+                  parsed={parsedSmartQuery}
+                  onApply={(parsed) => {
+                    setIsOpen(false);
+                    recordRecent({ type: 'keyword', label: parsed.rawQuery, sub: '智慧條件' });
+                    onApplySmartQuery(parsed);
+                  }}
+                  onKeepPlain={(q) => {
+                    setIsOpen(false);
+                    onSubmitKeyword?.(q);
+                  }}
+                />
+              )}
               <div className="map-search-no-result">
                 <div className="no-result-title">收錄清單中找不到「{trimmedQuery}」</div>
                 <div className="no-result-hint">
@@ -587,14 +624,30 @@ export default function MapSearchBar({
               {renderExternalSearchBlock(true)}
             </div>
           ) : (
-            <MapSearchResultsSection
-              searchResults={searchResults}
-              highlightIdx={highlightIdx}
-              setHighlightIdx={setHighlightIdx}
-              handleChooseItem={handleChooseItem}
-              debouncedQuery={debouncedQuery}
-              renderExternalSearchBlock={renderExternalSearchBlock}
-            />
+            <div className="map-search-results-scroll">
+              {parsedSmartQuery?.isSmart && onApplySmartQuery && (
+                <SmartQueryPreviewChips
+                  parsed={parsedSmartQuery}
+                  onApply={(parsed) => {
+                    setIsOpen(false);
+                    recordRecent({ type: 'keyword', label: parsed.rawQuery, sub: '智慧條件' });
+                    onApplySmartQuery(parsed);
+                  }}
+                  onKeepPlain={(q) => {
+                    setIsOpen(false);
+                    onSubmitKeyword?.(q);
+                  }}
+                />
+              )}
+              <MapSearchResultsSection
+                searchResults={searchResults}
+                highlightIdx={highlightIdx}
+                setHighlightIdx={setHighlightIdx}
+                handleChooseItem={handleChooseItem}
+                debouncedQuery={debouncedQuery}
+                renderExternalSearchBlock={renderExternalSearchBlock}
+              />
+            </div>
           )}
         </div>
       )}

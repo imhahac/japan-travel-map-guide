@@ -4,7 +4,8 @@ import path from 'path';
 import { spotMatchesContextScene } from '../../src/utils/contextModes.js';
 import { buildSpotPopupHtml } from '../../src/utils/mapMarkers.js';
 import { mergeImportedCollectionsJson, exportCollectionsJson } from '../../src/utils/collectionsStorage.js';
-import { isPreciseJapaneseAddress } from '../../scripts/scrapers/crawl_tabelog.js';
+import { isPreciseJapaneseAddress, filterRecordsByPrefectures, isPrefectureConsistent } from '../../scripts/scrapers/crawl_tabelog.js';
+import airportsData from '../../src/data/airports.json';
 
 const spots = JSON.parse(fs.readFileSync(path.resolve('src/data/spots.json'), 'utf8'));
 const stations = JSON.parse(fs.readFileSync(path.resolve('src/data/station_master.json'), 'utf8'));
@@ -110,5 +111,49 @@ describe('Deep Code Review 防回歸守門測試', () => {
     expect(imported.importedTaxReceipts).toHaveLength(1);
     expect(imported.importedTaxReceipts[0].id).toBe('rcpt-test-1');
     expect(imported.importedTaxReceipts[0].estimatedNetRefundJpy).toBe(1000);
+  });
+
+  it('8. airports.json 全部 33 座台灣直飛機場之 cityHubStations 皆須真實存在於 station_master.json，離島無鐵道標記正確', () => {
+    const stationNames = new Set(stations.map((s) => s.name));
+    expect(airportsData.length).toBeGreaterThanOrEqual(25);
+    const seenCodes = new Set();
+    const missingHubs = [];
+    for (const ap of airportsData) {
+      expect(seenCodes.has(ap.code)).toBe(false);
+      seenCodes.add(ap.code);
+      expect(ap.lat).toBeGreaterThanOrEqual(24);
+      expect(ap.lat).toBeLessThanOrEqual(46);
+      expect(ap.lng).toBeGreaterThanOrEqual(122);
+      expect(ap.lng).toBeLessThanOrEqual(146.5);
+      for (const hub of ap.cityHubStations || []) {
+        if (!stationNames.has(hub)) missingHubs.push(`${ap.code}:${hub}`);
+      }
+    }
+    expect(missingHubs).toEqual([]);
+    const isg = airportsData.find((a) => a.code === 'ISG');
+    const shi = airportsData.find((a) => a.code === 'SHI');
+    expect(isg?.hasRail).toBe(false);
+    expect(shi?.hasRail).toBe(false);
+    expect(isg?.cityHubStations).toEqual([]);
+    expect(shi?.cityHubStations).toEqual([]);
+  });
+
+  it('9. filterRecordsByPrefectures 支援完整繁日異體字（県/縣、沖縄/沖繩、広島/廣島等）篩選待辦清單', () => {
+    const sample = [
+      { tabelogId: '1', prefecture: '沖繩縣' },
+      { tabelogId: '2', prefecture: '広島県' },
+      { tabelogId: '3', prefecture: '東京都' }
+    ];
+    expect(filterRecordsByPrefectures(sample, '沖繩縣,廣島縣').map((r) => r.tabelogId)).toEqual(['1', '2']);
+    expect(filterRecordsByPrefectures(sample, '沖繩縣,広島縣').map((r) => r.tabelogId)).toEqual(['1', '2']);
+    expect(filterRecordsByPrefectures(sample, '').length).toBe(3);
+
+    // 確認 isPrefectureConsistent 正確匹配 5 大繁日異體字都道府縣
+    expect(isPrefectureConsistent('沖繩縣', '日本、〒900-0015 沖縄県那覇市久茂地1-1-1')).toBe(true);
+    expect(isPrefectureConsistent('靜岡縣', '日本、〒420-0852 静岡県静岡市葵区紺屋町1-1')).toBe(true);
+    expect(isPrefectureConsistent('廣島縣', '日本、〒730-0031 広島県広島市中区紙屋町1-1')).toBe(true);
+    expect(isPrefectureConsistent('德島縣', '日本、〒770-0831 徳島県徳島市寺島本町西1-1')).toBe(true);
+    expect(isPrefectureConsistent('鹿兒島縣', '日本、〒892-0842 鹿児島県鹿児島市東千石町1-1')).toBe(true);
+    expect(isPrefectureConsistent('沖繩縣', '日本、〒100-0005 東京都千代田区丸の内1-1')).toBe(false);
   });
 });

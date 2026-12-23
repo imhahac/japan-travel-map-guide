@@ -200,6 +200,7 @@ export function loadCollectionsState() {
                 spotIds,
                 notes: cleanNotes,
                 schedule: sanitizeScheduleMap(g.schedule, new Set(spotIds)),
+                tripStartDate: typeof g.tripStartDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.tripStartDate) ? g.tripStartDate : '',
                 createdAt: g.createdAt || new Date().toISOString()
               };
             });
@@ -614,5 +615,15 @@ export function toggleVisitedSpot(state, spotId) {
   return {
     ...state,
     visitedIds: exists ? current.filter((id) => id !== spotId) : [...current, spotId]
+  };
+}
+
+export function setGroupTripStartDate(state, groupId, rawDate = '') {
+  const clean = typeof rawDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawDate.trim())
+    ? rawDate.trim()
+    : '';
+  return {
+    ...state,
+    groups: state.groups.map((g) => (g.id === groupId ? { ...g, tripStartDate: clean } : g))
   };
 }

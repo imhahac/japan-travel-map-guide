@@ -446,6 +446,7 @@ async function generate() {
   }
 
   const categoryCounts = { all: allSpots.length };
+  const prefectureCategoryCounts = {};
   const subcategoryCountsByCategory = { all: {} };
   const brandCountsByScope = { 'all::all': {} };
   const cuisineCountsByScope = {};
@@ -490,6 +491,18 @@ async function generate() {
 
     // Precompute counts for instant UI before shards are loaded
     categoryCounts[spot.category] = (categoryCounts[spot.category] || 0) + 1;
+    if (spot.prefecture) {
+      if (!prefectureCategoryCounts[spot.prefecture]) {
+        prefectureCategoryCounts[spot.prefecture] = { total: 0, hotel: 0, food: 0, tabelog: 0, shop: 0, cvs: 0 };
+      }
+      const pc = prefectureCategoryCounts[spot.prefecture];
+      pc.total += 1;
+      if (spot.category === '飯店') pc.hotel += 1;
+      else if (spot.category === '美食餐廳') pc.food += 1;
+      else if (spot.category === 'Tabelog名店') pc.tabelog += 1;
+      else if (spot.category === '購物藥妝') pc.shop += 1;
+      else if (spot.category === '便利商店') pc.cvs += 1;
+    }
 
     if (spot.subcategory) {
       subcategoryCountsByCategory.all[spot.subcategory] =
@@ -557,13 +570,30 @@ async function generate() {
   }
 
   // Lean stations list without massive spotIds arrays for meta_index.json
-  const leanStations = stations.map(({ spotIds: _sids, ...rest }) => rest);
+  const leanStations = stations.map(({ spotIds: _sids, ...rest }) => {
+    const out = {
+      name: rest.name,
+      prefecture: rest.prefecture,
+      region: rest.region,
+      line: rest.line,
+      lat: typeof rest.lat === 'number' ? Number(rest.lat.toFixed(5)) : rest.lat,
+      lng: typeof rest.lng === 'number' ? Number(rest.lng.toFixed(5)) : rest.lng,
+      count: rest.count
+    };
+    if (rest.hotelCount) out.hotelCount = rest.hotelCount;
+    if (rest.foodCount) out.foodCount = rest.foodCount;
+    if (rest.nameJa && rest.nameJa !== rest.name.replace(/站$/, '駅')) {
+      out.nameJa = rest.nameJa;
+    }
+    return out;
+  });
 
   const metaIndex = {
     version: 2,
     generatedAt: new Date().toISOString(),
     totalSpots: allSpots.length,
     categoryCounts,
+    prefectureCategoryCounts,
     subcategoryCountsByCategory,
     brandCountsByScope,
     cuisineCountsByScope,

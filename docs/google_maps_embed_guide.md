@@ -1,6 +1,6 @@
 # Google Maps 雙無上限免費整合與安全隔離設定指南 ($0 Embed + Place ID)
 
-> **適用版本**：`v0.5.0`（2026-12-21 最新修訂，已納入嚴格 CSP `frame-src` 白名單與最新 Tabelog 擴編規模）
+> **適用版本**：`v0.5.0`（2026-12-23 最新修訂，已納入嚴格 CSP `frame-src` 白名單與最新 Tabelog 擴編規模）
 >
 > **核心原則**：前端底圖永久維持 **`MapLibre GL 6 + OpenFreeMap 3D + 日本國土地理院 (GSI)`**；透過 Google Maps Platform 中兩項 **No-Cost / Unlimited（$0 無次數上限）** 服務補強站內 360° 街景預覽與精準商家卡：
 > 1. **`Maps Embed API`**：無限免費嵌入 `360° 街頭實景 (streetview)` 與 `官方商家卡 (place)`。
@@ -32,7 +32,7 @@ GOOGLE_PLACES_ID_API_KEY="AIza..." node scripts/enrich_google_place_ids.js --cat
 ```
 
 ### 2. 高價值獨立名店雙驗模式（`--verify-pro`，嚴控 5,000/月免費額度內）
-針對 `Tabelog名店` (`1,796` 上架 / `1,797` 種子) 與 `米其林餐廳` (`1,068`) 共約 2,860 間高單價餐廳，可使用 `--verify-pro` 加驗回傳 `displayName`（僅比對相似度後立即丟棄名稱、遵守 ToS 只儲存 `placeId`，單次執行硬鎖上限 4,500 次）：
+針對 `Tabelog名店` (`2,530`) 與 `米其林餐廳` (`1,068`) 共約 3,600 間高單價餐廳，可使用 `--verify-pro` 加驗回傳 `displayName`（僅比對相似度後立即丟棄名稱、遵守 ToS 只儲存 `placeId`，單次執行硬鎖上限 4,500 次）：
 ```bash
 GOOGLE_PLACES_ID_API_KEY="AIza..." node scripts/enrich_google_place_ids.js --verify-pro --categories=Tabelog名店,米其林餐廳 --limit=2500
 ```

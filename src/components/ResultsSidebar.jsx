@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useMemo } from 'react';
 import { RefreshCw, SlidersHorizontal, ChevronLeft, ArrowUp, Crosshair } from 'lucide-react';
 import CategoryFilter from './CategoryFilter';
 import RegionHierarchyFilter from './RegionHierarchyFilter';
@@ -7,13 +7,16 @@ import SpotInspector from './SpotInspector';
 import EmptyStateRescue from './EmptyStateRescue';
 import ActiveFiltersStrip from './ActiveFiltersStrip';
 import SidebarBanners from './SidebarBanners';
+import JstAdvisorBar from './JstAdvisorBar';
 import { calculateDistance } from '../utils/geo.js';
 import { getContextualFeatureDefs } from '../utils/features.js';
 import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
 import { formatDistanceWalk, isMobileViewport } from '../utils/nearby.js';
 import { buildTransitHopUrl } from '../utils/navigation.js';
+import { isSubHubAirport } from '../utils/airports.js';
 
 export default function ResultsSidebar({
+  metaIndex = null,
   filters,
   isFiltersExpanded,
   onToggleFiltersExpanded,
@@ -27,6 +30,8 @@ export default function ResultsSidebar({
   visibleSpots,
   multiStopRouteData,
   combinedSpots,
+  stations = [],
+  savedHotels = [],
   collectionsState,
   activeGroup,
   sharedPreview,
@@ -60,6 +65,9 @@ export default function ResultsSidebar({
   onToggleFavoritesOnly,
   onSelectCollectionGroup,
   onOptimizeRoute,
+  onSetTripStartDate,
+  onOpenLivingHelper,
+  onApplyJstPreset,
   onCloseSharedPreview,
   onImportSharedPreview,
   onOpenCollectionsModal,
@@ -123,6 +131,32 @@ export default function ResultsSidebar({
   const savedScrollTopRef = useRef(0);
   const wasInspectorOpenRef = useRef(false);
 
+  const smartRelaxHints = useMemo(() => {
+    if (inBoundsSpots.length > 0 || showFavoritesOnly || !Array.isArray(combinedSpots) || combinedSpots.length === 0) {
+      return null;
+    }
+    const baseMatch = (s) => {
+      if (selectedCategory !== 'all' && s.category !== selectedCategory) return false;
+      if (selectedSubcategory !== 'all' && s.subcategory !== selectedSubcategory) return false;
+      if (selectedBrand !== 'all' && s.brand !== selectedBrand) return false;
+      if (selectedCuisine !== 'all' && s.cuisine !== selectedCuisine) return false;
+      if (selectedRegion !== '全部地區' && s.region !== selectedRegion) return false;
+      if (selectedPrefecture !== '全部都道府縣' && s.prefecture !== selectedPrefecture) return false;
+      return true;
+    };
+    const walkCount = walkFilter !== 'all'
+      ? combinedSpots.filter((s) => baseMatch(s)).length
+      : 0;
+    const openNowCount = openNowOnly
+      ? combinedSpots.filter((s) => baseMatch(s)).length
+      : 0;
+    return { walkCount, openNowCount };
+  }, [
+    inBoundsSpots.length, showFavoritesOnly, combinedSpots,
+    selectedCategory, selectedSubcategory, selectedBrand, selectedCuisine,
+    selectedRegion, selectedPrefecture, walkFilter, openNowOnly
+  ]);
+
   useLayoutEffect(() => {
     const isInspectorOpen = Boolean(activeSelectedSpot);
     if (wasInspectorOpenRef.current && !isInspectorOpen && cardListRef.current && savedScrollTopRef.current > 0) {
@@ -163,6 +197,8 @@ export default function ResultsSidebar({
             key={activeSelectedSpot?.id || 'none'}
             spot={activeSelectedSpot}
             allSpots={combinedSpots}
+            stations={stations}
+            savedHotels={savedHotels}
             selectedStation={selectedStation}
             activeGroup={activeGroup}
             sharedPreview={sharedPreview}
@@ -183,6 +219,7 @@ export default function ResultsSidebar({
             onOpenEmbedPreview={onOpenEmbedPreview}
             onOpenPhrasebook={onOpenPhrasebook}
             onOpenCurrencyModal={onOpenCurrencyModal}
+            onOpenLivingHelper={onOpenLivingHelper}
             canNavigatePrev={selectedSpotNavIndex > 0}
             canNavigateNext={selectedSpotNavIndex >= 0 && selectedSpotNavIndex < inBoundsSpots.length - 1}
             onNavigateSpot={onNavigateSpot}
@@ -218,6 +255,12 @@ export default function ResultsSidebar({
             </button>
           </div>
         </div>
+
+        {onApplyJstPreset && (
+          <div style={{ marginTop: '0.35rem' }}>
+            <JstAdvisorBar compact onApplyPreset={onApplyJstPreset} />
+          </div>
+        )}
 
         <div className="context-scene-strip" role="group" aria-label="旅途情境與即時營業快篩">
           <button
@@ -342,6 +385,7 @@ export default function ResultsSidebar({
         )}
 
         <SidebarBanners
+          metaIndex={metaIndex}
           sharedPreview={sharedPreview}
           showFavoritesOnly={showFavoritesOnly}
           collectionsState={collectionsState}
@@ -354,7 +398,11 @@ export default function ResultsSidebar({
           onChangeRouteTravelMode={setRouteTravelMode}
           multiStopRouteData={multiStopRouteData}
           combinedSpots={combinedSpots}
+          stations={stations}
           onOptimizeRoute={onOptimizeRoute}
+          onSetTripStartDate={onSetTripStartDate}
+          onOpenLivingHelper={onOpenLivingHelper}
+          onSelectSpot={handleSelectSpotWithScrollSave}
           onCloseSharedPreview={onCloseSharedPreview}
           onImportSharedPreview={onImportSharedPreview}
           onOpenCollectionsModal={onOpenCollectionsModal}
@@ -367,6 +415,44 @@ export default function ResultsSidebar({
           selectedStation={selectedStation}
           onClearStation={() => setSelectedStation(null)}
           onSelectStationByName={onSelectStationByName}
+          onAirportQuickAction={(action, apInfo, hasTabelog) => {
+            const clearStaleFilters = () => {
+              setSearchQuery('');
+              setWalkFilter('all');
+              setContextScene('all');
+              setOpenNowOnly(false);
+              setSelectedSubcategory('all');
+              setSelectedBrand('all');
+              setSelectedCuisine('all');
+              setSelectedFeatures([]);
+            };
+            if (action === 'hotel' && apInfo.cityHubStations?.[0]) {
+              const found = onSelectStationByName?.(apInfo.cityHubStations[0]);
+              if (found === false) return;
+              clearStaleFilters();
+              setSelectedCategory('飯店');
+            } else if (action === 'taxfree' && apInfo.prefecture) {
+              const subHub = isSubHubAirport(apInfo);
+              clearStaleFilters();
+              setSelectedStation(null);
+              onSelectPrefectureAndFly?.(apInfo.prefecture, apInfo.region, subHub ? { skipFly: true } : undefined);
+              if (subHub && typeof apInfo.lat === 'number' && typeof apInfo.lng === 'number') {
+                mapControlsRef.current?.flyTo?.(apInfo.lat, apInfo.lng, 11);
+              }
+              setSelectedCategory('購物藥妝');
+              setSelectedFeatures(['zero_tax_fee']);
+            } else if (action === 'dining' && apInfo.prefecture) {
+              const subHub = isSubHubAirport(apInfo);
+              clearStaleFilters();
+              setSelectedStation(null);
+              onSelectPrefectureAndFly?.(apInfo.prefecture, apInfo.region, subHub ? { skipFly: true } : undefined);
+              if (subHub && typeof apInfo.lat === 'number' && typeof apInfo.lng === 'number') {
+                mapControlsRef.current?.flyTo?.(apInfo.lat, apInfo.lng, 11);
+              }
+              setSelectedCategory(hasTabelog ? 'Tabelog名店' : '美食餐廳');
+            }
+            setHasUserInteracted(true);
+          }}
           externalPins={externalPins}
           onClearExternalPins={() => {
             setExternalPins([]);
@@ -550,6 +636,7 @@ export default function ResultsSidebar({
             selectedStation={selectedStation}
             contextScene={contextScene}
             openNowOnly={openNowOnly}
+            smartRelaxHints={smartRelaxHints}
             isSidebarSearchingExternal={isSidebarSearchingExternal}
             sidebarExternalResults={sidebarExternalResults}
             sidebarExternalError={sidebarExternalError}

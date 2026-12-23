@@ -123,20 +123,30 @@ export function useMapOverlays({
     stationMarkerRef.current = null;
     if (!map || !selectedStation || typeof selectedStation.lat !== 'number' || typeof selectedStation.lng !== 'number') return;
 
-    const popup = new maplibregl.Popup({ offset: 22 }).setHTML(`
+    const isAirport = Boolean(selectedStation.code);
+    const popupHtml = isAirport
+      ? `
+      <div style="font-family: inherit; padding: 6px; text-align: center;">
+        <div style="font-size: 11px; color: #2563eb; font-weight: 700;">台灣直飛機場</div>
+        <div style="font-size: 16px; font-weight: 800; color: var(--text-main);">${escapeHtml(selectedStation.name)} (${escapeHtml(selectedStation.code)})</div>
+        ${selectedStation.transitSummary ? `<div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.35;">${escapeHtml(selectedStation.transitSummary)}</div>` : ''}
+      </div>
+    `
+      : `
       <div style="font-family: inherit; padding: 6px; text-align: center;">
         <div style="font-size: 11px; color: var(--accent-amber, #b45309); font-weight: 700;">主要樞紐車站</div>
         <div style="font-size: 17px; font-weight: 800; color: var(--text-main);">${escapeHtml(selectedStation.name)}</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">生活圈內有 ${Number(selectedStation.count) || 0} 間周邊飯店 / 店家</div>
       </div>
-    `);
+    `;
+    const popup = new maplibregl.Popup({ offset: 22 }).setHTML(popupHtml);
 
     stationMarkerRef.current = new maplibregl.Marker({ element: createStationPinElement() })
       .setLngLat([selectedStation.lng, selectedStation.lat])
       .setPopup(popup)
       .addTo(map);
 
-    map.flyTo({ center: [selectedStation.lng, selectedStation.lat], zoom: 15, duration: 1100 });
+    map.flyTo({ center: [selectedStation.lng, selectedStation.lat], zoom: isAirport ? 11 : 15, duration: 1100 });
   }, [selectedStation, mapRef, stationMarkerRef, mapRetryCount]);
 
   // External Place DOM Markers

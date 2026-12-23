@@ -15,6 +15,7 @@ export default function EmptyStateRescue({
   selectedStation,
   contextScene = 'all',
   openNowOnly = false,
+  smartRelaxHints = null,
   isSidebarSearchingExternal,
   sidebarExternalResults = [],
   sidebarExternalError = '',
@@ -179,7 +180,7 @@ export default function EmptyStateRescue({
             onClick={onResetWalkFilter}
             className="rescue-suggestion-btn"
           >
-            <span>⚡ 放寬步行時間限制（不限距離）</span>
+            <span>⚡ 放寬步行時間限制（不限距離{smartRelaxHints?.walkCount > 0 ? ` · 約 ${smartRelaxHints.walkCount} 處` : ''}）</span>
           </button>
         )}
         {selectedPrefecture !== '全部都道府縣' && (
@@ -233,7 +234,7 @@ export default function EmptyStateRescue({
             onClick={onResetOpenNow}
             className="rescue-suggestion-btn"
           >
-            <span>🕒 顯示含非當前時段之所有門市</span>
+            <span>🕒 顯示含非當前時段／未附時間之門市{smartRelaxHints?.openNowCount > 0 ? `（約 ${smartRelaxHints.openNowCount} 處）` : ''}</span>
           </button>
         )}
       </div>

@@ -35,8 +35,9 @@ describe('Phase 4 Acceptance Tests: Contextual Features, 7 Airports & Verified D
     expect(spotMatchesFeatures(toyoko, ['free_breakfast', 'public_bath'])).toBe(false);
   });
 
-  it('2. 日本 7 大國際機場資料應完整包含合法日本座標、分片代碼與進市區接駁資訊，且可被地圖搜尋命中', () => {
-    expect(airports).toHaveLength(7);
+  it('2. 日本主要國際機場與台灣直飛航點資料應完整包含合法日本座標、分片代碼與進市區接駁資訊，且可被地圖搜尋命中', () => {
+    expect(airports.length).toBeGreaterThanOrEqual(7);
+    expect(airports.filter((a) => a.isFeatured)).toHaveLength(7);
     const codes = airports.map((a) => a.code);
     expect(codes).toEqual(expect.arrayContaining(['NRT', 'HND', 'KIX', 'CTS', 'OKA', 'FUK', 'NGO']));
 

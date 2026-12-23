@@ -1,0 +1,741 @@
+/* === 日本在地生活圈智慧工具樣式（支援亮／暗黑模式） === */
+
+/* 1. 語音搜尋按鈕 */
+.voice-search-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.voice-lang-toggle-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-mic-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.voice-mic-btn:hover {
+  background: var(--bg-page);
+  color: var(--primary-text, var(--primary));
+}
+
+.voice-mic-btn.listening {
+  background: #fee2e2;
+  color: #dc2626;
+  animation: living-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes living-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* 2. 自然語言智慧解析預覽列 */
+.smart-query-preview-box {
+  margin: 0.45rem 0.55rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.06));
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.smart-query-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.smart-query-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary-text, #1d4ed8);
+}
+
+.smart-query-plain-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.smart-query-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.smart-query-chip {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--primary-text, #1d4ed8);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+}
+
+.smart-query-chip.is-keyword {
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.smart-query-apply-btn {
+  border: none;
+  border-radius: 8px;
+  background: var(--primary, #00489d);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.42rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* 3. JST 日本當下時段智慧推薦條 */
+.jst-advisor-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.jst-advisor-bar.is-compact {
+  padding: 0.4rem 0.55rem;
+}
+
+.jst-advisor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.jst-advisor-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.79rem;
+  color: var(--text-main);
+}
+
+.jst-clock-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+[data-theme='dark'] .jst-clock-pill {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+.jst-holiday-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.jst-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary-text, var(--primary));
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  cursor: pointer;
+}
+
+.jst-daypart-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.jst-daypart-tab {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jst-daypart-tab.active {
+  background: var(--primary, #00489d);
+  color: #ffffff;
+  border-color: var(--primary, #00489d);
+}
+
+.jst-advisor-summary {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.jst-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.jst-preset-btn {
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  background: rgba(37, 99, 235, 0.06);
+  color: var(--text-main);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jst-preset-btn:hover {
+  border-color: var(--primary, #00489d);
+  color: var(--primary-text, #1d4ed8);
+}
+
+/* 4. 7 維度生活圈便利度雷達圖 */
+.living-radar-loading {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 0.65rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.living-radar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.living-radar-svg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.radar-grid-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.radar-grid-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.radar-axis-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--text-main);
+}
+
+.living-radar-score-summary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.living-radar-score-summary .score-max {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.living-grade-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #2563eb;
+}
+.living-grade-pill.grade-s { background: #b45309; }
+.living-grade-pill.grade-a { background: #16a34a; }
+.living-grade-pill.grade-b { background: #2563eb; }
+.living-grade-pill.grade-c { background: #d97706; }
+.living-grade-pill.grade-d { background: #64748b; }
+
+.living-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-main);
+}
+
+.living-radar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.living-radar-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.living-radar-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 48px;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.dim-label {
+  color: var(--text-main);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dim-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+.dim-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #0ea5e9);
+}
+
+.dim-val {
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-spot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary-text, #2563eb);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.living-radar-footnote {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 5. 回飯店順路補給 */
+.detour-supply-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.detour-supply-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #047857;
+}
+
+[data-theme='dark'] .detour-supply-title {
+  color: #6ee7b7;
+}
+
+.detour-hotel-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.detour-meta-line,
+.detour-empty-msg {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.detour-supply-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detour-item-btn {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-main);
+  border-radius: 7px;
+  padding: 0.32rem 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.detour-kind {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.detour-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detour-extra {
+  font-size: 0.67rem;
+  color: #d97706;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.detour-gmaps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: #059669;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* 6. 智慧行程健檢條 */
+.itinerary-health-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.48rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.71rem;
+  color: var(--text-main);
+}
+
+.health-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.health-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.health-optimize-btn {
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+}
+
+[data-theme='dark'] .health-optimize-btn {
+  color: #c4b5fd;
+}
+
+.health-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+}
+
+.health-date-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 600;
+}
+
+.health-date-input {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.71rem;
+}
+
+.health-date-hint {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+
+.health-warning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.health-warning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.28rem;
+  color: #b45309;
+  font-size: 0.69rem;
+  line-height: 1.3;
+}
+
+[data-theme='dark'] .health-warning-item {
+  color: #fcd34d;
+}
+
+/* 7. 在地生活圈小幫手 Bottom Sheet / Modal */
+.living-helper-backdrop {
+  align-items: flex-end;
+}
+
+.living-helper-sheet {
+  width: min(520px, 100%);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 16px 16px 0 0;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+@media (min-width: 720px) {
+  .living-helper-backdrop {
+    align-items: center;
+  }
+  .living-helper-sheet {
+    border-radius: 16px;
+    padding: 1.15rem;
+  }
+}
+
+.living-helper-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.living-helper-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.living-helper-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.living-helper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+@media (max-width: 480px) {
+  .living-helper-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.living-helper-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+
+.living-helper-tile:hover {
+  border-color: var(--primary, #00489d);
+}
+
+.tile-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary-text, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tile-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tile-desc {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.living-helper-internal-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.living-helper-action-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* 8. 手機端一鍵生活圈動作列 */
+.mobile-living-quick-bar {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 0.5rem;
+  max-width: calc(100vw - 1.2rem);
+  scrollbar-width: none;
+}
+
+.mobile-living-quick-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-quick-pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.compare-radar-wrap {
+  padding: 0.5rem 0.9rem 0.25rem;
+}

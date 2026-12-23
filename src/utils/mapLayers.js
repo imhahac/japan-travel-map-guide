@@ -1,5 +1,23 @@
+import airportsData from '../data/airports.json';
+
+const TW_AIRPORTS_GEOJSON = {
+  type: 'FeatureCollection',
+  features: airportsData.map((ap) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [ap.lng, ap.lat] },
+    properties: {
+      code: ap.code,
+      name: ap.name,
+      isFeatured: Boolean(ap.isFeatured),
+      hasRail: Boolean(ap.hasRail),
+      twDeps: Array.isArray(ap.twDepartures) ? ap.twDepartures.join(' / ') : '',
+      transitSummary: ap.transitSummary || ''
+    }
+  }))
+};
+
 /**
- * 統一於 MapLibre GL style.load 時掛載步行生活圈、路線軌跡、Supercluster 聚類與 Hover 圓環圖層
+ * 統一於 MapLibre GL style.load 時掛載步行生活圈、路線軌跡、Supercluster 聚類、台灣直飛機場圖層與 Hover 圓環圖層
  */
 export function attachCustomMapLayers(map, {
   walkingCirclesRef,
@@ -54,6 +72,52 @@ export function attachCustomMapLayers(map, {
         'line-dasharray': [3, 2]
       }
     });
+  }
+
+  // 2.5 Taiwan Direct-Flight Airports Layer (mounted BELOW spots/clusters so spot clicks & pins stay on top)
+  if (!map.getSource('tw-airports-source')) {
+    const hasGlyphs =
+      appliedStyleKeyRef.current !== 'offline_geojson' &&
+      (typeof map.getStyle !== 'function' || Boolean(map.getStyle()?.glyphs));
+    const isDarkStyle = appliedStyleKeyRef.current === 'dark' || appliedStyleKeyRef.current === 'gsi_photo';
+    map.addSource('tw-airports-source', {
+      type: 'geojson',
+      data: TW_AIRPORTS_GEOJSON
+    });
+    map.addLayer({
+      id: 'tw-airports-circle',
+      type: 'circle',
+      source: 'tw-airports-source',
+      maxzoom: 9.2,
+      paint: {
+        'circle-color': ['case', ['get', 'isFeatured'], '#0284c7', '#4f46e5'],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['get', 'isFeatured'], 6, 4.5], 8, ['case', ['get', 'isFeatured'], 10, 8]],
+        'circle-stroke-width': 2.2,
+        'circle-stroke-color': '#ffffff',
+        'circle-opacity': 0.94
+      }
+    });
+    if (hasGlyphs) {
+      map.addLayer({
+        id: 'tw-airports-label',
+        type: 'symbol',
+        source: 'tw-airports-source',
+        maxzoom: 9.2,
+        layout: {
+          'text-field': ['get', 'code'],
+          'text-size': 10,
+          'text-font': ['Noto Sans Bold'],
+          'text-offset': [0, 1.35],
+          'text-anchor': 'top',
+          'text-allow-overlap': false
+        },
+        paint: {
+          'text-color': isDarkStyle ? '#f8fafc' : '#0f172a',
+          'text-halo-color': isDarkStyle ? 'rgba(15, 23, 42, 0.88)' : '#ffffff',
+          'text-halo-width': 1.5
+        }
+      });
+    }
   }
 
   // 3. Spots Supercluster source & WebGL GPU layers

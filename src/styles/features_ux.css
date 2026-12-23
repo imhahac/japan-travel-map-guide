@@ -350,13 +350,18 @@
 }
 
 [data-theme='dark'] .welcome-cat-icon {
-  background: color-mix(in srgb, var(--cat-color, #60a5fa) 22%, transparent) !important;
-  color: var(--cat-color, #93c5fd) !important;
+  background: color-mix(in srgb, var(--cat-color-dark, var(--cat-color, #60a5fa)) 22%, transparent) !important;
+  color: var(--cat-color-dark, var(--cat-color, #93c5fd)) !important;
 }
 
 [data-theme='dark'] .welcome-cat-count {
   background: rgba(59, 130, 246, 0.16) !important;
   color: #93c5fd !important;
+}
+
+.welcome-airport-pill:hover {
+  border-color: var(--primary, #00489d) !important;
+  color: var(--primary-text, #2563eb) !important;
 }
 
 /* === v0.4.3 Cuisine Taxonomy Tier 3 & Card Badges === */

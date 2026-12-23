@@ -141,7 +141,7 @@ const JP_DAY_CHARS = ['日', '月', '火', '水', '木', '金', '土'];
 const ZH_DAY_LIST = ['日', '一', '二', '三', '四', '五', '六'];
 
 // 2025-2027 日本國民の祝日・振替休日清單（YYYY-MM-DD JST）
-const JP_NATIONAL_HOLIDAYS = new Set([
+export const JP_NATIONAL_HOLIDAYS = new Set([
   // 2025
   '2025-01-01', '2025-01-13', '2025-02-11', '2025-02-23', '2025-02-24', '2025-03-20',
   '2025-04-29', '2025-05-03', '2025-05-04', '2025-05-05', '2025-05-06', '2025-07-21',
@@ -158,7 +158,7 @@ const JP_NATIONAL_HOLIDAYS = new Set([
 
 const HARD_AMBIGUOUS_REGEX = /(施設に準|館內施設|休館|休業いたします|臨時休業|売り切れ|售完|以門市|以現場|未定|check[- ]?in|check[- ]?out|チェックイン|チェックアウト|入住|退房)/i;
 const IRREGULAR_HOLIDAY_NOTE_REGEX = /(不定休|※)/;
-const CLOSING_SOON_WINDOW_MINS = 30;
+export const CLOSING_SOON_WINDOW_MINS = 30;
 
 function parseTimeToMins(hhmm) {
   const m = String(hhmm || '').match(/^(\d{1,2}):(\d{2})$/);
@@ -169,7 +169,7 @@ function parseTimeToMins(hhmm) {
   return h * 60 + min;
 }
 
-function getJapanClockInfo(nowDate = new Date()) {
+export function getJapanClockInfo(nowDate = new Date()) {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Tokyo',
@@ -210,7 +210,7 @@ function normalizeDayToken(ch) {
   return jaOrder.indexOf(ch);
 }
 
-function matchesDaySpec(dayPrefix, dayIndex, isHoliday = false) {
+export function matchesDaySpec(dayPrefix, dayIndex, isHoliday = false) {
   if (!dayPrefix) return true;
   if (/每日|年中無休|全日|Mo-Su/i.test(dayPrefix)) return true;
   if (isHoliday && /祝休|祝公休|祝除|除祝/.test(dayPrefix)) return false;
@@ -234,7 +234,7 @@ function matchesDaySpec(dayPrefix, dayIndex, isHoliday = false) {
   return dayPrefix.includes(zhOrder[monBased]) || dayPrefix.includes(jaOrder[monBased]);
 }
 
-function extractSpansWithLastOrder(body) {
+export function extractSpansWithLastOrder(body) {
   const spans = [];
   // Match time spans plus optional immediate (L.O. HH:MM) / ラストオーダー HH:MM tail before next span
   const spanRegex = /(\d{1,2}:\d{2})\s*[～〜~-]\s*(翌)?(\d{1,2}:\d{2})(?:\s*[（(]?\s*(?:L\.?O\.?|ラストオーダー)\s*[:：]?\s*(翌)?(\d{1,2}:\d{2})\s*[）)]?)?/gi;

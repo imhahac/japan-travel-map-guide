@@ -476,6 +476,18 @@
   color: #86efac;
 }
 
+.airport-mode-badge {
+  background: rgba(22, 101, 52, 0.12);
+  color: inherit;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .airport-mode-badge {
+  background: rgba(134, 239, 172, 0.16);
+}
+
 .banner-reset-btn {
   background: none;
   border: none;

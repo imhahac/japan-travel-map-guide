@@ -5,6 +5,8 @@
  */
 
 import { BRANDS_REGISTRY } from '../constants/taxonomy.js';
+import airportsData from '../data/airports.json';
+import { formatAirportShortName } from './airports.js';
 
 const BRAND_PIN_COLOR_MAP = BRANDS_REGISTRY.reduce((acc, b) => {
   if (b?.id && b?.color) acc[b.id] = b.color;
@@ -248,13 +250,11 @@ export const JAPAN_OFFLINE_STATIONS_GEOJSON = {
     { type: 'Feature', properties: { name: '広島站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [132.4754, 34.3977] } },
     { type: 'Feature', properties: { name: '博多站', kind: 'hub' }, geometry: { type: 'Point', coordinates: [130.4207, 33.5897] } },
     { type: 'Feature', properties: { name: '縣廳前/那霸', kind: 'hub' }, geometry: { type: 'Point', coordinates: [127.6793, 26.2143] } },
-    { type: 'Feature', properties: { name: 'NRT 成田機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [140.3929, 35.7720] } },
-    { type: 'Feature', properties: { name: 'HND 羽田機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [139.7798, 35.5494] } },
-    { type: 'Feature', properties: { name: 'KIX 關西機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [135.2442, 34.4347] } },
-    { type: 'Feature', properties: { name: 'CTS 新千歲機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [141.6923, 42.7752] } },
-    { type: 'Feature', properties: { name: 'OKA 那霸機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [127.6464, 26.2064] } },
-    { type: 'Feature', properties: { name: 'FUK 福岡機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [130.4510, 33.5859] } },
-    { type: 'Feature', properties: { name: 'NGO 中部國際機場', kind: 'airport' }, geometry: { type: 'Point', coordinates: [136.8054, 34.8584] } }
+    ...airportsData.map((ap) => ({
+      type: 'Feature',
+      properties: { name: `${ap.code} ${formatAirportShortName(ap.name)}`, kind: 'airport' },
+      geometry: { type: 'Point', coordinates: [Number(ap.lng.toFixed(4)), Number(ap.lat.toFixed(4))] }
+    }))
   ]
 };
 
@@ -292,9 +292,10 @@ export function buildOfflineFallbackStyle(isDark = false) {
         id: 'offline-stations-circle',
         type: 'circle',
         source: 'jp-offline-stations',
+        filter: ['!=', ['get', 'kind'], 'airport'],
         paint: {
-          'circle-radius': ['case', ['==', ['get', 'kind'], 'airport'], 5.5, 4.2],
-          'circle-color': ['case', ['==', ['get', 'kind'], 'airport'], '#f59e0b', '#2563eb'],
+          'circle-radius': 4.2,
+          'circle-color': '#2563eb',
           'circle-stroke-width': 1.5,
           'circle-stroke-color': isDark ? '#0f172a' : '#ffffff'
         }

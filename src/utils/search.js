@@ -1,4 +1,5 @@
 import { CATEGORIES, SUBCATEGORIES_MAP, BRANDS_REGISTRY } from '../constants/taxonomy.js';
+import { resolveColloquialAlias } from './searchAliases.js';
 
 // 常見日文漢字 / 繁體中文對應標準化表，讓使用者輸入繁中（如 淺草、澀谷、橫濱、拉麵）也能精準搜尋日文店名
 const CHAR_NORMALIZE_MAP = {
@@ -147,7 +148,7 @@ const ROMAJI_TO_JA_ALIASES = {
 
 function matchesTokenOrRomaji(text, token) {
   if (text.includes(token)) return true;
-  const jaAlias = ROMAJI_TO_JA_ALIASES[token];
+  const jaAlias = ROMAJI_TO_JA_ALIASES[token] || resolveColloquialAlias(token);
   return jaAlias ? text.includes(jaAlias) : false;
 }
 
@@ -371,6 +372,35 @@ const ALL_PREFECTURES = Object.entries(REGION_PREFECTURE_MAP).flatMap(([region, 
   }))
 );
 
+const TW_DEP_TOKEN_CODES = {
+  tpe: ['TPE'],
+  '桃園': ['TPE'],
+  '桃園機場': ['TPE'],
+  '桃園飛': ['TPE'],
+  '桃園直飛': ['TPE'],
+  '台北桃園': ['TPE'],
+  '台北': ['TPE', 'TSA'],
+  '台北飛': ['TPE', 'TSA'],
+  '台北直飛': ['TPE', 'TSA'],
+  tsa: ['TSA'],
+  '台北松山': ['TSA'],
+  '松山機場': ['TSA'],
+  '松山飛': ['TSA'],
+  '松山直飛': ['TSA'],
+  rmq: ['RMQ'],
+  '台中': ['RMQ'],
+  '台中機場': ['RMQ'],
+  '台中飛': ['RMQ'],
+  '台中直飛': ['RMQ'],
+  '清泉崗': ['RMQ'],
+  khh: ['KHH'],
+  '高雄': ['KHH'],
+  '高雄機場': ['KHH'],
+  '高雄飛': ['KHH'],
+  '高雄直飛': ['KHH'],
+  '小港': ['KHH']
+};
+
 function getSpotSearchHaystack(spot) {
   if (spot.__searchHaystack !== undefined) return spot.__searchHaystack;
   const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : (spot.tags || '');
@@ -438,17 +468,29 @@ export function searchMapEntities(
 
   const tokens = normQuery.split(/\s+/).filter(Boolean);
 
-  // 0. Search International Airports
+  // 0. Search International Airports (incl. Taiwan departure hubs & nicknames without polluting bare "松山"/"飛")
   const matchedAirports = [];
   for (let i = 0; i < airports.length; i++) {
     const ap = airports[i];
+    const twDeps = Array.isArray(ap.twDepartures) ? ap.twDepartures : [];
+    const aliasText = Array.isArray(ap.aliases) ? ap.aliases.join(' ') : '';
+    const hubText = Array.isArray(ap.cityHubStations) ? ap.cityHubStations.join(' ') : '';
     const combined = normalizeSearchText(
-      `${ap.code} ${ap.name} ${ap.nameJa || ''} ${ap.prefecture || ''} ${ap.line || ''} ${ap.transitSummary || ''} 機場 空港 airport`
+      `${ap.code} ${ap.name} ${ap.nameJa || ''} ${ap.prefecture || ''} ${ap.line || ''} ${ap.transitSummary || ''} ${aliasText} ${hubText} 機場 空港 airport`
     );
-    if (tokens.every((t) => matchesTokenOrRomaji(combined, t))) {
+    const allMatched = tokens.every((t) => {
+      if (t === '直飛') return twDeps.length > 0;
+      const depCodes = TW_DEP_TOKEN_CODES[t];
+      if (depCodes) {
+        return depCodes.some((c) => twDeps.includes(c)) || matchesTokenOrRomaji(combined, t);
+      }
+      return matchesTokenOrRomaji(combined, t);
+    });
+    if (allMatched) {
       let score = 40;
       if (normalizeSearchText(ap.code) === normQuery) score = 120;
       else if (normalizeSearchText(ap.name).includes(normQuery)) score = 95;
+      else if (ap.isFeatured) score = 55;
       matchedAirports.push({ item: ap, score });
     }
   }

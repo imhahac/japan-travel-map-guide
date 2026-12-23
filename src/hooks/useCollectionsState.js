@@ -12,6 +12,7 @@ import {
   setCustomSpotUrl,
   reorderSpotInGroup,
   setSpotScheduleInGroup,
+  setGroupTripStartDate,
   addManualPinToGroup,
   mergeImportedCollectionsJson,
   toggleVisitedSpot,
@@ -144,6 +145,11 @@ export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
     setCollectionsState((prev) => setSpotScheduleInGroup(prev, activeGroup.id, spotId, slotInput));
   }, [activeGroup]);
 
+  const handleSetTripStartDate = useCallback((dateStr) => {
+    if (!activeGroup) return;
+    setCollectionsState((prev) => setGroupTripStartDate(prev, activeGroup.id, dateStr));
+  }, [activeGroup]);
+
   const handleAddManualPin = useCallback((groupId, pinInput) => {
     const res = addManualPinToGroup(collectionsStateRef.current, groupId || activeGroup?.id, pinInput);
     if (!res || !res.spot) return null;
@@ -204,6 +210,7 @@ export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
     handleUpdateCustomUrl,
     handleReorderSpot,
     handleUpdateSchedule,
+    handleSetTripStartDate,
     handleAddManualPin
   };
 }

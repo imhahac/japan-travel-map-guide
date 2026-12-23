@@ -15,15 +15,20 @@ function getPreviewFallbackEmoji(spot) {
 
 export default function MobileOverlayControls({
   selectedSpot,
+  selectedStation = null,
+  isNearbyMode = false,
   mobileDrawerSnap,
   isMobileDrawerPeek,
   inBoundsCount,
   onSetDrawerSnap,
-  onClearSelectedSpot
+  onClearSelectedSpot,
+  onMobileQuickAction,
+  onOpenLivingHelper
 }) {
   const [failedUrl, setFailedUrl] = useState('');
   const safeImageUrl = selectedSpot ? sanitizeHttpUrl(selectedSpot.imageUrl) : '';
   const showThumbImg = Boolean(safeImageUrl) && failedUrl !== safeImageUrl;
+  const hasQuickAnchor = Boolean(selectedStation || isNearbyMode);
 
   return (
     <>
@@ -95,6 +100,15 @@ export default function MobileOverlayControls({
 
       {!(selectedSpot && isMobileDrawerPeek) && (
         <div className={`mobile-floating-controls snap-${mobileDrawerSnap}`}>
+          {isMobileDrawerPeek && hasQuickAnchor && onMobileQuickAction && (
+            <div className="mobile-living-quick-bar" role="toolbar" aria-label="手機一鍵生活圈動作">
+              <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('cvs')}>🏪 超商</button>
+              <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('drugstore')}>💊 藥妝</button>
+              <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('dining')}>🍜 吃飯</button>
+              <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('detour')}>🏨 回飯店</button>
+              <button type="button" className="mobile-quick-pill" onClick={() => onOpenLivingHelper?.()}>🧰 小幫手</button>
+            </div>
+          )}
           <button
             type="button"
             className="mobile-view-switch-btn"

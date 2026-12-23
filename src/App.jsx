@@ -7,6 +7,7 @@ import WelcomeExplorer from './components/WelcomeExplorer';
 import ResultsSidebar from './components/ResultsSidebar';
 import MobileOverlayControls from './components/MobileOverlayControls';
 import AppModals from './components/AppModals';
+import LivingHelperSheet from './components/LivingHelperSheet';
 
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
 import { PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
@@ -31,6 +32,7 @@ export default function App() {
   const [phrasebookModal, setPhrasebookModal] = useState(null);
   const [currencyModal, setCurrencyModal] = useState(null);
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
+  const [livingHelperAnchor, setLivingHelperAnchor] = useState(null);
   const {
     taxReceipts,
     handleSaveTaxReceipt,
@@ -112,6 +114,7 @@ export default function App() {
     handleUpdateCustomUrl,
     handleReorderSpot,
     handleUpdateSchedule,
+    handleSetTripStartDate,
     handleAddManualPin
   } = useCollectionsState(showToast, handleMergeTaxReceipts);
 
@@ -203,26 +206,29 @@ export default function App() {
     filtersRef.current = filters;
   }, [filters]);
 
-  const {
-    selectedCategory, setSelectedCategory,
-    selectedSubcategory, setSelectedSubcategory,
-    selectedBrand, setSelectedBrand,
-    selectedCuisine, setSelectedCuisine,
-    selectedRegion, setSelectedRegion,
-    selectedPrefecture, setSelectedPrefecture,
-    setSelectedFeatures,
-    searchQuery, setSearchQuery,
-    selectedStation, setSelectedStation,
-    showFavoritesOnly, setShowFavoritesOnly,
-    isRouteMode, setIsRouteMode,
-    setHasUserInteracted,
-    syncWithMapBounds, setSyncWithMapBounds,
-    isExploreMode,
-    hasNonCategoryFilter,
-    hasNonSearchFilter,
-    clearConditionFilters,
-    resetAllFilters
-  } = filters;
+    const {
+      selectedCategory, setSelectedCategory,
+      selectedSubcategory, setSelectedSubcategory,
+      selectedBrand, setSelectedBrand,
+      selectedCuisine, setSelectedCuisine,
+      selectedRegion, setSelectedRegion,
+      selectedPrefecture, setSelectedPrefecture,
+      setWalkFilter,
+      setContextScene,
+      setOpenNowOnly,
+      setSelectedFeatures,
+      searchQuery, setSearchQuery,
+      selectedStation, setSelectedStation,
+      showFavoritesOnly, setShowFavoritesOnly,
+      isRouteMode, setIsRouteMode,
+      setHasUserInteracted,
+      syncWithMapBounds, setSyncWithMapBounds,
+      isExploreMode,
+      hasNonCategoryFilter,
+      hasNonSearchFilter,
+      clearConditionFilters,
+      resetAllFilters
+    } = filters;
 
   const {
     metaIndex,
@@ -273,6 +279,14 @@ export default function App() {
     const needed = getShardsForViewport(getViewportForPoint(userLocation.lat, userLocation.lng, nearbyRadius));
     ensureShardsLoaded(needed);
   }, [isNearbyMode, userLocation, nearbyRadius, ensureShardsLoaded]);
+
+  // 跨縣市邊界預載 1.2km 分片，避免生活圈雷達評分與回飯店順路補給漏計鄰近門市
+  useEffect(() => {
+    const anchor = activeSelectedSpot || selectedStation;
+    if (!anchor || typeof anchor.lat !== 'number' || typeof anchor.lng !== 'number') return;
+    const needed = getShardsForViewport(getViewportForPoint(anchor.lat, anchor.lng, 1200));
+    ensureShardsLoaded(needed);
+  }, [activeSelectedSpot, selectedStation, ensureShardsLoaded]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -383,6 +397,119 @@ export default function App() {
     sharedCustomList.forEach((s) => byId.set(s.id, s));
     return Array.from(byId.values());
   }, [spots, collectionsState.customSpots, sharedPreview]);
+
+  const savedHotels = useMemo(() => {
+    const map = new Map(combinedSpots.map((s) => [s.id, s]));
+    const ids = new Set([
+      ...(activeGroup?.spotIds || []),
+      ...Object.keys(collectionsState.customSpots || {})
+    ]);
+    const list = [];
+    for (const id of ids) {
+      const sp = map.get(id);
+      if (sp && sp.category === '飯店' && typeof sp.lat === 'number' && typeof sp.lng === 'number') {
+        list.push(sp);
+      }
+    }
+    return list;
+  }, [combinedSpots, activeGroup, collectionsState.customSpots]);
+
+  const handleApplySmartQuery = useCallback((parsed) => {
+    if (!parsed) return;
+    setShowFavoritesOnly(false);
+    setIsRouteMode(false);
+    setExternalPin(null);
+    setExternalPins([]);
+    setSelectedSubcategory('all');
+    setSelectedBrand(parsed.brand || 'all');
+    setSelectedCuisine(parsed.cuisine || 'all');
+    setSelectedCategory(parsed.category || 'all');
+    setSelectedFeatures(Array.isArray(parsed.features) ? parsed.features : []);
+    setWalkFilter(parsed.walkMaxMinutes ? String(parsed.walkMaxMinutes) : 'all');
+    setContextScene(parsed.contextScene || 'all');
+    setOpenNowOnly(Boolean(parsed.openNow));
+    setSearchQuery(parsed.remainingQuery || '');
+    if (parsed.station) {
+      setSelectedRegion('全部地區');
+      setSelectedPrefecture('全部都道府縣');
+      setSelectedStation(parsed.station);
+      if (typeof parsed.station.lat === 'number' && typeof parsed.station.lng === 'number') {
+        mapControlsRef.current?.flyTo?.(parsed.station.lat, parsed.station.lng, 14);
+      }
+    } else if (parsed.prefecture) {
+      setSelectedStation(null);
+      setSelectedRegion(parsed.region || '全部地區');
+      setSelectedPrefecture(parsed.prefecture);
+      const center = PREFECTURE_CENTERS[parsed.prefecture];
+      if (center) mapControlsRef.current?.flyTo?.(center[0], center[1], center[2]);
+    }
+    setHasUserInteracted(true);
+    showToast(`已套用智慧條件：${parsed.chips.map((c) => c.label).join(' · ')}`);
+  }, [
+    setShowFavoritesOnly, setIsRouteMode, setExternalPin, setExternalPins,
+    setSelectedSubcategory, setSelectedBrand, setSelectedCuisine, setSelectedCategory,
+    setSelectedFeatures, setWalkFilter, setContextScene, setOpenNowOnly, setSearchQuery,
+    setSelectedRegion, setSelectedPrefecture, setSelectedStation, setHasUserInteracted, showToast
+  ]);
+
+  const handleApplyJstPreset = useCallback((preset) => {
+    if (!preset) return;
+    setShowFavoritesOnly(false);
+    setIsRouteMode(false);
+    setSelectedSubcategory('all');
+    setSelectedBrand(preset.brand || 'all');
+    setSelectedCuisine('all');
+    setSelectedCategory(preset.category || 'all');
+    setSelectedFeatures(Array.isArray(preset.features) ? preset.features : []);
+    setContextScene(preset.contextScene || 'all');
+    setOpenNowOnly(Boolean(preset.openNowOnly));
+    setHasUserInteracted(true);
+    if (isMobileViewport()) setMobileDrawerSnap('half');
+    showToast(`已套用「${preset.label}」`);
+  }, [
+    setShowFavoritesOnly, setIsRouteMode, setSelectedSubcategory, setSelectedBrand,
+    setSelectedCuisine, setSelectedCategory, setSelectedFeatures, setContextScene,
+    setOpenNowOnly, setHasUserInteracted, showToast
+  ]);
+
+  const handleMobileQuickAction = useCallback((action) => {
+    if (action === 'cvs') {
+      setSelectedCategory('便利商店');
+      setSelectedSubcategory('all');
+      setSelectedBrand('all');
+      setSelectedFeatures([]);
+      setHasUserInteracted(true);
+      setMobileDrawerSnap('half');
+    } else if (action === 'drugstore') {
+      setSelectedCategory('購物藥妝');
+      setSelectedSubcategory('all');
+      setSelectedBrand('all');
+      setSelectedFeatures(['tax_free']);
+      setHasUserInteracted(true);
+      setMobileDrawerSnap('half');
+    } else if (action === 'dining') {
+      setSelectedCategory('美食餐廳');
+      setSelectedSubcategory('all');
+      setSelectedBrand('all');
+      setOpenNowOnly(true);
+      setHasUserInteracted(true);
+      setMobileDrawerSnap('half');
+    } else if (action === 'detour') {
+      if (savedHotels.length > 0) {
+        setSelectedSpot(savedHotels[0]);
+        setHasUserInteracted(true);
+        setMobileDrawerSnap('half');
+      } else {
+        setSelectedCategory('飯店');
+        setHasUserInteracted(true);
+        setMobileDrawerSnap('half');
+        showToast('請先收藏一間住宿飯店即可啟用順路補給');
+      }
+    }
+  }, [
+    savedHotels, setSelectedCategory, setSelectedSubcategory, setSelectedBrand,
+    setSelectedFeatures, setOpenNowOnly, setHasUserInteracted, showToast
+  ]);
 
   const {
     filteredSpots,
@@ -511,16 +638,17 @@ export default function App() {
   }, [setSearchQuery, setShowFavoritesOnly, setIsRouteMode, setSelectedRegion, setSelectedPrefecture, setSelectedStation, setHasUserInteracted, setExternalPin, setExternalPins]);
 
   const handleSelectStationByName = useCallback((stationName) => {
-    if (!stationName) return;
+    if (!stationName) return false;
     const st = stations.find((s) => s.name === stationName || s.nameJa === stationName);
-    if (!st) return;
+    if (!st) return false;
     handleSelectStation(st);
     if (st.lat && st.lng) {
       mapControlsRef.current?.flyTo?.(st.lat, st.lng, 14);
     }
+    return true;
   }, [stations, handleSelectStation]);
 
-  const handleSelectPrefectureAndFly = useCallback((pref, reg) => {
+  const handleSelectPrefectureAndFly = useCallback((pref, reg, options = {}) => {
     setShowFavoritesOnly(false);
     setIsRouteMode(false);
     setSelectedStation(null);
@@ -528,8 +656,10 @@ export default function App() {
     if (reg) setSelectedRegion(reg);
     if (pref !== '全部都道府縣') {
       setHasUserInteracted(true);
-      const center = PREFECTURE_CENTERS[pref];
-      if (center) mapControlsRef.current?.flyTo?.(center[0], center[1], center[2]);
+      if (!options?.skipFly) {
+        const center = PREFECTURE_CENTERS[pref];
+        if (center) mapControlsRef.current?.flyTo?.(center[0], center[1], center[2]);
+      }
     }
   }, [setShowFavoritesOnly, setIsRouteMode, setSelectedStation, setSelectedPrefecture, setSelectedRegion, setHasUserInteracted]);
 
@@ -789,10 +919,12 @@ return (
                 onSelectAirport={handleSelectStation}
                 onSelectPrefecture={handleSelectPrefectureAndFly}
                 onBrowseAll={() => setHasUserInteracted(true)}
+                onApplyJstPreset={handleApplyJstPreset}
               />
             </div>
           ) : (
             <ResultsSidebar
+              metaIndex={metaIndex}
               filters={filters}
               isFiltersExpanded={isFiltersExpanded}
               onToggleFiltersExpanded={setIsFiltersExpanded}
@@ -806,6 +938,8 @@ return (
               visibleSpots={visibleSpots}
               multiStopRouteData={multiStopRouteData}
               combinedSpots={combinedSpots}
+              stations={stations}
+              savedHotels={savedHotels}
               collectionsState={collectionsState}
               activeGroup={activeGroup}
               sharedPreview={sharedPreview}
@@ -839,6 +973,9 @@ return (
               onToggleFavoritesOnly={handleToggleFavoritesOnly}
               onSelectCollectionGroup={handleSelectCollectionGroup}
               onOptimizeRoute={handleOptimizeRoute}
+              onSetTripStartDate={handleSetTripStartDate}
+              onOpenLivingHelper={(anchor) => setLivingHelperAnchor(anchor || selectedStation || activeSelectedSpot || userLocation || { name: '目前地圖區域' })}
+              onApplyJstPreset={handleApplyJstPreset}
               onCloseSharedPreview={() => handleCloseSharedPreview(() => setHasUserInteracted(false))}
               onImportSharedPreview={() => handleImportSharedPreview(() => setShowFavoritesOnly(true))}
               onOpenCollectionsModal={() => setIsCollectionsModalOpen(true)}
@@ -898,6 +1035,7 @@ return (
             onSelectBrandOrCategory={handleSearchSelectBrandOrCategory}
             onSelectPrefecture={handleSelectPrefectureAndFly}
             onSubmitKeyword={handleSubmitKeywordSearch}
+            onApplySmartQuery={handleApplySmartQuery}
             onClearSearch={() => {
               setSearchQuery('');
               setSelectedStation(null);
@@ -924,6 +1062,7 @@ return (
             isNearbyMode={isNearbyMode}
             nearbyRadius={nearbyRadius}
             onSelectSpot={handleSelectSpot}
+            onSelectAirport={handleSelectStation}
             onSelectExternalPin={handleSelectExternalSpot}
             onRequestManualPin={handleRequestManualPin}
             onViewportChange={setMapViewport}
@@ -971,10 +1110,13 @@ return (
           <MobileOverlayControls
             selectedSpot={activeSelectedSpot}
             selectedStation={selectedStation}
+            isNearbyMode={isNearbyMode}
             mobileDrawerSnap={mobileDrawerSnap}
             isMobileDrawerPeek={isMobileDrawerPeek}
             inBoundsCount={inBoundsSpots.length}
             onSetDrawerSnap={setMobileDrawerSnap}
+            onMobileQuickAction={handleMobileQuickAction}
+            onOpenLivingHelper={() => setLivingHelperAnchor(selectedStation || userLocation || { name: '目前地圖區域' })}
             onClearSelectedSpot={() => {
               if (
                 activeSelectedSpot?.isExternal ||
@@ -1084,6 +1226,20 @@ return (
           })
         }
         showToast={showToast}
+      />
+
+      <LivingHelperSheet
+        isOpen={Boolean(livingHelperAnchor)}
+        anchor={livingHelperAnchor}
+        onClose={() => setLivingHelperAnchor(null)}
+        onOpenCurrencyModal={() =>
+          setCurrencyModal({
+            spotName: activeSelectedSpot?.name || '',
+            spotBrand: activeSelectedSpot?.brand || '',
+            initialTab: 'calc'
+          })
+        }
+        onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
       />
     </div>
     );

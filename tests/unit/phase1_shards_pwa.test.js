@@ -42,10 +42,10 @@ describe('Phase 1 Acceptance Tests: 8-Shard Data Architecture, search_lite & PWA
     expect(totalInShards).toBe(spots.length);
   });
 
-  it('3. meta_index.json 體積應小於 150 KB 且統計數據與全量資料一致', () => {
+  it('3. meta_index.json 體積應小於 200 KB（含 987 站與 47 縣統計）且統計數據與全量資料一致', () => {
     expect(fs.existsSync(metaPath)).toBe(true);
     const sizeKB = fs.statSync(metaPath).size / 1024;
-    expect(sizeKB).toBeLessThan(150);
+    expect(sizeKB).toBeLessThan(200);
 
     const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
     expect(meta.totalSpots).toBe(spots.length);

@@ -15,18 +15,14 @@ import {
 } from 'lucide-react';
 import { NEARBY_RADIUS_OPTIONS, isLowAccuracy } from '../utils/nearby.js';
 import { buildTabelogStationSearchUrl } from '../utils/navigation.js';
-
-const AIRPORT_CITY_TERMINALS = {
-  NRT: ['日暮里站', '上野站', '東京站', '品川站', '新宿站'],
-  HND: ['品川站', '濱松町站', '東京站', '新宿站'],
-  KIX: ['難波站', '天王寺站', '京都站', '新大阪站'],
-  CTS: ['札幌站'],
-  OKA: ['縣廳前站', '牧志站', '旭橋站'],
-  FUK: ['博多站', '天神站'],
-  NGO: ['名古屋站']
-};
+import { AIRPORT_BY_CODE, getAirportTransitMeta, isSubHubAirport } from '../utils/airports.js';
+import { computeLivingCircleProfile } from '../utils/livingCircleScore.js';
+import { evaluateItineraryHealth } from '../utils/itineraryHealth.js';
+import LivingCircleRadar from './LivingCircleRadar.jsx';
+import ItineraryHealthBar from './ItineraryHealthBar.jsx';
 
 export default function SidebarBanners({
+  metaIndex = null,
   sharedPreview,
   showFavoritesOnly,
   collectionsState,
@@ -39,7 +35,11 @@ export default function SidebarBanners({
   onChangeRouteTravelMode,
   multiStopRouteData,
   combinedSpots,
+  stations = [],
   onOptimizeRoute,
+  onSetTripStartDate,
+  onOpenLivingHelper,
+  onSelectSpot,
   onCloseSharedPreview,
   onImportSharedPreview,
   onOpenCollectionsModal,
@@ -52,9 +52,22 @@ export default function SidebarBanners({
   selectedStation,
   onClearStation,
   onSelectStationByName,
+  onAirportQuickAction,
   externalPins = [],
   onClearExternalPins
 }) {
+  const [showStationRadar, setShowStationRadar] = React.useState(false);
+  const itineraryHealth = React.useMemo(() => {
+    if (!showFavoritesOnly || !isRouteMode || !activeGroup || activeGroup.spotIds.length < 2) return null;
+    const map = new Map((combinedSpots || []).map((s) => [s.id, s]));
+    return evaluateItineraryHealth(activeGroup, map, selectedRouteDay);
+  }, [showFavoritesOnly, isRouteMode, activeGroup, combinedSpots, selectedRouteDay]);
+
+  const stationRadarProfile = React.useMemo(() => {
+    if (!showStationRadar || !selectedStation || selectedStation.code) return null;
+    return computeLivingCircleProfile(selectedStation, combinedSpots, stations);
+  }, [showStationRadar, selectedStation, combinedSpots, stations]);
+
   return (
     <>
       {sharedPreview && (
@@ -231,6 +244,21 @@ export default function SidebarBanners({
                   提示：Google Maps 多站點網址上限為 10 站（建議先點選上方「Day 1..N」分日導航）
                 </span>
               )}
+
+              {isRouteMode && itineraryHealth && (
+                <ItineraryHealthBar
+                  health={itineraryHealth}
+                  tripStartDate={activeGroup?.tripStartDate || ''}
+                  onChangeTripStartDate={onSetTripStartDate}
+                  onOptimize={() => {
+                    const map = new Map(combinedSpots.map((s) => [s.id, s]));
+                    const hotelAnchor = (activeGroup?.spotIds || [])
+                      .map((id) => map.get(id))
+                      .find((s) => s && s.category === '飯店' && typeof s.lat === 'number' && typeof s.lng === 'number');
+                    onOptimizeRoute(map, hotelAnchor || selectedStation, selectedRouteDay);
+                  }}
+                />
+              )}
             </div>
           )}
         </div>
@@ -281,26 +309,151 @@ export default function SidebarBanners({
               解除
             </button>
           </div>
-          {selectedStation.transitSummary && (
-            <div style={{ fontSize: '0.72rem', opacity: 0.92, lineHeight: 1.35 }}>
-              🚆 進市區接駁：{selectedStation.transitSummary}
-            </div>
-          )}
-          {selectedStation.code && AIRPORT_CITY_TERMINALS[selectedStation.code] && onSelectStationByName && (
-            <div className="airport-city-jump-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.3rem', marginTop: '0.15rem' }}>
-              <span style={{ fontSize: '0.7rem', opacity: 0.85, fontWeight: 700 }}>直達市區：</span>
-              {AIRPORT_CITY_TERMINALS[selectedStation.code].map((hubName) => (
-                <button
-                  key={hubName}
-                  type="button"
-                  className="chip-mini-btn"
-                  onClick={() => onSelectStationByName(hubName)}
-                >
-                  {hubName}
-                </button>
-              ))}
-            </div>
-          )}
+          {(() => {
+            const apInfo = selectedStation.code ? AIRPORT_BY_CODE[selectedStation.code] : null;
+            const transitSummary = selectedStation.transitSummary || apInfo?.transitSummary || '';
+            if (!transitSummary) return null;
+            const mergedAp = { ...apInfo, ...selectedStation };
+            const twDeps = selectedStation.twDepartures || apInfo?.twDepartures || [];
+            const { label: modeLabel } = getAirportTransitMeta(mergedAp);
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.22rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.3rem', fontSize: '0.69rem' }}>
+                  <span className="airport-mode-badge">
+                    {modeLabel}
+                  </span>
+                  {twDeps.length > 0 && (
+                    <span style={{ opacity: 0.9, fontWeight: 600 }}>
+                      台灣直飛：{twDeps.join(' / ')}
+                    </span>
+                  )}
+                </div>
+                <div style={{ fontSize: '0.72rem', opacity: 0.92, lineHeight: 1.35 }}>
+                  接駁說明：{transitSummary}
+                </div>
+              </div>
+            );
+          })()}
+          {selectedStation.code && (() => {
+            const apInfo = AIRPORT_BY_CODE[selectedStation.code] || selectedStation;
+            const cityHubs = apInfo.cityHubStations || [];
+            const recStations = apInfo.recommendedStations || [];
+            const pref = apInfo.prefecture || selectedStation.prefecture;
+            const metaPrefStats = pref ? metaIndex?.prefectureCategoryCounts?.[pref] : null;
+            let stats;
+            let totalInPref = 0;
+            if (metaPrefStats) {
+              stats = {
+                hotel: metaPrefStats.hotel || 0,
+                food: metaPrefStats.food || 0,
+                tabelog: metaPrefStats.tabelog || 0,
+                shop: metaPrefStats.shop || 0,
+                cvs: metaPrefStats.cvs || 0
+              };
+              totalInPref = metaPrefStats.total || (stats.hotel + stats.food + stats.tabelog + stats.shop + stats.cvs);
+            } else {
+              const prefSpots = Array.isArray(combinedSpots) && pref
+                ? combinedSpots.filter((s) => s.prefecture === pref)
+                : [];
+              totalInPref = prefSpots.length;
+              stats = prefSpots.reduce(
+                (acc, s) => {
+                  if (s.category === '飯店') acc.hotel += 1;
+                  else if (s.category === '美食餐廳') acc.food += 1;
+                  else if (s.category === 'Tabelog名店') acc.tabelog += 1;
+                  else if (s.category === '購物藥妝') acc.shop += 1;
+                  else if (s.category === '便利商店') acc.cvs += 1;
+                  return acc;
+                },
+                { hotel: 0, food: 0, tabelog: 0, shop: 0, cvs: 0 }
+              );
+            }
+            const isSubHub = isSubHubAirport(apInfo);
+            const isSparseArea = totalInPref > 0 && (stats.tabelog === 0 || stats.cvs <= 10);
+
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem', marginTop: '0.15rem' }}>
+                {cityHubs.length > 0 && onSelectStationByName && (
+                  <div className="airport-city-jump-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.3rem' }}>
+                    <span style={{ fontSize: '0.7rem', opacity: 0.85, fontWeight: 700 }}>直達市區：</span>
+                    {cityHubs.map((hubName) => (
+                      <button
+                        key={hubName}
+                        type="button"
+                        className="chip-mini-btn"
+                        onClick={() => onSelectStationByName(hubName)}
+                      >
+                        {hubName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {recStations.length > 0 && onSelectStationByName && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.3rem' }}>
+                    <span style={{ fontSize: '0.7rem', opacity: 0.85, fontWeight: 700 }}>順遊推薦：</span>
+                    {recStations.map((stName) => (
+                      <button
+                        key={stName}
+                        type="button"
+                        className="chip-mini-btn"
+                        onClick={() => onSelectStationByName(stName)}
+                      >
+                        {stName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {onAirportQuickAction && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.1rem' }}>
+                    {cityHubs.length > 0 && (
+                      <button
+                        type="button"
+                        className="chip-mini-btn"
+                        onClick={() => onAirportQuickAction('hotel', apInfo)}
+                      >
+                        🏨 直達市區飯店
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="chip-mini-btn"
+                      onClick={() => onAirportQuickAction('taxfree', apInfo)}
+                    >
+                      🛍️ 免稅採買
+                    </button>
+                    <button
+                      type="button"
+                      className="chip-mini-btn"
+                      onClick={() => onAirportQuickAction('dining', apInfo, stats.tabelog > 0)}
+                    >
+                      {stats.tabelog > 0 ? '🍽️ 落地第一餐 (Tabelog)' : '🍽️ 落地第一餐'}
+                    </button>
+                  </div>
+                )}
+
+                {totalInPref > 0 && (
+                  <div style={{ fontSize: '0.68rem', opacity: 0.88, lineHeight: 1.35 }}>
+                    {pref}{isSubHub ? '（全縣參考）' : ''}收錄：飯店 {stats.hotel}｜美食 {stats.food}｜Tabelog {stats.tabelog}｜購物 {stats.shop}｜超商 {stats.cvs}
+                    {isSparseArea && (
+                      <>
+                        {' · '}
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedStation.nameJa || selectedStation.name} 周辺 グルメ コンビニ`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 700 }}
+                        >
+                          Google Maps 補查
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
           <div className="station-banner-footer" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <a
               href={buildTabelogStationSearchUrl(selectedStation)}
@@ -323,7 +476,36 @@ export default function SidebarBanners({
               <span>找附近寄物櫃 (Coin Locker)</span>
               <ExternalLink size={11} />
             </a>
+            {!selectedStation.code && (
+              <button
+                type="button"
+                className="chip-mini-btn"
+                onClick={() => setShowStationRadar((prev) => !prev)}
+                aria-expanded={showStationRadar}
+              >
+                {showStationRadar ? '收合生活圈雷達' : '📊 生活圈雷達'}
+              </button>
+            )}
+            {onOpenLivingHelper && (
+              <button
+                type="button"
+                className="chip-mini-btn"
+                onClick={() => onOpenLivingHelper(selectedStation)}
+              >
+                🧰 小幫手
+              </button>
+            )}
           </div>
+          {showStationRadar && stationRadarProfile && (
+            <div style={{ marginTop: '0.35rem' }}>
+              <LivingCircleRadar
+                series={[{ label: selectedStation.name, profile: stationRadarProfile }]}
+                size={200}
+                showBreakdown
+                onSelectSpot={onSelectSpot}
+              />
+            </div>
+          )}
         </div>
       )}
 

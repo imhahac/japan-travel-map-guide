@@ -1,7 +1,7 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（25,442 筆驗證地標、354 座權威物理車站、7 大國際機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 分片＋`search_lite.json` v2 15 欄字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本）  
-> **更新日期**：2026-12-21  
+> **版本**：`v0.5.0`（26,173 筆驗證地標、341 座權威物理車站、7 大國際機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 分片＋`search_lite.json` v2 15 欄字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本）  
+> **更新日期**：2026-12-23  
 > **維護人員**：`imhahac`
 
 ---
@@ -20,15 +20,15 @@ graph TD
 
     subgraph CoreProcessing["核心標準化與品質檢驗 scripts/core & datagenerate.js"]
         B1["search.js: 47 都道府縣 / 座標反推校正 + 羅馬拼音別名檢索"]
-        B2["geo.js / station_anchors.js: 1.25x 街廓係數 & 354 物理車站配對"]
+        B2["geo.js / station_anchors.js: 1.25x 街廓係數 & 341 物理車站配對"]
         B3["validator.js: 日本邊界盒 + 海外過濾 + 門牌地址噪音與郵遞區號守門"]
         B4["taxonomy.js: 6 大類 + 購物 7 子類優先權 + 27 類料理類型"]
     end
 
     subgraph ShardedStaticData["靜態分片輸出 public/data"]
-        C1["meta_index.json (80.4 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 354 車站"]
-        C2["search_lite.json (3026.4 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
-        C3["shards/*.json (8 分片): tokyo(5,027) / kanto_other(5,592) / hokkaido(989) / tohoku(1,240) / chubu(4,117) / kinki(4,711) / chugoku_shikoku(1,713) / kyushu_okinawa(2,053)"]
+        C1["meta_index.json (77.9 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 341 車站"]
+        C2["search_lite.json (3125.4 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
+        C3["shards/*.json (8 分片): tokyo(5,117) / kanto_other(5,770) / hokkaido(1,003) / tohoku(1,264) / chubu(4,282) / kinki(4,932) / chugoku_shikoku(1,717) / kyushu_okinawa(2,088)"]
     end
 
     subgraph PresentationLayer["前端展現層 React 19 + MapLibre GL 6 + Strict CSP"]
@@ -105,15 +105,15 @@ src/
   $$\text{實際步行距離} = d \times 1.25, \qquad \text{步行分鐘數} = \left\lceil \frac{\text{實際步行距離}}{80} \right\rceil$$
 
 ### 2. 車站權威主檔與生活圈歸戶 (`scripts/core/station_anchors.js`)
-- 全站收錄 **354 座權威物理車站**（全數含官方日文 `nameJa`；涵蓋主要 JR / 地下鐵、機場線、Outlet／觀光近郊樞紐如 `臨空城站`、`中部國際機場站`、`御殿場站`、`輕井澤站`、`越谷LakeTown站` 等）。
+- 全站收錄 **341 座權威物理車站**（全數含官方日文 `nameJa`；涵蓋主要 JR / 地下鐵、機場線、富士山／河口湖線如 `下吉田站`、`富士山站`、`河口湖站`、`富士宮站`，以及 Outlet／觀光近郊樞紐如 `臨空城站`、`中部國際機場站`、`御殿場站`、`輕井澤站`、`越谷LakeTown站` 等）。
 - `datagenerate.js` 依 600m 內優先綁定、2,500m 內取最近車站、超過 2,500m 統一覆寫舊字串為 `周邊生活圈` 並保證鄰近車站文字與物理距離一致。
 
 ### 3. 三層分類與商場館內品牌優先權 (`src/constants/taxonomy.js`)
 ```mermaid
 flowchart LR
     T1["Tier 1 六大領域"] --> T2["Tier 2 子分類 / 榮譽等級"] --> T3["Tier 3 動態晶片列"]
-    T1 --> C1["飯店旅館 5品牌 (921) / 購物藥妝 7子類 (7,942) / 在地美食 (12,118) / 便利商店 (1,597)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
-    T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (1,796)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
+    T1 --> C1["飯店旅館 5品牌 (921) / 購物藥妝 7子類 (7,942) / 在地美食 (12,115) / 便利商店 (1,597)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
+    T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (2,530)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
 ```
 - **購物藥妝 7 子分類與商場優先序**：於 `determineSubcategory` 嚴格規定館內品牌（如 `UNIQLO ららぽーとTOKYO-BAY店` → `流行服飾`、`DAISO イオンモール幕張新都心店` → `平價百貨`）優先歸屬自身業態，僅商場／Outlet 本體或無專營品牌歸類才判定為 `Outlet・大型商場`，確保跨門市不誤標。
 
@@ -128,7 +128,7 @@ flowchart LR
 
 ## 四、全端資安防護與靜態分片規範
 
-- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），25,442 筆總索引體積維持 `3026.4 KB`（`meta_index.json` `80.4 KB`）。
+- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），26,173 筆總索引體積維持 `3125.4 KB`（`meta_index.json` `77.9 KB`）。
 - **嚴格 Content Security Policy (`public/_headers`)**：限制 `script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`，並全面移除 Popup `<img>` 之行內 `onerror`，改由 `attachPopupImageFallback` 掛載 DOM 事件；Canvas 成就圖卡純向量繪製防止跨域污染。
 - **WebGL 與離線矢量車站圖層**：`webglcontextlost` 恢復機制＋國土地理院 `gsi_pale` 備援＋無網路時啟用 `buildOfflineFallbackStyle`（含日本列島多邊形與 `offline-stations-circle` 主要車站／機場圓點，零外部字體依賴）。
 - **GAS Webhook 與 Worker 強化 (`gas/Code.gs`、`workers/apa-crawler/src/index.js`)**：常數時間密鑰比較、停用 GET `getQueue` 暴露秘密與未授權 `sheetSummary` 列數回傳、`upsert` URL 欄位強制 `http(s)://` 檢查、單批 500 列上限、公式注入中和與 Worker `maxGeocodeRequests` 子請求配額保護；`crawl_tabelog.js` 查詢 Geocoder 前剝除 `\S+駅` 並拒絕以 `駅` 結尾的地址，防範車站中心點塌縮。

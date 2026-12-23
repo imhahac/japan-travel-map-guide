@@ -4,7 +4,27 @@
 
 ---
 
-## [v0.5.0] - 2026-12-21（最新擴編：Tabelog 百名店大擴編至 1,796 筆・車站塌縮修復・v3 全面體檢）
+## [v0.5.0] - 2026-12-22 ~ 2026-12-23（最新更新：26,173 筆地標・Tabelog 2,530 筆・富士急行線 3 站・深度 Code Review）
+
+### 🚉 富士山・河口湖樞紐車站補齊 (`scripts/core/station_anchors.js`)
+- 新增經 HeartRails Express API 驗證之 **`下吉田站`、`富士山站`、`河口湖站`**（富士急行線）與 **`富士宮站`**（JR身延線），全站權威物理車站為 **`341` 座**（`seed_hotel fallback: 5`）。
+- 富士河口湖・富士吉田 **`24` 處**地標中 `20` 處即時綁定真實步行時間（例：`DAISO 富士山駅ビル店` / `無印良品 キュースタ富士吉田` 1 分、`Super Hotel 富士河口湖天然溫泉` 15 分、`東橫INN 富士河口湖大橋` 18 分、`はま寿司 富士吉田店` 下吉田站 23 分）。
+
+### 🏆 Tabelog 百名店擴編至 2,530 筆（**`0` 筆 `駅` 結尾地址**）
+- 剔除舊有 `149` 筆 `駅` 結尾車站中心點資料並強化 `isPreciseJapaneseAddress()` 防回歸，再以新版 GAS 代理完成兩批精準定位（單日消耗 `500 + 382 = 882` 次）：
+  - **第一批（拉麵 6 區）**：`1,720` → `2,204`（淨增 `+484`，`百名店・拉麵` 達 **`756` 筆**）
+  - **第二批（鰻魚・壽喜燒/涮涮鍋・冰淇淋・喫茶店）**：`2,204` → **`2,530`**（淨增 `+326`，攔截 `42` 筆跨縣誤配；鰻魚 `83`、壽喜燒・涮涮鍋 `79`、冰淇淋 `85`、咖啡・喫茶 `94`）
+- 全數 **`2,530 / 2,530` 筆**成功同步至 Google Sheet `Tabelog名店` 分頁（含修復大阪 `都島南通` / 埼玉 `川越市南通町` 誤殺規則）。
+- `tabelog_pending.json` 尚餘 **`4,728` 筆**待配額補齊。
+
+### 🛡️ 深度 Code Review、資料清洗與技術債清償
+- **資料清洗**：清除 `19` 間中國薩莉亞誤植門市、清理 `52` 筆 `ねぎし` 廣告與電話異常、修復 `45` 筆 `Super Hotel` 簡體／機翻錯字、清除 `32` 個截斷／重複假站名、清除 `333` 筆 `taxfree_shopping_seed.json` 假 `walkMinutes: 15`、救回東京 `tabelog-13218085`（錦福 香港美食）與修正 `tabelog-7000924`（鮨 いとう → 大阪府）。
+- **前端／CSS P0 & P1 修復**：修復退稅收據 CSV 匯出欄位錯誤、打通 JSON 備份匯出／匯入保留 `taxReceipts`、修復 `spotMatchesContextScene` 字串 `tags` 崩潰、修復地圖 Popup `walkMinutes: null` 顯示 `步行 0 分`、`.map-stage` 隔離 stacking context、`/` 快捷鍵避開退稅/日語卡彈窗、`hotelCompare.js` 不再給無車站飯店白送 6 分。
+- **爬蟲與管線重構**：`crawl_sukiya.js` / `crawl_hama.js` 改為 Cheerio 逐 `<li>` 解析；`crawl_tabelog.js` 嚴格要求 `ZERO_RESULTS` 才標 `not_found`；`crawl_daiso.js`、`crawl_taxfree_chains.js`、`crawl_ichiran.js`、`crawl_ippudo.js`、`crawl_toyoko.js`、`crawl_url.js`、`useShardData.js` 全面補齊逾時／錯誤處理；新增 `tests/unit/deep_audit_regressions.test.js`（全站 Vitest **`43 / 43` 全過 / `273 passed | 9 skipped`**、`oxlint` **`0 warnings / 0 errors`**）。
+
+---
+
+## [v0.5.0] - 2026-12-21（Tabelog 百名店大擴編・車站塌縮修復・v3 全面體檢）
 
 ### 🏆 Tabelog 百名店擴編與座標精準守門（`919` → `1,808` → 清理後 `1,797` 種子 / `1,796` 上架）
 - **補抓烘焙麵包與東京熱門百名店**：

@@ -327,7 +327,7 @@ export default function SpotCard({
           </div>
         )}
 
-        {spot.openingHours && (
+        {spot.openingHours ? (
           <div className="card-hours-row" title={`營業時間：${spot.openingHours}`}>
             <Clock size={12} style={{ flexShrink: 0 }} />
             <span className="card-hours-text">{spot.openingHours}</span>
@@ -337,7 +337,12 @@ export default function SpotCard({
               </span>
             )}
           </div>
-        )}
+        ) : (isNearbyMode || selectedStation) && spot.category !== '飯店' ? (
+          <div className="card-hours-row is-unknown">
+            <Clock size={12} style={{ flexShrink: 0 }} />
+            <span className="card-hours-text">未附時間</span>
+          </div>
+        ) : null}
 
         {spot.tags && (() => {
           const parsedTags = (Array.isArray(spot.tags) ? spot.tags : spot.tags.split(/[,，]/))

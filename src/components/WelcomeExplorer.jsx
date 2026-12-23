@@ -1,5 +1,7 @@
-import React from 'react';
-import { BedDouble, Utensils, Award, Trophy, ShoppingBag, Store, Train, Compass, MapPin, Plane } from 'lucide-react';
+import React, { useState } from 'react';
+import { BedDouble, Utensils, Award, Trophy, ShoppingBag, Store, Train, Compass, MapPin, Plane, ChevronDown, ChevronUp } from 'lucide-react';
+import { formatAirportShortName, getAirportTransitMeta } from '../utils/airports.js';
+import JstAdvisorBar from './JstAdvisorBar.jsx';
 
 const QUICK_CATEGORIES = [
   {
@@ -8,6 +10,7 @@ const QUICK_CATEGORIES = [
     icon: BedDouble,
     desc: '東橫 INN、APA、Super Hotel、Dormy Inn 等',
     color: '#00489d',
+    darkColor: '#93c5fd',
     bg: '#eff6ff',
     border: '#bfdbfe'
   },
@@ -17,6 +20,7 @@ const QUICK_CATEGORIES = [
     icon: Utensils,
     desc: '一蘭、一風堂、牛丼、壽司、定食',
     color: '#ea580c',
+    darkColor: '#fdba74',
     bg: '#fff7ed',
     border: '#fed7aa'
   },
@@ -26,6 +30,7 @@ const QUICK_CATEGORIES = [
     icon: Award,
     desc: '日本三星、二星、一星、必比登推介',
     color: '#991b1b',
+    darkColor: '#fca5a5',
     bg: '#fef2f2',
     border: '#fecaca'
   },
@@ -35,6 +40,7 @@ const QUICK_CATEGORIES = [
     icon: Trophy,
     desc: 'Award 金銀銅賞與 72 類百名店',
     color: '#b45309',
+    darkColor: '#fcd34d',
     bg: '#fffbeb',
     border: '#fde68a'
   },
@@ -44,6 +50,7 @@ const QUICK_CATEGORIES = [
     icon: ShoppingBag,
     desc: '唐吉訶德、松本清、Bic Camera',
     color: '#ca8a04',
+    darkColor: '#fde047',
     bg: '#fefce8',
     border: '#fef08a'
   },
@@ -53,6 +60,7 @@ const QUICK_CATEGORIES = [
     icon: Store,
     desc: '7-11、全家、Lawson 車站生活圈',
     color: '#16a34a',
+    darkColor: '#86efac',
     bg: '#f0fdf4',
     border: '#bbf7d0'
   }
@@ -82,6 +90,14 @@ const POPULAR_PREFECTURES = [
   { name: '沖繩縣', region: '九州・沖繩' }
 ];
 
+const TW_DEPARTURE_FILTERS = [
+  { code: 'ALL', label: '全部航點' },
+  { code: 'TPE', label: '桃園 TPE' },
+  { code: 'TSA', label: '松山 TSA' },
+  { code: 'RMQ', label: '台中 RMQ' },
+  { code: 'KHH', label: '高雄 KHH' }
+];
+
 export default function WelcomeExplorer({
   totalSpots = 0,
   stations = [],
@@ -91,8 +107,20 @@ export default function WelcomeExplorer({
   onSelectStation,
   onSelectAirport,
   onSelectPrefecture,
-  onBrowseAll
+  onBrowseAll,
+  onApplyJstPreset
 }) {
+  const [showAllAirports, setShowAllAirports] = useState(false);
+  const [twDeparture, setTwDeparture] = useState('ALL');
+  const filteredByTw = twDeparture === 'ALL'
+    ? airports
+    : airports.filter((ap) => Array.isArray(ap.twDepartures) && ap.twDepartures.includes(twDeparture));
+  const featuredAirports = filteredByTw.filter((ap) => ap.isFeatured !== false);
+  const extraAirportCount = Math.max(0, filteredByTw.length - featuredAirports.length);
+  const visibleAirports = twDeparture !== 'ALL' || showAllAirports
+    ? filteredByTw
+    : (featuredAirports.length > 0 ? featuredAirports : filteredByTw);
+
   return (
     <div className="welcome-explorer-container" style={{ padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* 探索指引橫幅 */}
@@ -125,6 +153,10 @@ export default function WelcomeExplorer({
         </p>
       </div>
 
+      {onApplyJstPreset && (
+        <JstAdvisorBar onApplyPreset={onApplyJstPreset} />
+      )}
+
       {/* 1. 四大主題分類快速選擇 */}
       <div>
         <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
@@ -142,6 +174,7 @@ export default function WelcomeExplorer({
                 onClick={() => onSelectCategory(cat.id)}
                 style={{
                   '--cat-color': cat.color,
+                  '--cat-color-dark': cat.darkColor,
                   '--cat-bg': cat.bg,
                   '--cat-border': cat.border,
                   background: 'var(--bg-card, #ffffff)',
@@ -241,39 +274,96 @@ export default function WelcomeExplorer({
         </div>
       </div>
 
-      {/* 2.5 主要國際機場樞紐 */}
+      {/* 2.5 主要國際機場樞紐（含台灣出發地篩選） */}
       {airports.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <Plane size={14} color="#2563eb" />
-            <span>主要國際機場與進市區樞紐</span>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.3rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+              <Plane size={14} color="var(--primary-text, #2563eb)" />
+              <span>台灣直飛日本機場樞紐</span>
+            </span>
+            {twDeparture === 'ALL' && extraAirportCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowAllAirports((prev) => !prev)}
+                aria-expanded={showAllAirports}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--primary-text, #2563eb)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.15rem',
+                  padding: 0
+                }}
+              >
+                <span>{showAllAirports ? '收合' : `展開全部 ${filteredByTw.length} 座`}</span>
+                {showAllAirports ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              </button>
+            )}
+          </div>
+          <div role="group" aria-label="篩選台灣出發機場" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginBottom: '0.45rem' }}>
+            {TW_DEPARTURE_FILTERS.map((dep) => {
+              const active = twDeparture === dep.code;
+              const count = dep.code === 'ALL'
+                ? airports.length
+                : airports.filter((ap) => Array.isArray(ap.twDepartures) && ap.twDepartures.includes(dep.code)).length;
+              return (
+                <button
+                  key={dep.code}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setTwDeparture(dep.code)}
+                  style={{
+                    background: active ? 'var(--primary, #00489d)' : 'var(--bg-page, #f1f5f9)',
+                    color: active ? '#ffffff' : 'var(--text-muted, #475569)',
+                    border: active ? '1px solid var(--primary, #00489d)' : '1px solid var(--border, #e2e8f0)',
+                    borderRadius: '14px',
+                    padding: '0.18rem 0.5rem',
+                    fontSize: '0.69rem',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {dep.label} <span style={{ opacity: 0.8 }}>{count}</span>
+                </button>
+              );
+            })}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-            {airports.map((ap) => (
+            {visibleAirports.map((ap) => (
               <button
                 key={ap.code}
                 type="button"
+                className="welcome-airport-pill"
                 onClick={() => (onSelectAirport || onSelectStation)?.(ap)}
-                title={ap.transitSummary}
+                title={`${ap.transitSummary}${Array.isArray(ap.twDepartures) && ap.twDepartures.length ? `（台灣直飛：${ap.twDepartures.join(' / ')}）` : ''}`}
                 style={{
                   background: 'var(--bg-card, #ffffff)',
                   border: '1px solid var(--border, #e2e8f0)',
                   borderRadius: '20px',
-                  padding: '0.28rem 0.62rem',
-                  fontSize: '0.76rem',
+                  padding: '0.28rem 0.6rem',
+                  fontSize: '0.75rem',
                   fontWeight: 600,
                   color: 'var(--text-main)',
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.28rem',
+                  gap: '0.24rem',
                   transition: 'all 0.15s ease'
                 }}
               >
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--primary-text, #2563eb)' }}>{ap.code}</span>
-                <span>{ap.name.replace('國際機場', '機場').replace('（新特麗亞）', '')}</span>
+                <span aria-hidden="true" style={{ fontSize: '0.72rem' }}>{getAirportTransitMeta(ap).icon}</span>
+                <span style={{ fontSize: '0.67rem', fontWeight: 800, color: 'var(--primary-text, #2563eb)' }}>{ap.code}</span>
+                <span>{formatAirportShortName(ap.name)}</span>
               </button>
             ))}
+          </div>
+          <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.38rem' }}>
+            🚆 電車直達・🚌 機場巴士・🚗 離島無鐵道（建議自駕／公車）
           </div>
         </div>
       )}

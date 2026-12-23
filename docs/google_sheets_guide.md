@@ -1,6 +1,6 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
-> **適用版本**：`v0.5.0`（2026-12-21 最新修訂，對應全站 25,442 筆驗證資料與 20 欄標準結構）
+> **適用版本**：`v0.5.0`（2026-12-23 最新修訂，對應全站 26,173 筆驗證資料與 20 欄標準結構）
 >
 > **目標**：完整說明 Google Sheets 與 [`gas/Code.gs`](file:///workspaces/japan-travel-map-guide/gas/Code.gs) 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**常數時間密鑰比對與 Fail-Closed 防護**、**HTTP(S) URL 消毒**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 
@@ -24,7 +24,7 @@
 1. **`美食餐廳`**：全國連鎖與在地名店（吉野家 1,284、すき家、松屋、薩莉亞、客美多、丸亀製麺 912、はなまるうどん 427、なか卯 445、壽司郎、藏壽司、はま寿司、しゃぶ葉 342、大戶屋、やよい軒、天丼てんや 147、一蘭、一風堂、神座 128、六厘舎/舎鈴 84、Wendy's 77、敘敘苑 68、ねぎし 52、藍瓶咖啡 26、Shake Shack 19、AFURI 16 等）。
 2. **`購物藥妝`**：全國生活、免稅通路、Outlet 與運動用品門市（大創 DAISO 3,661、UNIQLO 788、無印良品 767、3COINS 394、LOFT 193、基礎藥妝/3C 1,001，加上新免稅通路 `taxfree_shopping_seed.json` 708 與 `alpen_seed.json` 431 筆）。
 3. **`米其林餐廳`**：日本米其林指南（三星、二星、一星、必比登推介、米其林入選，合計 1,068 間）。
-4. **`Tabelog名店`**：The Tabelog Award 2026 金/銀/銅賞與食べログ百名店精準門牌門市（`tabelog_seed.json` 1,797 筆、前端上架 1,796 筆；待配額補齊 `tabelog_pending.json` 5,461 筆）。
+4. **`Tabelog名店`**：The Tabelog Award 2026 金/銀/銅賞與食べログ百名店精準門牌門市（**2,530 筆**上架、`0` 筆 `駅` 結尾地址；待配額補齊 `tabelog_pending.json` **4,728 筆**）。
 5. **`飯店`**：連鎖商務與溫泉飯店（東橫 INN 347 間、APA 飯店 287 間、Super Hotel 182 間、Dormy Inn 90 間、御宿 野乃 15 間，小計 921 間官方現役門市）。
 6. **`便利商店`**：7-Eleven 全日本車站生活圈 (1,574) ＋ 站前三大超商精選 (23)，共 1,597 筆。
 7. **`待爬清單`**：供貼入自訂日本官網門市網址的佇列分頁（僅接受 `http://` / `https://` 公開網址）。
@@ -48,7 +48,7 @@ ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | S
 | 5 | `NameJa` | 字串 | 日文官方店名 |
 | 6 | `Region` | 字串 | 日本地理分區（關東、近畿、中部、北海道、東北、中國、四國、九州、沖繩） |
 | 7 | `Prefecture` | 字串 | 標準化都道府縣（例如 `東京都`、`大阪府`、`千葉県`） |
-| 8 | `NearestStation` | 字串 | 依 `station_master.json` (354 站，全含日文 `nameJa`) 計算之最近車站（超過 2.5km 為 `周邊生活圈`） |
+| 8 | `NearestStation` | 字串 | 依 `station_master.json` (341 站，全含日文 `nameJa`) 計算之最近車站（超過 2.5km 為 `周邊生活圈`） |
 | 9 | `StationAccess` | 字串 | 步行交通指引文字（例：`鄰近 海濱幕張站 步行約 2 分鐘`） |
 | 10 | `WalkMinutes` | 整數 | 採 `1.25x` 街廓係數 ÷ `80m/min` 計算之實際步行分鐘數 |
 | 11 | `Address` | 字串 | 日文實體完整地址（自動過濾特約停車場與高速公路雜訊） |
@@ -105,12 +105,12 @@ GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --targe
 
 ## 六、最新實測 Google 試算表驗證統計
 
-於 `2026-12-21` 完成新版 GAS Webhook 驗證（7/7 資安與功能檢查全過）與分批同步：
-- **`Tabelog名店`**：本輪以 `--batch-size=100` 同步 `1,808 / 1,808 筆`（**注意**：同步完成後測試攔截並移除 11 筆車站中心點塌縮 ID，請於 `Tabelog名店` 分頁手動刪除該 11 筆：`tabelog-13006083`, `13038468`, `13096409`, `13189539`, `13096438`, `13038473`, `13271721`, `13262512`, `13001342`, `13228215`, `13256196`）。
-- **`飯店`（921 間）**：東橫 INN **347 / 347**（含日文 `nameJa` & `〒` 地址）、APA 飯店 **287 / 287**（含 10 館座標修正）、Super Hotel **182 / 182**、Dormy Inn **90 / 90**、御宿 野乃 **15 / 15**。
-- **`taxfree_chains`（708 門市，含修正函館 3 間大國藥妝縣市）** 與 **`alpen`（431 門市）**：全數寫入 `購物藥妝` 成功。
-- **提醒**：請確認 GitHub Actions Secret `GAS_WEBHOOK_URL` 已更新為新版 `/exec` 網址。
-- 強化版 `gas/Code.gs` 已關閉未授權 `doGet` 之 `sheetSummary` 列數暴露；以上同步結果皆直接由 `sync_to_sheet.js` 與 Webhook 回傳之實際寫入筆數核對確認。
+於 `2026-12-22` 完成最新 GAS 部署驗證（明確區分 `ZERO_RESULTS` 與 `OVER_QUERY_LIMIT`）與分批同步：
+- **`Tabelog名店`**：**`2,530 / 2,530` 筆**全數寫入成功（包含補推大阪 `都島南通` 與埼玉 `川越市南通町` 2 筆）。
+- **`飯店`（921 間）**：Super Hotel 繁中正名版 **`182 / 182`**、東橫 INN **`347 / 347`**、APA 飯店 **`287 / 287`**、Dormy Inn **`90 / 90`**、御宿 野乃 **`15 / 15`**。
+- **`美食餐廳`**：`ねぎし` 清洗版 **`52 / 52`** 筆寫入成功。
+- **提醒**：請確認 GitHub Actions Secret `GAS_WEBHOOK_URL` 已更新為最新 `/exec` 網址：
+  `https://script.google.com/macros/s/AKfycbxCNEjpnuQ1uf6RrOTrcGUSPZPlhoBaGsTLC5t1NrOrfk87Ujrb7oHJjljReShzYUCgHQ/exec`
 
 ---
 

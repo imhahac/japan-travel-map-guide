@@ -43,6 +43,7 @@
     "crawl:superhotel": "node scripts/scrapers/crawl_superhotel.js",
     "crawl:dormyinn": "node scripts/scrapers/crawl_dormyinn.js",
     "sync:sheet": "node scripts/sync_to_sheet.js",
+    "audit:direct-flights": "node scripts/audit_direct_flights.js",
     "test": "vitest run",
     "test:scrapers:live": "RUN_LIVE_SCRAPERS=1 vitest run tests/unit/nationwide_scrapers.test.js",
     "test:e2e": "playwright test",

@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { X, Trophy, Train, Utensils, ShoppingBag, Store, ExternalLink, MapPin, Moon, Sparkles, Plane } from 'lucide-react';
 import { compareHotelsSurrounding } from '../utils/hotelCompare.js';
+import { computeLivingCircleProfile } from '../utils/livingCircleScore.js';
 import { TRAVEL_FEATURES } from '../utils/features.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
+import LivingCircleRadar from './LivingCircleRadar.jsx';
 
 export default function HotelCompareModal({
   isOpen,
@@ -29,6 +31,15 @@ export default function HotelCompareModal({
 
   const comparison = useMemo(
     () => compareHotelsSurrounding(hotels, allSpots, stations, 500),
+    [hotels, allSpots, stations]
+  );
+
+  const radarSeries = useMemo(
+    () =>
+      hotels.map((hotel) => ({
+        label: hotel.name.length > 14 ? `${hotel.name.slice(0, 14)}…` : hotel.name,
+        profile: computeLivingCircleProfile(hotel, allSpots, stations)
+      })),
     [hotels, allSpots, stations]
   );
 
@@ -60,6 +71,10 @@ export default function HotelCompareModal({
               <span>關閉</span>
             </button>
           </div>
+        </div>
+
+        <div className="compare-radar-wrap">
+          <LivingCircleRadar series={radarSeries} size={220} showBreakdown={false} />
         </div>
 
         <div className="compare-table-wrap">

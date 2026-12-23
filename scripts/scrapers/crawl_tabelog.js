@@ -51,13 +51,13 @@ const PREFECTURE_BBOXES = {
   '東京都': [35.50, 138.94, 35.89, 139.92],
   '大阪府': [34.27, 135.09, 35.05, 135.75],
   '京都府': [34.70, 134.85, 35.78, 136.06],
-  '神奈川県': [35.12, 138.91, 35.67, 139.79],
-  '愛知県': [34.57, 136.67, 35.42, 137.84],
-  '福岡県': [33.00, 130.03, 33.97, 131.19],
+  '神奈川縣': [35.12, 138.91, 35.67, 139.79],
+  '愛知縣': [34.57, 136.67, 35.42, 137.84],
+  '福岡縣': [33.00, 130.03, 33.97, 131.19],
   '北海道': [41.35, 139.33, 45.56, 145.82],
-  '兵庫県': [34.15, 134.25, 35.68, 135.47],
-  '埼玉県': [35.75, 138.71, 36.29, 139.90],
-  '千葉県': [34.89, 139.74, 36.11, 140.88]
+  '兵庫縣': [34.15, 134.25, 35.68, 135.47],
+  '埼玉縣': [35.75, 138.71, 36.29, 139.90],
+  '千葉縣': [34.89, 139.74, 36.11, 140.88]
 };
 
 /**
@@ -105,11 +105,12 @@ export async function verifyGsiCoordinates(address = '') {
   return null;
 }
 
-export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪府', '京都府', '神奈川県', '愛知県', '福岡県'], options = {}) {
+export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪府', '京都府', '神奈川縣', '愛知縣', '福岡縣'], options = {}) {
   const { verbose = true } = options;
   const indexByPref = readJsonSafe(OSM_INDEX_PATH, {});
 
-  for (const pref of prefectures) {
+  for (const rawPref of prefectures) {
+    const pref = normalizePrefecture(rawPref);
     const bbox = PREFECTURE_BBOXES[pref];
     if (!bbox) continue;
     const [s, w, n, e] = bbox;
@@ -158,7 +159,8 @@ export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪�
 }
 
 export function matchRecordInOsmIndex(record, osmIndexByPref = {}) {
-  const candidates = osmIndexByPref[record?.prefecture];
+  const normPref = record?.prefecture ? normalizePrefecture(record.prefecture) : '';
+  const candidates = osmIndexByPref[normPref] || osmIndexByPref[record?.prefecture];
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
 
   const matches = candidates.filter((c) => {
@@ -473,10 +475,20 @@ export function mergeAwardAndHyakumeiten(awardItems = [], hyakuItems = []) {
 
 export function isPrefectureConsistent(expectedPref = '', resolvedAddress = '') {
   if (!expectedPref || expectedPref === '其他' || !resolvedAddress) return true;
-  const shortPref = expectedPref.replace(/(都|道|府|県|縣)$/, '');
-  const normalizedAddr = resolvedAddress.replace(/縣/g, '県');
-  const normalizedExp = expectedPref.replace(/縣/g, '県');
-  return normalizedAddr.includes(normalizedExp) || (shortPref.length >= 2 && normalizedAddr.includes(shortPref));
+  const normExp = normalizePrefecture(expectedPref);
+  const normAddr = normalizePrefecture('', resolvedAddress);
+  if (normExp && normAddr && normAddr !== '其他' && normExp === normAddr) {
+    return true;
+  }
+  const shortExp = normExp.replace(/(都|道|府|縣)$/, '');
+  const normAddrClean = String(resolvedAddress || '')
+    .replace(/沖縄/g, '沖繩')
+    .replace(/静岡/g, '靜岡')
+    .replace(/広島/g, '廣島')
+    .replace(/徳島/g, '德島')
+    .replace(/鹿児島/g, '鹿兒島')
+    .replace(/県/g, '縣');
+  return normAddrClean.includes(normExp) || (shortExp.length >= 2 && normAddrClean.includes(shortExp));
 }
 
 export function isPreciseJapaneseAddress(resolvedAddress = '') {
@@ -739,11 +751,26 @@ export function mergeSeedSpotsPreservingAward(existingSpots = [], incomingSpots 
   return Array.from(byId.values());
 }
 
+export function filterRecordsByPrefectures(records = [], prefectures = []) {
+  const list = Array.isArray(prefectures)
+    ? prefectures
+    : String(prefectures || '')
+        .split(/[,，]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+  if (list.length === 0) return records;
+  const norm = (s) => normalizePrefecture(String(s || '').trim());
+  const targetSet = new Set(list.map(norm));
+  return records.filter((rec) => targetSet.has(norm(rec?.prefecture)));
+}
+
 export async function runTabelogCrawl({
   mode = 'all',
   preset = '',
   groups = [],
   slugs = [],
+  prefectures = [],
+  fromPending = false,
   geocodeLimit = 300,
   noGeocode = false,
   retryFailed = false,
@@ -751,26 +778,43 @@ export async function runTabelogCrawl({
   verbose = true
 } = {}) {
   const targetSlugs = resolveTargetHyakumeitenSlugs({ preset, groups, slugs });
-  const effectiveMode = targetSlugs.length > 0 && mode === 'all' ? 'hyakumeiten' : mode;
-  const isPartialRun = effectiveMode !== 'all' || targetSlugs.length > 0;
+  const prefList = Array.isArray(prefectures)
+    ? prefectures
+    : String(prefectures || '')
+        .split(/[,，]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+  const effectiveMode = fromPending ? 'pending' : (targetSlugs.length > 0 && mode === 'all' ? 'hyakumeiten' : mode);
+  const isPartialRun = fromPending || effectiveMode !== 'all' || targetSlugs.length > 0 || prefList.length > 0;
 
   if (verbose) {
     console.log(
-      `🏆 [Tabelog 名店] 開始抓取 (mode=${effectiveMode}, targetSlugs=${targetSlugs.length || 'ALL'}, geocodeLimit=${geocodeLimit}, noGeocode=${noGeocode}, retryFailed=${retryFailed})...`
+      `🏆 [Tabelog 名店] 開始抓取 (mode=${effectiveMode}, fromPending=${fromPending}, prefectures=${prefList.length || 'ALL'}, targetSlugs=${targetSlugs.length || 'ALL'}, geocodeLimit=${geocodeLimit}, noGeocode=${noGeocode}, retryFailed=${retryFailed})...`
     );
   }
 
-  const awardItems = effectiveMode === 'hyakumeiten' ? [] : await crawlAwardAllPages({ verbose });
-  const hyakuItems = effectiveMode === 'award' ? [] : await crawlHyakumeitenAll({ targetSlugs, verbose });
-  const merged = mergeAwardAndHyakumeiten(awardItems, hyakuItems);
-
-  if (verbose) {
-    console.log(`📊 原始解析：Award ${awardItems.length} 筆、百名店 ${hyakuItems.length} 筆 ➔ ID 合併後共 ${merged.length} 間不重複名店`);
+  let awardItems = [];
+  let hyakuItems = [];
+  let merged = [];
+  if (fromPending) {
+    const rawPending = readJsonSafe(PENDING_PATH, []);
+    merged = filterRecordsByPrefectures(rawPending, prefList);
+    if (verbose) {
+      console.log(`📂 由 tabelog_pending.json 載入 ${rawPending.length} 筆 ➔ 依都道府縣篩選後共 ${merged.length} 筆`);
+    }
+  } else {
+    awardItems = effectiveMode === 'hyakumeiten' ? [] : await crawlAwardAllPages({ verbose });
+    hyakuItems = effectiveMode === 'award' ? [] : await crawlHyakumeitenAll({ targetSlugs, verbose });
+    merged = filterRecordsByPrefectures(mergeAwardAndHyakumeiten(awardItems, hyakuItems), prefList);
+    if (verbose) {
+      console.log(`📊 原始解析：Award ${awardItems.length} 筆、百名店 ${hyakuItems.length} 筆 ➔ 合併篩選後共 ${merged.length} 間不重複名店`);
+    }
   }
 
   let osmIndex = readJsonSafe(OSM_INDEX_PATH, null);
   if (fetchOsmIndex && !noGeocode) {
-    osmIndex = await buildTabelogOsmIndex(undefined, { verbose });
+    const targetOsmPrefs = prefList.length > 0 ? prefList.map((p) => normalizePrefecture(p)) : undefined;
+    osmIndex = await buildTabelogOsmIndex(targetOsmPrefs, { verbose });
   }
 
   const cache = readJsonSafe(CACHE_PATH, {});
@@ -779,6 +823,7 @@ export async function runTabelogCrawl({
   const seedSpots = [];
   const pending = [];
   let apiCalls = 0;
+  let stopGeocoding = false;
   let osmMatched = 0;
   let mismatchSkipped = 0;
   let failedSkipped = 0;
@@ -818,7 +863,7 @@ export async function runTabelogCrawl({
       continue;
     }
 
-    if (!geo && !noGeocode && apiCalls < geocodeLimit) {
+    if (!geo && !noGeocode && !stopGeocoding && apiCalls < geocodeLimit) {
       apiCalls += 1;
       const result = await geocodeTabelogRecord(rec, cache);
       if (result.status === 'geocoded' && result.geo) {
@@ -829,7 +874,7 @@ export async function runTabelogCrawl({
         if (verbose) {
           console.warn(`  ⚠️ 定位服務已達單日配額上限 (${result.error})，立即停止本次查詢（待配額重置後接續）。`);
         }
-        apiCalls = geocodeLimit;
+        stopGeocoding = true;
       } else if (result.status === 'error') {
         consecutiveErrors += 1;
         if (verbose) {
@@ -839,7 +884,7 @@ export async function runTabelogCrawl({
           if (verbose) {
             console.warn('  🛑 連續 3 次定位服務錯誤（可能舊版 GAS 遮蔽了配額錯誤或暫時異常），停止後續查詢且不寫入失敗快取。');
           }
-          apiCalls = geocodeLimit;
+          stopGeocoding = true;
         }
       } else if (result.status === 'prefecture_mismatch' || result.status === 'imprecise_address' || result.status === 'not_found') {
         consecutiveErrors = 0;
@@ -850,13 +895,13 @@ export async function runTabelogCrawl({
           updatedAt: new Date().toISOString()
         };
       } else if (result.status === 'skipped_no_provider') {
-        apiCalls = geocodeLimit; // stop trying external paid/GAS API without provider
+        stopGeocoding = true; // stop trying external paid/GAS API without provider
       }
-      if (apiCalls % 25 === 0) {
+      if (!stopGeocoding && apiCalls % 25 === 0) {
         fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
         fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2), 'utf8');
       }
-      await sleep(120);
+      if (!stopGeocoding) await sleep(120);
     }
 
     if (geo && isInsideJapan(geo.lat, geo.lng)) {
@@ -947,6 +992,8 @@ if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
   const presetArg = args.find((a) => a.startsWith('--preset='));
   const groupsArg = args.find((a) => a.startsWith('--groups='));
   const slugsArg = args.find((a) => a.startsWith('--slugs='));
+  const prefecturesArg = args.find((a) => a.startsWith('--prefectures='));
+  const fromPending = args.includes('--from-pending');
   const limitArg = args.find((a) => a.startsWith('--geocode-limit='));
   const noGeocode = args.includes('--no-geocode');
   const retryFailed = args.includes('--retry-failed');
@@ -955,9 +1002,10 @@ if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
   const preset = presetArg ? presetArg.split('=')[1] : '';
   const groups = groupsArg ? groupsArg.split('=')[1] : '';
   const slugs = slugsArg ? slugsArg.split('=')[1] : '';
+  const prefectures = prefecturesArg ? prefecturesArg.split('=')[1] : '';
   const geocodeLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 300;
 
-  runTabelogCrawl({ mode, preset, groups, slugs, geocodeLimit, noGeocode, retryFailed, fetchOsmIndex, verbose: true }).catch((err) => {
+  runTabelogCrawl({ mode, preset, groups, slugs, prefectures, fromPending, geocodeLimit, noGeocode, retryFailed, fetchOsmIndex, verbose: true }).catch((err) => {
     console.error('❌ [Tabelog 名店] 爬取失敗:', err);
     process.exit(1);
   });

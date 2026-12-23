@@ -12,6 +12,7 @@ import { MAPLIBRE_STYLE_PROVIDERS, buildOfflineFallbackStyle } from '../utils/ma
 import { attachCustomMapLayers } from '../utils/mapLayers.js';
 import { escapeHtml } from '../utils/sanitize.js';
 import { buildSpotPopupHtml, attachPopupImageFallback } from '../utils/mapMarkers.js';
+import { AIRPORT_BY_CODE } from '../utils/airports.js';
 
 const EMPTY_FC = { type: 'FeatureCollection', features: [] };
 
@@ -27,6 +28,7 @@ export default function InteractiveMap({
   isNearbyMode = false,
   nearbyRadius = 1000,
   onSelectSpot,
+  onSelectAirport,
   onSelectExternalPin,
   onRequestManualPin,
   onViewportChange,
@@ -74,6 +76,11 @@ export default function InteractiveMap({
   useEffect(() => {
     onSelectSpotRef.current = onSelectSpot;
   }, [onSelectSpot]);
+
+  const onSelectAirportRef = useRef(onSelectAirport);
+  useEffect(() => {
+    onSelectAirportRef.current = onSelectAirport;
+  }, [onSelectAirport]);
 
   const onSelectExternalPinRef = useRef(onSelectExternalPin);
   useEffect(() => {
@@ -357,6 +364,8 @@ export default function InteractiveMap({
     map.on('mouseleave', 'clusters', () => setCursor(''));
     map.on('mouseenter', 'unclustered-point', () => setCursor('pointer'));
     map.on('mouseleave', 'unclustered-point', () => setCursor(''));
+    map.on('mouseenter', 'tw-airports-circle', () => setCursor('pointer'));
+    map.on('mouseleave', 'tw-airports-circle', () => setCursor(''));
 
     // 統一地圖點擊分派（含 ±7px 觸控容錯，防止觸控／滑鼠微偏點擊無反應）
     map.on('click', (e) => {
@@ -367,11 +376,19 @@ export default function InteractiveMap({
         return;
       }
       if (!e?.point) return;
-      const queryLayers = ['clusters', 'unclustered-point'].filter((id) => map.getLayer(id));
+      const queryLayers = ['clusters', 'unclustered-point', 'tw-airports-circle'].filter((id) => map.getLayer(id));
       if (queryLayers.length === 0) return;
 
+      const layerPriority = { clusters: 0, 'unclustered-point': 1, 'tw-airports-circle': 2 };
+      const pickHighestPriority = (features) => {
+        if (!features || features.length === 0) return null;
+        return [...features].sort(
+          (a, b) => (layerPriority[a.layer?.id] ?? 99) - (layerPriority[b.layer?.id] ?? 99)
+        )[0];
+      };
       let hits = map.queryRenderedFeatures(e.point, { layers: queryLayers });
-      if (!hits || hits.length === 0) {
+      let target = pickHighestPriority(hits);
+      if (!target) {
         const tol = 7;
         hits = map.queryRenderedFeatures(
           [
@@ -380,9 +397,18 @@ export default function InteractiveMap({
           ],
           { layers: queryLayers }
         );
+        target = pickHighestPriority(hits);
       }
-      const target = hits?.[0];
       if (!target) return;
+      if (target.layer?.id === 'tw-airports-circle') {
+        const code = target.properties?.code;
+        const ap = AIRPORT_BY_CODE[code];
+        if (ap && onSelectAirportRef.current) {
+          popupRef.current?.remove();
+          onSelectAirportRef.current(ap);
+        }
+        return;
+      }
       if (target.layer?.id === 'clusters' || target.properties?.point_count !== undefined) {
         void handleClusterFeatureClick(target);
       } else {
