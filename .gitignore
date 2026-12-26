@@ -35,3 +35,6 @@ blob-report/
 # Local saved offline webpage dumps (used by parse_alpen_html.js)
 店舗一覧.html
 店舗一覧_files/
+
+# Cloud sync duplicate conflict files in generated api_grid shards
+public/data/api_grid/* [0-9].json

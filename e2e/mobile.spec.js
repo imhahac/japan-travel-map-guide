@@ -18,7 +18,7 @@ test.describe('Japan Travel Map Guide - Mobile Touch E2E (hasTouch: true)', () =
     // Confirm mobile bottom tab bar replaces crowded top navbar buttons & receipt modal is 1 tap inside 退稅
     await page.locator('.mobile-bottom-tab-bar button[aria-label="開啟日幣與退稅攻略中心"]').tap();
     await expect(page.locator('.currency-modal-card')).toBeVisible();
-    await page.locator('button[aria-label="開啟退稅收據紀錄本"]').tap();
+    await page.locator('.currency-modal-card button.taxfree-receipt-shortcut-btn').tap();
     await expect(page.locator('.tax-receipt-modal-card')).toBeVisible();
     await page.locator('button[aria-label="關閉收據紀錄本"]').tap();
     await expect(page.locator('.tax-receipt-modal-card')).not.toBeVisible();
