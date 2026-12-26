@@ -97,6 +97,7 @@ npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機
 | `deploy.yml` | Push to `main` / 每日 UTC 00:00 / 手動 | 執行 `oxlint`、`npm run build`、`npm test`，並平行發布至 GitHub Pages 與 Cloudflare Pages |
 | `deploy_travel_api.yml` | `workers/travel-api/**` 或 `src/utils/core/**` 等傳遞依賴異動 | 執行 `oxlint`、`travel_api_mcp`/`mcp_server_stdio`/`data_parity` 測試、Wrangler 部署與 `/api/v1/health` 冒煙檢查 |
 | `deploy_worker.yml` | `workers/apa-crawler/**` 異動／手動 | 部署 `workers/apa-crawler`（支援 `offset` 分頁）至 Cloudflare Workers |
+| `crawl_tabelog.yml` | 手動觸發（`workflow_dispatch`，含 `concurrency` + `timeout`） | 使用 GitHub Secrets 安全執行 `crawl_tabelog.js` 補抓待補清單、驗證分片、同步 `Tabelog名店` 分頁並回推 `main` |
 | `crawl_toyoko.yml` | 每週日 UTC 02:00／手動（含 `concurrency` + `timeout`） | 執行東橫 INN 官網全量爬蟲、重產資料與完整 `npm test` |
 | `crawl_queue.yml` | 每 6 小時／手動（含 `concurrency` + `timeout`） | 讀取試算表「待爬清單」分頁，經 SSRF 驗證與解析後寫入正式分頁 |
 | `crawl_url.yml` | 手動 / Dispatch（含 `concurrency` + `timeout`） | 解析單一指定日本官網門市 URL（含 DNS 私網 IP 防護） |

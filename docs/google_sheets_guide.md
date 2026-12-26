@@ -110,7 +110,7 @@ GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --targe
 - **`飯店`（921 間）**：Super Hotel 繁中正名版 **`182 / 182`**、東橫 INN **`347 / 347`**、APA 飯店 **`287 / 287`**、Dormy Inn **`90 / 90`**、御宿 野乃 **`15 / 15`**。
 - **`美食餐廳`**：`ねぎし` 清洗版 **`52 / 52`** 筆寫入成功。
 - **提醒**：請確認 GitHub Actions Secret `GAS_WEBHOOK_URL` 已更新為最新 `/exec` 網址：
-  `https://script.google.com/macros/s/AKfycbxCNEjpnuQ1uf6RrOTrcGUSPZPlhoBaGsTLC5t1NrOrfk87Ujrb7oHJjljReShzYUCgHQ/exec`
+  `https://script.google.com/macros/s/AKfycbyUqfGNeBKzkg8HxHKCtCYQcQhB7_z7DB4PDpvkMUNhAiC9NVAQpFmt6EcV4SK7VKKHWw/exec`
 
 ---
 

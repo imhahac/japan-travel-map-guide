@@ -1,0 +1,96 @@
+name: Cloud Crawl Tabelog Pending Queue
+
+on:
+  workflow_dispatch:
+    inputs:
+      geocode_limit:
+        description: '本次最多呼叫 GAS Geocoder 配額次數（免費帳號每日約 1000 次）'
+        required: false
+        default: '500'
+        type: string
+      prefectures:
+        description: '限定都道府縣（逗號分隔，空白代表全部待補清單）'
+        required: false
+        default: ''
+        type: string
+      from_pending:
+        description: '是否直接由 tabelog_pending.json 接續補抓'
+        required: false
+        default: true
+        type: boolean
+      sync_to_sheet:
+        description: '抓完後是否同步回寫 Google Sheet「Tabelog名店」分頁'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-tabelog
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    name: Crawl Tabelog & Sync Sheet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js (Node 24)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Tabelog Crawler
+        env:
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          INPUT_LIMIT: ${{ inputs.geocode_limit || '500' }}
+          INPUT_PREFS: ${{ inputs.prefectures || '' }}
+          INPUT_FROM_PENDING: ${{ inputs.from_pending }}
+        run: |
+          if [ -z "$GAS_WEBHOOK_URL" ] || [ -z "$WEBHOOK_SECRET" ]; then
+            echo "::error::缺少 GitHub Secret: GAS_WEBHOOK_URL 或 WEBHOOK_SECRET"
+            exit 1
+          fi
+          ARGS=("--geocode-limit=${INPUT_LIMIT}")
+          if [ "$INPUT_FROM_PENDING" = "true" ]; then
+            ARGS+=("--from-pending")
+          fi
+          if [ -n "$INPUT_PREFS" ]; then
+            ARGS+=("--prefectures=${INPUT_PREFS}")
+          fi
+          node scripts/scrapers/crawl_tabelog.js "${ARGS[@]}"
+
+      - name: Regenerate Shards & Validate
+        run: |
+          npm run generate
+          npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/
+          npx vitest run tests/unit/seed_data.test.js tests/unit/coordinate_integrity.test.js tests/unit/data_parity.test.js tests/unit/audit_v4_regressions.test.js
+
+      - name: Sync Tabelog Seed to Google Sheet
+        if: ${{ inputs.sync_to_sheet == true }}
+        env:
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: node scripts/sync_to_sheet.js --target=tabelog --batch-size=150
+
+      - name: Commit Updated Tabelog Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/tabelog_seed.json src/data/tabelog_pending.json src/data/tabelog_geocode_cache.json src/data/spots.json src/data/stations.json src/data/station_master.json public/data/
+          if git diff --staged --quiet; then
+            echo "No Tabelog data changes to commit."
+          else
+            git commit -m "chore(data): Tabelog batch update from cloud crawler"
+            git push
+          fi
