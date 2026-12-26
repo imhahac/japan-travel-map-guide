@@ -4,7 +4,37 @@
 
 ---
 
-## [v0.5.0] - 2026-12-22 ~ 2026-12-23（最新更新：26,173 筆地標・Tabelog 2,530 筆・富士急行線 3 站・深度 Code Review）
+## [v0.5.0] - 2026-12-26（最新：商業級三角度審查 Plan v4 落地・30,007 地標・988 車站・33 直飛機場・API/MCP 10 工具）
+
+### 🏆 商業級全面審查與升級（Plan v4，`fce3871`＋`30647d7`）
+- **Phase 0（P0 止血與資安）**：
+  - 統一 `tokens.css` `--z-*` 單一階梯（`tabbar 1040` / `tray 1050` / `modal 2500` / `toast 2600`），根治手機 Modal z-index 倒置並加上 iOS 表單 `font-size: 16px` 防自動縮放；`.map-toast` 透過 `createPortal` 移至 `document.body`。
+  - `workers/travel-api/src/index.js` 補齊長度常數時間 Bearer Token 比對、串流 UTF-8 `32KB` Body 上限、安全與快取標頭（`nosniff`、`Referrer-Policy: no-referrer`、`Cache-Control`）、修正 `ensureFreshCache` 失敗風暴與 500 洩漏上游網址；`gas/Code.gs` 強化 SSRF denylist（含 `::ffff:`／ULA／十進位 IP）與批次 `markQueueDone`。
+  - `crawler_utils.js` 修復 `null <= 3` 郊區誤標；`crawl_tabelog.js` 修復 `東京都` 誤配 `京都府`、覆寫門檻改 `85%`、原子寫檔；`datagenerate.js` 補齊 `api_grid` 缺漏之 `status`／`statusNote`／`features`／`region`／`googlePlaceId` 並清空舊 `shards/`。
+- **Phase 1（邏輯 Bug 修復與 QA / CI 閘門）**：
+  - 修復 `features.js` 週五→週六跨夜營業與前導括號解析、`itineraryHealth.js` `dateInfo` 與 `'night'` 深夜時段衝突、`useUrlShareSync.js` 非車站不阻塞與 `isMountedRef` `?spot=` deep-link 競態、`useMapFilters.js` 60s JST 時鐘更新、`achievementCard.js` `metaIndex.categoryCounts` 全國分母、`collectionsExport.js` `neutralizeCsvCell` 與 `Number.isFinite`、`useNearbyGps.js`、`useCollectionsState.js`、`PhrasebookModal.jsx`、`MapSearchBar.jsx`、`CurrencyTaxModal.jsx`、`useShardData.js`、`useTaxReceipts.js`、`TaxReceiptModal.jsx`（含清空確認）、`externalSearch.js`、`DetourSupplyCard.jsx`、`focusTrap.js`、`InteractiveMap.jsx` 離線復原。
+  - `workers/apa-crawler/src/index.js` 新增 `offset` 分頁與 `truncated`／`remainingCount`；4 條爬蟲/同步工作流補 `concurrency`＋`timeout-minutes`；`deploy_travel_api.yml` 補 CI 測試閘門與部署後 `/api/v1/health` 冒煙檢查。
+  - 新增 `tests/unit/data_parity.test.js`、`tests/unit/mcp_server_stdio.test.js`、`tests/unit/audit_v4_regressions.test.js`、`e2e/fixtures.js`（`console.error` / `pageerror` 斷言）與 `320px / 375px / 768px` 無溢位 E2E。
+- **Phase 2（商業級 UI/UX、WCAG AA、安心層與繁中 OG 卡）**：
+  - 以 Google Fonts `Noto Sans TC`＋向量 SVG 圖示重繪繁體中文 `public/og-cover.png`（`1200×630`），零缺字與 tofu 方塊；`index.html`、`manifest.webmanifest`、`robots.txt`、`sitemap.xml` 對齊 Cloudflare Pages Canonical。
+  - `LivingHelperSheet.jsx` 新增離線緊急直撥（`110`／`119`／JNTO `050-3816-2787`／駐日代表處 `080-1009-7180`）與「一鍵回飯店計程車卡」；`SpotInspector.jsx` 新增預填 GitHub Issue「回報錯誤」按鈕、單行徽章截斷與優惠券直達連結。
+  - 補齊 Skip Link、`combobox`/`listbox` ARIA、7 顆篩選移除鈕 `aria-label`、移除巢狀 `role="button"`、修正 14 處 WCAG AA 對比與 `≥44px` 觸控高度；`TaxRefundCalcTab.jsx` 新增 `¥1k–¥30k` 快速預設鍵與反向 `TWD → JPY` 換算。
+- **Phase 3（差異化功能與技術債）**：
+  - 新增 [itineraryShareCard.js](file:///workspaces/japan-travel-map-guide/src/utils/itineraryShareCard.js)（`900×1200` 每日行程視覺分享 PNG 卡含 `#share=` QR）；`CollectionsModal.jsx` 內建「出發前機場／退稅 Checklist」。
+  - 清除 `scripts/` 既有全部 `oxlint` warnings、歸檔 7 支舊腳本至 `scripts/_archive/` 並更新 `.oxlintrc.json`；全倉 `oxlint` **`0 errors / 0 warnings`**（`216` 檔）、Vitest **`53/53`（`329 passed | 9 skipped`）**、Playwright E2E **`11/11 passed`**。
+
+## [v0.5.0] - 2026-12-23 ~ 2026-12-25（API/MCP 平台・手機改版 v2・33 直飛機場・7 維生活圈雷達・Tabelog 4,444 筆）
+- **開放 REST API 與 MCP Server（`958a45a`、`68780f5`、`fce3871`）**：建立共用純核心 `src/utils/core/travelApiCore.js`、`mcpSchema.js` 與 `sceneMatchers.js`，部署 Cloudflare Worker（`https://japan-travel-map-api.imhahac.workers.dev`）與本機 `scripts/mcp_server.js`，支援 **10 個 MCP Tools＋3 個 Resources**；新增 `782` 格 `api_grid` 迷你分片（清除 `750+498+504` 個雲端衝突檔並更新 `.gitignore`）。
+- **手機單手體驗大改版 v2（`958a45a`、`2ba6e5a`、`8ab24ad`）**：新增 5 格底部 Tab Bar、`MobileFilterSheet` Portal 抽屜、MapLibre 緊湊 `ⓘ` 收合保護、`MapSearchBar` 彈性右側按鈕排版與 `.mobile-inline-fav-btn::after` 誤觸修復；新增 `commercial_polish.css` 與 `WelcomeExplorer` Hero 統計列。
+- **在地生活圈工具升級（`fe6eba3`）**：新增 7 維生活圈便利度雷達 (`LivingCircleRadar`)、回飯店順路補給 (`DetourSupplyCard`)、智慧行程健檢 (`ItineraryHealthBar`)、語音搜尋 (`VoiceSearchButton`)、JST 智慧顧問列 (`JstAdvisorBar`) 與 `LivingHelperSheet`。
+- **資料擴編與即時匯率（`f49e220`、`68780f5`）**：
+  - 台灣直飛日本機場擴增至 **`33` 座**、HeartRails 補齊權威車站至 **`988` 座**。
+  - 三大超商（7-Eleven `1,582`、FamilyMart `1,130`、Lawson `805`）合計 **`3,517` 間**；Tabelog 名店累積至 **`4,444` 筆**（`tabelog_pending.json` 尚餘 `2,814` 筆）；全站總計 **`30,007` 處驗證地標**。
+  - `TaxRefundCalcTab` 串接免費即時匯率 API（`exchangeRateApi.js`）並顯示匯率來源與基準時間；`public/_headers` 調整 `microphone=(self)` 支援語音搜尋。
+
+---
+
+## [v0.5.0] - 2026-12-22 ~ 2026-12-23（歷史里程碑：26,173 筆地標・Tabelog 2,530 筆・富士急行線 3 站・深度 Code Review）
 
 ### 🚉 富士山・河口湖樞紐車站補齊 (`scripts/core/station_anchors.js`)
 - 新增經 HeartRails Express API 驗證之 **`下吉田站`、`富士山站`、`河口湖站`**（富士急行線）與 **`富士宮站`**（JR身延線），全站權威物理車站為 **`341` 座**（`seed_hotel fallback: 5`）。

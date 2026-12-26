@@ -12,18 +12,19 @@
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20%2B%20782%20API%20Grid-amber?style=flat-square)
 ![Data Volume](https://img.shields.io/badge/Verified%20Spots-30%2C007-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-988%20Stations%20%2B%2033%20Airports-red?style=flat-square)
-![Vitest](https://img.shields.io/badge/Vitest-53%20Files%20%2F%20329%2B%20Passed-brightgreen?style=flat-square)
-![Playwright](https://img.shields.io/badge/Playwright%20E2E-10%2F10%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
+![Vitest](https://img.shields.io/badge/Vitest-53%20Files%20%2F%20329%20Passed-brightgreen?style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright%20E2E-11%2F11%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
 ![Lint](https://img.shields.io/badge/Oxlint-0%20Errors%20%2F%200%20Warnings-brightgreen?style=flat-square)
 
 ---
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 全方位升級：2026/11 新制退稅中心與獨立收據紀錄本、Outlet/運動鞋履擴編、CSP/GAS/Worker 安全強化與桌面＋觸控 E2E）。
-- 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：模組化 React Hooks/元件/CSS 分層、`useTaxReceipts`、8 分片與 `search_lite.json` v2 壓縮（含區域與短地址字典）、27 類料理類型、1.25x 街廓步行模型與 CSP/Offline Fallback 設計。
-- 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：GitHub Pages ＋ Cloudflare Pages 雙軌部署、Node 24 CI/CD、Playwright 雙專案 E2E（桌面＋手機真實觸控 `hasTouch`）與爬蟲維運。
-- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：`gas/Code.gs` 20 欄批次原子寫入、常數時間密鑰比對、HTTP(S) URL 消毒與最新同步實測統計。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 最新：商業級審查 Plan v4 全數落地、API/MCP 10 工具、手機改版 v2、30,007 筆地標與 33 直飛機場）。
+- 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：模組化 React Hooks/元件/15 支 CSS 分層、共用純核心 `src/utils/core/`、`api_grid` 782 格、7 維生活圈雷達與 CSP/Offline Fallback 設計。
+- 🔌 **[REST API 與 MCP 串接指南 (docs/api_and_mcp_guide.md)](docs/api_and_mcp_guide.md)**：Cloudflare Worker 免費唯讀 REST API、Streamable HTTP `/mcp` 與本機 `stdio` MCP Server（10 工具＋3 Resources）。
+- 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：Cloudflare Pages 主站＋GitHub Pages 備援雙軌部署、8 條 GitHub Actions 工作流、Node 24 CI/CD 與 Playwright 11/11 E2E。
+- 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：`gas/Code.gs` 20 欄批次原子寫入、SSRF 加固、常數時間密鑰比對與最新同步實測統計。
 - 📍 **[Google Maps 雙無上限免費整合指南 (docs/google_maps_embed_guide.md)](docs/google_maps_embed_guide.md)**：雙金鑰安全隔離設定、`Places API (New) IDs Only` 永久綁定 `googlePlaceId` 與 `Maps Embed API` 360° 街景預覽。
 
 ---
@@ -73,9 +74,9 @@ npm run dev
 
 # 3. 靜態檢查、全部測試與生產建置
 npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/ # 0 errors, 0 warnings
-npm test              # Vitest 53 份測試檔 / 329+ 項測試通過 (9 live-scraper 預設略過)
-npm run build         # 執行 datagenerate.js 重產 8 分片 + api_grid 並打包 dist/
-npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機真實觸控 E2E
+npm test              # Vitest 53 份測試檔 / 329 項測試通過 (9 live-scraper 預設略過)
+npm run build         # 執行 datagenerate.js 重產 8 分片 + 782 格 api_grid 並打包 dist/
+npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機真實觸控 11/11 E2E
 ```
 
 ---

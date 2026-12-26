@@ -1,7 +1,7 @@
 # 專案部署與維運手冊 (Deployment & Operations Manual)
 
 > **目標**：提供最詳盡、零猜測（零通靈）的部署與維運指南。依本手冊可完成 **GitHub Pages + Cloudflare Pages 雙軌網站部署**、Node 24 GitHub Actions 工作流、Google Apps Script (GAS) 同步、Playwright 雙端 E2E 驗證與全國爬蟲維運。  
-> **更新日期**：2026-12-21
+> **更新日期**：2026-12-26（Commit `30647d7`）
 
 ---
 
@@ -21,12 +21,13 @@
 - **目前版本**：`v0.5.0`（`vite.config.js` 建置時自動注入版本號、Git Build Hash 與台北時間並產出 `dist/version.json`，且於 `closeBundle()` 自動將實測編譯出的 `./assets/*` 路徑寫入 `dist/sw.js` `PRECACHE_ASSET_URLS`）
 - **前端核心**：React 19 + Vite 8 + MapLibre GL 6 + OpenFreeMap 3D 向量地圖 + PWA
 - **運行環境**：Node.js >= 20.x（GitHub Actions 全面使用 Node 24）
-- **品質檢驗**：Vitest 5（**43 份測試檔、273 項通過 / 9 項即時外部爬蟲預設略過**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/` 共 83 檔）+ **Playwright E2E 雙專案（`desktop-chromium` + `mobile-chromium` `hasTouch: true`，共 10 / 10；最後一次實測於 24,565 筆版本）**
-- **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）與 `X-Frame-Options: SAMEORIGIN`
-- **雙軌主機代管**：
-  - **GitHub Pages**（`imhahac.github.io/japan-travel-map-guide/`）
-  - **Cloudflare Pages**（`japan-travel-map-guide.pages.dev`，透過 `cloudflare/wrangler-action@v4` 部署，搭配 `public/_headers` 管理快取與安全標頭）
-- **資料規模**：**26,173 筆**日本全國精準地標（飯店 921、購物藥妝 7,942、在地美食 12,115、米其林餐廳 1,068、Tabelog 名店 2,530、便利商店 1,597）、**341 座**權威物理車站、**7 大國際機場**，切分為 **8 區按需分片 JSON**
+- **品質檢驗**：Vitest 5（**53 份測試檔、`329 passed | 9 skipped`**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`, `tests/`, `e2e/` 共 `216` 檔，`scripts/_archive/` 排除）+ **Playwright E2E 雙專案（`desktop-chromium` + `mobile-chromium` `hasTouch: true`，共 `11 / 11 passed`，含 `320px/375px/768px` 無溢位與 `console.error` 斷言）**
+- **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）、`Permissions-Policy: microphone=(self)` 與 `X-Frame-Options: SAMEORIGIN`；Travel API Worker 另附 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`
+- **雙軌主機代管 + API Worker**：
+  - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `cloudflare/wrangler-action@v4` 部署，套用 `public/_headers`）
+  - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
+  - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
+- **資料規模**：**`30,007` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,444`、便利商店 `3,517`）、**`988` 座**權威物理車站、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `782` 格 `api_grid`（最大 `379.4 KB`）**
 
 ---
 
@@ -42,10 +43,10 @@ npm install
 npm run dev
 
 # 3. 靜態檢查、單元整合測試、生產建置與 E2E 實機瀏覽器測試
-npx oxlint src/ workers/ gas/ scripts/datagenerate.js scripts/sync_to_sheet.js scripts/scrapers/crawl_tabelog.js
-npm test        # Vitest 43 份測試檔 / 273 項測試通過 (9 live-scraper 預設略過)
-npm run build   # 執行 scripts/datagenerate.js 重產分片並打包 dist/ (注意：Playwright 會預覽 dist/)
-npm run test:e2e # Playwright 桌面 + 手機真實觸控 hasTouch:true 共 10 項 E2E
+npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/
+npm test               # Vitest 53 份測試檔 / 329 項測試通過 (9 live-scraper 預設略過)
+npm run build          # 執行 scripts/datagenerate.js 重產 8 分片 + 782 格 api_grid 並打包 dist/
+npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機真實觸控 11/11 E2E
 ```
 
 *(註：Playwright 透過 `vite preview --host 127.0.0.1 --port 4173` 執行，凡修改 `src/` 或 `public/` 後務必先執行 `npm run build` 再執行 `npx playwright test`。)*
@@ -67,7 +68,7 @@ npm run test:e2e # Playwright 桌面 + 手機真實觸控 hasTouch:true 共 10 �
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **26,173 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
+即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **`30,007` 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
 
 | 變數名稱 | 存放位置 | 必要性 | 說明與範例 |
 | :--- | :---: | :---: | :--- |
@@ -92,13 +93,14 @@ npm run test:e2e # Playwright 桌面 + 手機真實觸控 hasTouch:true 共 10 �
 
 | 工作流檔案 | 觸發條件 | 主要工作內容 |
 | :--- | :--- | :--- |
-| `ci_test.yml` | Push / PR to `main` | Node 24 執行 `npm ci`、`npm test`、`npm run build` 與同庫 PR Cloudflare Pages Preview |
-| `deploy.yml` | Push to `main` / 每日 UTC 00:00 / 手動 | 執行 `oxlint`、`npm test`、`npm run build`，並平行發布至 GitHub Pages 與 Cloudflare Pages |
-| `crawl_toyoko.yml` | 排程／手動 | 執行東橫 INN 官網全量爬蟲與更新種子庫 |
-| `crawl_queue.yml` | 每 6 小時／手動 | 讀取試算表「待爬清單」分頁，經 SSRF 驗證與解析後寫入正式分頁 |
-| `crawl_url.yml` | 手動 / Dispatch | 解析單一指定日本官網門市 URL（含 DNS 私網 IP 防護） |
-| `sync_to_sheet.yml` | 手動觸發 | 執行 `sync_to_sheet.js` 批次同步種子庫至 Google Sheets |
-| `deploy_worker.yml` | 手動／Worker 異動 | 部署 `workers/apa-crawler` 至 Cloudflare Workers |
+| `ci_test.yml` | Push / PR to `main` | Node 24 執行 `oxlint`、`npm run build`、`npm test`、Playwright `11/11` E2E 與同庫 PR Cloudflare Pages Preview |
+| `deploy.yml` | Push to `main` / 每日 UTC 00:00 / 手動 | 執行 `oxlint`、`npm run build`、`npm test`，並平行發布至 GitHub Pages 與 Cloudflare Pages |
+| `deploy_travel_api.yml` | `workers/travel-api/**` 或 `src/utils/core/**` 等傳遞依賴異動 | 執行 `oxlint`、`travel_api_mcp`/`mcp_server_stdio`/`data_parity` 測試、Wrangler 部署與 `/api/v1/health` 冒煙檢查 |
+| `deploy_worker.yml` | `workers/apa-crawler/**` 異動／手動 | 部署 `workers/apa-crawler`（支援 `offset` 分頁）至 Cloudflare Workers |
+| `crawl_toyoko.yml` | 每週日 UTC 02:00／手動（含 `concurrency` + `timeout`） | 執行東橫 INN 官網全量爬蟲、重產資料與完整 `npm test` |
+| `crawl_queue.yml` | 每 6 小時／手動（含 `concurrency` + `timeout`） | 讀取試算表「待爬清單」分頁，經 SSRF 驗證與解析後寫入正式分頁 |
+| `crawl_url.yml` | 手動 / Dispatch（含 `concurrency` + `timeout`） | 解析單一指定日本官網門市 URL（含 DNS 私網 IP 防護） |
+| `sync_to_sheet.yml` | 手動觸發（含 `concurrency` + `timeout`） | 執行 `sync_to_sheet.js` 批次同步種子庫至 Google Sheets |
 
 ---
 
@@ -118,7 +120,7 @@ npm run crawl:yoshinoya      # 吉野家官方門市 (1,284 間)
 npm run crawl:7eleven        # 7-Eleven 車站生活圈 (1,574 間)
 npm run crawl:marugame       # 丸亀製麺 (912 間)
 
-# 3. Tabelog Award 2026 + 百名店 72 分類定向定位爬蟲（目前 pending 尚餘 4,728 筆）
+# 3. Tabelog Award 2026 + 百名店 72 分類定向定位爬蟲（目前 pending 尚餘 2,814 筆，支援 --prefectures= 優先補台灣直飛城市）
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." \
   node scripts/scrapers/crawl_tabelog.js --slugs=wagashi_east,wagashi_west,sweets_east,sweets_west --geocode-limit=450
 
