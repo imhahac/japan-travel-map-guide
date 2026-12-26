@@ -34,7 +34,7 @@
 }
 
 /* 地圖載入底色柔和化（降低圖磚載入瞬間白閃） */
-.map-wrapper,
+.map-container,
 .maplibregl-map {
   background-color: var(--bg-map-canvas) !important;
 }

@@ -25,7 +25,14 @@ export function useUrlShareSync({
   const hasAppliedUrlParamsRef = useRef(false);
   const hasResolvedUrlStationRef = useRef(false);
   const pendingUrlSpotIdRef = useRef('');
+  const isMountedRef = useRef(true);
   const customSpotsRef = useRef(customSpots);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
   useEffect(() => {
     customSpotsRef.current = customSpots;
   }, [customSpots]);
@@ -133,11 +140,10 @@ export function useUrlShareSync({
       return;
     }
 
-    let cancelled = false;
+    hasAppliedUrlParamsRef.current = true;
     pendingUrlSpotIdRef.current = urlState.spotId || '';
     Promise.resolve().then(() => {
-      if (cancelled) return;
-      hasAppliedUrlParamsRef.current = true;
+      if (!isMountedRef.current) return;
       if (urlState.category) setSelectedCategory(urlState.category);
       if (urlState.subcategory) setSelectedSubcategory(urlState.subcategory);
       if (urlState.brand) setSelectedBrand(urlState.brand);
@@ -179,7 +185,7 @@ export function useUrlShareSync({
         } else {
           ensureSearchLiteLoaded()
             .then(async (lite) => {
-              if (cancelled || pendingUrlSpotIdRef.current !== urlState.spotId) return;
+              if (!isMountedRef.current || pendingUrlSpotIdRef.current !== urlState.spotId) return;
               const target = lite?.find((s) => s.id === urlState.spotId);
               if (!target) {
                 pendingUrlSpotIdRef.current = '';
@@ -188,7 +194,7 @@ export function useUrlShareSync({
                 return;
               }
               const merged = await ensureShardsLoaded([target.shard || getShardIdForSpot(target)]);
-              if (cancelled || pendingUrlSpotIdRef.current !== urlState.spotId) return;
+              if (!isMountedRef.current || pendingUrlSpotIdRef.current !== urlState.spotId) return;
               pendingUrlSpotIdRef.current = '';
               const fullSpot = merged.find((s) => s.id === urlState.spotId) || target;
               setSelectedSpot(fullSpot);
@@ -196,7 +202,7 @@ export function useUrlShareSync({
               if (fullSpot.lat && fullSpot.lng) mapControlsRef.current?.flyTo?.(fullSpot.lat, fullSpot.lng, 16);
             })
             .catch(() => {
-              if (cancelled) return;
+              if (!isMountedRef.current) return;
               pendingUrlSpotIdRef.current = '';
               setUrlSyncNonce((n) => n + 1);
               showToast('目前離線或網路不穩，無法載入該分享地標');
@@ -205,11 +211,11 @@ export function useUrlShareSync({
       } else if (!urlState.station && urlState.searchQuery) {
         ensureSearchLiteLoaded()
           .then(async (lite) => {
-            if (cancelled || !lite || lite.length === 0) return;
+            if (!isMountedRef.current || !lite || lite.length === 0) return;
             const matches = lite.filter((s) => matchesSpotQuery(s, urlState.searchQuery));
             if (matches.length > 0) {
               const merged = await ensureShardsLoaded([...new Set(matches.map((s) => s.shard || getShardIdForSpot(s)))]);
-              if (cancelled) return;
+              if (!isMountedRef.current) return;
               const fullMatches = merged.filter((s) => matchesSpotQuery(s, urlState.searchQuery));
               mapControlsRef.current?.fitSpotsBounds?.(fullMatches.length > 0 ? fullMatches : matches);
             }
@@ -226,9 +232,6 @@ export function useUrlShareSync({
       }
       setHasUserInteracted(true);
     });
-    return () => {
-      cancelled = true;
-    };
   }, [
     stations,
     ensureSearchLiteLoaded,

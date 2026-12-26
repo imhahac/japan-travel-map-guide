@@ -41,7 +41,7 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
 
     await page.locator('.theme-toggle-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.map-wrapper')).toBeVisible();
+    await expect(page.locator('.map-container')).toBeVisible();
 
     expect(cartoRequests).toEqual([]);
     expect(consoleErrors.errors).toEqual([]);
