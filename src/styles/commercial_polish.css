@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Commercial Polish Layer — 高價值商用級視覺細節、微互動與空間密度優化
+   （載入於所有樣式最後層，統一精修亮／暗黑模式與桌機／手機體驗）
+   ========================================================================== */
+
+:root {
+  --bg-map-canvas: #eef2f6;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 6px 20px rgba(0, 72, 157, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-map-canvas: #0d1526;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(96, 165, 250, 0.25);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+}
+
+/* 等寬數字對齊（所有統計數字、距離、金額、倒數） */
+.nav-spots-badge,
+.nav-fav-count,
+.welcome-cat-count,
+.welcome-stat-value,
+.badge-walk,
+.badge-price,
+.mobile-badge-price,
+.mobile-meta-walk,
+.mobile-meta-dist,
+.mobile-tab-badge,
+.filter-count-dot,
+.results-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 地圖載入底色柔和化（降低圖磚載入瞬間白閃） */
+.map-wrapper,
+.maplibregl-map {
+  background-color: var(--bg-map-canvas) !important;
+}
+
+/* === 1. Navbar 商用質感精修 === */
+.navbar {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #003e8a 0%, #1d6fe8 100%);
+  letter-spacing: 0.6px;
+}
+
+.nav-phrase-btn,
+.nav-fav-btn {
+  transition: transform 0.12s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nav-phrase-btn:hover,
+.nav-fav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.nav-phrase-btn:active,
+.nav-fav-btn:active {
+  transform: scale(0.97);
+}
+
+/* === 2. WelcomeExplorer 商用級首頁探索 === */
+.welcome-hero-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.16), transparent 46%),
+    radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.12), transparent 48%),
+    linear-gradient(135deg, rgba(0, 72, 157, 0.08), rgba(37, 99, 235, 0.03));
+  border: 1px solid rgba(0, 72, 157, 0.16);
+  border-radius: 16px;
+  padding: 1.05rem 1rem 0.9rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] .welcome-hero-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.24), transparent 48%),
+    radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.15), transparent 50%),
+    linear-gradient(135deg, rgba(30, 58, 138, 0.28), rgba(15, 23, 42, 0.55));
+  border-color: rgba(96, 165, 250, 0.24);
+}
+
+.welcome-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00489d 0%, #2563eb 100%);
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+  box-shadow: 0 6px 14px rgba(0, 72, 157, 0.28);
+}
+
+.welcome-hero-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin: 0 0 0.28rem;
+}
+
+.welcome-hero-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0 auto;
+  max-width: 310px;
+}
+
+.welcome-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .welcome-stats-strip {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+
+.welcome-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.welcome-stat-value {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary-text);
+  line-height: 1.2;
+}
+
+.welcome-stat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.welcome-cat-card {
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 12px !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+.welcome-cat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+.welcome-cat-card:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.welcome-station-pill:hover,
+.welcome-airport-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary-text) !important;
+  color: var(--primary-text) !important;
+  box-shadow: 0 2px 8px rgba(0, 72, 157, 0.1);
+}
+
+.welcome-trust-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.welcome-trust-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.74rem;
+}
+
+.welcome-trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.welcome-trust-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary-text);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.welcome-trust-link:hover {
+  text-decoration: underline;
+}
+
+/* === 3. SpotCard 商用級卡片精修 === */
+.spot-card {
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.16s ease;
+}
+
+.spot-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(0, 72, 157, 0.28);
+}
+
+[data-theme="dark"] .spot-card:hover {
+  border-color: rgba(96, 165, 250, 0.38);
+}
+
+.spot-card.selected {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px var(--primary-glow), var(--shadow-card-hover) !important;
+}
+
+/* === 4. 桌機左側欄空間密度最佳化（首屏露出更多店家卡片） === */
+@media (min-width: 861px) {
+  .sidebar-header {
+    padding: 0.55rem 0.75rem 0.45rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .sidebar-filters-body {
+    gap: 0.42rem !important;
+  }
+
+  .context-scene-strip {
+    margin-top: 0.2rem !important;
+    gap: 0.28rem !important;
+  }
+
+  .scene-quick-chip {
+    padding: 0.24rem 0.52rem !important;
+    font-size: 0.71rem !important;
+  }
+
+  .station-active-banner,
+  .active-station-banner {
+    padding: 0.5rem 0.65rem !important;
+    gap: 0.35rem !important;
+  }
+}
+
+/* === 5. 手機端關鍵觸控修復與視覺質感精修 === */
+@media (max-width: 860px) {
+  /* 關鍵修復：避免 map_search.css 的 .card-fav-btn::after (inset:-5px) 在 position:static 下覆蓋整張卡片攔截點擊！ */
+  .mobile-inline-fav-btn {
+    position: relative !important;
+  }
+
+  .mobile-inline-fav-btn::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* 手機生活圈快捷列升級為柔和毛玻璃膠囊 */
+  .mobile-living-quick-bar {
+    gap: 0.35rem !important;
+    padding: 0 0.25rem;
+  }
+
+  .mobile-quick-pill {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    padding: 0.34rem 0.62rem !important;
+  }
+
+  [data-theme="dark"] .mobile-quick-pill {
+    background: rgba(19, 29, 49, 0.88) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #f1f5f9 !important;
+  }
+
+  /* 手機抽屜展開時縮減冗長橫幅高度，確保完整店家卡片與導航大按鈕直接露出 */
+  .sidebar.snap-half .sidebar-header {
+    padding: 0.35rem 0.65rem 0.3rem !important;
+    gap: 0.28rem !important;
+  }
+
+  .sidebar.snap-half .mobile-quick-chip {
+    min-height: 36px !important;
+    font-size: 0.74rem !important;
+  }
+
+  .sidebar.snap-half .active-station-banner,
+  .sidebar.snap-half .station-active-banner {
+    padding: 0.4rem 0.55rem !important;
+    gap: 0.25rem !important;
+  }
+
+  .sidebar.snap-half .station-banner-actions {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+
+  .sidebar.snap-half .station-banner-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 確保地圖浮動「查看列表」膠囊擁有清爽高級的陰影與層次 */
+  .mobile-view-switch-btn {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+  }
+
+  /* 確保未點擊 ⓘ 前，MapLibre 版權列絕對不會爆寬擋住按鈕 */
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib:not(.maplibregl-compact-show) {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+  }
+
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-inner {
+    display: none !important;
+  }
+}
+
+/* === 6. 無障礙焦點與列印／高對比強化 === */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+.map-quick-chips-row {
+  padding-right: 0.75rem;
+  scroll-snap-type: x proximity;
+}
+
+.map-quick-chips-row > * {
+  scroll-snap-align: start;
+}

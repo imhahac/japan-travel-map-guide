@@ -1,7 +1,7 @@
 {
   "name": "日本在地導覽地圖",
   "short_name": "日本地圖導覽",
-  "description": "依車站距離快速查找日本飯店、在地美食、購物藥妝與便利生活圈",
+  "description": "收錄逾 30,000 處核驗地標，依車站步行距離快速查找日本連鎖飯店、米其林、Tabelog 名店、2026 新制退稅與便利生活圈",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,7 @@
   "background_color": "#f8fafc",
   "theme_color": "#00489d",
   "lang": "zh-TW",
+  "categories": ["travel", "navigation"],
   "icons": [
     {
       "src": "./favicon.svg",
@@ -33,6 +34,26 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "查東京新宿生活圈",
+      "short_name": "新宿生活圈",
+      "url": "./?station=%E6%96%B0%E5%AE%BF%E7%AB%99",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "查看日本飯店旅館",
+      "short_name": "飯店旅館",
+      "url": "./?cat=%E9%A3%AF%E5%BA%97",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tabelog 評選名店",
+      "short_name": "Tabelog 名店",
+      "url": "./?cat=Tabelog%E5%90%8D%E5%BA%97",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

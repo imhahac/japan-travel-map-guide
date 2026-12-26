@@ -65,24 +65,24 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     // Mobile drawer starts at peek; tap bar to expand to half so spot card actions are inside viewport
     await page.locator('.mobile-drawer-header-bar').click();
     await expect(page.locator('.sidebar.snap-half')).toBeVisible();
-    await page.locator('.sidebar .spot-card .card-fav-btn').first().click();
+    await page.locator('.sidebar .spot-card .mobile-inline-fav-btn').first().click();
 
-    // Tap twice to collapse back to peek (half -> full -> peek), then verify clicking Favorites auto-expands
+    // Tap twice to collapse back to peek (half -> full -> peek), then verify clicking Favorites bottom tab auto-expands
     await page.locator('.mobile-drawer-header-bar').click();
     await page.locator('.mobile-drawer-header-bar').click();
-    await page.locator('.nav-fav-btn').click();
+    await page.locator('.mobile-bottom-tab-bar button:has-text("收藏")').click();
     await expect(page.locator('.sidebar .spot-card').first()).toBeVisible();
     const box = await page.locator('.sidebar').boundingBox();
     expect(box.height).toBeGreaterThan(220);
 
-    // Open PhrasebookModal
-    await page.locator('button[aria-label="開啟日語溝通卡"]').click();
+    // Open PhrasebookModal via mobile bottom tab bar
+    await page.locator('.mobile-bottom-tab-bar button[aria-label="開啟日語溝通卡"]').click();
     await expect(page.locator('.phrasebook-modal-card')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('.phrasebook-modal-card')).toBeHidden();
 
-    // Open CurrencyTaxModal (2026/11 退稅中心三合一)
-    await page.locator('button[aria-label="開啟日幣與退稅攻略中心"]').click();
+    // Open CurrencyTaxModal (2026/11 退稅中心三合一) via mobile bottom tab bar
+    await page.locator('.mobile-bottom-tab-bar button[aria-label="開啟日幣與退稅攻略中心"]').click();
     await expect(page.locator('.currency-modal-card')).toBeVisible();
     await page.locator('.currency-modal-card input[type="number"]').first().fill('5500');
     await expect(page.locator('.taxfree-ok')).toBeVisible();
@@ -100,8 +100,8 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.goto('/?cat=%E9%A3%AF%E5%BA%97', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
 
-    await page.locator('.sidebar .spot-card .card-fav-btn').nth(0).click();
-    await page.locator('.sidebar .spot-card .card-fav-btn').nth(1).click();
+    await page.locator('.sidebar .spot-card .card-top-right-btns .card-fav-btn').nth(0).click();
+    await page.locator('.sidebar .spot-card .card-top-right-btns .card-fav-btn').nth(1).click();
     await page.locator('.nav-fav-btn').click();
     await page.locator('.collections-manage-btn').click();
     const shareInput = page.locator('input[aria-label="分享網址"]');
@@ -211,15 +211,15 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('button[aria-label="開啟日幣與退稅攻略中心"]')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.navbar button[aria-label="開啟日幣與退稅攻略中心"]')).toBeVisible({ timeout: 15_000 });
 
     // Save receipt from Calculator modal then inspect inside independent TaxReceiptModal button
-    await page.locator('button[aria-label="開啟日幣與退稅攻略中心"]').click();
+    await page.locator('.navbar button[aria-label="開啟日幣與退稅攻略中心"]').click();
     await expect(page.locator('.currency-modal-card')).toBeVisible();
     await page.locator('button:has-text("存入退稅收據本")').click();
     await page.locator('.currency-modal-card button[aria-label="關閉視窗"]').click();
 
-    await page.locator('button[aria-label="開啟退稅收據紀錄本"]').click();
+    await page.locator('.navbar button[aria-label="開啟退稅收據紀錄本"]').click();
     await expect(page.locator('.tax-receipt-modal-card')).toBeVisible();
     await expect(page.locator('.tax-receipt-row')).toHaveCount(1);
     await page.locator('.tax-receipt-row button:has-text("待過海關")').click();
@@ -248,8 +248,8 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     await page.goto('/?station=%E6%96%B0%E5%AE%BF%E7%AB%99', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
 
-    // Favorite 3 spots
-    const favBtns = page.locator('.sidebar .spot-card button[aria-label*="收藏"], .sidebar .spot-card .card-fav-btn');
+    // Favorite 3 spots (scope to visible desktop top-right heart buttons)
+    const favBtns = page.locator('.sidebar .spot-card .card-top-right-btns .card-fav-btn');
     await favBtns.nth(0).click();
     await favBtns.nth(1).click();
     await favBtns.nth(2).click();

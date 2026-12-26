@@ -139,14 +139,15 @@ export function attachCustomMapLayers(map, {
         'circle-color': [
           'step',
           ['get', 'point_count'],
-          '#1a68d1',
-          25,
+          '#1d6fe8',
+          20,
           '#00489d',
           60,
-          '#1e3a8a'
+          '#0f2f66'
         ],
-        'circle-radius': ['step', ['get', 'point_count'], 18, 25, 22, 60, 26],
-        'circle-stroke-width': 3,
+        'circle-radius': ['step', ['get', 'point_count'], 15, 20, 19, 60, 24],
+        'circle-opacity': 0.92,
+        'circle-stroke-width': 2.2,
         'circle-stroke-color': '#ffffff'
       }
     });
@@ -162,7 +163,7 @@ export function attachCustomMapLayers(map, {
         filter: ['has', 'point_count'],
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
-          'text-size': 13,
+          'text-size': 12,
           'text-font': ['Noto Sans Bold']
         },
         paint: {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BedDouble, Utensils, Award, Trophy, ShoppingBag, Store, Train, Compass, MapPin, Plane, ChevronDown, ChevronUp } from 'lucide-react';
+import { BedDouble, Utensils, Award, Trophy, ShoppingBag, Store, Train, Compass, MapPin, Plane, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
 import { formatAirportShortName, getAirportTransitMeta } from '../utils/airports.js';
 import JstAdvisorBar from './JstAdvisorBar.jsx';
 
@@ -123,34 +123,29 @@ export default function WelcomeExplorer({
 
   return (
     <div className="welcome-explorer-container" style={{ padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      {/* 探索指引橫幅 */}
-      <div style={{
-        background: 'linear-gradient(135deg, rgba(0, 72, 157, 0.08), rgba(37, 99, 235, 0.04))',
-        border: '1px solid rgba(0, 72, 157, 0.15)',
-        borderRadius: '12px',
-        padding: '1.1rem',
-        textAlign: 'center'
-      }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '38px',
-          height: '38px',
-          borderRadius: '50%',
-          background: 'var(--primary, #00489d)',
-          color: '#ffffff',
-          marginBottom: '0.6rem',
-          boxShadow: '0 4px 10px rgba(0, 72, 157, 0.25)'
-        }}>
+      {/* 探索指引橫幅（商用級首頁 Hero） */}
+      <div className="welcome-hero-card">
+        <div className="welcome-hero-icon" aria-hidden="true">
           <Compass size={20} />
         </div>
-        <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-          探索日本鐵道生活圈
-        </h3>
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
-          請選擇下方分類或搜尋車站，系統將即時載入步行範圍內的連鎖名店與住宿點。
+        <h3 className="welcome-hero-title">探索日本鐵道生活圈</h3>
+        <p className="welcome-hero-desc">
+          依車站步行距離快速查找連鎖飯店、米其林、Tabelog 名店、0% 免稅通路與深夜超商補給。
         </p>
+        <div className="welcome-stats-strip" role="list" aria-label="資料庫收錄統計">
+          <div className="welcome-stat-item" role="listitem">
+            <span className="welcome-stat-value">{totalSpots > 0 ? totalSpots.toLocaleString() : '30,007'}</span>
+            <span className="welcome-stat-label">驗證地標</span>
+          </div>
+          <div className="welcome-stat-item" role="listitem">
+            <span className="welcome-stat-value">{stations.length > 0 ? stations.length.toLocaleString() : '988'}</span>
+            <span className="welcome-stat-label">鐵道車站</span>
+          </div>
+          <div className="welcome-stat-item" role="listitem">
+            <span className="welcome-stat-value">{airports.length > 0 ? airports.length : 33}</span>
+            <span className="welcome-stat-label">直飛機場</span>
+          </div>
+        </div>
       </div>
 
       {onApplyJstPreset && (
@@ -209,8 +204,8 @@ export default function WelcomeExplorer({
                       {cat.name}
                     </span>
                     {count !== undefined && count > 0 && (
-                      <span className="welcome-cat-count" style={{ fontSize: '0.68rem', color: 'var(--cat-color)', fontWeight: 700, background: 'var(--cat-bg)', padding: '1px 5px', borderRadius: '10px', flexShrink: 0 }}>
-                        {count}
+                      <span className="welcome-cat-count" style={{ fontSize: '0.68rem', color: 'var(--cat-color)', fontWeight: 700, background: 'var(--cat-bg)', padding: '1px 6px', borderRadius: '10px', flexShrink: 0 }}>
+                        {count.toLocaleString()}
                       </span>
                     )}
                   </div>
@@ -237,6 +232,7 @@ export default function WelcomeExplorer({
               <button
                 key={st.name}
                 type="button"
+                className="welcome-station-pill"
                 onClick={() => {
                   if (fullStation) {
                     onSelectStation(fullStation);
@@ -406,9 +402,9 @@ export default function WelcomeExplorer({
         </div>
       </div>
 
-      {/* 4. 次要操作：直接瀏覽全部 */}
+      {/* 4. 次要操作：直接瀏覽全部 + 資料可信度與高價值工具入口 */}
       {totalSpots > 0 && onBrowseAll && (
-        <div style={{ textAlign: 'center', paddingTop: '0.5rem', borderTop: '1px dashed var(--border, #e2e8f0)' }}>
+        <div style={{ textAlign: 'center', paddingTop: '0.45rem', borderTop: '1px dashed var(--border, #e2e8f0)' }}>
           <button
             type="button"
             onClick={onBrowseAll}
@@ -417,16 +413,24 @@ export default function WelcomeExplorer({
               border: 'none',
               color: 'var(--primary-text, #00489d)',
               fontSize: '0.78rem',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               textDecoration: 'underline',
               padding: '0.2rem 0.5rem'
             }}
           >
-            直接瀏覽全日本所有地標（共 {totalSpots} 處）›
+            直接瀏覽全日本所有地標（共 {totalSpots.toLocaleString()} 處）›
           </button>
         </div>
       )}
+
+      <div className="welcome-trust-footer" aria-label="資料驗證與開放服務資訊">
+        <div className="welcome-trust-title">
+          <ShieldCheck size={14} color="var(--accent-green, #10b981)" />
+          <span>官方門市地址 ＋ GSI 國土地理院座標核驗</span>
+        </div>
+        <span>支援 100% 離線 PWA、2026/11 新制退稅試算、JST 即時營業狀態與免費 API / MCP 查詢。</span>
+      </div>
     </div>
   );
 }
