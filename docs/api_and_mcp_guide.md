@@ -1,6 +1,6 @@
 # REST API 與 MCP（Model Context Protocol）串接指南
 
-本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`30,007`** 處日本地標、**`988`** 座實體車站與 **`33`** 座台灣直飛日本機場。
+本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`30,038`** 處日本地標、**`988`** 座實體車站與 **`33`** 座台灣直飛日本機場。
 
 ---
 
@@ -11,7 +11,7 @@
 - **OpenAPI 規格**：`GET https://japan-travel-map-api.imhahac.workers.dev/openapi.json`
 - **遠端 MCP 端點**：`POST https://japan-travel-map-api.imhahac.workers.dev/mcp`
 
-位於 [`workers/travel-api/`](file:///workspaces/japan-travel-map-guide/workers/travel-api/)，採用 **`api_grid` 迷你分片（`782` 格，最大 `379.4 KB`）+ Isolate 記憶體快取 + `cf.cacheTtl`**，避開 Cloudflare Worker 免費版 `10ms` CPU 上限與 `caches.default` 子網域限制。
+位於 [`workers/travel-api/`](file:///workspaces/japan-travel-map-guide/workers/travel-api/)，採用 **`api_grid` 迷你分片（`785` 格，最大 `376.6 KB`）+ Isolate 記憶體快取 + `cf.cacheTtl`**，避開 Cloudflare Worker 免費版 `10ms` CPU 上限與 `caches.default` 子網域限制。
 已內建安全與快取防護：長度常數時間 Bearer Token 比對、串流 UTF-8 **`32 KB`** Request Body 上限（超額回 `413`）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、唯讀 GET 端點 `Cache-Control: public, max-age=300, s-maxage=3600`、`X-Data-Version` 回應標頭與去敏 `500` 錯誤處理；`api_grid` 已同步輸出 `status`、`statusNote`、`features`、`region`、`googlePlaceId`。
 
 ### 自動部署與 CI 驗證方式

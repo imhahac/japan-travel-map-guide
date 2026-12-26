@@ -38,3 +38,4 @@ blob-report/
 
 # Cloud sync duplicate conflict files in generated api_grid shards
 public/data/api_grid/* [0-9].json
+src/data/tabelog_osm_index.json

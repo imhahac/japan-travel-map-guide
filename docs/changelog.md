@@ -4,7 +4,15 @@
 
 ---
 
-## [v0.5.0] - 2026-12-26（最新：商業級三角度審查 Plan v4 落地・30,007 地標・988 車站・33 直飛機場・API/MCP 10 工具）
+## [v0.5.0] - 2026-12-26（最新：OSM+GSI 免配額補齊 Tabelog +31 筆・修正模糊比對 Bug・30,038 地標）
+
+### 🏆 Tabelog 免配額補抓與 `matchRecordInOsmIndex` 嚴格化
+- **根治模糊比對誤配 Bug (`scripts/scrapers/crawl_tabelog.js`)**：發現原先複用 `isStoreNameCompatible` 進行全縣市 OSM Overpass 比對會產生大量 substring / bigram 誤配（如 `NK => anko`、`リストランテ ペガソ => リストランテ`、`カレー屋バンバン => カレー屋 Ghar`），已改寫為 `normalizeStrictOsmName` **完全相等且長度 ≥ 3**，並補上 `tests/unit/audit_v4_regressions.test.js` 回歸守門。
+- **逐筆人工複核後淨增 `+31` 筆零成本精準名店**（另剔除 `1` 筆同都不同區同名撞店 `tabelog-13016811` 紀文寿司 淺草 vs 青梅市）：
+  - `Tabelog名店`：`4,444` → **`4,475`**（Award 金 `38` / 銀 `116` / 銅 `424` / 百名店 **`3,897`**），`tabelog_pending.json` `2,814` → **`2,783`**（尚餘 `2,575` 筆未查待 `GAS_WEBHOOK_URL` + `WEBHOOK_SECRET` 接續）。
+  - 全站達 **`30,038`** 筆地標、`api_grid` 自動四分熱區為 **`785` 格（最大 `376.6 KB`）**、`search_lite.json` `3560.8 KB`；`src/data/tabelog_osm_index.json` 已納入 `.gitignore`。
+
+## [v0.5.0] - 2026-12-26（商業級三角度審查 Plan v4 落地・30,007 地標・988 車站・33 直飛機場・API/MCP 10 工具）
 
 ### 🏆 商業級全面審查與升級（Plan v4，`fce3871`＋`30647d7`）
 - **Phase 0（P0 止血與資安）**：

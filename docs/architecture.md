@@ -1,6 +1,6 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（`30,007` 筆驗證地標、`988` 座權威物理車站、`33` 座台灣直飛機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 大區分片＋`782` 格 `api_grid`＋`search_lite.json` v2 字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本 + Cloudflare Worker REST API / MCP 10 工具）  
+> **版本**：`v0.5.0`（`30,038` 筆驗證地標、`988` 座權威物理車站、`33` 座台灣直飛機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 大區分片＋`785` 格 `api_grid`＋`search_lite.json` v2 字典壓縮、MapLibre GL 60fps 3D 向量地圖 + 2026/11 退稅攻略中心與獨立收據本 + Cloudflare Worker REST API / MCP 10 工具）  
 > **更新日期**：2026-12-26（Commit `30647d7`）  
 > **維護人員**：`imhahac`
 
@@ -27,9 +27,9 @@ graph TD
 
     subgraph ShardedStaticData["靜態分片輸出 public/data"]
         C1["meta_index.json (174.5 KB): 分類 / 子類 / 品牌 / 料理跨分片統計 + 988 車站"]
-        C2["search_lite.json (3558.0 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
-        C3["shards/*.json (8 分片): tokyo(6,082) / kanto_other(6,212) / hokkaido(1,165) / tohoku(1,395) / chubu(4,863) / kinki(5,804) / chugoku_shikoku(1,981) / kyushu_okinawa(2,505)"]
-        C4["api_grid/*.json (782 格, max 379.4 KB): 供 Worker API/MCP 區域按需讀取"]
+        C2["search_lite.json (3560.8 KB): v2 15 欄字典壓縮 + 短區字首 cw 跨分片搜尋索引"]
+        C3["shards/*.json (8 分片): tokyo(6,097) / kanto_other(6,220) / hokkaido(1,166) / tohoku(1,395) / chubu(4,864) / kinki(5,810) / chugoku_shikoku(1,981) / kyushu_okinawa(2,505)"]
+        C4["api_grid/*.json (785 格, max 376.6 KB): 供 Worker API/MCP 區域按需讀取"]
     end
 
     subgraph PresentationLayer["前端展現層 React 19 + MapLibre GL 6 + Strict CSP"]
@@ -131,7 +131,7 @@ src/
 flowchart LR
     T1["Tier 1 六大領域"] --> T2["Tier 2 子分類 / 榮譽等級"] --> T3["Tier 3 動態晶片列"]
     T1 --> C1["飯店旅館 5品牌 (921) / 購物藥妝 7子類 (7,942) / 在地美食 (12,115) / 便利商店 (3,517)"] --> B1["連鎖品牌晶片 + 摺疊展開"]
-    T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (4,444)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
+    T1 --> C2["米其林餐廳 (1,068) / Tabelog 名店 (4,475)"] --> B2["27 類統一繁中料理類型 (🍽️ 類型)"]
 ```
 - **購物藥妝 7 子分類與商場優先序**：於 `determineSubcategory` 嚴格規定館內品牌（如 `UNIQLO ららぽーとTOKYO-BAY店` → `流行服飾`、`DAISO イオンモール幕張新都心店` → `平價百貨`）優先歸屬自身業態，僅商場／Outlet 本體或無專營品牌歸類才判定為 `Outlet・大型商場`，確保跨門市不誤標。
 
@@ -146,7 +146,7 @@ flowchart LR
 
 ## 四、全端資安防護與靜態分片規範
 
-- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），30,007 筆總索引體積為 `3558.0 KB`（`meta_index.json` `174.5 KB`，`api_grid` `782` 格最大 `379.4 KB`）。
+- **`search_lite.json` v2 15 欄字典壓縮**：新增第 `12..14` 欄（`sb` 子分類、`cw` 短區市町村字典索引、`rg` 地理分區），`30,038` 筆總索引體積為 `3560.8 KB`（`meta_index.json` `174.5 KB`，`api_grid` `785` 格最大 `376.6 KB`）。
 - **嚴格 Content Security Policy (`public/_headers`)**：限制 `script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`、`microphone=(self)`，並全面移除 Popup `<img>` 之行內 `onerror`；Cloudflare Pages 為 Canonical 主站，Worker API 補齊 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、串流 UTF-8 `32KB` 上限與長度常數時間 Bearer Token 比對。
 - **WebGL 與離線矢量車站圖層**：`webglcontextlost` 恢復機制（保留 `offline_geojson` fallback）＋國土地理院 `gsi_pale` 備援＋無網路時啟用 `buildOfflineFallbackStyle`（含日本列島多邊形與 `offline-stations-circle` 主要車站／機場圓點，零外部字體依賴）。
 - **GAS Webhook 與 Worker 強化 (`gas/Code.gs`、`workers/apa-crawler/src/index.js`)**：常數時間密鑰比較、強化 SSRF denylist（含十進位／十六進位／八進位 IPv4、`::ffff:`、ULA/link-local IPv6、`localhost.`、`metadata.google.internal`）、plain-object JSON 驗證、批次 `markQueueDone`、停用 GET `getQueue`、`upsert` URL 強制 `http(s)://` 檢查；APA Worker 支援 `offset` 分頁與 `truncated`/`remainingCount`。

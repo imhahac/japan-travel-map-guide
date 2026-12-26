@@ -646,25 +646,6 @@
     ]
   },
   {
-    "tabelogId": "13001469",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1327/A132701/13001469/",
-    "nameJa": "一番いちばん",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "東京都 町田駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_tokyo/13001469-3ffa66e407.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
     "tabelogId": "13155875",
     "tabelogUrl": "https://tabelog.com/tokyo/A1312/A131205/13155875/",
     "nameJa": "大島",
@@ -4731,25 +4712,6 @@
     ]
   },
   {
-    "tabelogId": "11034333",
-    "tabelogUrl": "https://tabelog.com/saitama/A1101/A110102/11034333/",
-    "nameJa": "魚浪人",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "居酒屋・酒吧",
-    "areaText": "埼玉県 浦和駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/izakaya_east/11034333-16aa4cc5f6.jpg",
-    "tags": [
-      "百名店",
-      "百名店・居酒屋・酒吧"
-    ],
-    "hyakuGenres": [
-      "百名店・居酒屋・酒吧"
-    ]
-  },
-  {
     "tabelogId": "13201886",
     "tabelogUrl": "https://tabelog.com/tokyo/A1316/A131603/13201886/",
     "nameJa": "立呑み とだか",
@@ -5501,25 +5463,6 @@
     "areaText": "千葉県 観音駅",
     "prefecture": "千葉縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/wagashi_east/12003565-a2ae40945c.jpg",
-    "tags": [
-      "百名店",
-      "百名店・和菓子・甘味"
-    ],
-    "hyakuGenres": [
-      "百名店・和菓子・甘味"
-    ]
-  },
-  {
-    "tabelogId": "12001158",
-    "tabelogUrl": "https://tabelog.com/chiba/A1205/A120504/12001158/",
-    "nameJa": "御菓子司 角八本店",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "和菓子・甘味",
-    "areaText": "千葉県 上総一ノ宮駅",
-    "prefecture": "千葉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/wagashi_east/12001158-5fe50b236e.jpg",
     "tags": [
       "百名店",
       "百名店・和菓子・甘味"
@@ -7638,25 +7581,6 @@
     ]
   },
   {
-    "tabelogId": "14066478",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140105/14066478/",
-    "nameJa": "パティスリー・レ・ビアン・エメ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "甜點",
-    "areaText": "神奈川県 石川町駅",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/sweets_east/14066478-210b00616b.jpg",
-    "tags": [
-      "百名店",
-      "百名店・甜點"
-    ],
-    "hyakuGenres": [
-      "百名店・甜點"
-    ]
-  },
-  {
     "tabelogId": "11035023",
     "tabelogUrl": "https://tabelog.com/saitama/A1101/A110102/11035023/",
     "nameJa": "パティスリー ロタンティック",
@@ -7914,25 +7838,6 @@
     "areaText": "神奈川県 江田駅",
     "prefecture": "神奈川縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/sweets_east/14010007-95ff7c0b8d.jpg",
-    "tags": [
-      "百名店",
-      "百名店・甜點"
-    ],
-    "hyakuGenres": [
-      "百名店・甜點"
-    ]
-  },
-  {
-    "tabelogId": "14011336",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140310/14011336/",
-    "nameJa": "オ・プティ・マタン",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "甜點",
-    "areaText": "神奈川県 横浜市金沢区",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/sweets_east/14011336-997019bbae.jpg",
     "tags": [
       "百名店",
       "百名店・甜點"
@@ -9348,25 +9253,6 @@
     ]
   },
   {
-    "tabelogId": "11003063",
-    "tabelogUrl": "https://tabelog.com/saitama/A1103/A110301/11003063/",
-    "nameJa": "アサカベーカリー 朝霞台店",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "烘焙麵包",
-    "areaText": "埼玉県 北朝霞駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/bread_east/11003063-43318f9ff9.jpg",
-    "tags": [
-      "百名店",
-      "百名店・烘焙麵包"
-    ],
-    "hyakuGenres": [
-      "百名店・烘焙麵包"
-    ]
-  },
-  {
     "tabelogId": "14037517",
     "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140106/14037517/",
     "nameJa": "トースト ネイバーフッド ベイカリー",
@@ -9377,25 +9263,6 @@
     "areaText": "神奈川県 山手駅",
     "prefecture": "神奈川縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/bread_east/14037517-1ca038db86.jpg",
-    "tags": [
-      "百名店",
-      "百名店・烘焙麵包"
-    ],
-    "hyakuGenres": [
-      "百名店・烘焙麵包"
-    ]
-  },
-  {
-    "tabelogId": "14001139",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140105/14001139/",
-    "nameJa": "ウチキパン",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "烘焙麵包",
-    "areaText": "神奈川県 元町・中華街駅",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/bread_east/14001139-963e0d14c9.jpg",
     "tags": [
       "百名店",
       "百名店・烘焙麵包"
@@ -9795,25 +9662,6 @@
     "areaText": "神奈川県 平塚駅",
     "prefecture": "神奈川縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_east/14004751-e492948c77.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖哩"
-    ],
-    "hyakuGenres": [
-      "百名店・咖哩"
-    ]
-  },
-  {
-    "tabelogId": "1029487",
-    "tabelogUrl": "https://tabelog.com/hokkaido/A0101/A010104/1029487/",
-    "nameJa": "五○堂",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖哩",
-    "areaText": "北海道 山鼻９条駅",
-    "prefecture": "北海道",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_east/1029487-bc545c8947.jpg",
     "tags": [
       "百名店",
       "百名店・咖哩"
@@ -10488,25 +10336,6 @@
     ]
   },
   {
-    "tabelogId": "14004143",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140102/14004143/",
-    "nameJa": "Kikuya Curry",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖哩",
-    "areaText": "神奈川県 日ノ出町駅",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_east/14004143-7dc923cd2c.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖哩"
-    ],
-    "hyakuGenres": [
-      "百名店・咖哩"
-    ]
-  },
-  {
     "tabelogId": "14042207",
     "tabelogUrl": "https://tabelog.com/kanagawa/A1405/A140504/14042207/",
     "nameJa": "コスギカレー",
@@ -10650,25 +10479,6 @@
     "areaText": "大阪府 七道駅",
     "prefecture": "大阪府",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_west/27071545-769f7dea5d.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖哩"
-    ],
-    "hyakuGenres": [
-      "百名店・咖哩"
-    ]
-  },
-  {
-    "tabelogId": "28000142",
-    "tabelogUrl": "https://tabelog.com/hyogo/A2803/A280304/28000142/",
-    "nameJa": "アングル",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖哩",
-    "areaText": "兵庫県 塚口（阪急）駅",
-    "prefecture": "兵庫縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_west/28000142-64f7d56007.jpg",
     "tags": [
       "百名店",
       "百名店・咖哩"
@@ -11885,25 +11695,6 @@
     "areaText": "大阪府 中崎町駅",
     "prefecture": "大阪府",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_west/27085130-4becfbc4a3.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖哩"
-    ],
-    "hyakuGenres": [
-      "百名店・咖哩"
-    ]
-  },
-  {
-    "tabelogId": "27012545",
-    "tabelogUrl": "https://tabelog.com/osaka/A2701/A270106/27012545/",
-    "nameJa": "白銀亭",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖哩",
-    "areaText": "大阪府 肥後橋駅",
-    "prefecture": "大阪府",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_west/27012545-85338b2d34.jpg",
     "tags": [
       "百名店",
       "百名店・咖哩"
@@ -13680,25 +13471,6 @@
     ]
   },
   {
-    "tabelogId": "13248858",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1317/A131710/13248858/",
-    "nameJa": "SHE meguro",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "亞洲料理",
-    "areaText": "東京都 不動前駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_tokyo/13248858-d4ae131c4d.jpg",
-    "tags": [
-      "百名店",
-      "百名店・亞洲料理"
-    ],
-    "hyakuGenres": [
-      "百名店・亞洲料理"
-    ]
-  },
-  {
     "tabelogId": "13036794",
     "tabelogUrl": "https://tabelog.com/tokyo/A1324/A132401/13036794/",
     "nameJa": "ベンガル料理プージャー",
@@ -13728,25 +13500,6 @@
     "areaText": "東京都 京橋駅",
     "prefecture": "東京都",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_tokyo/13130363-8a4aa14b21.jpg",
-    "tags": [
-      "百名店",
-      "百名店・亞洲料理"
-    ],
-    "hyakuGenres": [
-      "百名店・亞洲料理"
-    ]
-  },
-  {
-    "tabelogId": "13151738",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1317/A131706/13151738/",
-    "nameJa": "シバカリーワラ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "亞洲料理",
-    "areaText": "東京都 三軒茶屋駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_tokyo/13151738-54ceadad3c.jpg",
     "tags": [
       "百名店",
       "百名店・亞洲料理"
@@ -14279,25 +14032,6 @@
     "areaText": "千葉県 柏駅",
     "prefecture": "千葉縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_east/12057883-8ef222a3e6.jpg",
-    "tags": [
-      "百名店",
-      "百名店・亞洲料理"
-    ],
-    "hyakuGenres": [
-      "百名店・亞洲料理"
-    ]
-  },
-  {
-    "tabelogId": "14051586",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1407/A140702/14051586/",
-    "nameJa": "タンハー",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "亞洲料理",
-    "areaText": "神奈川県 横浜市泉区",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_east/14051586-62cae6a01e.jpg",
     "tags": [
       "百名店",
       "百名店・亞洲料理"
@@ -15400,25 +15134,6 @@
     "areaText": "兵庫県 門戸厄神駅",
     "prefecture": "兵庫縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_west/28020503-5bbfb43d12.jpg",
-    "tags": [
-      "百名店",
-      "百名店・亞洲料理"
-    ],
-    "hyakuGenres": [
-      "百名店・亞洲料理"
-    ]
-  },
-  {
-    "tabelogId": "27114772",
-    "tabelogUrl": "https://tabelog.com/osaka/A2701/A270103/27114772/",
-    "nameJa": "旅人シェフのタイ食堂 KHAO",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "亞洲料理",
-    "areaText": "大阪府 天神橋筋六丁目駅",
-    "prefecture": "大阪府",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/asia_ethnic_west/27114772-64badaee43.jpg",
     "tags": [
       "百名店",
       "百名店・亞洲料理"
@@ -23066,25 +22781,6 @@
     ]
   },
   {
-    "tabelogId": "27001278",
-    "tabelogUrl": "https://tabelog.com/osaka/A2701/A270202/27001278/",
-    "nameJa": "美津の",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "大阪燒",
-    "areaText": "大阪府 なんば（大阪メトロ）駅",
-    "prefecture": "大阪府",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/okonomiyaki/27001278-2f448196dd.jpg",
-    "tags": [
-      "百名店",
-      "百名店・大阪燒"
-    ],
-    "hyakuGenres": [
-      "百名店・大阪燒"
-    ]
-  },
-  {
     "tabelogId": "35000655",
     "tabelogUrl": "https://tabelog.com/yamaguchi/A3506/A350601/35000655/",
     "nameJa": "そば玉や",
@@ -24197,25 +23893,6 @@
     "areaText": "東京都 神保町駅",
     "prefecture": "東京都",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/steak_east/13053632-23fafc4d31.jpg",
-    "tags": [
-      "百名店",
-      "百名店・牛排・鐵板燒"
-    ],
-    "hyakuGenres": [
-      "百名店・牛排・鐵板燒"
-    ]
-  },
-  {
-    "tabelogId": "13000495",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1302/A130202/13000495/",
-    "nameJa": "西洋料理 島",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "牛排・鐵板燒",
-    "areaText": "東京都 京橋駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/steak_east/13000495-fff5b03b43.jpg",
     "tags": [
       "百名店",
       "百名店・牛排・鐵板燒"
@@ -29013,44 +28690,6 @@
     ]
   },
   {
-    "tabelogId": "13147493",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1302/A130201/13147493/",
-    "nameJa": "トラヤ トウキョウ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖啡",
-    "areaText": "東京都 東京駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/cafe_east/13147493-795fbdc23e.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖啡"
-    ],
-    "hyakuGenres": [
-      "百名店・咖啡"
-    ]
-  },
-  {
-    "tabelogId": "13161140",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1303/A130301/13161140/",
-    "nameJa": "THE ROASTERY BY NOZY COFFEE",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖啡",
-    "areaText": "東京都 明治神宮前駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/cafe_east/13161140-98a53cbe04.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖啡"
-    ],
-    "hyakuGenres": [
-      "百名店・咖啡"
-    ]
-  },
-  {
     "tabelogId": "13201219",
     "tabelogUrl": "https://tabelog.com/tokyo/A1317/A131711/13201219/",
     "nameJa": "オクサワ・ファクトリー・コーヒー・アンド・ベイクス",
@@ -29821,25 +29460,6 @@
     "areaText": "北海道 円山公園駅",
     "prefecture": "北海道",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/cafe_east/1000080-a46fa6f82b.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖啡"
-    ],
-    "hyakuGenres": [
-      "百名店・咖啡"
-    ]
-  },
-  {
-    "tabelogId": "13189835",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1309/A130904/13189835/",
-    "nameJa": "No.4",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖啡",
-    "areaText": "東京都 市ケ谷駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/cafe_east/13189835-4821e803c2.jpg",
     "tags": [
       "百名店",
       "百名店・咖啡"
@@ -30970,25 +30590,6 @@
     ]
   },
   {
-    "tabelogId": "27060410",
-    "tabelogUrl": "https://tabelog.com/osaka/A2701/A270203/27060410/",
-    "nameJa": "うさぎとぼく",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "咖啡",
-    "areaText": "大阪府 昭和町駅",
-    "prefecture": "大阪府",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/cafe_west/27060410-c7594ba127.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖啡"
-    ],
-    "hyakuGenres": [
-      "百名店・咖啡"
-    ]
-  },
-  {
     "tabelogId": "27059454",
     "tabelogUrl": "https://tabelog.com/osaka/A2701/A270101/27059454/",
     "nameJa": "MLESNATEA OSAKA",
@@ -31816,25 +31417,6 @@
     "areaText": "岐阜県 岐阜市",
     "prefecture": "岐阜縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/yoshoku_east/21007327-1af4c1de75.jpg",
-    "tags": [
-      "百名店",
-      "百名店・洋食"
-    ],
-    "hyakuGenres": [
-      "百名店・洋食"
-    ]
-  },
-  {
-    "tabelogId": "13243727",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1307/A130703/13243727/",
-    "nameJa": "麻布食堂",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "洋食",
-    "areaText": "東京都 広尾駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/yoshoku_east/13243727-f0677f3f82.jpg",
     "tags": [
       "百名店",
       "百名店・洋食"
@@ -42731,25 +42313,6 @@
     ]
   },
   {
-    "tabelogId": "13156961",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1301/A130101/13156961/",
-    "nameJa": "すし家 一柳",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "壽司",
-    "areaText": "東京都 銀座一丁目駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/sushi_tokyo/13156961-bd06f0ef3e.jpg",
-    "tags": [
-      "百名店",
-      "百名店・壽司"
-    ],
-    "hyakuGenres": [
-      "百名店・壽司"
-    ]
-  },
-  {
     "tabelogId": "13169506",
     "tabelogUrl": "https://tabelog.com/tokyo/A1301/A130101/13169506/",
     "nameJa": "鮨竹",
@@ -43273,25 +42836,6 @@
     "areaText": "東京都 高輪台駅",
     "prefecture": "東京都",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/sushi_tokyo/13263453-7cd7c43d46.jpg",
-    "tags": [
-      "百名店",
-      "百名店・壽司"
-    ],
-    "hyakuGenres": [
-      "百名店・壽司"
-    ]
-  },
-  {
-    "tabelogId": "13016811",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1311/A131102/13016811/",
-    "nameJa": "紀文寿司",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "壽司",
-    "areaText": "東京都 浅草（東武・都営・メトロ）駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/sushi_tokyo/13016811-0f8081660e.jpg",
     "tags": [
       "百名店",
       "百名店・壽司"
@@ -45201,25 +44745,6 @@
     ]
   },
   {
-    "tabelogId": "13005875",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1320/A132002/13005875/",
-    "nameJa": "餃子のハルピン",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "餃子",
-    "areaText": "東京都 三鷹駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/gyoza/13005875-874c7adc6c.jpg",
-    "tags": [
-      "百名店",
-      "百名店・餃子"
-    ],
-    "hyakuGenres": [
-      "百名店・餃子"
-    ]
-  },
-  {
     "tabelogId": "28023397",
     "tabelogUrl": "https://tabelog.com/hyogo/A2801/A280102/28023397/",
     "nameJa": "餃子屋 満園 三宮店（1号店）",
@@ -45268,25 +44793,6 @@
     "areaText": "京都府 四条（京都市営）駅",
     "prefecture": "京都府",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/gyoza/26017170-61a99de3d2.jpg",
-    "tags": [
-      "百名店",
-      "百名店・餃子"
-    ],
-    "hyakuGenres": [
-      "百名店・餃子"
-    ]
-  },
-  {
-    "tabelogId": "13016814",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1311/A131102/13016814/",
-    "nameJa": "餃子の王さま",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "餃子",
-    "areaText": "東京都 浅草（東武・都営・メトロ）駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/gyoza/13016814-36d6eecd2f.jpg",
     "tags": [
       "百名店",
       "百名店・餃子"
@@ -45961,25 +45467,6 @@
     ]
   },
   {
-    "tabelogId": "23000374",
-    "tabelogUrl": "https://tabelog.com/aichi/A2301/A230103/23000374/",
-    "nameJa": "うどん 錦",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "烏龍麵",
-    "areaText": "愛知県 栄（名古屋）駅",
-    "prefecture": "愛知縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/udon_east/23000374-18a97f54e2.jpg",
-    "tags": [
-      "百名店",
-      "百名店・烏龍麵"
-    ],
-    "hyakuGenres": [
-      "百名店・烏龍麵"
-    ]
-  },
-  {
     "tabelogId": "13162575",
     "tabelogUrl": "https://tabelog.com/tokyo/A1301/A130103/13162575/",
     "nameJa": "おにやんま 新橋店",
@@ -46142,25 +45629,6 @@
     "areaText": "埼玉県 比企郡小川町",
     "prefecture": "埼玉縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/udon_east/11017560-c4c0be4743.jpg",
-    "tags": [
-      "百名店",
-      "百名店・烏龍麵"
-    ],
-    "hyakuGenres": [
-      "百名店・烏龍麵"
-    ]
-  },
-  {
-    "tabelogId": "13025001",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1329/A132904/13025001/",
-    "nameJa": "本格手打うどん あらた",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "烏龍麵",
-    "areaText": "東京都 八王子駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2024/restaurants/udon_east/13025001-a3b1413eaa.jpg",
     "tags": [
       "百名店",
       "百名店・烏龍麵"
@@ -49438,25 +48906,6 @@
     ]
   },
   {
-    "tabelogId": "13159249",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1304/A130401/13159249/",
-    "nameJa": "ベンフィディック",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "酒吧",
-    "areaText": "東京都 新宿駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2022/restaurants/bar/13159249-076e9a27cf.jpg",
-    "tags": [
-      "百名店",
-      "百名店・酒吧"
-    ],
-    "hyakuGenres": [
-      "百名店・酒吧"
-    ]
-  },
-  {
     "tabelogId": "28022839",
     "tabelogUrl": "https://tabelog.com/hyogo/A2801/A280101/28022839/",
     "nameJa": "サヴォイ キタノザカ",
@@ -49524,25 +48973,6 @@
     "areaText": "東京都 新宿三丁目駅",
     "prefecture": "東京都",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2022/restaurants/bar/13000988-3626486b5f.jpg",
-    "tags": [
-      "百名店",
-      "百名店・酒吧"
-    ],
-    "hyakuGenres": [
-      "百名店・酒吧"
-    ]
-  },
-  {
-    "tabelogId": "26001197",
-    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260202/26001197/",
-    "nameJa": "Bar K6",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "酒吧",
-    "areaText": "京都府 京都市役所前駅",
-    "prefecture": "京都府",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2022/restaurants/bar/26001197-ce1095fa19.jpg",
     "tags": [
       "百名店",
       "百名店・酒吧"
@@ -50664,25 +50094,6 @@
     "areaText": "愛知県 伏見駅",
     "prefecture": "愛知縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2022/restaurants/bar/23000103-607dbf2afe.jpg",
-    "tags": [
-      "百名店",
-      "百名店・酒吧"
-    ],
-    "hyakuGenres": [
-      "百名店・酒吧"
-    ]
-  },
-  {
-    "tabelogId": "13015798",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1305/A130501/13015798/",
-    "nameJa": "BAR Too",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "酒吧",
-    "areaText": "東京都 都電雑司ケ谷駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2022/restaurants/bar/13015798-58d649820e.jpg",
     "tags": [
       "百名店",
       "百名店・酒吧"
@@ -52656,25 +52067,6 @@
     ]
   },
   {
-    "tabelogId": "13001732",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1303/A130301/13001732/",
-    "nameJa": "ムルギー",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "",
-    "areaText": "東京都",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/curry_tokyo/13001732-0c9d67cbe5.jpg",
-    "tags": [
-      "百名店",
-      "百名店・咖哩"
-    ],
-    "hyakuGenres": [
-      "百名店・咖哩"
-    ]
-  },
-  {
     "tabelogId": "13276047",
     "tabelogUrl": "https://tabelog.com/tokyo/A1310/A131003/13276047/",
     "nameJa": "&スリランカTOKYO",
@@ -53500,5 +52892,19 @@
     "hyakuGenres": [
       "百名店・炸豬排"
     ]
+  },
+  {
+    "tabelogId": "13016811",
+    "tabelogUrl": "https://tabelog.com/tokyo/A1311/A131102/13016811/",
+    "nameJa": "紀文寿司",
+    "nameEn": "",
+    "subcategory": "百名店",
+    "brand": "百名店",
+    "genre": "壽司",
+    "areaText": "東京都 浅草（東武・都営・メトロ）駅",
+    "prefecture": "東京都",
+    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2025/restaurants/sushi_tokyo/13016811-0f8081660e.jpg",
+    "tags": "百名店, 百名店・壽司",
+    "hyakuGenres": []
   }
 ]

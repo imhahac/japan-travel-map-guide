@@ -25,7 +25,7 @@ import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { normalizePrefecture } from '../../src/utils/search.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpot, validateSpotsBatch, JAPAN_BOUNDS } from '../core/validator.js';
-import { isStoreNameCompatible, normalizeOpeningHoursText } from '../core/enrichment_merger.js';
+import { normalizeOpeningHoursText } from '../core/enrichment_merger.js';
 
 const AWARD_LIST_URL = 'https://award.tabelog.com/restaurants?utf8=%E2%9C%93&genre_id=0&prefecture_id=0';
 const HYAKUMEITEN_INDEX_URL = 'https://award.tabelog.com/hyakumeiten';
@@ -158,16 +158,32 @@ export async function buildTabelogOsmIndex(prefectures = ['東京都', '大阪�
   return indexByPref;
 }
 
+function normalizeStrictOsmName(name = '') {
+  return String(name || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\([^)]*\)|（[^）]*）/g, '')
+    .replace(/[\u3000\s・･\-‐‑–—−_'’"“”「」『』.,、。/／]+/g, '')
+    .replace(/(本店|支店|店)$/g, '')
+    .trim();
+}
+
 export function matchRecordInOsmIndex(record, osmIndexByPref = {}) {
   const normPref = record?.prefecture ? normalizePrefecture(record.prefecture) : '';
   const candidates = osmIndexByPref[normPref] || osmIndexByPref[record?.prefecture];
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
 
+  const targetName = normalizeStrictOsmName(record?.nameJa);
+  // 全都縣比對嚴禁使用模糊 substring 或 bigram Dice（避免 NK->anko、リストランテ 等大量跨店誤配）
+  if (!targetName || targetName.length < 3) return null;
+
   const matches = candidates.filter((c) => {
     if (!c.name || !c.address) return false;
     if (!isPrefectureConsistent(record.prefecture, c.address)) return false;
     if (!isPreciseJapaneseAddress(c.address)) return false;
-    return isStoreNameCompatible(record.nameJa, c.name);
+    const candName = normalizeStrictOsmName(c.name);
+    if (!candName || candName !== targetName) return false;
+    return true;
   });
 
   if (matches.length !== 1) return null;

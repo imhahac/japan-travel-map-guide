@@ -3,7 +3,7 @@ import { evaluateJapanOpenStatus } from '../../src/utils/features.js';
 import { evaluateItineraryHealth } from '../../src/utils/itineraryHealth.js';
 import { sanitizeCustomSpotRecord } from '../../src/utils/collectionsStorage.js';
 import { neutralizeCsvCell, exportGroupToKml, exportGroupToGpx } from '../../src/utils/collectionsExport.js';
-import { isPrefectureConsistent } from '../../scripts/scrapers/crawl_tabelog.js';
+import { isPrefectureConsistent, matchRecordInOsmIndex } from '../../scripts/scrapers/crawl_tabelog.js';
 import { formatSpotRecord } from '../../scripts/scrapers/crawler_utils.js';
 
 describe('Audit v4 P0/P1 Regression Tests', () => {
@@ -61,6 +61,21 @@ describe('Audit v4 P0/P1 Regression Tests', () => {
   it('crawl_tabelog isPrefectureConsistent rejects Tokyo address for Kyoto prefecture', () => {
     expect(isPrefectureConsistent('京都府', '〒160-0022 東京都新宿区新宿3-1-1')).toBe(false);
     expect(isPrefectureConsistent('京都府', '〒604-8006 京都府京都市中京区河原町')).toBe(true);
+  });
+
+  it('crawl_tabelog matchRecordInOsmIndex requires exact normalized name (rejects NK->anko / substring false matches)', () => {
+    const osmIdx = {
+      東京都: [
+        { name: 'anko', lat: 35.68, lng: 139.7, address: '〒160-0022 東京都新宿区新宿3-1-1' },
+        { name: 'リストランテ', lat: 35.74, lng: 139.46, address: '〒189-0013 東京都東村山市栄町1-1-1' },
+        { name: 'カレー屋 Ghar', lat: 35.69, lng: 139.71, address: '〒160-0022 東京都新宿区新宿2-1-1' },
+        { name: 'ウチキパン', lat: 35.69, lng: 139.72, address: '〒160-0022 東京都新宿区新宿4-1-1' }
+      ]
+    };
+    expect(matchRecordInOsmIndex({ nameJa: 'NK', prefecture: '東京都' }, osmIdx)).toBeNull();
+    expect(matchRecordInOsmIndex({ nameJa: 'リストランテ ペガソ', prefecture: '東京都' }, osmIdx)).toBeNull();
+    expect(matchRecordInOsmIndex({ nameJa: 'カレー屋バンバン', prefecture: '東京都' }, osmIdx)).toBeNull();
+    expect(matchRecordInOsmIndex({ nameJa: 'ウチキパン', prefecture: '東京都' }, osmIdx)).not.toBeNull();
   });
 
   it('crawler_utils formatSpotRecord does not tag suburban walkMinutes:null as <=3 min walk', () => {
