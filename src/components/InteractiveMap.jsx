@@ -186,7 +186,21 @@ export default function InteractiveMap({
         style: provider.style,
         center: [139.7671, 35.6812],
         zoom: 11,
-        attributionControl: true
+        attributionControl: false
+      });
+      const collapseAttribOnMobile = () => {
+        if (mapRef.current !== map || typeof window === 'undefined' || window.innerWidth > 860) return;
+        const attribEl = map.getContainer?.()?.querySelector('.maplibregl-ctrl-attrib');
+        if (attribEl && attribEl.classList.contains('maplibregl-compact')) {
+          attribEl.classList.remove('maplibregl-compact-show');
+          attribEl.setAttribute('open', '');
+        }
+      };
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+      // MapLibre 預設在 style.load 後會加上 maplibregl-compact-show 展開白條；手機版先收合為精巧 ⓘ（點擊可隨時展開）
+      collapseAttribOnMobile();
+      map.on('style.load', () => {
+        setTimeout(collapseAttribOnMobile, 0);
       });
     } catch {
       queueMicrotask(() => setWebglError(true));

@@ -43,7 +43,10 @@ describe('Mobile v2 App-grade UI components', () => {
         <div>篩選內容區塊</div>
       </MobileFilterSheet>
     );
-    expect(screen.getByRole('dialog', { name: '篩選條件' })).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: '篩選條件' });
+    expect(dialog).toBeInTheDocument();
+    // Must portal directly to document.body so .sidebar transform/overflow cannot trap it
+    expect(dialog.parentElement).toBe(document.body);
     expect(screen.getByText('篩選內容區塊')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '清除' }));
     expect(onClear).toHaveBeenCalledTimes(1);

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X, RotateCcw } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 
@@ -26,9 +27,10 @@ export default function MobileFilterSheet({
 
   if (!isOpen) return null;
 
-  return (
+  const sheetNode = (
     <div className="modal-backdrop mobile-filter-sheet-backdrop" role="dialog" aria-modal="true" aria-label="篩選條件" onClick={onClose}>
       <div ref={sheetRef} className="mobile-filter-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="mobile-filter-sheet-handle" aria-hidden="true" />
         <div className="mobile-filter-sheet-header">
           <h3>篩選條件與情境</h3>
           <button type="button" className="mobile-filter-close-btn" onClick={onClose} aria-label="關閉篩選視窗">
@@ -52,4 +54,7 @@ export default function MobileFilterSheet({
       </div>
     </div>
   );
+
+  // 透過 Portal 掛載至 document.body，避免被 .sidebar 的 transform / overflow: hidden 困住與裁切
+  return typeof document !== 'undefined' ? createPortal(sheetNode, document.body) : sheetNode;
 }

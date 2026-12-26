@@ -470,29 +470,31 @@ export default function MapSearchBar({
           onKeyDown={handleKeyDown}
         />
 
-        <VoiceSearchButton
-          onTranscript={(text) => {
-            setInputValue(text);
-            setDebouncedQuery(text);
-            setIsOpen(true);
-            onSearchFocus?.();
-          }}
-        />
-        {inputValue ? (
-          <button
-            type="button"
-            className="map-search-clear-btn"
-            onClick={handleClear}
-            title="清除搜尋"
-            aria-label="清除搜尋"
-          >
-            <X size={15} />
-          </button>
-        ) : (
-          <kbd className="map-search-shortcut desktop-only" title="按 / 快速搜尋">
-            /
-          </kbd>
-        )}
+        <div className="map-search-right-controls">
+          <VoiceSearchButton
+            onTranscript={(text) => {
+              setInputValue(text);
+              setDebouncedQuery(text);
+              setIsOpen(true);
+              onSearchFocus?.();
+            }}
+          />
+          {inputValue ? (
+            <button
+              type="button"
+              className="map-search-clear-btn"
+              onClick={handleClear}
+              title="清除搜尋"
+              aria-label="清除搜尋"
+            >
+              <X size={15} />
+            </button>
+          ) : (
+            <kbd className="map-search-shortcut desktop-only" title="按 / 快速搜尋">
+              /
+            </kbd>
+          )}
+        </div>
       </div>
 
       {/* Quick Category Pills floating on Map */}
