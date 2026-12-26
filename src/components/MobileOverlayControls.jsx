@@ -22,8 +22,7 @@ export default function MobileOverlayControls({
   inBoundsCount,
   onSetDrawerSnap,
   onClearSelectedSpot,
-  onMobileQuickAction,
-  onOpenLivingHelper
+  onMobileQuickAction
 }) {
   const [failedUrl, setFailedUrl] = useState('');
   const safeImageUrl = selectedSpot ? sanitizeHttpUrl(selectedSpot.imageUrl) : '';
@@ -36,19 +35,13 @@ export default function MobileOverlayControls({
   return (
     <>
       {selectedSpot && isMobileDrawerPeek && (
-        <div
-          className="mobile-spot-preview-card"
-          onClick={() => onSetDrawerSnap('half')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onSetDrawerSnap('half');
-            }
-          }}
-          role="button"
-          tabIndex={0}
-        >
-          <div className="preview-card-inner">
+        <div className="mobile-spot-preview-card">
+          <button
+            type="button"
+            className="preview-card-inner preview-card-expand-btn"
+            onClick={() => onSetDrawerSnap('half')}
+            aria-label={`展開查看「${selectedSpot.name}」完整資訊`}
+          >
             {showThumbImg ? (
               <img
                 src={safeImageUrl}
@@ -73,7 +66,7 @@ export default function MobileOverlayControls({
                 {selectedSpot.nearestStation ? `最鄰近：${selectedSpot.nearestStation}` : selectedSpot.address}
               </p>
             </div>
-          </div>
+          </button>
           <div className="preview-card-actions">
             <a
               href={buildWalkingNavUrl(selectedSpot, null, true)}
@@ -109,7 +102,6 @@ export default function MobileOverlayControls({
               <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('drugstore')}>💊 藥妝</button>
               <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('dining')}>🍜 吃飯</button>
               <button type="button" className="mobile-quick-pill" onClick={() => onMobileQuickAction('detour')}>🏨 回飯店</button>
-              <button type="button" className="mobile-quick-pill" onClick={() => onOpenLivingHelper?.()}>🧰 小幫手</button>
             </div>
           )}
           <button

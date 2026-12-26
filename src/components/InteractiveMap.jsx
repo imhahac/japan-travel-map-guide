@@ -283,9 +283,13 @@ export default function InteractiveMap({
     const handleContextRestored = () => {
       setContextLost(false);
       isStyleReadyRef.current = false;
-      const curProvider = MAPLIBRE_STYLE_PROVIDERS[appliedStyleKeyRef.current] || MAPLIBRE_STYLE_PROVIDERS.gsi_pale;
       try {
-        map.setStyle(curProvider.style);
+        if (appliedStyleKeyRef.current === 'offline_geojson') {
+          map.setStyle(buildOfflineFallbackStyle(themeRef.current === 'dark'));
+        } else {
+          const curProvider = MAPLIBRE_STYLE_PROVIDERS[appliedStyleKeyRef.current] || MAPLIBRE_STYLE_PROVIDERS.gsi_pale;
+          map.setStyle(curProvider.style);
+        }
         map.resize();
       } catch {
         setWebglError(true);

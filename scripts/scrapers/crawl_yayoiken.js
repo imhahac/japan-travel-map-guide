@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { JAPAN_PREFECTURES, fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpotsBatch } from '../core/validator.js';
 
@@ -65,9 +65,9 @@ export async function crawlYayoiken(stationsList = [], options = {}) {
         let lng = null;
         let phone = '';
 
-        const latMatch = html.match(/"latitude"\s*:\s*"([0-9\.]+)"/);
-        const lngMatch = html.match(/"longitude"\s*:\s*"([0-9\.]+)"/);
-        const phoneMatch = html.match(/"tel"\s*:\s*"([0-9\-]+)"/);
+        const latMatch = html.match(/"latitude"\s*:\s*"([0-9.]+)"/);
+        const lngMatch = html.match(/"longitude"\s*:\s*"([0-9.]+)"/);
+        const phoneMatch = html.match(/"tel"\s*:\s*"([0-9-]+)"/);
 
         if (latMatch && lngMatch) {
           lat = parseFloat(latMatch[1]);
@@ -79,8 +79,8 @@ export async function crawlYayoiken(stationsList = [], options = {}) {
 
         // Fallback: extract schema.org geo
         if (!lat || !lng) {
-          const latSchema = html.match(/itemprop="latitude"\s+content="([0-9\.]+)"/);
-          const lngSchema = html.match(/itemprop="longitude"\s+content="([0-9\.]+)"/);
+          const latSchema = html.match(/itemprop="latitude"\s+content="([0-9.]+)"/);
+          const lngSchema = html.match(/itemprop="longitude"\s+content="([0-9.]+)"/);
           if (latSchema && lngSchema) {
             lat = parseFloat(latSchema[1]);
             lng = parseFloat(lngSchema[1]);

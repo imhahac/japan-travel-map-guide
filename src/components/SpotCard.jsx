@@ -204,15 +204,7 @@ export default function SpotCard({
           {spot.cuisine && (
             <span className="badge-cuisine">🍽️ {spot.cuisine}</span>
           )}
-          {(() => {
-            const tagsArr = Array.isArray(spot.tags)
-              ? spot.tags
-              : typeof spot.tags === 'string'
-                ? spot.tags.split(/[,，]/).map((t) => t.trim())
-                : [];
-            const price = tagsArr.find((t) => /^¥{1,4}$/.test(t));
-            return price ? <span className="badge-price">{price}</span> : null;
-          })()}
+          {priceBadge && <span className="badge-price">{priceBadge}</span>}
           {spot.nearestStation !== '周邊生活圈' && Number.isFinite(spot.walkMinutes) && spot.walkMinutes > 0 && !distText && (
             <span className="badge-walk">
               步行 {spot.walkMinutes} 分

@@ -24,7 +24,8 @@ import {
   ChevronRight,
   Languages,
   Calculator,
-  Calendar
+  Calendar,
+  Flag
 } from 'lucide-react';
 import {
   buildWalkingNavUrl,
@@ -125,6 +126,15 @@ export default function SpotInspector({
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
   const taxFreeRule = spot.category === '購物藥妝' ? matchTaxFreeBrandRule(spot) : null;
   const taxFreePlatform = taxFreeRule ? TAX_FREE_PLATFORMS[taxFreeRule.platformId] : null;
+  const safeTaxFreeCouponUrl = taxFreeRule?.couponUrl ? sanitizeHttpUrl(taxFreeRule.couponUrl) : '';
+  const feedbackIssueUrl =
+    !spot.isExternal && !spot.isCustom
+      ? `https://github.com/imhahac/japan-travel-map-guide/issues/new?title=${encodeURIComponent(
+          `[資料回報] ${spot.name} (${spot.id})`
+        )}&body=${encodeURIComponent(
+          `地標 ID：\`${spot.id}\`\n店名：${spot.name}\n座標：${spot.lat}, ${spot.lng}\n地址：${spot.address || '未填'}\n\n問題類型（請勾選）：\n- [ ] 已歇業 / 搬遷\n- [ ] 地圖定位偏移\n- [ ] 營業時間 / 電話有誤\n- [ ] 退稅資訊有誤\n\n補充說明：\n`
+        )}`
+      : '';
 
   return (
     <div className="selected-spot-inspector">
@@ -441,7 +451,19 @@ export default function SpotInspector({
               </p>
             )}
             {taxFreeRule.couponSummary && (
-              <div className="inspector-taxfree-coupon">🎟️ {taxFreeRule.couponSummary}</div>
+              <div className="inspector-taxfree-coupon">
+                <span>🎟️ {taxFreeRule.couponSummary}</span>
+                {safeTaxFreeCouponUrl && (
+                  <a
+                    href={safeTaxFreeCouponUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inspector-taxfree-coupon-link"
+                  >
+                    領券／說明 ↗
+                  </a>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -760,6 +782,19 @@ export default function SpotInspector({
               >
                 <Globe size={13} />
                 <span>Google Maps</span>
+              </a>
+            )}
+
+            {feedbackIssueUrl && (
+              <a
+                href={feedbackIssueUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action btn-secondary inspector-feedback-btn"
+                title="透過 GitHub Issue 回報歇業、座標偏移或營業時間錯誤"
+              >
+                <Flag size={13} />
+                <span>回報錯誤</span>
               </a>
             )}
           </div>

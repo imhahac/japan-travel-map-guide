@@ -1,16 +1,21 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   loadTaxReceipts,
   saveTaxReceipts,
   createTaxReceiptRecord
 } from '../utils/taxReceiptsStorage.js';
 
-export function useTaxReceipts() {
+export function useTaxReceipts(onStorageError) {
   const [taxReceipts, setTaxReceipts] = useState(() => loadTaxReceipts());
-
+  const receiptsRef = useRef(taxReceipts);
   useEffect(() => {
-    saveTaxReceipts(taxReceipts);
-  }, [taxReceipts]);
+    receiptsRef.current = taxReceipts;
+    try {
+      saveTaxReceipts(taxReceipts);
+    } catch {
+      onStorageError?.('裝置儲存空間不足，退稅收據可能無法保存');
+    }
+  }, [taxReceipts, onStorageError]);
 
   const handleSaveTaxReceipt = useCallback((payload) => {
     const rec = createTaxReceiptRecord(payload);
@@ -35,15 +40,16 @@ export function useTaxReceipts() {
 
   const handleMergeTaxReceipts = useCallback((incoming) => {
     if (!Array.isArray(incoming) || incoming.length === 0) return 0;
-    let added = 0;
+    const existingIds = new Set((receiptsRef.current || []).map((r) => r.id));
+    const nextNew = incoming.filter((r) => r && r.id && !existingIds.has(r.id));
+    if (nextNew.length === 0) return 0;
     setTaxReceipts((prev) => {
-      const existingIds = new Set(prev.map((r) => r.id));
-      const nextNew = incoming.filter((r) => r && r.id && !existingIds.has(r.id));
-      added = nextNew.length;
-      if (nextNew.length === 0) return prev;
-      return [...nextNew, ...prev].slice(0, 200);
+      const prevIds = new Set(prev.map((r) => r.id));
+      const deduped = nextNew.filter((r) => !prevIds.has(r.id));
+      if (deduped.length === 0) return prev;
+      return [...deduped, ...prev].slice(0, 200);
     });
-    return added;
+    return nextNew.length;
   }, []);
 
   return {

@@ -202,7 +202,7 @@ describe('v0.3.0 External Unlisted Place Search & Custom Spots', () => {
       />
     );
 
-    const input = screen.getByRole('textbox', { name: /搜尋地圖/ });
+    const input = screen.getByRole('combobox', { name: /搜尋地圖/ });
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: '東京晴空塔' } });
 

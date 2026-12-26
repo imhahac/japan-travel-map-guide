@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
   test('1. Desktop cold boot, shard loading, category filter & spot inspector subview', async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. Dark theme uses OpenFreeMap Dark without Carto watermark & keeps readable contrast', async ({ page }) => {
+  test('2. Dark theme uses OpenFreeMap Dark without Carto watermark & keeps readable contrast', async ({ page, consoleErrors }) => {
     const cartoRequests = [];
     page.on('request', (req) => {
       if (/basemaps\.cartocdn\.com/i.test(req.url())) {
@@ -41,9 +41,11 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
 
     await page.locator('.theme-toggle-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.waitForTimeout(800);
+    await expect(page.locator('.map-wrapper')).toBeVisible();
 
     expect(cartoRequests).toEqual([]);
+    expect(consoleErrors.errors).toEqual([]);
+    expect(consoleErrors.pageErrors).toEqual([]);
 
     const titleColor = await page.locator('.sidebar .spot-card .card-title').first().evaluate(
       (el) => getComputedStyle(el).color
@@ -121,14 +123,20 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     const hasSwController = await page.evaluate(async () => {
       if ('serviceWorker' in navigator) {
         await navigator.serviceWorker.ready.catch(() => {});
-        return Boolean(navigator.serviceWorker.controller || (await navigator.serviceWorker.getRegistration?.()));
+        return Boolean(navigator.serviceWorker.controller);
       }
       return false;
     });
-    expect(hasSwController).toBe(true);
+    if (!hasSwController) {
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.navbar .brand-title')).toContainText('日本在地導覽地圖', { timeout: 10_000 });
+    }
+    const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker?.controller));
+    expect(controlled).toBe(true);
     await context.setOffline(true);
-    await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.locator('.navbar .brand-title')).toContainText('日本在地導覽地圖', { timeout: 10_000 });
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 10_000 });
     await context.setOffline(false);
   });
 

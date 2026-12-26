@@ -63,7 +63,7 @@ export const MAPLIBRE_STYLE_PROVIDERS = {
     name: '🗾 日本官方地理院 (詳細鐵道與出口)',
     style: buildRasterStyle(
       'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
-      '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">國土地理院</a>',
+      '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院</a>',
       18
     ),
     isVector: false
@@ -73,7 +73,7 @@ export const MAPLIBRE_STYLE_PROVIDERS = {
     name: '🛰️ 國土地理院 衛星航拍實景',
     style: buildRasterStyle(
       'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',
-      '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">國土地理院</a>',
+      '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院</a>',
       18
     ),
     isVector: false

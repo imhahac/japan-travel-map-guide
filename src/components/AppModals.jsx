@@ -19,6 +19,7 @@ export default function AppModals({
   isCompareModalOpen,
   onCloseCompareModal,
   combinedSpots,
+  categoryCounts = {},
   stations,
   onFocusHotel,
   isCollectionsModalOpen,
@@ -57,7 +58,7 @@ export default function AppModals({
 }) {
   return (
     <>
-      {compareHotels.length > 0 && (
+      {compareHotels.length > 0 && !isCompareModalOpen && (
         <div className="floating-compare-tray" role="region" aria-label="飯店 PK 比較托盤">
           <span className="compare-tray-text">
             ⚖️ 已選 <strong>{compareHotels.length}</strong>/{MAX_COMPARE_HOTELS} 間飯店
@@ -84,6 +85,7 @@ export default function AppModals({
               onClose={onCloseCollectionsModal}
               collectionsState={collectionsState}
               allSpots={combinedSpots}
+              categoryCounts={categoryCounts}
               spotsById={new Map(combinedSpots.map((s) => [s.id, s]))}
               resolveShardsForSpotIds={resolveShardsForSpotIds}
               ensureShardsLoaded={ensureShardsLoaded}

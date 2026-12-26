@@ -115,6 +115,29 @@ export const MCP_TOOLS_DEFS = [
         spots: { type: 'array', maxItems: MAX_ITINERARY_CHECK_SPOTS, items: { type: 'object' } }
       }
     }
+  },
+  {
+    name: 'parse_query',
+    description: '將自然語言旅遊查詢拆解為結構化意圖（車站、縣市、分類、品牌、料理、步行分鐘、營業中與標籤）。',
+    inputSchema: {
+      type: 'object',
+      required: ['q'],
+      properties: {
+        q: { type: 'string', description: '例：新宿站 步行5分 晚上還開 拉麵' }
+      }
+    }
+  },
+  {
+    name: 'search_stations',
+    description: '搜尋日本 988 座已驗證實體鐵道車站（支援中文／日文站名與都道府縣過濾）。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: '車站名稱關鍵字' },
+        prefecture: { type: 'string' },
+        limit: { type: 'number', default: 20 }
+      }
+    }
   }
 ];
 

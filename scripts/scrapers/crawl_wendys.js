@@ -13,8 +13,6 @@ import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
   formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -124,13 +122,13 @@ export async function fetchShopCoordinates(shopId) {
         lng: parseFloat(match[2])
       };
     }
-  } catch (err) {
+  } catch {
     // ignore individual map fetch error
   }
   return null;
 }
 
-export async function crawlWendysRaw(options = {}) {
+export async function crawlWendysRaw(_options = {}) {
   console.log('[Wendy\'s Scraper] 正在自官方站點搜尋各都道府縣門市清單...');
   const seenShopIds = new Set();
   const rawShops = [];

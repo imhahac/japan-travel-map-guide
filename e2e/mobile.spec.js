@@ -1,10 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.describe('Japan Travel Map Guide - Mobile Touch E2E (hasTouch: true)', () => {
-  test('M1. Mobile navbar has no horizontal overflow and Touch drawer drag/tap works cleanly', async ({ page }) => {
-    const pageErrors = [];
-    page.on('pageerror', (err) => pageErrors.push(err.message));
-
+  test('M1. Mobile navbar has no horizontal overflow and Touch drawer drag/tap works cleanly', async ({ page, consoleErrors }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.navbar .brand-title')).toBeVisible({ timeout: 15_000 });
 
@@ -31,6 +28,22 @@ test.describe('Japan Travel Map Guide - Mobile Touch E2E (hasTouch: true)', () =
 
     await page.locator('.sidebar .spot-card .card-title').first().tap();
     await expect(page.locator('.sidebar-inspector-subview .inspector-title')).toBeVisible();
-    expect(pageErrors).toEqual([]);
+    expect(consoleErrors.errors).toEqual([]);
+    expect(consoleErrors.pageErrors).toEqual([]);
+  });
+
+  test('M2. Ultra-narrow 320px, 375px and tablet 768px have no horizontal overflow', async ({ page, consoleErrors }) => {
+    for (const vp of [{ width: 320, height: 640 }, { width: 375, height: 812 }, { width: 768, height: 1024 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.navbar .brand-title')).toBeVisible({ timeout: 15_000 });
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth
+      }));
+      expect(overflow.scrollWidth, `overflow at ${vp.width}px`).toBeLessThanOrEqual(overflow.clientWidth + 1);
+    }
+    expect(consoleErrors.errors).toEqual([]);
+    expect(consoleErrors.pageErrors).toEqual([]);
   });
 });

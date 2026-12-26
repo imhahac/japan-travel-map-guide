@@ -31,15 +31,20 @@ import {
   computeTravelAchievements,
   renderAchievementCardDataUrl
 } from '../utils/achievementCard.js';
+import {
+  renderItineraryShareCardDataUrl,
+  loadQrIntoItineraryCard
+} from '../utils/itineraryShareCard.js';
 import { ALL_SHARD_IDS } from '../utils/shards.js';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
-import { loadTaxReceipts } from '../utils/taxReceiptsStorage.js';
+import { loadTaxReceipts, summarizeTaxReceipts } from '../utils/taxReceiptsStorage.js';
 
 export default function CollectionsModal({
   isOpen,
   onClose,
   collectionsState,
   allSpots = [],
+  categoryCounts = {},
   spotsById,
   resolveShardsForSpotIds,
   ensureShardsLoaded,
@@ -72,9 +77,16 @@ export default function CollectionsModal({
   }, []);
 
   const achievements = useMemo(
-    () => computeTravelAchievements(allSpots, collectionsState?.visitedIds || []),
-    [allSpots, collectionsState?.visitedIds]
+    () => computeTravelAchievements(allSpots, collectionsState?.visitedIds || [], categoryCounts),
+    [allSpots, collectionsState?.visitedIds, categoryCounts]
   );
+
+  const [preTripSummary] = useState(() => {
+    const receipts = loadTaxReceipts();
+    const s = summarizeTaxReceipts(receipts);
+    const todayKey = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+    return { ...s, todayMs: Date.parse(`${todayKey}T00:00:00Z`) };
+  });
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -300,9 +312,36 @@ export default function CollectionsModal({
     }
   };
 
+  const handleExportItineraryPng = async () => {
+    if (!hasSpotsInActive) return;
+    const map = await buildExportSpotsMap();
+    const raw = renderItineraryShareCardDataUrl({
+      group: activeGroup,
+      spotsById: map,
+      qrDataUrl: displayQrDataUrl || ''
+    });
+    const dataUrl = await loadQrIntoItineraryCard(raw);
+    if (!dataUrl) {
+      onNotify?.('目前環境不支援生成行程圖卡');
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${sanitizeFilename(activeGroup?.name || 'japan-itinerary')}-share.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    onNotify?.('已下載每日行程分享圖卡（含 QR Code，可直發 IG / LINE）');
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 500_000) {
+      onNotify?.('備份檔案超過 500 KB 上限，請確認檔案正確');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       onImportJson?.(String(reader.result || ''));
@@ -339,18 +378,9 @@ export default function CollectionsModal({
                   <div
                     key={g.id}
                     className={`collection-group-row ${isActive ? 'active' : ''}`}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => !isEditing && onSelectGroup?.(g.id)}
-                    onKeyDown={(e) => {
-                      if (!isEditing && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        onSelectGroup?.(g.id);
-                      }
-                    }}
                   >
                     {isEditing ? (
-                      <div className="collection-rename-wrap" onClick={(e) => e.stopPropagation()}>
+                      <div className="collection-rename-wrap">
                         <input
                           type="text"
                           value={renameText}
@@ -366,11 +396,16 @@ export default function CollectionsModal({
                       </div>
                     ) : (
                       <>
-                        <div className="collection-group-info">
+                        <button
+                          type="button"
+                          className="collection-group-info collection-group-select-btn"
+                          onClick={() => onSelectGroup?.(g.id)}
+                          aria-pressed={isActive}
+                        >
                           <span className="collection-group-name">{g.name}</span>
                           <span className="collection-group-count">{g.spotIds.length} 處</span>
-                        </div>
-                        <div className="collection-group-actions" onClick={(e) => e.stopPropagation()}>
+                        </button>
+                        <div className="collection-group-actions">
                           <button
                             type="button"
                             title="重新命名"
@@ -497,6 +532,34 @@ export default function CollectionsModal({
             )}
           </div>
 
+          {/* 3.5 Pre-departure Airport & Tax-Free Checklist */}
+          <div className="collections-section pretrip-checklist-box" role="region" aria-label="出發前機場與退稅檢核表">
+            <div className="collections-section-title">
+              <span>✈️ 出發前機場／退稅 Checklist</span>
+              {activeGroup?.tripStartDate && (() => {
+                const daysLeft = Math.ceil((Date.parse(`${activeGroup.tripStartDate}T00:00:00Z`) - preTripSummary.todayMs) / 86_400_000);
+                return Number.isFinite(daysLeft) ? (
+                  <span className="pretrip-countdown-pill">
+                    {daysLeft > 0 ? `距離出發 ${daysLeft} 天` : daysLeft === 0 ? '今天出發 🎉' : '旅程進行中／已出發'}
+                  </span>
+                ) : null;
+              })()}
+            </div>
+            <ul className="pretrip-checklist-list">
+              <li>✅ 預先下載上方「區域離線包」，抵達機場免漫遊也可查地圖與 110 / 119 緊急電話</li>
+              <li>
+                {preTripSummary.jprefundPendingCount > 0
+                  ? `⚠️ 有 ${preTripSummary.jprefundPendingCount} 筆 JPrefund 單據需先註冊帳號並綁定信用卡`
+                  : '✅ 若計畫於 JPrefund 通路消費，記得事前完成護照上傳與信用卡綁定'}
+              </li>
+              <li>
+                {preTripSummary.pendingCustomsCount > 0
+                  ? `🧾 尚有 ${preTripSummary.pendingCustomsCount} 筆免稅收據待機場海關掃碼核驗`
+                  : '✅ 液體／藥妝超過 100ml 請先托運，海關掃描前勿撕封或丟棄單據'}
+              </li>
+            </ul>
+          </div>
+
           {/* 4. Pre-trip Offline Region Pack Preloader */}
           {ensureShardsLoaded && (
             <div className="collections-section">
@@ -543,6 +606,16 @@ export default function CollectionsModal({
           <div className="collections-section">
             <div className="collections-section-title">跨裝置備份與還原</div>
             <div className="collections-backup-actions">
+              <button
+                type="button"
+                className="btn-action btn-primary"
+                disabled={!hasSpotsInActive}
+                onClick={handleExportItineraryPng}
+                title="生成 900x1200 視覺行程分享圖卡（含可掃描 QR Code）"
+              >
+                <ImageIcon size={14} />
+                <span>下載行程分享 PNG 卡</span>
+              </button>
               <button
                 type="button"
                 className="btn-action btn-primary"

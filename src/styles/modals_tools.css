@@ -811,7 +811,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  color: #16a34a;
+  color: #15803d;
+}
+
+[data-theme="dark"] .taxfree-ok {
+  color: #4ade80;
 }
 
 .taxfree-progress-bar {

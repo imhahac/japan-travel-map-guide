@@ -15,6 +15,7 @@ import { useModalFocusTrap } from '../utils/focusTrap.js';
 import { TAX_FREE_PLATFORMS } from '../constants/taxFreeGuide.js';
 import { getTodayJstDateKey, summarizeTaxReceipts } from '../utils/taxReceiptsStorage.js';
 import { DEFAULT_OFFLINE_FX_RATES, loadCachedFxRates } from '../utils/exchangeRateApi.js';
+import { neutralizeCsvCell } from '../utils/collectionsExport.js';
 import { sanitizeHttpUrl } from '../utils/sanitize.js';
 
 const FILTER_OPTIONS = [
@@ -83,17 +84,28 @@ export default function TaxReceiptModal({
     });
   }, [receipts, filterMode]);
 
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const manualFxRate = useMemo(() => {
+    if (fxRate) return Number(fxRate);
+    try {
+      const saved = Number(localStorage.getItem('japan_guide_jpy_fx_rate_v1'));
+      if (Number.isFinite(saved) && saved > 0 && saved < 10) return saved;
+    } catch {
+      // ignore storage errors
+    }
+    const cachedTwd = loadCachedFxRates()?.rates?.TWD;
+    return cachedTwd || DEFAULT_OFFLINE_FX_RATES.TWD;
+  }, [fxRate]);
+
   if (!isOpen) return null;
 
-  const cachedTwd = loadCachedFxRates()?.rates?.TWD;
-  const resolvedFx = fxRate || cachedTwd || DEFAULT_OFFLINE_FX_RATES.TWD;
-  const safeFx = Number.isFinite(Number(resolvedFx)) && Number(resolvedFx) > 0 ? Number(resolvedFx) : DEFAULT_OFFLINE_FX_RATES.TWD;
+  const safeFx = Number.isFinite(Number(manualFxRate)) && Number(manualFxRate) > 0 ? Number(manualFxRate) : DEFAULT_OFFLINE_FX_RATES.TWD;
 
   const handleManualSubmit = (e) => {
     e.preventDefault();
     const included = Math.max(0, Math.round(Number(formIncludedJpy) || 0));
     if (included <= 0) return;
-    const refund = Math.max(0, Math.round(Number(formEstRefundJpy) || 0));
+    const refund = Math.min(included, Math.max(0, Math.round(Number(formEstRefundJpy) || 0)));
     const plat = TAX_FREE_PLATFORMS[formPlatformId] || TAX_FREE_PLATFORMS.j_taxrefund;
     onAddReceipt?.({
       storeName: formStoreName.trim() || '日本免稅購物',
@@ -215,13 +227,8 @@ export default function TaxReceiptModal({
                   type="button"
                   className="btn-action btn-secondary tax-receipt-mini-btn"
                   onClick={() => {
-                    const csvCell = (val) => {
-                      const s = String(val ?? '');
-                      const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-                      return `"${safe.replaceAll('"', '""')}"`;
-                    };
                     const header = ['日期(JST)', '店名', '退稅平台', '含稅JPY', '預估淨退稅JPY', '領取方式', '海關核驗', '已入帳'];
-                    const lines = [header.map(csvCell).join(',')];
+                    const lines = [header.map(neutralizeCsvCell).join(',')];
                     for (const r of receipts) {
                       lines.push([
                         r.date || '',
@@ -232,7 +239,7 @@ export default function TaxReceiptModal({
                         PAYOUT_LABELS[r.payoutMethod] || r.payoutMethod || '',
                         r.customsChecked ? '是' : '否',
                         r.refundReceived ? '是' : '否'
-                      ].map(csvCell).join(','));
+                      ].map(neutralizeCsvCell).join(','));
                     }
                     const blob = new Blob([`\uFEFF${lines.join('\n')}`], { type: 'text/csv;charset=utf-8;' });
                     const url = URL.createObjectURL(blob);
@@ -430,9 +437,28 @@ export default function TaxReceiptModal({
 
           {receipts.length > 0 && (
             <div className="tax-receipt-clear-wrap">
-              <button type="button" className="banner-reset-btn" onClick={onClearReceipts}>
-                清空全部收據紀錄
-              </button>
+              {confirmClearAll ? (
+                <div style={{ display: 'inline-flex', gap: '0.4rem', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>確定清空 {receipts.length} 筆？</span>
+                  <button
+                    type="button"
+                    className="banner-reset-btn"
+                    onClick={() => {
+                      setConfirmClearAll(false);
+                      onClearReceipts?.();
+                    }}
+                  >
+                    確認清空
+                  </button>
+                  <button type="button" className="chip-mini-btn" onClick={() => setConfirmClearAll(false)}>
+                    取消
+                  </button>
+                </div>
+              ) : (
+                <button type="button" className="banner-reset-btn" onClick={() => setConfirmClearAll(true)}>
+                  清空全部收據紀錄
+                </button>
+              )}
             </div>
           )}
         </div>

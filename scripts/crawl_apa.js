@@ -22,7 +22,7 @@ import { APA_HOTELS_SEED, buildApaHotels } from './scrapers/apa.js';
 const APA_BASE_URL = 'https://www.apahotel.com';
 const APA_LIST_URL = 'https://www.apahotel.com/hotel/';
 
-const REGION_PAGES = [
+const _REGION_PAGES = [
   { region: '北海道・東北', path: '/hotel/hokkaido-tohoku/' },
   { region: '關東', path: '/hotel/shutoken/' },
   { region: '甲信越・北陸', path: '/hotel/hokuriku-koshinetsu/' },
@@ -32,7 +32,7 @@ const REGION_PAGES = [
   { region: '九州・沖繩', path: '/hotel/kyushu-okinawa/' }
 ];
 
-const PREFECTURE_MAP = {
+const _PREFECTURE_MAP = {
   '北海道': '北海道',
   '青森': '青森縣', '岩手': '岩手縣', '宮城': '宮城縣', '秋田': '秋田縣', '山形': '山形縣', '福島': '福島縣',
   '茨城': '茨城縣', '栃木': '栃木縣', '群馬': '群馬縣', '埼玉': '埼玉縣', '千葉': '千葉縣', '東京': '東京都', '神奈川': '神奈川縣',

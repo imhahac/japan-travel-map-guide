@@ -10,7 +10,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 

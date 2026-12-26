@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Navbar from './components/Navbar';
 import StationSearchBar from './components/StationSearchBar';
 import MapSearchBar from './components/MapSearchBar';
@@ -316,7 +317,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isReceiptModalOpen || isCollectionsModalOpen || isCompareModalOpen) return;
+      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isReceiptModalOpen || isCollectionsModalOpen || isCompareModalOpen || livingHelperAnchor) return;
       if (selectedSpot) {
         if (selectedSpot.isExternal) setExternalPin(null);
         setSelectedSpot(null);
@@ -326,7 +327,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isReceiptModalOpen, isCollectionsModalOpen, isCompareModalOpen]);
+  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isReceiptModalOpen, isCollectionsModalOpen, isCompareModalOpen, livingHelperAnchor]);
 
   const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
@@ -820,6 +821,7 @@ const handleDrawerTouchEnd = (e) => {
 
 return (
   <div className="app-container">
+    <a href="#sidebar-main-region" className="skip-link">跳至地標清單與搜尋</a>
     <Navbar
       totalSpots={totalSpotsCount}
       isLoadingData={isLoadingData}
@@ -842,6 +844,7 @@ return (
 
     <div className="main-content">
       <aside
+        id="sidebar-main-region"
         className={`sidebar snap-${mobileDrawerSnap} ${isMobileDrawerPeek ? 'collapsed' : ''} ${isDesktopSidebarCollapsed ? 'desktop-collapsed' : ''
           }`}
       >
@@ -895,7 +898,7 @@ return (
 
           {isExploreMode ? (
             <div className="explore-mode-layout">
-              <div className="explore-search-header">
+              <div className="explore-search-header mobile-only">
                 <StationSearchBar
                   stations={stations}
                   selectedStation={selectedStation}
@@ -909,6 +912,7 @@ return (
                 stations={stations}
                 airports={AIRPORTS_DATA}
                 categoryCounts={categoryCounts}
+                generatedAt={metaIndex?.generatedAt || ''}
                 onSelectCategory={(cat) => {
                   setSelectedCategory(cat);
                   setSelectedSubcategory('all');
@@ -1102,11 +1106,19 @@ return (
               </div>
             )}
 
-          {(toastMessage || loadingShardText) && (
-            <div className="map-toast" role="status" aria-live="polite">
-              {loadingShardText || toastMessage}
-            </div>
-          )}
+          {(toastMessage || loadingShardText) &&
+            (typeof document !== 'undefined'
+              ? createPortal(
+                  <div className="map-toast" role="status" aria-live="polite">
+                    {loadingShardText || toastMessage}
+                  </div>,
+                  document.body
+                )
+              : (
+                  <div className="map-toast" role="status" aria-live="polite">
+                    {loadingShardText || toastMessage}
+                  </div>
+                ))}
 
           <MobileOverlayControls
             selectedSpot={activeSelectedSpot}
@@ -1149,6 +1161,7 @@ return (
         isCompareModalOpen={isCompareModalOpen}
         onCloseCompareModal={() => setIsCompareModalOpen(false)}
         combinedSpots={combinedSpots}
+        categoryCounts={categoryCounts}
         stations={stations}
         onFocusHotel={handleSearchSelectSpot}
         isCollectionsModalOpen={isCollectionsModalOpen}
@@ -1232,6 +1245,7 @@ return (
       <LivingHelperSheet
         isOpen={Boolean(livingHelperAnchor)}
         anchor={livingHelperAnchor}
+        savedHotel={savedHotels[0] || null}
         onClose={() => setLivingHelperAnchor(null)}
         onOpenCurrencyModal={() =>
           setCurrencyModal({
@@ -1242,6 +1256,7 @@ return (
         }
         onOpenReceiptModal={() => setIsReceiptModalOpen(true)}
         onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
+        onOpenHotelTaxiCard={(h) => setTaxiCardSpot(h)}
       />
 
       <MobileBottomTabBar

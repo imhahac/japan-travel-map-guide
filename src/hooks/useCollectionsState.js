@@ -52,7 +52,8 @@ export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
 
   const handleToggleFavorite = useCallback((spot) => {
     if (!spot?.id || !activeGroup) return;
-    const isInActive = activeGroupSpotSet.has(spot.id);
+    const latestGroup = collectionsStateRef.current?.groups?.find((g) => g.id === activeGroup.id) || activeGroup;
+    const isInActive = Array.isArray(latestGroup.spotIds) && latestGroup.spotIds.includes(spot.id);
     setCollectionsState((prev) => toggleSpotInGroup(prev, activeGroup.id, spot.id, spot));
     if (isInActive) {
       showToast?.(`已從「${activeGroup.name}」移除「${spot.name}」`);
@@ -61,7 +62,7 @@ export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
     } else {
       showToast?.(`已加入「${activeGroup.name}」：${spot.name}`);
     }
-  }, [activeGroup, activeGroupSpotSet, showToast]);
+  }, [activeGroup, showToast]);
 
   const handleImportSharedPreview = useCallback((onAfterImport) => {
     if (!sharedPreview) return;

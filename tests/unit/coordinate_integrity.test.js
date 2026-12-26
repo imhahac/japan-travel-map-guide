@@ -16,7 +16,7 @@ describe('全站座標精度與車站主檔完整性回歸測試', () => {
   });
 
   it('全站門市不得包含海外地址、未分類行政區或超出日本國土邊界盒之座標', () => {
-    const overseasRegex = /(Philippines|Indonesia|Thailand|Vietnam|Malaysia|Hong Kong|Singapore|Taiwan|China|Manila|Jakarta|Kowloon)/i;
+    const overseasRegex = /(Philippines|Indonesia|Thailand|Vietnam|Malaysia|Hong Kong|Singapore|Taiwan|China|Manila|Jakarta|Kowloon|Korea|Seoul|Busan|Taipei|Kaohsiung|Macau|Shanghai|Beijing|Bangkok|United States|Hawaii|Guam|Australia)/i;
     for (const s of spots) {
       expect(s.prefecture).toBeTruthy();
       expect(s.prefecture).not.toBe('其他');

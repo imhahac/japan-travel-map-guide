@@ -39,10 +39,13 @@ export function findDetourSupplies(origin, hotel, allSpots = [], options = {}) {
     return { directMeters, tooClose: true, tooFar: false, items: [], gmapsUrl: '' };
   }
 
-  const minLat = Math.min(origin.lat, hotel.lat) - 0.004;
-  const maxLat = Math.max(origin.lat, hotel.lat) + 0.004;
-  const minLng = Math.min(origin.lng, hotel.lng) - 0.005;
-  const maxLng = Math.max(origin.lng, hotel.lng) + 0.005;
+  const latPad = Math.max(0.004, maxDetourMeters / 100000);
+  const midLat = (origin.lat + hotel.lat) / 2;
+  const lngPad = Math.max(0.005, maxDetourMeters / (100000 * Math.max(0.5, Math.cos((midLat * Math.PI) / 180))));
+  const minLat = Math.min(origin.lat, hotel.lat) - latPad;
+  const maxLat = Math.max(origin.lat, hotel.lat) + latPad;
+  const minLng = Math.min(origin.lng, hotel.lng) - lngPad;
+  const maxLng = Math.max(origin.lng, hotel.lng) + lngPad;
 
   let bestCvs = null;
   let bestDrug = null;
@@ -67,7 +70,7 @@ export function findDetourSupplies(origin, hotel, allSpots = [], options = {}) {
 
     if (s.category === '便利商店') {
       bestCvs = consider(bestCvs, { ...entry, kind: 'cvs', kindLabel: '🏪 超商' });
-    } else if (s.category === '購物藥妝' && /藥妝|松本清|大國|札幌藥妝|唐吉訶德/.test(`${s.brand || ''} ${s.name || ''}`)) {
+    } else if (s.category === '購物藥妝' && /藥妝|松本清|大國|札幌藥妝|唐吉訶德|Sundrug|Welcia|Sugi/i.test(`${s.brand || ''} ${s.name || ''}`)) {
       bestDrug = consider(bestDrug, { ...entry, kind: 'drugstore', kindLabel: '💊 藥妝' });
     } else if (isLateNightSpot(s) && s.category !== '便利商店') {
       bestLate = consider(bestLate, { ...entry, kind: 'late_night', kindLabel: '🌙 宵夜' });

@@ -9,6 +9,7 @@ import ActiveFiltersStrip from './ActiveFiltersStrip';
 import SidebarBanners from './SidebarBanners';
 import JstAdvisorBar from './JstAdvisorBar';
 import MobileFilterSheet from './MobileFilterSheet';
+import { normalizeRegion, normalizePrefecture } from '../utils/search.js';
 import { calculateDistance } from '../utils/geo.js';
 import { getContextualFeatureDefs } from '../utils/features.js';
 import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
@@ -138,12 +139,13 @@ export default function ResultsSidebar({
       return null;
     }
     const baseMatch = (s) => {
+      if (s.status === 'closed') return false;
       if (selectedCategory !== 'all' && s.category !== selectedCategory) return false;
       if (selectedSubcategory !== 'all' && s.subcategory !== selectedSubcategory) return false;
       if (selectedBrand !== 'all' && s.brand !== selectedBrand) return false;
       if (selectedCuisine !== 'all' && s.cuisine !== selectedCuisine) return false;
-      if (selectedRegion !== '全部地區' && s.region !== selectedRegion) return false;
-      if (selectedPrefecture !== '全部都道府縣' && s.prefecture !== selectedPrefecture) return false;
+      if (selectedRegion !== '全部地區' && normalizeRegion(s.region, s.prefecture) !== selectedRegion) return false;
+      if (selectedPrefecture !== '全部都道府縣' && normalizePrefecture(s.prefecture, s.address, s.name) !== selectedPrefecture) return false;
       return true;
     };
     const walkCount = walkFilter !== 'all'

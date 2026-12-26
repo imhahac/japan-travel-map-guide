@@ -10,22 +10,23 @@
   --cuisine-active-text: #92400e;
   --accent-pink: #e06a8b;
   --accent-gold: #f59e0b;
-  --accent-green: #10b981;
+  --accent-green: #047857;
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
   --bg-soft: #f1f5f9;
   --bg-surface: rgba(255, 255, 255, 0.92);
   --border: #e2e8f0;
   --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-sub: #94a3b8;
+  --text-muted: #475569;
+  --text-sub: #64748b;
   --warning-text: #b45309;
   --z-map: 1;
   --z-overlay: 999;
   --z-drawer: 1000;
+  --z-tabbar: 1040;
   --z-tray: 1050;
-  --z-toast: 1100;
   --z-modal: 2500;
+  --z-toast: 2600;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -37,7 +38,7 @@
 
 [data-theme="dark"] {
   --primary: #2563eb;
-  --primary-text: #60a5fa;
+  --primary-text: #93c5fd;
   --pin-accent: #c4b5fd;
   --primary-hover: #1d4ed8;
   --primary-glow: rgba(59, 130, 246, 0.35);
@@ -177,9 +178,9 @@ body {
   color: var(--pin-accent);
 }
 .open-tag {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.35);
-  color: #059669;
+  background: rgba(4, 120, 87, 0.12);
+  border-color: rgba(4, 120, 87, 0.35);
+  color: #047857;
 }
 [data-theme="dark"] .open-tag {
   color: #6ee7b7;

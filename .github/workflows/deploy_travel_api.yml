@@ -6,17 +6,37 @@ on:
     paths:
       - 'workers/travel-api/**'
       - 'src/utils/core/**'
+      - 'src/utils/geo.js'
+      - 'src/utils/search.js'
+      - 'src/utils/searchAliases.js'
+      - 'src/utils/smartQueryParser.js'
+      - 'src/utils/features.js'
+      - 'src/utils/detourSupply.js'
+      - 'src/utils/itineraryHealth.js'
+      - 'src/utils/navigation.js'
+      - 'src/constants/taxFreeGuide.js'
       - '.github/workflows/deploy_travel_api.yml'
   workflow_dispatch:
+
+concurrency:
+  group: deploy-travel-api
+  cancel-in-progress: false
 
 jobs:
   deploy-travel-api:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Install Dependencies
+        run: npm ci
+      - name: Lint & Test Travel API / MCP
+        run: |
+          npx oxlint workers/travel-api/ src/utils/core/ scripts/mcp_server.js
+          npx vitest run tests/unit/travel_api_mcp.test.js tests/unit/mcp_server_stdio.test.js tests/unit/data_parity.test.js
       - name: Deploy Worker via Wrangler
         uses: cloudflare/wrangler-action@v4
         with:
@@ -24,3 +44,14 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/travel-api
           command: deploy
+      - name: Post-Deploy Health Smoke Check
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -sf https://japan-travel-map-api.imhahac.workers.dev/api/v1/health | grep -q '"ok":true'; then
+              echo "Worker API health check passed!"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Health check failed after retries"
+          exit 1

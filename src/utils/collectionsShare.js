@@ -204,7 +204,7 @@ export async function decodeSharedCollection(token) {
 
     const schedule = {};
     if (Array.isArray(parsed.d)) {
-      for (const tuple of parsed.d) {
+      for (const tuple of parsed.d.slice(0, MAX_SHARED_SPOTS)) {
         if (!Array.isArray(tuple) || tuple.length < 2) continue;
         const targetId = spotIds[Number(tuple[0])];
         if (!targetId) continue;

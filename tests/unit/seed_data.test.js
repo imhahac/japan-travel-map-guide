@@ -5,7 +5,7 @@ import { validateSpot } from '../../scripts/core/validator.js';
 
 describe('Seed Datasets Integrity Tests', () => {
   it('spots.json 中的每一筆資料皆具備品牌欄位且符合 Schema 驗證', () => {
-    expect(spots.length).toBeGreaterThanOrEqual(347);
+    expect(spots.length).toBeGreaterThanOrEqual(28000);
     for (const spot of spots) {
       expect(spot.brand).toBeDefined();
       expect(typeof spot.brand).toBe('string');
@@ -118,10 +118,9 @@ describe('Seed Datasets Integrity Tests', () => {
       expect(Array.isArray(rows), `${file} 應為陣列`).toBe(true);
       const seenIds = new Set();
       for (const spot of rows) {
-        if (spot.id) {
-          expect(seenIds.has(spot.id), `${file} 發現重複 ID: ${spot.id}`).toBe(false);
-          seenIds.add(spot.id);
-        }
+        expect(spot.id, `${file} 存在缺少 ID 之紀錄: ${spot.name}`).toBeTruthy();
+        expect(seenIds.has(spot.id), `${file} 發現重複 ID: ${spot.id}`).toBe(false);
+        seenIds.add(spot.id);
         const validation = validateSpot(spot);
         expect(validation.isValid, `${file} ${spot.name} (${spot.id}) failed: ${validation.errors.join(', ')}`).toBe(true);
       }

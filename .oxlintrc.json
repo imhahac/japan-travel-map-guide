@@ -11,6 +11,7 @@
     "__BUILD_TIME__": "readonly"
   },
   "plugins": ["react", "oxc"],
+  "ignorePatterns": ["scripts/_archive/**"],
   "rules": {
     "no-undef": "error",
     "react/rules-of-hooks": "error",

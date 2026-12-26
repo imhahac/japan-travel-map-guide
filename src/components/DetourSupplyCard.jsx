@@ -10,6 +10,7 @@ export default function DetourSupplyCard({
 }) {
   if (!result && availableHotels.length === 0) return null;
 
+  const selectedHotel = availableHotels.find((h) => h.name === hotelName) || availableHotels[0];
   return (
     <div className="detour-supply-card" role="region" aria-label="回飯店順路補給">
       <div className="detour-supply-head">
@@ -25,14 +26,14 @@ export default function DetourSupplyCard({
           <select
             id="detour-hotel-select"
             className="select-compact"
-            value={hotelName}
+            value={selectedHotel?.id || ''}
             onChange={(e) => {
-              const hit = availableHotels.find((h) => h.name === e.target.value);
+              const hit = availableHotels.find((h) => h.id === e.target.value);
               if (hit) onSelectHotel(hit);
             }}
           >
             {availableHotels.map((h) => (
-              <option key={h.id} value={h.name}>{h.name}</option>
+              <option key={h.id} value={h.id}>{h.name}</option>
             ))}
           </select>
         </div>

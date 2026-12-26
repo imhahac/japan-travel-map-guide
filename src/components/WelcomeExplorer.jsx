@@ -19,7 +19,7 @@ const QUICK_CATEGORIES = [
     name: '在地美食',
     icon: Utensils,
     desc: '一蘭、一風堂、牛丼、壽司、定食',
-    color: '#ea580c',
+    color: '#c2410c',
     darkColor: '#fdba74',
     bg: '#fff7ed',
     border: '#fed7aa'
@@ -49,7 +49,7 @@ const QUICK_CATEGORIES = [
     name: '購物藥妝',
     icon: ShoppingBag,
     desc: '唐吉訶德、松本清、Bic Camera',
-    color: '#ca8a04',
+    color: '#854d0e',
     darkColor: '#fde047',
     bg: '#fefce8',
     border: '#fef08a'
@@ -59,7 +59,7 @@ const QUICK_CATEGORIES = [
     name: '便利商店',
     icon: Store,
     desc: '7-11、全家、Lawson 車站生活圈',
-    color: '#16a34a',
+    color: '#15803d',
     darkColor: '#86efac',
     bg: '#f0fdf4',
     border: '#bbf7d0'
@@ -103,6 +103,7 @@ export default function WelcomeExplorer({
   stations = [],
   airports = [],
   categoryCounts = {},
+  generatedAt = '',
   onSelectCategory,
   onSelectStation,
   onSelectAirport,
@@ -110,6 +111,9 @@ export default function WelcomeExplorer({
   onBrowseAll,
   onApplyJstPreset
 }) {
+  const formattedUpdated = generatedAt
+    ? String(generatedAt).slice(0, 10).replace(/-/g, '/')
+    : '';
   const [showAllAirports, setShowAllAirports] = useState(false);
   const [twDeparture, setTwDeparture] = useState('ALL');
   const filteredByTw = twDeparture === 'ALL'
@@ -426,10 +430,18 @@ export default function WelcomeExplorer({
 
       <div className="welcome-trust-footer" aria-label="資料驗證與開放服務資訊">
         <div className="welcome-trust-title">
-          <ShieldCheck size={14} color="var(--accent-green, #10b981)" />
+          <ShieldCheck size={14} color="var(--accent-green, #047857)" />
           <span>官方門市地址 ＋ GSI 國土地理院座標核驗</span>
         </div>
-        <span>支援 100% 離線 PWA、2026/11 新制退稅試算、JST 即時營業狀態與免費 API / MCP 查詢。</span>
+        <span>
+          支援 100% 離線 PWA、2026/11 新制退稅試算、JST 即時營業狀態與免費 API / MCP 查詢。
+          {formattedUpdated && (
+            <>
+              {' '}
+              <strong className="welcome-data-updated">資料更新：{formattedUpdated}</strong>
+            </>
+          )}
+        </span>
       </div>
     </div>
   );

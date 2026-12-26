@@ -231,13 +231,33 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
   if (queryCache.has(cacheKey)) {
     return { results: queryCache.get(cacheKey), fromCache: true, error: null };
   }
+  if (queryCache.size >= 100) {
+    const oldestKey = queryCache.keys().next().value;
+    if (oldestKey !== undefined) queryCache.delete(oldestKey);
+  }
 
   const now = Date.now();
   if (!bypassThrottle && now < lastRequestTimestamp + EXTERNAL_THROTTLE_MS) {
     const scheduledAt = Math.max(now, lastRequestTimestamp + EXTERNAL_THROTTLE_MS);
     const waitMs = scheduledAt - now;
-    lastRequestTimestamp = scheduledAt;
-    await new Promise((r) => setTimeout(r, waitMs));
+    await new Promise((resolve) => {
+      const timer = setTimeout(resolve, waitMs);
+      if (signal) {
+        const onAbort = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        if (signal.aborted) {
+          onAbort();
+        } else {
+          signal.addEventListener('abort', onAbort, { once: true });
+        }
+      }
+    });
+    if (signal?.aborted) {
+      return { results: [], fromCache: false, error: null };
+    }
+    lastRequestTimestamp = Date.now();
   } else {
     lastRequestTimestamp = now;
   }
@@ -260,7 +280,14 @@ export async function searchExternalJapanPlaces(rawQuery, { center = null, bypas
     if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function') {
       return AbortSignal.any([signal, timeoutSig]);
     }
-    return timeoutSig;
+    const ctrl = new AbortController();
+    const forward = () => ctrl.abort();
+    if (signal.aborted || timeoutSig.aborted) ctrl.abort();
+    else {
+      signal.addEventListener('abort', forward, { once: true });
+      timeoutSig.addEventListener('abort', forward, { once: true });
+    }
+    return ctrl.signal;
   };
   const [photonData, gsiData] = await Promise.all([
     fetch(photonUrl, { signal: combineSignals(photonTimeout.signal) })

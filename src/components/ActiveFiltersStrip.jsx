@@ -54,7 +54,7 @@ export default function ActiveFiltersStrip({
       {selectedCategory !== 'all' && (
         <span className="filter-pill-tag">
           <span>{selectedCategory}</span>
-          <button type="button" onClick={onClearCategory}>
+          <button type="button" onClick={onClearCategory} aria-label="移除類別篩選">
             <X size={11} />
           </button>
         </span>
@@ -62,7 +62,7 @@ export default function ActiveFiltersStrip({
       {selectedSubcategory !== 'all' && (
         <span className="filter-pill-tag">
           <span>{selectedSubcategory}</span>
-          <button type="button" onClick={onClearSubcategory}>
+          <button type="button" onClick={onClearSubcategory} aria-label="移除子分類篩選">
             <X size={11} />
           </button>
         </span>
@@ -70,7 +70,7 @@ export default function ActiveFiltersStrip({
       {selectedBrand !== 'all' && (
         <span className="filter-pill-tag brand-tag">
           <span>{selectedBrand}</span>
-          <button type="button" onClick={onClearBrand}>
+          <button type="button" onClick={onClearBrand} aria-label="移除品牌篩選">
             <X size={11} />
           </button>
         </span>
@@ -86,7 +86,7 @@ export default function ActiveFiltersStrip({
       {selectedRegion !== '全部地區' && (
         <span className="filter-pill-tag">
           <span>{selectedRegion}</span>
-          <button type="button" onClick={onClearRegion}>
+          <button type="button" onClick={onClearRegion} aria-label="移除地區篩選">
             <X size={11} />
           </button>
         </span>
@@ -94,7 +94,7 @@ export default function ActiveFiltersStrip({
       {selectedPrefecture !== '全部都道府縣' && (
         <span className="filter-pill-tag">
           <span>{selectedPrefecture}</span>
-          <button type="button" onClick={onClearPrefecture}>
+          <button type="button" onClick={onClearPrefecture} aria-label="移除都道府縣篩選">
             <X size={11} />
           </button>
         </span>
@@ -102,7 +102,7 @@ export default function ActiveFiltersStrip({
       {walkFilter !== 'all' && (
         <span className="filter-pill-tag">
           <span>步行 ≤{walkFilter}分</span>
-          <button type="button" onClick={onClearWalkFilter}>
+          <button type="button" onClick={onClearWalkFilter} aria-label="移除步行距離篩選">
             <X size={11} />
           </button>
         </span>
@@ -110,7 +110,11 @@ export default function ActiveFiltersStrip({
       {selectedFeatures.map((featId) => (
         <span key={featId} className="filter-pill-tag">
           <span>{TRAVEL_FEATURES[featId]?.shortLabel || featId}</span>
-          <button type="button" onClick={() => onRemoveFeature?.(featId)}>
+          <button
+            type="button"
+            onClick={() => onRemoveFeature?.(featId)}
+            aria-label={`移除${TRAVEL_FEATURES[featId]?.shortLabel || featId}篩選`}
+          >
             <X size={11} />
           </button>
         </span>

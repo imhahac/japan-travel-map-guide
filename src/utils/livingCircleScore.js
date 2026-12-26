@@ -6,27 +6,15 @@
 
 import { calculateDistance } from './geo.js';
 import { extractSpotFeatures } from './features.js';
-import { AIRPORT_EXPRESS_HUB_STATIONS, spotMatchesContextScene } from './contextModes.js';
+import { AIRPORT_EXPRESS_HUB_STATIONS } from './contextModes.js';
+import { isLateNightSpot, isRainyIndoorSpot } from './core/sceneMatchers.js';
+import {
+  LIVING_CIRCLE_WEIGHTS,
+  LIVING_CIRCLE_DIMENSIONS,
+  isValidJapanCoord
+} from './core/travelApiCore.js';
 
-export const LIVING_CIRCLE_WEIGHTS = {
-  cvs: 18,
-  drugstore: 18,
-  airport: 18,
-  lateNight: 14,
-  taxFree: 14,
-  rainy: 10,
-  breakfast: 8
-};
-
-export const LIVING_CIRCLE_DIMENSIONS = [
-  { key: 'cvs', label: '超商機能', shortLabel: '超商', icon: '🏪', weight: LIVING_CIRCLE_WEIGHTS.cvs },
-  { key: 'drugstore', label: '藥妝採買', shortLabel: '藥妝', icon: '💊', weight: LIVING_CIRCLE_WEIGHTS.drugstore },
-  { key: 'airport', label: '機場直達', shortLabel: '機場', icon: '✈️', weight: LIVING_CIRCLE_WEIGHTS.airport },
-  { key: 'lateNight', label: '深夜宵夜', shortLabel: '宵夜', icon: '🌙', weight: LIVING_CIRCLE_WEIGHTS.lateNight },
-  { key: 'taxFree', label: '免稅購物', shortLabel: '免稅', icon: '🛍️', weight: LIVING_CIRCLE_WEIGHTS.taxFree },
-  { key: 'rainy', label: '雨天直結', shortLabel: '雨天', icon: '☔', weight: LIVING_CIRCLE_WEIGHTS.rainy },
-  { key: 'breakfast', label: '早餐咖啡', shortLabel: '早餐', icon: '☕', weight: LIVING_CIRCLE_WEIGHTS.breakfast }
-];
+export { LIVING_CIRCLE_WEIGHTS, LIVING_CIRCLE_DIMENSIONS };
 
 const DRUGSTORE_REGEX = /藥妝|松本清|大國|札幌藥妝|唐吉訶德|Sundrug|Welcia|Sugi/i;
 const BREAKFAST_CAFE_REGEX = /咖啡|珈琲|藍瓶|客美多|Komeda|Blue Bottle|松屋|すき家|吉野家|なか卯|麵包|パン|bakery|早餐/i;
@@ -82,7 +70,7 @@ export function computeLivingCircleProfile(anchor, allSpots = [], stations = [],
 
   for (let i = 0; i < allSpots.length; i++) {
     const s = allSpots[i];
-    if (!s || (anchor.id && s.id === anchor.id) || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
+    if (!s || (anchor.id && s.id === anchor.id) || !isValidJapanCoord(s.lat, s.lng)) continue;
     if (Math.abs(s.lat - anchor.lat) > 0.012 || Math.abs(s.lng - anchor.lng) > 0.015) continue;
 
     const dist = calculateDistance(anchor.lat, anchor.lng, s.lat, s.lng);
@@ -102,11 +90,11 @@ export function computeLivingCircleProfile(anchor, allSpots = [], stations = [],
       }
     }
 
-    if (dist <= 650 && spotMatchesContextScene(s, 'late_night')) {
+    if (dist <= 650 && isLateNightSpot(s)) {
       track('lateNight', s, dist);
     }
 
-    if (dist <= 450 && spotMatchesContextScene(s, 'rainy_indoor')) {
+    if (dist <= 450 && isRainyIndoorSpot(s)) {
       track('rainy', s, dist);
     }
 

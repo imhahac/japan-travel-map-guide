@@ -9,12 +9,9 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
   formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -236,7 +233,7 @@ export const THREECOINS_BENCHMARK_STORES = [
   }
 ];
 
-export async function crawl3CoinsRaw(options = {}) {
+export async function crawl3CoinsRaw(_options = {}) {
   const limit = 500;
   let page = 1;
   let total = Infinity;

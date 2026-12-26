@@ -31,7 +31,7 @@ async function geocodeAddressWithGsi(address) {
       const [lng, lat] = list[0].geometry.coordinates;
       return { lat: parseFloat(lat), lng: parseFloat(lng) };
     }
-  } catch (err) {
+  } catch {
     // Fall through to fallback
   }
   return null;
@@ -150,7 +150,7 @@ export async function crawlShakeShack(stationsList = [], options = {}) {
               const phoneMatch = html.match(/TEL[：:]\s*([0-9－-]+)/i);
               if (phoneMatch) phone = phoneMatch[1].trim();
             }
-          } catch (_) {
+          } catch {
             // ignore detail fetch errors and fallback
           }
         }

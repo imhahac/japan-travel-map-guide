@@ -193,6 +193,8 @@ describe('Cloudflare Worker REST API & MCP Streamable HTTP', () => {
       const env = { DATA_BASE_URL: 'https://pages.example.com' };
       const oa = await worker.fetch(new Request('https://api.example.com/openapi.json'), env);
       expect(oa.status).toBe(200);
+      expect(oa.headers.get('X-Content-Type-Options')).toBe('nosniff');
+      expect(oa.headers.get('Cache-Control')).toContain('public');
       expect((await oa.json()).openapi).toBe('3.1.0');
 
       const health = await worker.fetch(new Request('https://api.example.com/api/v1/health'), env);
@@ -211,12 +213,16 @@ describe('Cloudflare Worker REST API & MCP Streamable HTTP', () => {
     }
   });
 
-  it('enforces optional Bearer API_ACCESS_TOKEN', async () => {
-    const res401 = await worker.fetch(
-      new Request('https://api.example.com/api/v1/taxfree/check'),
-      { API_ACCESS_TOKEN: 'secret-token' }
-    );
-    expect(res401.status).toBe(401);
+  it('enforces optional Bearer API_ACCESS_TOKEN (missing, wrong-len, same-len, valid)', async () => {
+    const env = { API_ACCESS_TOKEN: 'secret-token' };
+    const rMissing = await worker.fetch(new Request('https://api.example.com/api/v1/taxfree/check'), env);
+    expect(rMissing.status).toBe(401);
+    const rShort = await worker.fetch(new Request('https://api.example.com/api/v1/taxfree/check', { headers: { Authorization: 'Bearer x' } }), env);
+    expect(rShort.status).toBe(401);
+    const rWrong = await worker.fetch(new Request('https://api.example.com/api/v1/taxfree/check', { headers: { Authorization: 'Bearer secret-tokex' } }), env);
+    expect(rWrong.status).toBe(401);
+    const rValid = await worker.fetch(new Request('https://api.example.com/api/v1/taxfree/check', { headers: { Authorization: 'Bearer secret-token' } }), env);
+    expect(rValid.status).toBe(200);
   });
 
   it('rejects out-of-Japan coords on /api/v1/living-circle/score', async () => {
@@ -250,10 +256,24 @@ describe('Cloudflare Worker REST API & MCP Streamable HTTP', () => {
       expect(notifRes.status).toBe(202);
 
       const toolsRes = await postMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-      expect((await toolsRes.json()).result.tools).toHaveLength(8);
+      expect((await toolsRes.json()).result.tools).toHaveLength(10);
 
       const rscRes = await postMcp({ jsonrpc: '2.0', id: 3, method: 'resources/list' });
       expect((await rscRes.json()).result.resources).toHaveLength(3);
+
+      const rscRead = await postMcp({ jsonrpc: '2.0', id: 31, method: 'resources/read', params: { uri: 'japan-map://taxfree/guide' } });
+      expect(rscRead.status).toBe(200);
+      expect((await rscRead.json()).result.contents[0].uri).toBe('japan-map://taxfree/guide');
+
+      const rscUnknown = await postMcp({ jsonrpc: '2.0', id: 32, method: 'resources/read', params: { uri: 'japan-map://missing' } });
+      expect(rscUnknown.status).toBe(404);
+      expect((await rscUnknown.json()).error.code).toBe(-32002);
+
+      const pqRes = await postMcp({ jsonrpc: '2.0', id: 33, method: 'tools/call', params: { name: 'parse_query', arguments: { q: '新宿 拉麵' } } });
+      expect(JSON.parse((await pqRes.json()).result.content[0].text).isSmart).toBe(true);
+
+      const stRes = await postMcp({ jsonrpc: '2.0', id: 34, method: 'tools/call', params: { name: 'search_stations', arguments: { q: '新宿' } } });
+      expect(JSON.parse((await stRes.json()).result.content[0].text).total).toBe(1);
 
       const callRes = await postMcp({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'check_taxfree_rules', arguments: { brand: 'MUJI' } } });
       const callJson = await callRes.json();
@@ -266,12 +286,13 @@ describe('Cloudflare Worker REST API & MCP Streamable HTTP', () => {
       const errJson = await errRes.json();
       expect(errJson.result.isError).toBe(true);
 
-      // Oversized POST body must return 413
-      const bigBody = JSON.stringify({ jsonrpc: '2.0', id: 6, method: 'initialize', pad: 'x'.repeat(34000) });
+      // Oversized UTF-8 CJK body (< 32K chars, > 32KB bytes) must return 413
+      const bigCjk = JSON.stringify({ jsonrpc: '2.0', id: 6, method: 'initialize', pad: 'あ'.repeat(12000) });
+      expect(bigCjk.length).toBeLessThan(32768);
       const res413 = await worker.fetch(new Request('https://api.example.com/mcp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: bigBody
+        body: bigCjk
       }), env);
       expect(res413.status).toBe(413);
 

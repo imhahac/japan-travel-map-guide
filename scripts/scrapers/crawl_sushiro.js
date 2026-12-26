@@ -70,7 +70,7 @@ export async function crawlSushiro(stationsList = [], options = {}) {
 
         // Extract phone number
         let phone = '';
-        const phoneMatch = detailHtml.match(/id="tel-pc">\s*([0-9\-]+)\s*<\/span>/);
+        const phoneMatch = detailHtml.match(/id="tel-pc">\s*([0-9-]+)\s*<\/span>/);
         if (phoneMatch) phone = phoneMatch[1].trim();
 
         // Extract business hours

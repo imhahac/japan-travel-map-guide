@@ -68,7 +68,7 @@ export function optimizeGroupRouteOrder(state, groupId, spotsById, startPoint = 
   };
 }
 
-function neutralizeCsvCell(val) {
+export function neutralizeCsvCell(val) {
   const str = String(val ?? '');
   let idx = 0;
   while (idx < str.length && str.charCodeAt(idx) <= 32) {
@@ -119,7 +119,7 @@ export function exportGroupToKml(group, spotsById) {
 
   group.spotIds.forEach((id, idx) => {
     const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
-    if (!s || typeof s.lat !== 'number' || typeof s.lng !== 'number') return;
+    if (!s || !Number.isFinite(s.lat) || !Number.isFinite(s.lng)) return;
     const sched = group.schedule?.[id] || {};
     const folderKey = sched.day ? `Day ${sched.day}` : '未排程清單';
     if (!folderBuckets.has(folderKey)) folderBuckets.set(folderKey, []);
@@ -175,7 +175,7 @@ export function exportGroupToGpx(group, spotsById) {
 
   group.spotIds.forEach((id, idx) => {
     const s = spotsById?.get ? spotsById.get(id) : spotsById?.[id];
-    if (!s || typeof s.lat !== 'number' || typeof s.lng !== 'number') return;
+    if (!s || !Number.isFinite(s.lat) || !Number.isFinite(s.lng)) return;
     const note = group.notes?.[id] || '';
     const desc = [s.brand || s.category, s.nearestStation || '', note].filter(Boolean).join(' | ');
     const ptTitle = escapeHtml(`${idx + 1}. ${s.name}`);

@@ -210,7 +210,7 @@ export function formatSpotRecord(raw, stationsList = []) {
 
   const has24h = Boolean(raw.is24Hours) || /24時間|24小時|24\/7/.test(openingHours);
   if (has24h && !tags.includes('24小時營業')) tags.unshift('24小時營業');
-  if (walkMin <= 3 && !tags.includes('車站步行3分內')) tags.push('車站步行3分內');
+  if (Number.isFinite(walkMin) && walkMin > 0 && walkMin <= 3 && !tags.includes('車站步行3分內')) tags.push('車站步行3分內');
   if (raw.hasWifi && !tags.includes('提供Wi-Fi')) tags.push('提供Wi-Fi');
   if (raw.hasPower && !tags.includes('提供充電插座')) tags.push('提供充電插座');
 
@@ -229,7 +229,7 @@ export function formatSpotRecord(raw, stationsList = []) {
     prefecture,
     nearestStation,
     stationLine,
-    stationAccess: raw.stationAccess || `鄰近 ${nearestStation} 步行約 ${walkMin} 分鐘`,
+    stationAccess: raw.stationAccess || (Number.isFinite(walkMin) ? `鄰近 ${nearestStation} 步行約 ${walkMin} 分鐘` : '郊區／周邊生活圈（無 3km 內主要車站）'),
     walkMinutes: walkMin,
     address: raw.address,
     coordinates: `${lat}, ${lng}`,

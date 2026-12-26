@@ -93,13 +93,17 @@ function constantTimeEqual(a, b) {
 /**
  * 1. 爬取 APA 飯店全日本官方真實門牌地址與經緯度 (三層分類標準化)
  */
-async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
+async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 35, offset = 0) {
   const hotels = [];
   const seenCodes = new Set();
   const regions = targetRegionSlug
     ? APA_REGIONS.filter((r) => r.slug === targetRegionSlug)
     : APA_REGIONS;
+  const safeLimit = Math.min(35, Math.max(1, Number(maxGeocodeRequests) || 35));
+  const safeOffset = Math.max(0, Number(offset) || 0);
   let geocodeCount = 0;
+  let seenIdx = 0;
+  let totalCandidates = 0;
 
   for (const reg of regions) {
     try {
@@ -140,10 +144,12 @@ async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
       }
 
       for (const match of matches) {
-        if (geocodeCount >= maxGeocodeRequests) break;
         const no = match[1];
         if (seenCodes.has(no)) continue;
         seenCodes.add(no);
+        totalCandidates += 1;
+        const currentIdx = seenIdx++;
+        if (currentIdx < safeOffset || geocodeCount >= safeLimit) continue;
 
         const rawName = match[2];
         const name = cleanHotelName(rawName);
@@ -199,7 +205,14 @@ async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 40) {
     }
   }
 
-  return hotels;
+  const remainingCount = Math.max(0, totalCandidates - (safeOffset + geocodeCount));
+  return {
+    hotels,
+    totalCandidates,
+    offset: safeOffset,
+    truncated: remainingCount > 0,
+    remainingCount
+  };
 }
 
 /**
@@ -396,10 +409,11 @@ export default {
 
       const syncToSheet = url.searchParams.get('sync') !== 'false';
       const regionSlug = url.searchParams.get('region') || '';
-      const maxGeocode = Math.min(40, Math.max(5, Number.parseInt(url.searchParams.get('limit') || env.MAX_GEOCODE || '35', 10) || 35));
+      const maxGeocode = Math.min(35, Math.max(5, Number.parseInt(url.searchParams.get('limit') || env.MAX_GEOCODE || '35', 10) || 35));
+      const offset = Math.max(0, Number.parseInt(url.searchParams.get('offset') || '0', 10) || 0);
       const startTime = Date.now();
 
-      const hotels = await crawlApaHotels(regionSlug, maxGeocode);
+      const { hotels, totalCandidates, truncated, remainingCount } = await crawlApaHotels(regionSlug, maxGeocode, offset);
       let syncResult = null;
       const safeBatchSize = Math.max(1, Math.min(200, Number.parseInt(env.BATCH_SIZE || '50', 10) || 50));
 
@@ -419,6 +433,10 @@ export default {
         message: overallSuccess ? 'APA 飯店雲端爬取與三層分類處理完成' : 'APA 飯店爬取完成，但 Google Sheet 同步部分失敗',
         executionDurationMs: Date.now() - startTime,
         totalCrawled: hotels.length,
+        totalCandidates,
+        offset,
+        truncated,
+        remainingCount,
         taxonomy: {
           tier1: '飯店',
           tier2: '商務飯店',
@@ -461,8 +479,8 @@ export default {
 
     const dayIdx = new Date().getUTCDay();
     const targetRegion = APA_REGIONS[dayIdx % APA_REGIONS.length]?.slug || 'shutoken';
-    const hotels = await crawlApaHotels(targetRegion, 40);
-    console.log(`[Cloudflare Cron] 抓取到 ${hotels.length} 間 APA 門市，開始寫入 Google Sheet...`);
+    const { hotels, remainingCount } = await crawlApaHotels(targetRegion, 35, 0);
+    console.log(`[Cloudflare Cron] 抓取到 ${hotels.length} 間 APA 門市（尚餘 ${remainingCount} 間待下批），開始寫入 Google Sheet...`);
     const safeBatchSize = Math.max(1, Math.min(200, Number.parseInt(String(env.BATCH_SIZE || '50'), 10) || 50));
     const res = await syncToGoogleSheet(
       gasWebhookUrl,

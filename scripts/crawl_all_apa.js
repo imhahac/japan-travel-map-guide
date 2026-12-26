@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { findNearestStation } from './core/geo.js';
+import { findNearestStation as _findNearestStation } from './core/geo.js';
 import { validateSpotsBatch } from './core/validator.js';
 import { deduplicateSpots } from './core/dedupe.js';
 
@@ -20,7 +20,7 @@ const REGIONS = [
   { region: '九州・沖繩', name: '九州・沖縄', slug: 'kyushu-okinawa' }
 ];
 
-const PREFECTURE_REGEX = /(北海道|東京都|大阪府|京都府|青森縣|岩手縣|宮城縣|秋田縣|山形縣|福島縣|茨城縣|栃木縣|群馬縣|埼玉縣|千葉縣|神奈川縣|新潟縣|富山縣|石川縣|福井縣|山梨縣|長野縣|岐阜縣|靜岡縣|愛知縣|三重縣|滋賀縣|兵庫縣|奈良縣|和歌山縣|鳥取縣|島根縣|岡山縣|廣島縣|山口縣|德島縣|香川縣|愛媛縣|高知縣|福岡縣|佐賀縣|長崎縣|熊本縣|大分縣|宮崎縣|鹿兒島縣|沖繩縣|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|三重県|滋賀県|京都府|大阪府|兵庫県|奈良県|和歌山県|鳥取県|島根県|岡山県|広島県|山口県|徳島県|香川県|愛媛県|高知県|福岡県|佐賀県|長崎県|熊本県|大分県|宮崎県|鹿児島県|沖縄県)/;
+const _PREFECTURE_REGEX = /(北海道|東京都|大阪府|京都府|青森縣|岩手縣|宮城縣|秋田縣|山形縣|福島縣|茨城縣|栃木縣|群馬縣|埼玉縣|千葉縣|神奈川縣|新潟縣|富山縣|石川縣|福井縣|山梨縣|長野縣|岐阜縣|靜岡縣|愛知縣|三重縣|滋賀縣|兵庫縣|奈良縣|和歌山縣|鳥取縣|島根縣|岡山縣|廣島縣|山口縣|德島縣|香川縣|愛媛縣|高知縣|福岡縣|佐賀縣|長崎縣|熊本縣|大分縣|宮崎縣|鹿兒島縣|沖繩縣|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|三重県|滋賀県|京都府|大阪府|兵庫県|奈良県|和歌山県|鳥取県|島根県|岡山県|広島県|山口県|徳島県|香川県|愛媛県|高知県|福岡県|佐賀県|長崎県|熊本県|大分県|宮崎県|鹿児島県|沖縄県)/;
 
 export async function crawlAllApaHotels() {
   console.log('=== APA Hotel 全日本 7 大分區官方門市深度抓取 ===');
@@ -40,8 +40,8 @@ export async function crawlAllApaHotels() {
         continue;
       }
       const text = await res.text();
-      const regex = /No\.\s*(\d+)\s*(アパ[^\r\n]+)/g;
-      let match;
+      const _regex = /No\.\s*(\d+)\s*(アパ[^\r\n]+)/g;
+      let _match;
       let count = 0;
       let currentPref = '';
 
@@ -54,7 +54,7 @@ export async function crawlAllApaHotels() {
         }
 
         // 支援 Markdown 連結模式與純文字模式: No. 123 [アパホテル...](url) 或 No. 123 アパホテル...
-        const m = line.match(/No\.\s*(\d+)\s*(?:\[)?(アパ[^\r\n\]]+)(?:\]\((https?:\/\/[^\)]+)\))?/);
+        const m = line.match(/No\.\s*(\d+)\s*(?:\[)?(アパ[^\r\n\]]+)(?:\]\((https?:\/\/[^)]+)\))?/);
         if (m) {
           const num = m[1];
           let rawName = m[2].trim();

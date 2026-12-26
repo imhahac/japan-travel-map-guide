@@ -5,9 +5,14 @@ on:
     - cron: '0 */6 * * *' # Every 6 hours
   workflow_dispatch: # Allows manual run
 
+concurrency:
+  group: crawl-queue
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7

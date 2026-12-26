@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { isBrandMatch } from '../constants/taxonomy.js';
 import { buildMultiStopWalkingRouteUrl } from '../utils/navigation.js';
 import { matchesSpotQuery, normalizePrefecture, normalizeRegion } from '../utils/search.js';
@@ -240,10 +240,22 @@ export function useFilteredSpots({
     selectedPrefecture === '全部都道府縣' &&
     !searchQuery.trim();
 
+  const [openNowTick, setOpenNowTick] = useState(0);
+
+  useEffect(() => {
+    if (!openNowOnly || typeof window === 'undefined') return undefined;
+    const timer = window.setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        setOpenNowTick((t) => t + 1);
+      }
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [openNowOnly]);
+
   const { filteredSpots, unknownHoursExcludedCount } = useMemo(() => {
     if (isExternalPinsOnlyMode) return { filteredSpots: [], unknownHoursExcludedCount: 0 };
     let excludedUnknown = 0;
-    const filterNow = openNowOnly ? readOpenNowClock() : null;
+    const filterNow = openNowOnly ? (void openNowTick, readOpenNowClock()) : null;
     const baseFiltered = combinedSpots
       .map((spot) => {
         let dist = Infinity;
@@ -323,6 +335,7 @@ export function useFilteredSpots({
     selectedFeatures,
     contextScene,
     openNowOnly,
+    openNowTick,
     includeUnknownHours,
     isNearbyMode,
     userLocation,

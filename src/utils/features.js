@@ -282,7 +282,9 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
   let matchedAnySchedule = false;
   let hasExplicitDaySchedule = false;
   let isClosedToday = false;
+  const prevDayIndex = (clock.dayIndex + 6) % 7;
   let matchedOpenResult = null;
+  let prevDayOvernightResult = null;
 
   for (const seg of segments) {
     const fixedHolidayMatch = seg.match(/(?:定休日|公休|休診)[:：]?\s*([^0-9/／(（]+)/);
@@ -294,18 +296,22 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
     }
 
     const dayPrefixMatch = seg.match(
-      /^(?:[一二三四五六日月火水木金土祝祭・,、～〜~\-\s]|平日|週末假日|週末|國定假日|祝日|年中無休|[（(][^）)]*[）)])+(?=\s|\d|$)/
+      /^(?:[一二三四五六日月火水木金土祝祭・,、～〜~\-\s]|平日|週末假日|週末|國定假日|祝日|年中無休|[（(][^）)]*[一二三四五六日月火水木金土祝祭平日週末][^）)]*[）)])+(?=\s|\d|$)/
     );
     const dayPrefix = dayPrefixMatch ? dayPrefixMatch[0].trim() : '';
-    const body = dayPrefix ? seg.slice(dayPrefixMatch[0].length).trim() : seg;
+    const rawBody = dayPrefix ? seg.slice(dayPrefixMatch[0].length).trim() : seg;
+    // Strip non-day leading parenthetical note such as (季節限定) before parsing spans
+    const body = rawBody.replace(/^[（(][^）)]*[）)]\s*/, '');
     if (dayPrefix && /\d{1,2}:\d{2}/.test(body)) {
       hasExplicitDaySchedule = true;
     }
 
-    if (!matchesDaySpec(dayPrefix, clock.dayIndex, clock.isHoliday)) continue;
-    matchedAnySchedule = true;
+    const matchesToday = matchesDaySpec(dayPrefix, clock.dayIndex, clock.isHoliday);
+    const matchesYesterday = Boolean(dayPrefix) && clock.minutes < 6 * 60 && matchesDaySpec(dayPrefix, prevDayIndex, false);
+    if (!matchesToday && !matchesYesterday) continue;
+    if (matchesToday) matchedAnySchedule = true;
 
-    if (/公休|休み|定休日|closed/i.test(body) && !/\d{1,2}:\d{2}/.test(body)) {
+    if (matchesToday && /公休|休み|定休日|closed/i.test(body) && !/\d{1,2}:\d{2}/.test(body)) {
       isClosedToday = true;
       continue;
     }
@@ -331,15 +337,22 @@ export function evaluateJapanOpenStatus(openingHours = '', nowDate = new Date())
         };
       };
 
-      if (!matchedOpenResult) {
+      if (matchesToday && !matchedOpenResult) {
         matchedOpenResult = checkMinute(clock.minutes);
       }
-      if (!matchedOpenResult && span.end > 24 * 60) {
+      if (matchesToday && !matchedOpenResult && span.end > 24 * 60) {
         matchedOpenResult = checkMinute(clock.minutes + 24 * 60);
+      }
+      if (matchesYesterday && !prevDayOvernightResult && span.end > 24 * 60) {
+        prevDayOvernightResult = checkMinute(clock.minutes + 24 * 60);
       }
     }
   }
 
+  // 若為凌晨跨夜時段（如週六 01:00 仍處於週五 22:00～翌03:00 營業中），優先回報營業中
+  if (prevDayOvernightResult) {
+    return prevDayOvernightResult;
+  }
   if (isClosedToday) {
     return { status: 'closed', label: '今日公休 (JST)', hasIrregularNote };
   }

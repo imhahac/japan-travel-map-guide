@@ -438,6 +438,9 @@ async function generate() {
   // ── Phase 1: Write public/data/ sharded static assets for on-demand frontend loading ──
   const publicDataDir = path.resolve('public/data');
   const publicShardsDir = path.join(publicDataDir, 'shards');
+  if (fs.existsSync(publicShardsDir)) {
+    fs.rmSync(publicShardsDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(publicShardsDir, { recursive: true });
 
   const shardsMap = {};
@@ -541,8 +544,8 @@ async function generate() {
     // Compact v2 dictionary-indexed tuple for fast cross-shard search (< 3MB):
     // [id, name, nameJa, brandIdx, categoryIdx, prefIdx, stationIdx, walkMinutes, lat, lng, shardIdx, cuisineIdx, subIdx, areaIdx, regionIdx]
     const cleanAddr = String(spot.address || '').replace(/〒?\s*\d{3}[-－]?\d{4}[\s\u3000]*/g, '').trim();
-    const areaMatch = cleanAddr.match(/^[^都道府県]+[都道府県]([^0-9\s-]{1,12}[市区町村郡])/);
-    const shortArea = areaMatch ? areaMatch[1] : '';
+    const areaMatch = cleanAddr.match(/^(北海道|東京都|(?:京都|大阪)府|[^県]+県)([^0-9\s-]{1,12}[市区町村郡])/);
+    const shortArea = areaMatch ? areaMatch[2] : '';
     searchLite.push([
       spot.id,
       spot.name,
@@ -670,6 +673,11 @@ async function generate() {
       ...(spot.openingHours ? { openingHours: spot.openingHours } : {}),
       ...(spot.phone ? { phone: spot.phone } : {}),
       ...(spot.bookingUrl ? { bookingUrl: spot.bookingUrl } : {}),
+      ...(spot.googlePlaceId ? { googlePlaceId: spot.googlePlaceId } : {}),
+      ...(spot.region ? { region: spot.region } : {}),
+      ...(spot.status && spot.status !== 'open' ? { status: spot.status } : {}),
+      ...(spot.statusNote ? { statusNote: spot.statusNote } : {}),
+      ...(Array.isArray(spot.features) && spot.features.length > 0 ? { features: spot.features } : {}),
       ...(Array.isArray(spot.tags) && spot.tags.length > 0 ? { tags: spot.tags } : {})
     });
   }

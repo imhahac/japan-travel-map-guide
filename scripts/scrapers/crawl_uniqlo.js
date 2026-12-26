@@ -12,8 +12,6 @@ import { fileURLToPath } from 'url';
 import {
   fetchWithRetry,
   formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -263,7 +261,7 @@ export const UNIQLO_BENCHMARK_STORES = [
   }
 ];
 
-export async function crawlUniqloRaw(options = {}) {
+export async function crawlUniqloRaw(_options = {}) {
   const allStores = [];
   let offset = 0;
   const limit = 100;

@@ -68,7 +68,7 @@ async function geocodeBicAddressWithGsi(address) {
         return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
       }
     }
-  } catch (_) {}
+  } catch {}
   return null;
 }
 
@@ -138,7 +138,7 @@ export async function crawlBicCameraLive(stationsList = [], options = {}) {
             notes: `Bic Camera 官網即時收錄門市，地址：${address}。`
           }, stationsList);
           if (spot) discovered.push(spot);
-        } catch (_) {}
+        } catch {}
       }));
     }
 

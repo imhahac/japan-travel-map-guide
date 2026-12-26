@@ -89,7 +89,7 @@ export function sanitizeCustomSpotRecord(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const lat = Number(raw.lat);
   const lng = Number(raw.lng);
-  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146) {
+  if (Number.isNaN(lat) || Number.isNaN(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146.5) {
     return null;
   }
   const id = sanitizeShortText(raw.id, 80);
@@ -195,7 +195,7 @@ export function loadCollectionsState() {
                 }
               }
               return {
-                id: typeof g.id === 'string' && g.id && !RESERVED_OBJECT_KEYS.has(g.id) ? g.id : `group-${idx}`,
+                id: typeof g.id === 'string' && g.id.trim() && g.id.length <= 80 && !RESERVED_OBJECT_KEYS.has(g.id) ? g.id.trim() : `group-${idx}`,
                 name: sanitizeShortText(g.name, MAX_GROUP_NAME_LEN) || '未命名清單',
                 spotIds,
                 notes: cleanNotes,
@@ -542,7 +542,7 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
 
   let importedGroupCount = 0;
 
-  for (const rawGroup of parsed.groups) {
+  for (const rawGroup of parsed.groups.slice(0, MAX_GROUPS)) {
     if (!rawGroup || typeof rawGroup !== 'object' || !Array.isArray(rawGroup.spotIds)) continue;
     const name = sanitizeShortText(rawGroup.name, MAX_GROUP_NAME_LEN) || '匯入清單';
     const spotIds = [...new Set(rawGroup.spotIds.filter((id) => isSafeRecordId(id)))].slice(0, 500);
@@ -562,7 +562,7 @@ export function mergeImportedCollectionsJson(currentState, rawJsonText) {
       const existing = nextGroups[existingIdx];
       nextGroups[existingIdx] = {
         ...existing,
-        spotIds: [...new Set([...existing.spotIds, ...spotIds])],
+        spotIds: [...new Set([...existing.spotIds, ...spotIds])].slice(0, 500),
         notes: { ...notes, ...(existing.notes || {}) },
         schedule: { ...schedule, ...(existing.schedule || {}) }
       };

@@ -488,7 +488,10 @@ export function isPrefectureConsistent(expectedPref = '', resolvedAddress = '') 
     .replace(/徳島/g, '德島')
     .replace(/鹿児島/g, '鹿兒島')
     .replace(/県/g, '縣');
-  return normAddrClean.includes(normExp) || (shortExp.length >= 2 && normAddrClean.includes(shortExp));
+  // 避免 '東京都新宿区'.includes('京都') 假陽性：僅允許完整府縣名或非「東」字邊界比對
+  if (normAddrClean.includes(normExp)) return true;
+  if (normExp === '京都府') return /京都府/.test(normAddrClean);
+  return shortExp.length >= 2 && new RegExp(`(?:^|[\\s、,〒0-9-])${shortExp}(?:都|道|府|縣|県)`).test(normAddrClean);
 }
 
 export function isPreciseJapaneseAddress(resolvedAddress = '') {
@@ -899,7 +902,9 @@ export async function runTabelogCrawl({
       }
       if (!stopGeocoding && apiCalls % 25 === 0) {
         fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
-        fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2), 'utf8');
+        const tmpCache = `${CACHE_PATH}.tmp`;
+        fs.writeFileSync(tmpCache, JSON.stringify(cache, null, 2), 'utf8');
+        fs.renameSync(tmpCache, CACHE_PATH);
       }
       if (!stopGeocoding) await sleep(120);
     }
@@ -936,9 +941,10 @@ export async function runTabelogCrawl({
     }
   }
 
-  // 若全量模式意外抓取過少（部分網頁失敗），強制合併既有種子以防止覆蓋清空資料庫
-  const preserveExisting = isPartialRun || merged.length < 500;
-  const existingSeedSpots = preserveExisting ? readJsonSafe(SEED_PATH, []) : [];
+  // 若全量模式意外抓取過少（部分網頁失敗或少於既有資料 85%），強制合併既有種子以防止覆蓋清空資料庫
+  const existingSeedRaw = readJsonSafe(SEED_PATH, []);
+  const preserveExisting = isPartialRun || merged.length < 500 || (existingSeedRaw.length > 0 && merged.length < existingSeedRaw.length * 0.85);
+  const existingSeedSpots = preserveExisting ? existingSeedRaw : [];
   const mergedSeedInput = mergeSeedSpotsPreservingAward(existingSeedSpots, seedSpots);
 
   // 同棟大樓內常有多家百名店，僅依 tabelogId 去重 (0m)
@@ -964,10 +970,15 @@ export async function runTabelogCrawl({
     finalPending = Array.from(pendingMap.values());
   }
 
+  const writeJsonAtomic = (filePath, data) => {
+    const tmp = `${filePath}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
+    fs.renameSync(tmp, filePath);
+  };
   fs.mkdirSync(path.dirname(SEED_PATH), { recursive: true });
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2), 'utf8');
-  fs.writeFileSync(PENDING_PATH, JSON.stringify(finalPending, null, 2), 'utf8');
-  fs.writeFileSync(SEED_PATH, JSON.stringify(validSpots, null, 2), 'utf8');
+  writeJsonAtomic(CACHE_PATH, cache);
+  writeJsonAtomic(PENDING_PATH, finalPending);
+  writeJsonAtomic(SEED_PATH, validSpots);
 
   if (verbose) {
     console.log(
@@ -1003,7 +1014,8 @@ if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
   const groups = groupsArg ? groupsArg.split('=')[1] : '';
   const slugs = slugsArg ? slugsArg.split('=')[1] : '';
   const prefectures = prefecturesArg ? prefecturesArg.split('=')[1] : '';
-  const geocodeLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 300;
+  const parsedLimit = limitArg ? parseInt(limitArg.split('=')[1], 10) : 300;
+  const geocodeLimit = Number.isFinite(parsedLimit) && parsedLimit >= 0 ? parsedLimit : 300;
 
   runTabelogCrawl({ mode, preset, groups, slugs, prefectures, fromPending, geocodeLimit, noGeocode, retryFailed, fetchOsmIndex, verbose: true }).catch((err) => {
     console.error('❌ [Tabelog 名店] 爬取失敗:', err);

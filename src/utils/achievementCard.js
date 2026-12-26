@@ -2,7 +2,7 @@
  * 旅途制霸成就統計與純向量 Canvas PNG 分享圖卡匯出（CORS 安全，不繪入外部跨域圖片）
  */
 
-export function computeTravelAchievements(spots = [], visitedIds = []) {
+export function computeTravelAchievements(spots = [], visitedIds = [], categoryCounts = null) {
   const visitedSet = visitedIds instanceof Set ? visitedIds : new Set(visitedIds || []);
   const totalByCategory = {
     tabelog: 0,
@@ -41,14 +41,19 @@ export function computeTravelAchievements(spots = [], visitedIds = []) {
     }
   }
 
+  const pickTotal = (catName, fallback) => {
+    const metaTotal = categoryCounts?.[catName];
+    return Number.isFinite(metaTotal) && metaTotal > 0 ? metaTotal : fallback;
+  };
+
   return {
     totalVisited: visitedSet.size,
     milestones: [
-      { key: 'tabelog', label: '🏆 Tabelog 名店', visited: visitedByCategory.tabelog, total: totalByCategory.tabelog },
-      { key: 'michelin', label: '🎖️ 米其林餐廳', visited: visitedByCategory.michelin, total: totalByCategory.michelin },
-      { key: 'dining', label: '🍜 在地美食連鎖', visited: visitedByCategory.dining, total: totalByCategory.dining },
-      { key: 'shopping', label: '🛍️ 購物藥妝門市', visited: visitedByCategory.shopping, total: totalByCategory.shopping },
-      { key: 'hotel', label: '🏨 日本商務飯店', visited: visitedByCategory.hotel, total: totalByCategory.hotel }
+      { key: 'tabelog', label: '🏆 Tabelog 名店', visited: visitedByCategory.tabelog, total: pickTotal('Tabelog名店', totalByCategory.tabelog) },
+      { key: 'michelin', label: '🎖️ 米其林餐廳', visited: visitedByCategory.michelin, total: pickTotal('米其林餐廳', totalByCategory.michelin) },
+      { key: 'dining', label: '🍜 在地美食連鎖', visited: visitedByCategory.dining, total: pickTotal('美食餐廳', totalByCategory.dining) },
+      { key: 'shopping', label: '🛍️ 購物藥妝門市', visited: visitedByCategory.shopping, total: pickTotal('購物藥妝', totalByCategory.shopping) },
+      { key: 'hotel', label: '🏨 日本商務飯店', visited: visitedByCategory.hotel, total: pickTotal('飯店', totalByCategory.hotel) }
     ]
   };
 }

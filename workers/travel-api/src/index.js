@@ -38,10 +38,10 @@ let lastVersionCheckMs = 0;
 function timingSafeEqualStr(a, b) {
   const sa = String(a || '');
   const sb = String(b || '');
-  if (sa.length !== sb.length) return false;
-  let diff = 0;
-  for (let i = 0; i < sa.length; i++) {
-    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  const maxLen = Math.max(sa.length, sb.length);
+  let diff = sa.length ^ sb.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (sa.charCodeAt(i) || 0) ^ (sb.charCodeAt(i) || 0);
   }
   return diff === 0;
 }
@@ -51,10 +51,33 @@ async function readJsonBodyBounded(request, maxBytes = MAX_REQUEST_BODY_BYTES) {
   if (Number.isFinite(contentLen) && contentLen > maxBytes) {
     return { ok: false, tooLarge: true, data: null };
   }
-  const text = await request.text();
-  if (text.length > maxBytes) {
-    return { ok: false, tooLarge: true, data: null };
+  if (!request.body) {
+    return { ok: true, tooLarge: false, data: {} };
   }
+  const reader = request.body.getReader();
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, tooLarge: true, data: null };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, tooLarge: false, data: null };
+  }
+  const merged = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const c of chunks) {
+    merged.set(c, offset);
+    offset += c.byteLength;
+  }
+  const text = new TextDecoder().decode(merged);
   try {
     return { ok: true, tooLarge: false, data: text ? JSON.parse(text) : {} };
   } catch {
@@ -66,7 +89,9 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept, Mcp-Session-Id, MCP-Protocol-Version',
-  'Access-Control-Expose-Headers': 'Mcp-Session-Id, X-Data-Version'
+  'Access-Control-Expose-Headers': 'Mcp-Session-Id, X-Data-Version',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer'
 };
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -106,7 +131,7 @@ async function fetchJsonCached(url, ttlSeconds = 3600) {
 async function ensureFreshCache(env) {
   const baseUrl = (env.DATA_BASE_URL || 'https://japan-travel-map-guide.pages.dev').replace(/\/$/, '');
   const now = Date.now();
-  if (now - lastVersionCheckMs < VERSION_CHECK_INTERVAL_MS && lastBuildHash) return;
+  if (now - lastVersionCheckMs < VERSION_CHECK_INTERVAL_MS) return;
   lastVersionCheckMs = now;
   try {
     const res = await fetch(`${baseUrl}/version.json`, { cf: { cacheTtl: 300 } });
@@ -271,6 +296,14 @@ async function executeMcpTool(name, args = {}, ctx) {
         Array.isArray(args.spots) ? args.spots.slice(0, MAX_ITINERARY_CHECK_SPOTS) : [],
         { tripStartDate: args.tripStartDate || '' }
       );
+    case 'parse_query':
+      return parseQueryCore(args.q || '', stations);
+    case 'search_stations':
+      return searchStationsCore(stations, {
+        q: args.q || '',
+        prefecture: args.prefecture || '',
+        limit: args.limit || 20
+      });
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -303,7 +336,7 @@ export default {
       await ensureFreshCache(env);
 
       if (pathname === '/openapi.json') {
-        return jsonResponse(buildOpenApiSpec(url.origin));
+        return jsonResponse(buildOpenApiSpec(url.origin), 200, { 'Cache-Control': 'public, max-age=300, s-maxage=3600' });
       }
 
       if (pathname === '/api/v1/health') {
@@ -319,7 +352,7 @@ export default {
 
       if (pathname === '/api/v1/taxfree/check') {
         const brand = url.searchParams.get('brand') || url.searchParams.get('q') || '';
-        return jsonResponse(checkTaxFreeRulesCore(brand));
+        return jsonResponse(checkTaxFreeRulesCore(brand), 200, { 'Cache-Control': 'public, max-age=300, s-maxage=3600' });
       }
 
       if (pathname === '/api/v1/query/parse' && request.method === 'POST') {
@@ -344,7 +377,11 @@ export default {
         const airports = await fetchJsonCached(env.AIRPORTS_URL || `${baseUrl}/data/airports.json`, cacheTtl).catch(() => []);
         const hrParam = url.searchParams.get('has_rail');
         const hasRail = hrParam === 'true' ? true : hrParam === 'false' ? false : null;
-        return jsonResponse(listAirportsCore(airports, { tw: url.searchParams.get('tw') || '', hasRail, prefCategoryCounts: meta.prefectureCategoryCounts || {} }));
+        return jsonResponse(
+          listAirportsCore(airports, { tw: url.searchParams.get('tw') || '', hasRail, prefCategoryCounts: meta.prefectureCategoryCounts || {} }),
+          200,
+          { 'Cache-Control': 'public, max-age=300, s-maxage=3600' }
+        );
       }
 
       if (pathname === '/api/v1/spots/search') {
@@ -481,7 +518,8 @@ export default {
 
       return jsonResponse({ error: 'Not Found', docs: '/openapi.json', mcp: '/mcp' }, 404);
     } catch (err) {
-      return jsonResponse({ error: err?.message || 'Internal Server Error' }, 500);
+      console.error('[travel-api]', err?.message || err);
+      return jsonResponse({ error: 'Internal Server Error' }, 500);
     }
   }
 };

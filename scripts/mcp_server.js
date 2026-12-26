@@ -61,13 +61,21 @@ function handleToolCall(name, args = {}) {
       if (!isValidJapanCoord(lat, lng)) throw new Error('Invalid Japan coordinates');
       return scoreLivingCircleCore({ lat, lng }, SPOTS, STATIONS, AIRPORTS, { radiusMeters: Number(args.radius_m) || 800 });
     }
-    case 'find_detour_supply':
+    case 'find_detour_supply': {
+      const originLat = Number(args.origin_lat);
+      const originLng = Number(args.origin_lng);
+      const destLat = Number(args.dest_lat);
+      const destLng = Number(args.dest_lng);
+      if (!isValidJapanCoord(originLat, originLng) || !isValidJapanCoord(destLat, destLng)) {
+        throw new Error('Invalid Japan coordinates');
+      }
       return findDetourSupplyCore(
-        { lat: Number(args.origin_lat), lng: Number(args.origin_lng) },
-        { lat: Number(args.dest_lat), lng: Number(args.dest_lng) },
+        { lat: originLat, lng: originLng },
+        { lat: destLat, lng: destLng },
         SPOTS,
         Number(args.max_detour_m) || 250
       );
+    }
     case 'list_direct_flight_airports':
       return listAirportsCore(AIRPORTS, { tw: args.tw || '', hasRail: typeof args.has_rail === 'boolean' ? args.has_rail : null, prefCategoryCounts: META.prefectureCategoryCounts || {} });
     case 'check_taxfree_rules':

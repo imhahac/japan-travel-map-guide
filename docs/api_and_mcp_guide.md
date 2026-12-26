@@ -58,8 +58,8 @@
 }
 ```
 
-### 支援的 8 個 Tools 與 3 個 Resources
-- Tools：`search_japan_spots`、`get_spot_detail`、`search_nearby_spots`、`score_living_circle`、`find_detour_supply`、`list_direct_flight_airports`、`check_taxfree_rules`、`plan_day_health_check`
+### 支援的 10 個 Tools 與 3 個 Resources
+- Tools：`search_japan_spots`、`get_spot_detail`、`search_nearby_spots`、`score_living_circle`、`find_detour_supply`、`list_direct_flight_airports`、`check_taxfree_rules`、`plan_day_health_check`、`parse_query`、`search_stations`
 - Resources：`japan-map://meta/summary`、`japan-map://airports/tw-direct`、`japan-map://taxfree/guide`
 
 ### 快速自我測試

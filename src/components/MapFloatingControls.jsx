@@ -89,7 +89,7 @@ export default function MapFloatingControls({
               borderRadius: '12px',
               boxShadow: 'var(--shadow-lg)',
               padding: '0.4rem',
-              width: '235px',
+              width: 'min(235px, calc(100vw - 72px))',
               zIndex: 1100,
               display: 'flex',
               flexDirection: 'column',

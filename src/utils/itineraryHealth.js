@@ -108,10 +108,11 @@ export function evaluateItineraryHealth(group, spotsById, targetDay = 'all') {
     }
     const dayNum = sched[spot.id]?.day;
     const slot = sched[spot.id]?.slot;
+    let dateInfo = null;
 
     // 1. 有填出發日期 + 有排程 Day N -> 精準星期公休 / 祝日檢查
     if (hasTripStartDate && dayNum) {
-      const dateInfo = getDateForTripDay(tripStartDate, dayNum);
+      dateInfo = getDateForTripDay(tripStartDate, dayNum);
       if (dateInfo) {
         const fixedHolidayMatch = hours.match(/(?:定休日|公休|休診)[:：]?\s*([^0-9/／(（]+)/);
         if (fixedHolidayMatch && matchesDaySpec(fixedHolidayMatch[1].trim(), dateInfo.dayIndex, dateInfo.isHoliday)) {
@@ -126,16 +127,17 @@ export function evaluateItineraryHealth(group, spotsById, targetDay = 'all') {
       }
     }
 
-    // 2. 明確時段衝突檢查（例：早餐時段排了 17:00 才開的居酒屋）
-    if (slot === 'morning' || slot === 'late_night') {
-      const probeIso = slot === 'morning' ? '2026-12-23T00:00:00Z' : '2026-12-23T14:30:00Z'; // 09:00 JST / 23:30 JST
+    // 2. 明確時段衝突檢查（例：早餐時段排了 17:00 才開的居酒屋；對齊 SCHEDULE_SLOTS 'night'）
+    if (slot === 'morning' || slot === 'night') {
+      const baseDate = dateInfo?.dateKey || '2026-12-23';
+      const probeIso = slot === 'morning' ? `${baseDate}T00:00:00Z` : `${baseDate}T14:30:00Z`; // 09:00 JST / 23:30 JST
       const st = evaluateJapanOpenStatus(hours, new Date(probeIso));
       if (st.status === 'closed') {
         warnings.push({
           spotId: spot.id,
           spotName: spot.name,
           type: 'slot_closed',
-          message: slot === 'morning' ? '「早上」時段可能尚未營業' : '「深夜」時段可能已打烊'
+          message: slot === 'morning' ? '「早上」時段可能尚未營業' : '「晚上／深夜」時段可能已打烊'
         });
       }
     }

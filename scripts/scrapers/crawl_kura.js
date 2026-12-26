@@ -9,7 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { validateSpotsBatch } from '../core/validator.js';
 
@@ -56,7 +56,7 @@ async function geocodeAddressWithGSI(address) {
           return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
         }
       }
-    } catch (_) {}
+    } catch {}
   }
   return null;
 }
@@ -77,7 +77,7 @@ export async function crawlKuraSushi(stationsList = [], options = {}) {
       const decoded = m[1].replace(/&quot;/g, '"');
       const storeObj = JSON.parse(decoded);
       rawStores.push(storeObj);
-    } catch (_) {}
+    } catch {}
   }
 
   if (verbose) {

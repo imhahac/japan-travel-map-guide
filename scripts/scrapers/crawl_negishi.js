@@ -13,8 +13,6 @@ import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
   formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';

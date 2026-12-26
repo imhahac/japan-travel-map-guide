@@ -17,7 +17,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
+import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { buildAuthoritativeStationMaster } from '../core/station_anchors.js';
@@ -181,7 +181,7 @@ export async function geocodeAddressGSI(address) {
         };
       }
     }
-  } catch (e) {
+  } catch {
     // 忽略逾時或網路錯誤，回退至視窗中心補正
   }
   return null;
@@ -229,7 +229,7 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
       try {
         const loaded = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
         return loaded.filter(s => brands.includes(s.brand));
-      } catch (_) {}
+      } catch {}
     }
   }
 

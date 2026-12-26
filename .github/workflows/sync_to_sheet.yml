@@ -28,10 +28,15 @@ on:
           - convenience
           - 7eleven
 
+concurrency:
+  group: sync-to-sheet
+  cancel-in-progress: false
+
 jobs:
   sync:
     name: Sync Data to Google Sheet
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7

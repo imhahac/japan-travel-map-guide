@@ -234,7 +234,7 @@ export default function MapSearchBar({
       }
     }
     if (entry.type === 'spot' && entry.spotId) {
-      const sp = spots.find((s) => s.id === entry.spotId);
+      const sp = searchableSpots.find((s) => s.id === entry.spotId);
       if (sp) {
         handleChooseItem({ kind: 'spot', data: sp });
         return;
@@ -450,11 +450,16 @@ export default function MapSearchBar({
         <input
           ref={inputRef}
           type="text"
+          role="combobox"
+          aria-expanded={isOpen}
+          aria-controls="map-search-listbox"
+          aria-autocomplete="list"
           className="map-search-input"
           placeholder="搜尋車站、店名、品牌或地區…"
           aria-label="搜尋地圖地標、車站、品牌或地區"
           value={inputValue}
           onChange={(e) => {
+            externalSearchSeqRef.current += 1;
             setInputValue(e.target.value);
             setExternalResults([]);
             setExternalError('');
@@ -543,7 +548,7 @@ export default function MapSearchBar({
 
       {/* Rich Multi-Entity Autocomplete Dropdown */}
       {isOpen && (
-        <div className="map-search-dropdown" role="listbox">
+        <div id="map-search-listbox" className="map-search-dropdown" role="listbox">
           {!hasQuery ? (
             <div className="map-search-empty-panel">
               {recentSearches.length > 0 && (

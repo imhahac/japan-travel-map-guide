@@ -103,11 +103,13 @@ export function useShardData({
   // 解析一組 spotIds 各自所屬之分片
   const resolveShardsForSpotIds = useCallback(async (spotIds) => {
     if (!spotIds || spotIds.length === 0) return [];
-    const idSet = new Set(spotIds);
+    const builtInIds = spotIds.filter((id) => typeof id === 'string' && !id.startsWith('custom-'));
+    if (builtInIds.length === 0) return [];
+    const idSet = new Set(builtInIds);
     const lite = await ensureSearchLiteLoaded();
     if (lite && lite.length > 0) {
       const shards = [...new Set(lite.filter((s) => idSet.has(s.id)).map((s) => s.shard).filter(Boolean))];
-      if (shards.length > 0) return shards;
+      return shards;
     }
     return ALL_SHARD_IDS;
   }, [ensureSearchLiteLoaded]);
@@ -160,7 +162,10 @@ export function useShardData({
     (async () => {
       try {
         const merged = await loadShards(missing);
-        if (!cancelled) setSpots(merged);
+        if (!cancelled) {
+          bgErrorWarnedRef.current = false;
+          setSpots(merged);
+        }
       } catch {
         if (!cancelled && !bgErrorWarnedRef.current) {
           bgErrorWarnedRef.current = true;

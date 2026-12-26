@@ -71,7 +71,7 @@ export async function runNationwidePipeline(options = {}) {
           if (verbose) console.log(`📦 [${fileName}] 載入既有抓取種子 (${loaded.length} 間門市)`);
           return loaded;
         }
-      } catch (_) {}
+      } catch {}
     }
     const scraped = await crawlerFn(stations, { verbose, ...crawlerOpts });
     fs.writeFileSync(seedPath, JSON.stringify(scraped, null, 2), 'utf8');
@@ -181,7 +181,7 @@ export async function runNationwidePipeline(options = {}) {
   if (fs.existsSync(diningSeedPath)) {
     try {
       existingDining = JSON.parse(fs.readFileSync(diningSeedPath, 'utf8'));
-    } catch (_) {}
+    } catch {}
   }
 
   // Retain non-target brands (like 一蘭, 一風堂, 吉野家) from existing dining
@@ -216,7 +216,7 @@ export async function runNationwidePipeline(options = {}) {
   if (fs.existsSync(shoppingSeedPath)) {
     try {
       existingShopping = JSON.parse(fs.readFileSync(shoppingSeedPath, 'utf8'));
-    } catch (_) {}
+    } catch {}
   }
 
   const retainedShopping = existingShopping.filter(s => s.brand !== 'Bic Camera');

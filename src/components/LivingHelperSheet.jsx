@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink, ReceiptText } from 'lucide-react';
+import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink, ReceiptText, PhoneCall, CarFront } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 function buildNearbyGmapsSearchUrl(anchor, keyword) {
@@ -13,10 +13,12 @@ function buildNearbyGmapsSearchUrl(anchor, keyword) {
 export default function LivingHelperSheet({
   isOpen,
   anchor = null,
+  savedHotel = null,
   onClose,
   onOpenCurrencyModal,
   onOpenReceiptModal,
-  onOpenPhrasebook
+  onOpenPhrasebook,
+  onOpenHotelTaxiCard
 }) {
   const cardRef = useRef(null);
   useModalFocusTrap(isOpen, cardRef);
@@ -139,6 +141,44 @@ export default function LivingHelperSheet({
               <span>退稅收據紀錄本</span>
             </button>
           )}
+          {savedHotel && onOpenHotelTaxiCard && (
+            <button
+              type="button"
+              className="living-helper-action-btn"
+              onClick={() => {
+                onClose?.();
+                onOpenHotelTaxiCard(savedHotel);
+              }}
+            >
+              <CarFront size={15} />
+              <span>一鍵回飯店計程車卡</span>
+            </button>
+          )}
+        </div>
+
+        <div className="living-helper-emergency" role="region" aria-label="日本離線緊急求助電話">
+          <div className="living-helper-emergency-title">
+            <PhoneCall size={13} />
+            <span>離線緊急求助電話（免網路可直撥）</span>
+          </div>
+          <div className="living-helper-emergency-grid">
+            <a href="tel:110" className="emergency-tel-chip">
+              <strong>110</strong>
+              <span>警察／遺失報案</span>
+            </a>
+            <a href="tel:119" className="emergency-tel-chip">
+              <strong>119</strong>
+              <span>救護車／火警</span>
+            </a>
+            <a href="tel:05038162787" className="emergency-tel-chip">
+              <strong>050-3816-2787</strong>
+              <span>JNTO 24H 觀光熱線</span>
+            </a>
+            <a href="tel:08010097180" className="emergency-tel-chip">
+              <strong>080-1009-7180</strong>
+              <span>駐日代表處急難</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

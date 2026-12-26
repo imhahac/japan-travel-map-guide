@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { getShardsForViewport } from '../utils/shards.js';
 import { isLowAccuracy, getGeolocationErrorMessage, getViewportForPoint } from '../utils/nearby.js';
 
@@ -14,9 +14,20 @@ export function useNearbyGps({
   const [nearbyRadius, setNearbyRadius] = useState(1000);
   const [isLocatingNearby, setIsLocatingNearby] = useState(false);
   const isLocatingRef = useRef(false);
+  const mountedRef = useRef(true);
+  const requestSeqRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      requestSeqRef.current += 1;
+    };
+  }, []);
 
   const toggleNearby = useCallback(() => {
     if (isNearbyMode) {
+      requestSeqRef.current += 1;
       setIsNearbyMode(false);
       onExitNearby?.();
       return;
@@ -28,10 +39,15 @@ export function useNearbyGps({
       return;
     }
 
+    const reqSeq = ++requestSeqRef.current;
     isLocatingRef.current = true;
     setIsLocatingNearby(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
+        if (!mountedRef.current || reqSeq !== requestSeqRef.current) {
+          isLocatingRef.current = false;
+          return;
+        }
         isLocatingRef.current = false;
         setIsLocatingNearby(false);
         const { latitude, longitude, accuracy } = pos.coords;
@@ -44,6 +60,7 @@ export function useNearbyGps({
         const nearbyShards = getShardsForViewport(getViewportForPoint(latitude, longitude, 2500));
         const loader = typeof ensureShardsLoaded === 'function' ? ensureShardsLoaded : ensureShardsLoaded?.current;
         await loader?.(nearbyShards);
+        if (!mountedRef.current || reqSeq !== requestSeqRef.current) return;
 
         if (isLowAccuracy(accuracy)) {
           showToast?.(`已定位，但室內誤差約 ±${Math.round(accuracy)}m，距離僅供參考`);
@@ -53,6 +70,7 @@ export function useNearbyGps({
       },
       (err) => {
         isLocatingRef.current = false;
+        if (!mountedRef.current || reqSeq !== requestSeqRef.current) return;
         setIsLocatingNearby(false);
         showToast?.(getGeolocationErrorMessage(err));
       },

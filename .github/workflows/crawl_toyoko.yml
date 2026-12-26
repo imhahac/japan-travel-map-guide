@@ -8,10 +8,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: crawl-toyoko
+  cancel-in-progress: false
+
 jobs:
   crawl:
     name: Crawl Toyoko Inn & Sync to Sheet
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -31,7 +36,7 @@ jobs:
         run: |
           npm run crawl:toyoko
           npm run generate
-          npx vitest run tests/unit/seed_data.test.js tests/unit/coordinate_integrity.test.js tests/unit/phase1_shards_pwa.test.js
+          npm test
 
       - name: Commit Updated Seed Data
         run: |

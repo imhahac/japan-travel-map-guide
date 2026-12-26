@@ -22,10 +22,15 @@ on:
         required: false
         type: string
 
+concurrency:
+  group: crawl-url
+  cancel-in-progress: false
+
 jobs:
   crawl:
     name: Crawl URL & Sync to Sheet
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7

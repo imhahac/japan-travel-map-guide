@@ -370,3 +370,217 @@ select:focus-visible {
 .map-quick-chips-row > * {
   scroll-snap-align: start;
 }
+
+/* === 7. Plan v4: Skip Link、緊急電話、回報錯誤、單行截斷、出發檢核表、反向換算 === */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 3000;
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+}
+
+.inspector-badge {
+  max-width: calc(100% - 138px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.inspector-taxfree-coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.inspector-taxfree-coupon-link {
+  font-weight: 700;
+  color: var(--primary-text);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.inspector-feedback-btn {
+  color: var(--text-muted);
+}
+
+.welcome-data-updated {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.preview-card-expand-btn {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collection-group-select-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.living-helper-emergency {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .living-helper-emergency {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.living-helper-emergency-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+[data-theme="dark"] .living-helper-emergency-title {
+  color: #fca5a5;
+}
+
+.living-helper-emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.emergency-tel-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  color: var(--text-main);
+  text-decoration: none;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.emergency-tel-chip strong {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .emergency-tel-chip strong {
+  color: #fca5a5;
+}
+
+.emergency-tel-chip span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.pretrip-checklist-box {
+  background: rgba(0, 72, 157, 0.04);
+  border: 1px solid rgba(0, 72, 157, 0.16);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+[data-theme="dark"] .pretrip-checklist-box {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.pretrip-countdown-pill {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.pretrip-checklist-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.45rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.fx-inverse-helper {
+  margin-top: 0.35rem;
+}
+
+/* Tablet 861px-1100px narrow sidebar ergonomics */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .sidebar {
+    width: 345px;
+    min-width: 320px;
+  }
+
+  .brand-subtitle,
+  .nav-spots-badge {
+    display: none;
+  }
+}
+
+/* Ultra-narrow 320px-360px touch safety */
+@media (max-width: 360px) {
+  .navbar .brand-title {
+    font-size: 0.96rem;
+  }
+
+  .living-helper-emergency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-tab-item {
+    font-size: 0.62rem;
+  }
+}
+
+/* WCAG AA mobile touch-target upgrades */
+@media (max-width: 860px) {
+  .mobile-quick-chip,
+  .sidebar.snap-half .mobile-quick-chip,
+  .taxfree-receipt-shortcut-btn {
+    min-height: 44px;
+  }
+}

@@ -16,6 +16,7 @@ import {
   buildGoogleStreetViewUrl,
   buildTabelogSpotSearchUrl
 } from '../navigation.js';
+import { isLateNightSpot, isRainyIndoorSpot } from './sceneMatchers.js';
 import {
   TAX_FREE_PLATFORMS,
   TAX_FREE_BRAND_RULES,
@@ -269,7 +270,6 @@ export function scoreLivingCircleCore(anchor, spots = [], stations = [], airport
   const airportHubSet = buildAirportHubSet(airports);
   const DRUG_RE = /藥妝|松本清|大國|札幌藥妝|唐吉訶德|Sundrug|Welcia|Sugi/i;
   const BREAKFAST_RE = /咖啡|珈琲|藍瓶|客美多|Komeda|Blue Bottle|松屋|すき家|吉野家|なか卯|麵包|パン|bakery|早餐/i;
-  const INDOOR_RE = /(地下街|エキナカ|駅構内|駅ナカ|直結|B[1-3]F|地下[1-3]?階|ルミネ|LUMINE|アトレ|atre|グランスタ|GRANSTA|エキュート|ecute|パルコ|PARCO|マルイ|0101|なんばウォーク|阪急三番街)/i;
 
   const buckets = {
     cvs: { count: 0, nearest: null, dist: Infinity },
@@ -303,10 +303,10 @@ export function scoreLivingCircleCore(anchor, spots = [], stations = [], airport
       const feats = extractSpotFeatures(s);
       if (feats.includes('tax_free') || feats.includes('zero_tax_fee')) track('taxFree', s, dist);
     }
-    if (dist <= 650 && (s.category === '便利商店' || /24小時|24時間|翌/.test(s.openingHours || '') || /唐吉訶德|一蘭|すき家|松屋|なか卯|吉野家/.test(s.brand || ''))) {
+    if (dist <= 650 && isLateNightSpot(s)) {
       track('lateNight', s, dist);
     }
-    if (dist <= 450 && (s.walkMinutes ?? 99) <= 3 && INDOOR_RE.test(`${s.name || ''} ${s.nameJa || ''} ${s.address || ''}`)) {
+    if (dist <= 450 && isRainyIndoorSpot(s)) {
       track('rainy', s, dist);
     }
     if (dist <= 600 && (s.category === '美食餐廳' || s.category === 'Tabelog名店') && BREAKFAST_RE.test(`${s.brand || ''} ${s.name || ''} ${s.cuisine || ''}`)) {

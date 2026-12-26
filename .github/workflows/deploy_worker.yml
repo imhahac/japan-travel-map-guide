@@ -3,7 +3,7 @@ name: Deploy Cloudflare Worker (APA Crawler)
 on:
   push:
     paths:
-      - 'workers/**'
+      - 'workers/apa-crawler/**'
       - '.github/workflows/deploy_worker.yml'
     branches:
       - main

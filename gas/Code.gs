@@ -116,6 +116,9 @@ function doPost(e) {
       return jsonResponse({ success: false, error: 'Missing request body' });
     }
     const postData = JSON.parse(e.postData.contents);
+    if (!postData || typeof postData !== 'object' || Array.isArray(postData)) {
+      return jsonResponse({ success: false, error: 'Invalid JSON payload root' });
+    }
     if (!isAuthorizedSecret(postData.secret)) {
       return jsonResponse({ success: false, error: 'Unauthorized: invalid webhook secret' });
     }
@@ -317,7 +320,8 @@ function doPost(e) {
 
     if (action === 'addQueue') {
       const url = String(postData.url || '').trim();
-      if (!/^https?:\/\//i.test(url) || /^https?:\/\/(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?|0\.0\.0\.0)/i.test(url)) {
+      const disallowedHostRe = /^https?:\/\/(?:localhost\.?|metadata\.google\.internal|127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\d+(?::|\/|$)|0x[0-9a-f]+|0\d+\.|\[?(?:::1|::ffff:|fc[0-9a-f]{2}:|fd[0-9a-f]{2}:|fe80:))/i;
+      if (!/^https?:\/\//i.test(url) || disallowedHostRe.test(url)) {
         return jsonResponse({ success: false, error: 'Invalid or disallowed URL' });
       }
       const category = String(postData.category || '飯店').trim();
@@ -345,11 +349,17 @@ function doPost(e) {
       const queueSheet = ss.getSheetByName('待爬清單');
       if (queueSheet) {
         const data = queueSheet.getDataRange().getValues();
+        const nowIso = new Date().toISOString();
+        let changed = false;
         for (let i = 1; i < data.length; i++) {
           if (data[i][0] === postData.url) {
-            queueSheet.getRange(i + 1, 3).setValue('DONE');
-            queueSheet.getRange(i + 1, 5).setValue(new Date().toISOString());
+            data[i][2] = 'DONE';
+            data[i][4] = nowIso;
+            changed = true;
           }
+        }
+        if (changed) {
+          queueSheet.getRange(1, 1, data.length, data[0].length).setValues(data);
         }
       }
       return jsonResponse({ success: true, message: 'Marked as DONE' });

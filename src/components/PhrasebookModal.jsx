@@ -46,6 +46,15 @@ function PhrasebookModalInner({ spot, onClose }) {
   }, [speechSupported]);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      stopJapaneseSpeech();
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         stopJapaneseSpeech();
@@ -54,12 +63,8 @@ function PhrasebookModalInner({ spot, onClose }) {
         else onClose?.();
       }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      stopJapaneseSpeech();
-      document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [focusedPhrase, onClose]);

@@ -112,8 +112,7 @@ describe('在地生活圈新元件 UI 測試', () => {
     expect(screen.getByRole('toolbar', { name: '手機一鍵生活圈動作' })).toBeInTheDocument();
     fireEvent.click(screen.getByText('🏪 超商'));
     expect(onMobileQuickAction).toHaveBeenCalledWith('cvs');
-    fireEvent.click(screen.getByText('🧰 小幫手'));
-    expect(onOpenLivingHelper).toHaveBeenCalled();
+    expect(screen.queryByText('🧰 小幫手')).toBeNull();
 
     rerender(
       <MobileOverlayControls

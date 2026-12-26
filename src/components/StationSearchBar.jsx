@@ -76,6 +76,10 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
         <Search size={18} className="search-icon" />
         <input
           type="text"
+          role="combobox"
+          aria-expanded={isOpen}
+          aria-controls="station-search-listbox"
+          aria-autocomplete="list"
           className="search-input"
           placeholder="搜尋車站 (例如: 新宿、札幌、博多、東京)..."
           aria-label="搜尋車站生活圈"
@@ -96,7 +100,7 @@ export default function StationSearchBar({ stations = [], selectedStation, onSel
       </div>
 
       {isOpen && (
-        <div className="autocomplete-dropdown">
+        <div id="station-search-listbox" className="autocomplete-dropdown" role="listbox">
           <div style={{ padding: '0.4rem 0.85rem', fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, borderBottom: '1px solid var(--border)' }}>
             {query.trim() ? `符合「${query}」的車站` : '熱門日本樞紐車站'}
           </div>

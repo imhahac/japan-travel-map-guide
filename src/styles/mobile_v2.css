@@ -51,6 +51,13 @@
     padding: 0 0.75rem !important;
   }
 
+  /* 防止 iOS Safari 聚焦 <16px 表單控制項時強制自動縮放 */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
   /* 2. 原生 App 感 5 格底部導覽列 (56px + safe-area) */
   .mobile-bottom-tab-bar {
     position: fixed;
@@ -65,7 +72,7 @@
     display: grid !important;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    z-index: 1040;
+    z-index: var(--z-tabbar);
   }
 
   .mobile-tab-item {
@@ -168,7 +175,7 @@
 
   .map-toast {
     bottom: calc(var(--mobile-nav-h) + var(--mobile-peek-h) + 114px + var(--mobile-safe-b)) !important;
-    z-index: 1200 !important;
+    z-index: var(--z-toast) !important;
   }
 
   .maplibregl-ctrl-bottom-right,
@@ -241,7 +248,7 @@
 
   .map-more-popover button {
     width: 100%;
-    min-height: 40px;
+    min-height: 44px;
     border: none;
     background: transparent;
     color: var(--text-main);
@@ -287,8 +294,8 @@
   }
 
   .mobile-quick-chip.active {
-    background: #059669;
-    border-color: #059669;
+    background: #047857;
+    border-color: #047857;
     color: #ffffff;
   }
 
@@ -308,7 +315,7 @@
     display: flex !important;
     align-items: flex-end !important;
     justify-content: center !important;
-    z-index: 1150 !important;
+    z-index: var(--z-modal) !important;
   }
 
   .mobile-filter-sheet {
@@ -349,8 +356,8 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -519,10 +526,10 @@
   .mobile-inline-fav-btn {
     position: static !important;
     flex-shrink: 0;
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     background: var(--bg-page) !important;
     border: 1px solid var(--border) !important;
     box-shadow: none !important;
@@ -566,17 +573,14 @@
     flex: 1;
   }
 
-  /* 8. Modal 與 Sheet z-index 永遠高於底部 Tab Bar */
+  /* 8. Modal 與 Sheet z-index 統一採用 token，永遠高於比較列、底部導覽列與地圖層 */
   .modal-backdrop,
   .collections-modal-backdrop,
   .taxi-modal-backdrop,
   .embed-modal-backdrop,
-  .phrasebook-modal-backdrop {
-    z-index: 1150 !important;
-  }
-
+  .phrasebook-modal-backdrop,
   .living-helper-backdrop {
-    z-index: 1160 !important;
+    z-index: var(--z-modal) !important;
   }
 
   /* 9. SpotInspector 手機專屬：固定 3 大動作 + 3 分頁 */
@@ -619,7 +623,7 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    min-height: 36px;
+    min-height: 44px;
     border-radius: 8px;
     font-size: 0.8rem;
     font-weight: 700;

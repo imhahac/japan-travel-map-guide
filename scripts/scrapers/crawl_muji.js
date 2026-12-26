@@ -13,8 +13,6 @@ import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
   formatSpotRecord,
-  detectPrefectureFromAddress,
-  getRegionByPrefecture
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -250,7 +248,7 @@ export const MUJI_BENCHMARK_STORES = [
   }
 ];
 
-export async function crawlMujiRaw(options = {}) {
+export async function crawlMujiRaw(_options = {}) {
   console.log('[MUJI Scraper] 開始從 47 都道府縣清單爬取全國無印良品門市索引...');
   const prefCodes = Array.from({ length: 47 }, (_, i) => String(i + 1).padStart(2, '0'));
   
@@ -333,7 +331,7 @@ export async function crawlMujiRaw(options = {}) {
                 }
                 if (j.telephone) phone = j.telephone;
               }
-            } catch (_) {}
+            } catch {}
           });
         }
 
@@ -369,7 +367,7 @@ export async function crawlMujiRaw(options = {}) {
             });
           }
         }
-      } catch (_) {}
+      } catch {}
     }));
   }
 

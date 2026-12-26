@@ -44,13 +44,17 @@ function loadInitialBasketByScope(defaultScopeKey) {
     if (rawV2) {
       const parsed = JSON.parse(rawV2);
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        const clean = {};
+        const clean = Object.create(null);
+        const cutoffMs = Date.now() - 14 * 24 * 60 * 60 * 1000;
         for (const [key, list] of Object.entries(parsed)) {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+          const dateMatch = key.match(/::(\d{4}-\d{2}-\d{2})$/);
+          if (dateMatch && Date.parse(`${dateMatch[1]}T00:00:00Z`) < cutoffMs) continue;
           if (!Array.isArray(list)) continue;
           const valid = list.filter((x) => x && typeof x.jpy === 'number' && x.jpy > 0).slice(0, 30);
           if (valid.length > 0) clean[key] = valid;
         }
-        return clean;
+        return { ...clean };
       }
     }
     const rawLegacy = localStorage.getItem('japan_guide_taxfree_basket_v1');

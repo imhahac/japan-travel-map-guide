@@ -36,7 +36,7 @@ export function useModalFocusTrap(isOpen, containerRef) {
     const onKeyDown = (e) => {
       if (e.key !== 'Tab' || !container) return;
       const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
-        (el) => el.offsetParent !== null || el === document.activeElement
+        (el) => el.getClientRects().length > 0 || el === document.activeElement
       );
       if (focusables.length === 0) return;
       const first = focusables[0];
