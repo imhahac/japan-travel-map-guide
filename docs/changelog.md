@@ -4,7 +4,14 @@
 
 ---
 
-## [v0.5.0] - 2026-12-26（最新：OSM+GSI 免配額補齊 Tabelog +31 筆・修正模糊比對 Bug・30,038 地標）
+## [v0.5.0] - 2026-12-26（最新：Cloud Crawl `crawl_tabelog.yml` +7 筆・全數同步 Google Sheet 4,482/4,482・30,045 地標）
+
+### ☁️ 安全雲端補抓工作流與 Google Sheet 全量對齊（Run `#51960407417`，`e700044`）
+- 新增 `.github/workflows/crawl_tabelog.yml`，直接透過 GitHub Secrets（`GAS_WEBHOOK_URL` + `WEBHOOK_SECRET`）零密鑰外洩執行 `crawl_tabelog.js`、重產分片、`oxlint` + 核心測試驗證並回寫 Google Sheet。
+- 本批呼叫 10 次即觸及該 Google 帳號單日配額上限（安全停機，不寫入失敗快取）：**新增 `+7` 筆精準 Tabelog 名店**、攔截 `1` 筆行政區不符；`Tabelog名店` `4,475` → **`4,482`**（百名店 **`3,904`**）、`tabelog_pending.json` `2,783` → **`2,776`**（未查 `2,571` 筆）、全站 **`30,045`** 筆地標。
+- Google Sheet「Tabelog名店」全量同步：**`4,482 / 4,482` 筆成功寫入**（涵蓋先前 `+31` OSM+GSI 命中與本批 `+7`）。
+
+## [v0.5.0] - 2026-12-26（OSM+GSI 免配額補齊 Tabelog +31 筆・修正模糊比對 Bug・30,038 地標）
 
 ### 🏆 Tabelog 免配額補抓與 `matchRecordInOsmIndex` 嚴格化
 - **根治模糊比對誤配 Bug (`scripts/scrapers/crawl_tabelog.js`)**：發現原先複用 `isStoreNameCompatible` 進行全縣市 OSM Overpass 比對會產生大量 substring / bigram 誤配（如 `NK => anko`、`リストランテ ペガソ => リストランテ`、`カレー屋バンバン => カレー屋 Ghar`），已改寫為 `normalizeStrictOsmName` **完全相等且長度 ≥ 3**，並補上 `tests/unit/audit_v4_regressions.test.js` 回歸守門。

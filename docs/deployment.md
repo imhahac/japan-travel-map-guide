@@ -27,7 +27,7 @@
   - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `cloudflare/wrangler-action@v4` 部署，套用 `public/_headers`）
   - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
   - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
-- **資料規模**：**`30,038` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,475`、便利商店 `3,517`）、**`988` 座**權威物理車站、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `785` 格 `api_grid`（最大 `376.6 KB`）**
+- **資料規模**：**`30,045` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,482`、便利商店 `3,517`）、**`988` 座**權威物理車站、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `785` 格 `api_grid`（最大 `376.6 KB`）**
 
 ---
 
@@ -68,7 +68,7 @@ npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **`30,038` 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
+即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **`30,045` 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
 
 | 變數名稱 | 存放位置 | 必要性 | 說明與範例 |
 | :--- | :---: | :---: | :--- |
@@ -121,7 +121,7 @@ npm run crawl:yoshinoya      # 吉野家官方門市 (1,284 間)
 npm run crawl:7eleven        # 7-Eleven 車站生活圈 (1,574 間)
 npm run crawl:marugame       # 丸亀製麺 (912 間)
 
-# 3. Tabelog Award 2026 + 百名店 72 分類定向定位爬蟲（目前 pending 尚餘 2,783 筆，支援 --prefectures= 優先補台灣直飛城市）
+# 3. Tabelog Award 2026 + 百名店 72 分類定向定位爬蟲（目前 pending 尚餘 2,776 筆，支援 --prefectures= 優先補台灣直飛城市）
 GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." \
   node scripts/scrapers/crawl_tabelog.js --slugs=wagashi_east,wagashi_west,sweets_east,sweets_west --geocode-limit=450
 
