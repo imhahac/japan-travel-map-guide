@@ -24,7 +24,8 @@ describe('全站座標精度與車站主檔完整性回歸測試', () => {
       expect(s.lat).toBeLessThanOrEqual(46);
       expect(s.lng).toBeGreaterThanOrEqual(122);
       expect(s.lng).toBeLessThanOrEqual(146.5);
-      expect(`${s.name} ${s.address}`).not.toMatch(overseasRegex);
+      // 僅檢查地址欄位，避免日本國內餐廳店名含「China」「Taiwan」「Hong Kong」等詞彙誤報
+      expect(s.address || '').not.toMatch(overseasRegex);
     }
   });
 

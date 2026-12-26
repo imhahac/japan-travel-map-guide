@@ -1,0 +1,26 @@
+name: Deploy Travel API & MCP Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/travel-api/**'
+      - 'src/utils/core/**'
+      - '.github/workflows/deploy_travel_api.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy-travel-api:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Deploy Worker via Wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/travel-api
+          command: deploy

@@ -31,3 +31,6 @@
 
 /data/shards/*
   Cache-Control: public, max-age=60, must-revalidate
+
+/data/api_grid/*
+  Cache-Control: public, max-age=300, must-revalidate

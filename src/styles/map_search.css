@@ -770,19 +770,6 @@
     min-height: 38px;
   }
 
-  .card-fav-btn {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
-  }
-
-  .card-fav-btn::after {
-    content: '';
-    position: absolute;
-    inset: -5px;
-  }
-
   .mobile-drawer-header-bar {
     touch-action: none;
     /* Prevent browser pull-to-refresh while dragging the handle */

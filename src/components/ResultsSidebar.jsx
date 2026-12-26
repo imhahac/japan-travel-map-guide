@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useMemo } from 'react';
+import React, { useLayoutEffect, useRef, useMemo, useState } from 'react';
 import { RefreshCw, SlidersHorizontal, ChevronLeft, ArrowUp, Crosshair } from 'lucide-react';
 import CategoryFilter from './CategoryFilter';
 import RegionHierarchyFilter from './RegionHierarchyFilter';
@@ -8,6 +8,7 @@ import EmptyStateRescue from './EmptyStateRescue';
 import ActiveFiltersStrip from './ActiveFiltersStrip';
 import SidebarBanners from './SidebarBanners';
 import JstAdvisorBar from './JstAdvisorBar';
+import MobileFilterSheet from './MobileFilterSheet';
 import { calculateDistance } from '../utils/geo.js';
 import { getContextualFeatureDefs } from '../utils/features.js';
 import { CONTEXT_SCENE_MODES } from '../utils/contextModes.js';
@@ -130,6 +131,7 @@ export default function ResultsSidebar({
 
   const savedScrollTopRef = useRef(0);
   const wasInspectorOpenRef = useRef(false);
+  const [isMobileFilterSheetOpen, setIsMobileFilterSheetOpen] = useState(false);
 
   const smartRelaxHints = useMemo(() => {
     if (inBoundsSpots.length > 0 || showFavoritesOnly || !Array.isArray(combinedSpots) || combinedSpots.length === 0) {
@@ -235,7 +237,142 @@ export default function ResultsSidebar({
   return (
     <>
       <div className="sidebar-header">
-        <div className="results-top-bar">
+        <div className="mobile-compact-quick-row mobile-only" role="toolbar" aria-label="手機快捷篩選">
+          <button
+            type="button"
+            className={`mobile-quick-chip ${openNowOnly ? 'active' : ''}`}
+            onClick={() => {
+              setOpenNowOnly((prev) => !prev);
+              setHasUserInteracted(true);
+            }}
+          >
+            🟢 營業中
+          </button>
+          <button
+            type="button"
+            className={`mobile-quick-chip ${activeFilterCount > 0 ? 'has-count' : ''}`}
+            onClick={() => setIsMobileFilterSheetOpen(true)}
+          >
+            <SlidersHorizontal size={13} />
+            <span>篩選{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+          </button>
+          <button
+            type="button"
+            className="mobile-quick-chip"
+            onClick={() => {
+              const activeSort = sortMode === 'auto' ? (selectedStation ? 'station' : 'center') : sortMode;
+              setSortMode(activeSort === 'center' ? 'station' : 'center');
+            }}
+          >
+            {(sortMode === 'auto' ? (selectedStation ? 'station' : 'center') : sortMode) === 'center' ? '⌖ 畫面近' : '🚉 車站近'}
+          </button>
+        </div>
+
+        <MobileFilterSheet
+          isOpen={isMobileFilterSheetOpen}
+          resultCount={inBoundsSpots.length}
+          onClear={onResetAllFilters}
+          onClose={() => setIsMobileFilterSheetOpen(false)}
+        >
+          {onApplyJstPreset && (
+            <JstAdvisorBar
+              compact
+              onApplyPreset={(preset) => {
+                onApplyJstPreset(preset);
+                setIsMobileFilterSheetOpen(false);
+              }}
+            />
+          )}
+          <div className="context-scene-strip" role="group" aria-label="旅途情境與即時營業快篩">
+            <button
+              type="button"
+              className={`scene-quick-chip open-now ${openNowOnly ? 'active' : ''}`}
+              onClick={() => {
+                setOpenNowOnly((prev) => !prev);
+                setHasUserInteracted(true);
+              }}
+            >
+              <span>🟢 現在營業中 (JST)</span>
+            </button>
+            {CONTEXT_SCENE_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                className={`scene-quick-chip ${contextScene === mode.id ? 'active' : ''}`}
+                onClick={() => {
+                  setContextScene((prev) => (prev === mode.id ? 'all' : mode.id));
+                  setHasUserInteracted(true);
+                }}
+              >
+                <span>{mode.label}</span>
+              </button>
+            ))}
+          </div>
+          <CategoryFilter
+            currentCategory={selectedCategory}
+            onSelectCategory={(cat) => {
+              setSelectedCategory(cat);
+              setSelectedSubcategory('all');
+              setSelectedBrand('all');
+              setSelectedCuisine('all');
+              setSelectedFeatures([]);
+              setHasUserInteracted(true);
+            }}
+            categoryCounts={categoryCounts}
+            currentSubcategory={selectedSubcategory}
+            onSelectSubcategory={(sub) => {
+              setSelectedSubcategory(sub);
+              setSelectedBrand('all');
+              setSelectedCuisine('all');
+              setHasUserInteracted(true);
+            }}
+            subcategoryCounts={subcategoryCounts}
+            currentBrand={selectedBrand}
+            onSelectBrand={(b) => {
+              setSelectedBrand(b);
+              setHasUserInteracted(true);
+            }}
+            brandCounts={brandCounts}
+            currentCuisine={selectedCuisine}
+            onSelectCuisine={(cu) => {
+              setSelectedCuisine(cu);
+              setHasUserInteracted(true);
+            }}
+            cuisineCounts={cuisineCounts}
+          />
+          <RegionHierarchyFilter
+            selectedRegion={selectedRegion}
+            selectedPrefecture={selectedPrefecture}
+            walkFilter={walkFilter}
+            onSelectRegion={onSelectRegionAndFly}
+            onSelectPrefecture={(pref) => onSelectPrefectureAndFly(pref, selectedRegion)}
+            onSelectWalkFilter={(w) => {
+              setWalkFilter(w);
+              if (w !== 'all') setHasUserInteracted(true);
+            }}
+          />
+          {getContextualFeatureDefs(selectedCategory).length > 0 && (
+            <div className="contextual-features-row" role="group" aria-label="旅途實用標籤快篩">
+              {getContextualFeatureDefs(selectedCategory).map((feat) => (
+                <button
+                  key={feat.id}
+                  type="button"
+                  className={`feature-chip-btn ${selectedFeatures.includes(feat.id) ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedFeatures((prev) =>
+                      prev.includes(feat.id) ? prev.filter((id) => id !== feat.id) : [...prev, feat.id]
+                    );
+                    setHasUserInteracted(true);
+                  }}
+                >
+                  {feat.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </MobileFilterSheet>
+
+        <div className="results-top-bar desktop-only">
           <button type="button" onClick={onResetAllFilters} className="back-explore-btn">
             <ChevronLeft size={16} />
             <span>探索首頁</span>
@@ -257,12 +394,12 @@ export default function ResultsSidebar({
         </div>
 
         {onApplyJstPreset && (
-          <div style={{ marginTop: '0.35rem' }}>
+          <div className="desktop-only" style={{ marginTop: '0.35rem' }}>
             <JstAdvisorBar compact onApplyPreset={onApplyJstPreset} />
           </div>
         )}
 
-        <div className="context-scene-strip" role="group" aria-label="旅途情境與即時營業快篩">
+        <div className="context-scene-strip desktop-only" role="group" aria-label="旅途情境與即時營業快篩">
           <button
             type="button"
             className={`scene-quick-chip open-now ${openNowOnly ? 'active' : ''}`}
@@ -308,7 +445,7 @@ export default function ResultsSidebar({
         )}
 
         {isFiltersExpanded && (
-          <div className="sidebar-filters-body">
+          <div className="sidebar-filters-body desktop-only">
             <CategoryFilter
               currentCategory={selectedCategory}
               onSelectCategory={(cat) => {

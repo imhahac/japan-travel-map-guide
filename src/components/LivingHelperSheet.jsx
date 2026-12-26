@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink } from 'lucide-react';
+import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink, ReceiptText } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 function buildNearbyGmapsSearchUrl(anchor, keyword) {
@@ -15,6 +15,7 @@ export default function LivingHelperSheet({
   anchor = null,
   onClose,
   onOpenCurrencyModal,
+  onOpenReceiptModal,
   onOpenPhrasebook
 }) {
   const cardRef = useRef(null);
@@ -125,6 +126,19 @@ export default function LivingHelperSheet({
             <Languages size={15} />
             <span>日語指差溝通卡</span>
           </button>
+          {onOpenReceiptModal && (
+            <button
+              type="button"
+              className="living-helper-action-btn"
+              onClick={() => {
+                onClose?.();
+                onOpenReceiptModal();
+              }}
+            >
+              <ReceiptText size={15} />
+              <span>退稅收據紀錄本</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

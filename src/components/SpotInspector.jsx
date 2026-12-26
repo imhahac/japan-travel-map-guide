@@ -86,6 +86,7 @@ export default function SpotInspector({
   const [urlError, setUrlError] = useState('');
   const [showRadar, setShowRadar] = useState(false);
   const [detourHotelId, setDetourHotelId] = useState('');
+  const [mobileTab, setMobileTab] = useState('info');
 
   const hotelSupplyBundle = useMemo(
     () =>
@@ -127,7 +128,7 @@ export default function SpotInspector({
 
   return (
     <div className="selected-spot-inspector">
-      <div className="inspector-card">
+      <div className="inspector-card" data-mobile-tab={mobileTab}>
         <div className="inspector-header">
           <span
             className={`inspector-badge ${
@@ -209,6 +210,67 @@ export default function SpotInspector({
           <p className="inspector-subname">{spot.nameJa}</p>
         )}
 
+        {/* 手機專屬：固定 3 大單手動作按鈕 + 3 分頁（告別滑 5 屏！） */}
+        <div className="inspector-mobile-sticky-bar mobile-only">
+          <div className="inspector-mobile-quick-actions">
+            <a
+              href={buildWalkingNavUrl(spot, null, true)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action btn-primary"
+            >
+              <Navigation size={15} />
+              <span>導航</span>
+            </a>
+            {onOpenEmbedPreview && (
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                onClick={() => onOpenEmbedPreview(spot, 'streetview')}
+              >
+                <Eye size={15} />
+                <span>街景</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn-action btn-secondary"
+              onClick={() => onToggleFavorite?.(spot)}
+            >
+              <Heart
+                size={15}
+                fill={isFavorited ? '#e11d48' : 'none'}
+                color={isFavorited ? '#e11d48' : 'currentColor'}
+              />
+              <span>{isFavorited ? '已存' : '收藏'}</span>
+            </button>
+          </div>
+          <div className="inspector-mobile-tabs" role="tablist" aria-label="店家詳情分頁">
+            {[
+              { id: 'info', label: '資訊' },
+              { id: 'circle', label: '生活圈' },
+              { id: 'notes', label: '筆記' }
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === t.id}
+                className={`inspector-mobile-tab-btn ${mobileTab === t.id ? 'active' : ''}`}
+                onClick={() => {
+                  setMobileTab(t.id);
+                  if (t.id === 'circle' && spot.category === '飯店') {
+                    setShowRadar(true);
+                  }
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="inspector-sec inspector-sec-info">
         {/* Address with 1-click Copy */}
         <div className="inspector-address-row">
           <MapPin size={13} className="inspector-pin-icon" />
@@ -286,6 +348,13 @@ export default function SpotInspector({
           </div>
         )}
 
+        </div>
+        <div className="inspector-sec inspector-sec-circle">
+        {!(spot.category === '飯店' && hotelSupplyBundle) && !(spot.category !== '飯店' && activeDetourHotel && detourResult) && !onOpenLivingHelper && (
+          <p className="inspector-circle-empty mobile-only">
+            收藏一間目標飯店後，系統會自動計算從此地回飯店繞路 250m 內的順路超商、藥妝與宵夜補給。
+          </p>
+        )}
         <HotelSupplyBundleCard
           bundle={hotelSupplyBundle}
           sharedPreview={sharedPreview}
@@ -342,6 +411,8 @@ export default function SpotInspector({
           </button>
         )}
 
+        </div>
+        <div className="inspector-sec inspector-sec-info">
         {taxFreeRule && (
           <div className={`inspector-taxfree-card ${taxFreeRule.zeroFeeEligible ? 'is-zero' : ''}`}>
             <div className="inspector-taxfree-head">
@@ -375,6 +446,8 @@ export default function SpotInspector({
           </div>
         )}
 
+        </div>
+        <div className="inspector-sec inspector-sec-notes">
         {/* Personal Short Note for Saved / Shared Spot */}
         {sharedPreview?.notes?.[spot.id] ? (
           <div className="inspector-note-readonly">
@@ -488,6 +561,8 @@ export default function SpotInspector({
           </div>
         )}
 
+        </div>
+        <div className="inspector-sec inspector-sec-info">
         {/* Action Buttons: Primary Street Actions vs Secondary Tools */}
         <div className="inspector-actions">
           <div className="inspector-actions-primary">
@@ -688,6 +763,7 @@ export default function SpotInspector({
               </a>
             )}
           </div>
+        </div>
         </div>
       </div>
     </div>

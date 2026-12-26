@@ -141,6 +141,7 @@ export default function SpotCard({
   // Google Maps Smart Walking Navigation URL (預設目前位置 GPS 出發，避免誤錨舊搜尋車站)
   const navUrl = buildWalkingNavUrl(spot, null, true);
   const safeImageUrl = sanitizeHttpUrl(spot.imageUrl);
+  const isRealPhoto = Boolean(safeImageUrl) && !/images\.unsplash\.com/i.test(safeImageUrl) && failedImgUrl !== safeImageUrl;
   const showRealImage = Boolean(safeImageUrl) && failedImgUrl !== safeImageUrl;
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeGoogleMapUrl = sanitizeHttpUrl(spot.googleMapUrl) || buildGoogleMapSearchUrl(spot);
@@ -148,10 +149,17 @@ export default function SpotCard({
   const placeholder = getCategoryPlaceholderMeta(spot);
   const PlaceholderIcon = placeholder.Icon;
   const bookingLabel = getBookingButtonLabel(spot);
+  const spotTagsArr = Array.isArray(spot.tags)
+    ? spot.tags
+    : typeof spot.tags === 'string'
+      ? spot.tags.split(/[,，]/).map((t) => t.trim())
+      : [];
+  const priceBadge = spotTagsArr.find((t) => /^¥{1,4}$/.test(t)) || '';
 
   return (
     <div
-      className={`spot-card ${isSelected ? 'selected' : ''}`}
+      className={`spot-card ${isSelected ? 'selected' : ''} ${isRealPhoto ? 'has-real-photo' : 'no-real-photo'}`}
+      data-cat={spot.category || ''}
       onClick={() => onSelect(spot)}
       onMouseEnter={() => onHover?.(spot.id)}
       onMouseLeave={() => onHover?.(null)}
@@ -286,6 +294,26 @@ export default function SpotCard({
       </div>
 
       <div className="card-body">
+        <div className="mobile-card-top-row mobile-only">
+          <div className="mobile-card-top-badges">
+            <span className="mobile-badge-brand">{spot.brand || spot.category}</span>
+            {spot.cuisine && <span className="mobile-badge-cuisine">{spot.cuisine}</span>}
+            {priceBadge && <span className="mobile-badge-price">{priceBadge}</span>}
+          </div>
+          {onToggleFavorite && (
+            <button
+              type="button"
+              className={`card-fav-btn mobile-inline-fav-btn ${isFavorite ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleFavorite(spot);
+              }}
+              aria-label={isFavorite ? '取消收藏' : '加入收藏名單'}
+            >
+              <Heart size={16} fill={isFavorite ? '#e11d48' : 'none'} color={isFavorite ? '#e11d48' : 'var(--text-muted)'} />
+            </button>
+          )}
+        </div>
         <div>
           <h3 className="card-title">
             {routeIndex !== null && <span className="mobile-route-inline-num">{routeIndex + 1}</span>}

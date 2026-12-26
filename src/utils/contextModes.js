@@ -6,6 +6,9 @@
  */
 
 import airportsData from '../data/airports.json';
+import { INDOOR_DIRECT_REGEX, isLateNightSpot, isRainyIndoorSpot } from './core/sceneMatchers.js';
+
+export { INDOOR_DIRECT_REGEX };
 
 export const CONTEXT_SCENE_MODES = [
   {
@@ -25,8 +28,6 @@ export const CONTEXT_SCENE_MODES = [
   }
 ];
 
-const INDOOR_DIRECT_REGEX = /(地下街|エキナカ|駅構内|駅ナカ|直結|B[1-3]F|地下[1-3]?階|ルミネ|LUMINE|アトレ|atre|シャポー|Shapo|グランスタ|GRANSTA|ヤエチカ|エチカ|Echika|エキュート|ecute|パルコ|PARCO|オーパ|OPA|マルイ|0101|京王モール|サブナード|なんばウォーク|クリスタ長堀|ホワイティ|ディアモール|阪急三番街|ポルタ|ゼスト|アピア|サカエチカ|エスカ|天地下)/i;
-
 const CORE_AIRPORT_EXPRESS_STATIONS = [
   '東京站', '品川站', '新宿站', '澀谷站', '上野站', '日暮里站', '池袋站', '橫濱站',
   '難波站', '大阪站', '梅田站', '新大阪站', '天王寺站', '京都站',
@@ -40,38 +41,16 @@ export const AIRPORT_EXPRESS_HUB_STATIONS = new Set([
     .flatMap((ap) => (Array.isArray(ap.cityHubStations) ? ap.cityHubStations : []))
 ]);
 
-function hasLateNightClosing(openingHours = '') {
-  if (!openingHours) return false;
-  if (/24小時|24時間|24\/7|翌/.test(openingHours)) return true;
-  const endMatches = [...openingHours.matchAll(/[～〜~-]\s*(\d{1,2}):\d{2}/g)];
-  return endMatches.some((m) => {
-    const h = parseInt(m[1], 10);
-    return h >= 23 || h <= 4;
-  });
-}
-
 export function spotMatchesContextScene(spot, sceneId = 'all') {
   if (!sceneId || sceneId === 'all') return true;
   if (!spot) return false;
 
   if (sceneId === 'late_night') {
-    const hours = String(spot.openingHours || '').trim();
-    const hasExplicitHours = /[～〜~-]/.test(hours);
-    const tagsStr = Array.isArray(spot.tags) ? spot.tags.join(' ') : String(spot.tags || '');
-    if (/24小時|24時間/.test(`${hours} ${spot.notes || ''} ${tagsStr}`)) {
-      return true;
-    }
-    if (hasLateNightClosing(hours)) return true;
-    if (hasExplicitHours) return false;
-    if (spot.category === '便利商店') return true;
-    if (/唐吉訶德|一蘭|すき家|松屋|なか卯|吉野家/.test(spot.brand || '')) return true;
-    return false;
+    return isLateNightSpot(spot);
   }
 
   if (sceneId === 'rainy_indoor') {
-    const text = `${spot.name || ''} ${spot.nameJa || ''} ${spot.address || ''}`;
-    const walk = typeof spot.walkMinutes === 'number' ? spot.walkMinutes : 99;
-    return walk <= 3 && INDOOR_DIRECT_REGEX.test(text);
+    return isRainyIndoorSpot(spot);
   }
 
   if (sceneId === 'airport_arrival') {

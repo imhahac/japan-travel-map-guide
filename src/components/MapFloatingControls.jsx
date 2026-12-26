@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, MapPinPlus, Compass } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Locate, RotateCcw, ZoomIn, ZoomOut, Layers, MapPinPlus, Compass, MoreHorizontal } from 'lucide-react';
 import { MAPLIBRE_STYLE_PROVIDERS } from '../utils/mapGeoJson.js';
 
 export default function MapFloatingControls({
@@ -21,6 +21,28 @@ export default function MapFloatingControls({
   onZoomOut
 }) {
   const layerWrapRef = useRef(null);
+  const moreWrapRef = useRef(null);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+
+  useEffect(() => {
+    if (!showMoreMenu) return undefined;
+    const handlePointerDown = (e) => {
+      if (moreWrapRef.current && !moreWrapRef.current.contains(e.target)) {
+        setShowMoreMenu(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setShowMoreMenu(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showMoreMenu]);
 
   useEffect(() => {
     if (!showLayerMenu) return undefined;
@@ -106,7 +128,7 @@ export default function MapFloatingControls({
       </div>
 
       <button
-        className={`map-control-btn map-3d-btn ${is3DMode ? 'active-3d' : ''}`}
+        className={`map-control-btn desktop-only map-3d-btn ${is3DMode ? 'active-3d' : ''}`}
         onClick={onToggle3D}
         title={is3DMode ? '切換回 2D 平面視角' : '切換為 3D 立體建築視角'}
         aria-label="切換 2D / 3D 視角"
@@ -116,7 +138,7 @@ export default function MapFloatingControls({
       </button>
 
       <button
-        className="map-control-btn"
+        className="map-control-btn desktop-only"
         onClick={onResetNorth}
         title="指北針歸零（重設旋轉與傾角）"
         aria-label="重設正北方向"
@@ -126,7 +148,7 @@ export default function MapFloatingControls({
 
       {hasManualPinHandler && (
         <button
-          className={`map-control-btn ${isPinDropMode ? 'active-pin-drop' : ''}`}
+          className={`map-control-btn desktop-only ${isPinDropMode ? 'active-pin-drop' : ''}`}
           onClick={onTogglePinDrop}
           title="在地圖手動插針建立自訂私房點（或桌機右鍵／手機長按地圖）"
           aria-label="手動插針建立私房點"
@@ -144,15 +166,45 @@ export default function MapFloatingControls({
       >
         <Locate size={18} color="var(--primary-text)" />
       </button>
-      <button className="map-control-btn" onClick={onResetJapan} title="重設地圖檢視全日本" aria-label="重設地圖檢視全日本">
+      <button className="map-control-btn desktop-only" onClick={onResetJapan} title="重設地圖檢視全日本" aria-label="重設地圖檢視全日本">
         <RotateCcw size={16} />
       </button>
-      <button className="map-control-btn map-zoom-btn" onClick={onZoomIn} title="放大" aria-label="放大地圖">
+      <button className="map-control-btn map-zoom-btn desktop-only" onClick={onZoomIn} title="放大" aria-label="放大地圖">
         <ZoomIn size={18} />
       </button>
-      <button className="map-control-btn map-zoom-btn" onClick={onZoomOut} title="縮小" aria-label="縮小地圖">
+      <button className="map-control-btn map-zoom-btn desktop-only" onClick={onZoomOut} title="縮小" aria-label="縮小地圖">
         <ZoomOut size={18} />
       </button>
+
+      <div ref={moreWrapRef} className="mobile-only" style={{ position: 'relative' }}>
+        <button
+          type="button"
+          className="map-control-btn"
+          onClick={() => setShowMoreMenu((prev) => !prev)}
+          aria-label="更多地圖工具"
+          aria-expanded={showMoreMenu}
+        >
+          <MoreHorizontal size={18} />
+        </button>
+        {showMoreMenu && (
+          <div className="map-more-popover" role="menu">
+            <button type="button" role="menuitem" onClick={() => { onToggle3D?.(); setShowMoreMenu(false); }}>
+              <span>{is3DMode ? '切回 2D 視角' : '切換 3D 建築視角'}</span>
+            </button>
+            <button type="button" role="menuitem" onClick={() => { onResetNorth?.(); setShowMoreMenu(false); }}>
+              <Compass size={14} /><span>指北針歸零</span>
+            </button>
+            <button type="button" role="menuitem" onClick={() => { onResetJapan?.(); setShowMoreMenu(false); }}>
+              <RotateCcw size={14} /><span>日本全覽</span>
+            </button>
+            {hasManualPinHandler && (
+              <button type="button" role="menuitem" onClick={() => { onTogglePinDrop?.(); setShowMoreMenu(false); }}>
+                <MapPinPlus size={14} /><span>{isPinDropMode ? '取消插針模式' : '手動插針私房點'}</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

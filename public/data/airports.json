@@ -1,0 +1,935 @@
+[
+  {
+    "code": "NRT",
+    "name": "成田國際機場",
+    "nameJa": "成田国際空港",
+    "prefecture": "千葉縣",
+    "region": "關東",
+    "shard": "kanto_other",
+    "lat": 35.771986,
+    "lng": 140.39285,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "日暮里站",
+      "上野站",
+      "東京站",
+      "品川站",
+      "新宿站"
+    ],
+    "transitSummary": "京成 Skyliner 至日暮里約 36 分 / JR N'EX 至東京站約 53 分",
+    "line": "京成電鐵 Skyliner / JR 成田特快 N'EX",
+    "recommendedStations": [
+      "鎌倉站",
+      "河口湖站",
+      "下吉田站"
+    ],
+    "aliases": [
+      "narita",
+      "東京成田",
+      "成田"
+    ]
+  },
+  {
+    "code": "HND",
+    "name": "羽田機場",
+    "nameJa": "東京国際空港（羽田空港）",
+    "prefecture": "東京都",
+    "region": "關東",
+    "shard": "tokyo",
+    "lat": 35.549393,
+    "lng": 139.779839,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TSA",
+      "TPE"
+    ],
+    "cityHubStations": [
+      "品川站",
+      "濱松町站",
+      "東京站",
+      "新宿站"
+    ],
+    "transitSummary": "東京單軌電車至濱松町約 13 分 / 京急線至品川約 13 分",
+    "line": "東京單軌電車 / 京急空港線",
+    "recommendedStations": [
+      "箱根湯本站",
+      "鎌倉站",
+      "河口湖站"
+    ],
+    "aliases": [
+      "haneda",
+      "東京羽田",
+      "羽田"
+    ]
+  },
+  {
+    "code": "KIX",
+    "name": "關西國際機場",
+    "nameJa": "関西国際空港",
+    "prefecture": "大阪府",
+    "region": "近畿",
+    "shard": "kinki",
+    "lat": 34.434722,
+    "lng": 135.244167,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "難波站",
+      "天王寺站",
+      "京都站",
+      "新大阪站"
+    ],
+    "transitSummary": "南海電鐵 Rapi:t 至難波約 34 分 / JR Haruka 至天王寺約 35 分、京都約 75 分",
+    "line": "南海電鐵空港線 / JR 關西空港線 Haruka",
+    "recommendedStations": [
+      "嵐山站",
+      "奈良站",
+      "神戶三宮站"
+    ],
+    "aliases": [
+      "kansai",
+      "kanku",
+      "大阪關西",
+      "關空"
+    ]
+  },
+  {
+    "code": "CTS",
+    "name": "新千歲機場",
+    "nameJa": "新千歳空港",
+    "prefecture": "北海道",
+    "region": "北海道",
+    "shard": "hokkaido",
+    "lat": 42.7752,
+    "lng": 141.692283,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "札幌站"
+    ],
+    "transitSummary": "JR 快速 Airport 至札幌站約 37 分",
+    "line": "JR 千歲線（快速 Airport）",
+    "recommendedStations": [
+      "小樽站",
+      "函館站",
+      "旭川站"
+    ],
+    "aliases": [
+      "chitose",
+      "札幌新千歲",
+      "札幌機場",
+      "北海道"
+    ]
+  },
+  {
+    "code": "OKA",
+    "name": "那霸機場",
+    "nameJa": "那覇空港",
+    "prefecture": "沖繩縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 26.206389,
+    "lng": 127.646389,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "縣廳前站",
+      "牧志站",
+      "旭橋站"
+    ],
+    "transitSummary": "沖繩單軌電車 Yui Rail 至縣廳前/國際通約 13 分",
+    "line": "沖繩都市單軌電車 Yui Rail",
+    "recommendedStations": [
+      "小禄站",
+      "牧志站"
+    ],
+    "aliases": [
+      "naha",
+      "沖繩機場",
+      "沖繩那霸",
+      "那霸"
+    ]
+  },
+  {
+    "code": "FUK",
+    "name": "福岡機場",
+    "nameJa": "福岡空港",
+    "prefecture": "福岡縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 33.585942,
+    "lng": 130.450686,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "博多站",
+      "天神站"
+    ],
+    "transitSummary": "福岡市地下鐵空港線至博多站僅 5 分鐘、天神約 11 分",
+    "line": "福岡市地下鐵空港線",
+    "recommendedStations": [
+      "太宰府站",
+      "由布院站",
+      "別府站"
+    ],
+    "aliases": [
+      "fukuoka",
+      "博多機場",
+      "九州"
+    ]
+  },
+  {
+    "code": "NGO",
+    "name": "中部國際機場（新特麗亞）",
+    "nameJa": "中部国際空港セントレア",
+    "prefecture": "愛知縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 34.858414,
+    "lng": 136.805408,
+    "isFeatured": true,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "名古屋站"
+    ],
+    "transitSummary": "名鐵特急 μ-SKY 至名鐵名古屋站約 28 分",
+    "line": "名古屋鐵道空港線（μ-SKY）",
+    "recommendedStations": [
+      "高山站",
+      "下呂站"
+    ],
+    "aliases": [
+      "centrair",
+      "名古屋機場",
+      "新特麗亞",
+      "中部機場"
+    ]
+  },
+  {
+    "code": "HKD",
+    "name": "函館機場",
+    "nameJa": "函館空港",
+    "prefecture": "北海道",
+    "region": "北海道",
+    "shard": "hokkaido",
+    "lat": 41.77,
+    "lng": 140.821944,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "函館站"
+    ],
+    "transitSummary": "機場接駁巴士至函館站約 20 分",
+    "line": "函館帝產／函館巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "hakodate",
+      "函館"
+    ]
+  },
+  {
+    "code": "AKJ",
+    "name": "旭川機場",
+    "nameJa": "旭川空港",
+    "prefecture": "北海道",
+    "region": "北海道",
+    "shard": "hokkaido",
+    "lat": 43.670833,
+    "lng": 142.4475,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "旭川站"
+    ],
+    "transitSummary": "機場聯絡巴士至旭川站約 35 分",
+    "line": "旭川電氣軌道巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "asahikawa",
+      "旭川"
+    ]
+  },
+  {
+    "code": "SDJ",
+    "name": "仙台機場",
+    "nameJa": "仙台空港",
+    "prefecture": "宮城縣",
+    "region": "東北",
+    "shard": "tohoku",
+    "lat": 38.139722,
+    "lng": 140.916944,
+    "isFeatured": false,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "仙台站"
+    ],
+    "transitSummary": "仙台機場 Access 線快速至仙台站約 17 分",
+    "line": "仙台機場 Access 線",
+    "recommendedStations": [],
+    "aliases": [
+      "sendai",
+      "仙台"
+    ]
+  },
+  {
+    "code": "AOJ",
+    "name": "青森機場",
+    "nameJa": "青森空港",
+    "prefecture": "青森縣",
+    "region": "東北",
+    "shard": "tohoku",
+    "lat": 40.734722,
+    "lng": 140.690833,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "青森站",
+      "新青森站"
+    ],
+    "transitSummary": "JR 機場巴士至青森站約 35 分",
+    "line": "JR 巴士東北",
+    "recommendedStations": [],
+    "aliases": [
+      "aomori",
+      "青森"
+    ]
+  },
+  {
+    "code": "HNA",
+    "name": "花卷機場",
+    "nameJa": "いわて花巻空港",
+    "prefecture": "岩手縣",
+    "region": "東北",
+    "shard": "tohoku",
+    "lat": 39.428611,
+    "lng": 141.135278,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "盛岡站",
+      "新花巻站"
+    ],
+    "transitSummary": "機場巴士至新花卷站約 15 分 / 盛岡站約 45 分",
+    "line": "岩手縣交通巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "hanamaki",
+      "花卷",
+      "岩手"
+    ]
+  },
+  {
+    "code": "AXT",
+    "name": "秋田機場",
+    "nameJa": "秋田空港",
+    "prefecture": "秋田縣",
+    "region": "東北",
+    "shard": "tohoku",
+    "lat": 39.615556,
+    "lng": 140.218611,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "秋田站"
+    ],
+    "transitSummary": "利木津巴士至秋田站約 40 分",
+    "line": "秋田中央交通巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "akita",
+      "秋田"
+    ]
+  },
+  {
+    "code": "FKS",
+    "name": "福島機場",
+    "nameJa": "福島空港",
+    "prefecture": "福島縣",
+    "region": "東北",
+    "shard": "tohoku",
+    "lat": 37.2275,
+    "lng": 140.430833,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "郡山站"
+    ],
+    "transitSummary": "機場巴士至郡山站約 40 分",
+    "line": "福島交通巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "fukushima",
+      "福島"
+    ]
+  },
+  {
+    "code": "IBR",
+    "name": "茨城機場",
+    "nameJa": "茨城空港",
+    "prefecture": "茨城縣",
+    "region": "關東",
+    "shard": "kanto_other",
+    "lat": 36.181111,
+    "lng": 140.414722,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "水戶站",
+      "東京站"
+    ],
+    "transitSummary": "高速巴士至水戶站約 45 分 / 東京站約 90 分",
+    "line": "關東鐵道巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "ibaraki",
+      "茨城"
+    ]
+  },
+  {
+    "code": "FSZ",
+    "name": "靜岡機場",
+    "nameJa": "富士山静岡空港",
+    "prefecture": "靜岡縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 34.796111,
+    "lng": 138.189444,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "靜岡站",
+      "濱松站"
+    ],
+    "transitSummary": "機場接駁巴士至靜岡站約 50 分",
+    "line": "靜鐵 Justline 巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "shizuoka",
+      "富士山靜岡",
+      "靜岡"
+    ]
+  },
+  {
+    "code": "KMQ",
+    "name": "小松機場",
+    "nameJa": "小松空港",
+    "prefecture": "石川縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 36.394611,
+    "lng": 136.406544,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "金澤站",
+      "小松站"
+    ],
+    "transitSummary": "利木津巴士至金澤站西口約 40 分 / 小松站約 12 分",
+    "line": "北陸鐵道巴士",
+    "recommendedStations": [
+      "加賀温泉站",
+      "金澤站"
+    ],
+    "aliases": [
+      "komatsu",
+      "金澤機場",
+      "小松"
+    ]
+  },
+  {
+    "code": "TOY",
+    "name": "富山機場",
+    "nameJa": "富山きときと空港",
+    "prefecture": "富山縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 36.648333,
+    "lng": 137.1875,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TSA",
+      "TPE"
+    ],
+    "cityHubStations": [
+      "富山站",
+      "高岡站"
+    ],
+    "transitSummary": "機場聯絡巴士至富山站約 25 分",
+    "line": "富山地鐵巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "toyama",
+      "富山"
+    ]
+  },
+  {
+    "code": "KIJ",
+    "name": "新潟機場",
+    "nameJa": "新潟空港",
+    "prefecture": "新潟縣",
+    "region": "東海・甲信越・北陸",
+    "shard": "chubu",
+    "lat": 37.955833,
+    "lng": 139.111389,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "新潟站"
+    ],
+    "transitSummary": "利木津巴士至新潟站約 25 分",
+    "line": "新潟交通巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "niigata",
+      "新潟"
+    ]
+  },
+  {
+    "code": "UKB",
+    "name": "神戶機場",
+    "nameJa": "神戸空港",
+    "prefecture": "兵庫縣",
+    "region": "近畿",
+    "shard": "kinki",
+    "lat": 34.632778,
+    "lng": 135.223889,
+    "isFeatured": false,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE",
+      "RMQ"
+    ],
+    "cityHubStations": [
+      "神戶三宮站"
+    ],
+    "transitSummary": "Port Liner 無人捷運至神戶三宮站約 18 分",
+    "line": "神戶新交通 Port Liner",
+    "recommendedStations": [],
+    "aliases": [
+      "kobe",
+      "神戶"
+    ]
+  },
+  {
+    "code": "OKJ",
+    "name": "岡山機場",
+    "nameJa": "岡山桃太郎空港",
+    "prefecture": "岡山縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 34.756944,
+    "lng": 133.855278,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "岡山站",
+      "倉敷站"
+    ],
+    "transitSummary": "機場接駁巴士至岡山站約 30 分 / 倉敷站約 35 分",
+    "line": "岡電／中鐵巴士",
+    "recommendedStations": [
+      "倉敷站"
+    ],
+    "aliases": [
+      "okayama",
+      "桃太郎",
+      "岡山"
+    ]
+  },
+  {
+    "code": "HIJ",
+    "name": "廣島機場",
+    "nameJa": "広島空港",
+    "prefecture": "廣島縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 34.436111,
+    "lng": 132.919444,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "廣島站"
+    ],
+    "transitSummary": "利木津巴士至廣島站新幹線口約 45～50 分",
+    "line": "廣島電鐵／廣島巴士",
+    "recommendedStations": [
+      "宮島口站"
+    ],
+    "aliases": [
+      "hiroshima",
+      "廣島"
+    ]
+  },
+  {
+    "code": "TAK",
+    "name": "高松機場",
+    "nameJa": "高松空港",
+    "prefecture": "香川縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 34.214167,
+    "lng": 134.015556,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "RMQ"
+    ],
+    "cityHubStations": [
+      "高松站"
+    ],
+    "transitSummary": "利木津巴士至高松站約 40 分",
+    "line": "琴電巴士",
+    "recommendedStations": [
+      "琴平站"
+    ],
+    "aliases": [
+      "takamatsu",
+      "高松",
+      "香川",
+      "四國"
+    ]
+  },
+  {
+    "code": "MYJ",
+    "name": "松山機場（愛媛）",
+    "nameJa": "松山空港",
+    "prefecture": "愛媛縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 33.827222,
+    "lng": 132.699722,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "TSA"
+    ],
+    "cityHubStations": [
+      "松山站",
+      "道後温泉站"
+    ],
+    "transitSummary": "利木津巴士至JR松山站約 15 分 / 道後溫泉約 40 分",
+    "line": "伊予鐵道巴士",
+    "recommendedStations": [
+      "道後温泉站"
+    ],
+    "aliases": [
+      "matsuyama",
+      "愛媛松山",
+      "松山機場"
+    ]
+  },
+  {
+    "code": "KCZ",
+    "name": "高知龍馬機場",
+    "nameJa": "高知龍馬空港",
+    "prefecture": "高知縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 33.546111,
+    "lng": 133.669444,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "高知站"
+    ],
+    "transitSummary": "機場連絡巴士至高知站約 25～35 分",
+    "line": "土佐電交通／高知站前觀光",
+    "recommendedStations": [],
+    "aliases": [
+      "kochi",
+      "龍馬",
+      "高知"
+    ]
+  },
+  {
+    "code": "TKS",
+    "name": "德島阿波舞機場",
+    "nameJa": "徳島阿波おどり空港",
+    "prefecture": "德島縣",
+    "region": "中國・四國",
+    "shard": "chugoku_shikoku",
+    "lat": 34.132778,
+    "lng": 134.606667,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "德島站"
+    ],
+    "transitSummary": "利木津巴士至德島站約 28 分",
+    "line": "德島巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "tokushima",
+      "阿波舞",
+      "德島"
+    ]
+  },
+  {
+    "code": "KMJ",
+    "name": "熊本機場",
+    "nameJa": "阿蘇くまもと空港",
+    "prefecture": "熊本縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 32.837222,
+    "lng": 130.855,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "RMQ",
+      "KHH"
+    ],
+    "cityHubStations": [
+      "熊本站"
+    ],
+    "transitSummary": "利木津巴士至熊本櫻町巴士總站約 45 分 / 熊本站約 55 分",
+    "line": "產交巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "kumamoto",
+      "阿蘇熊本",
+      "熊本"
+    ]
+  },
+  {
+    "code": "KOJ",
+    "name": "鹿兒島機場",
+    "nameJa": "鹿児島空港",
+    "prefecture": "鹿兒島縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 31.803333,
+    "lng": 130.719444,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "鹿兒島中央站"
+    ],
+    "transitSummary": "機場聯絡巴士至鹿兒島中央站約 40 分",
+    "line": "南國交通／鹿兒島交通",
+    "recommendedStations": [
+      "霧島神宮站"
+    ],
+    "aliases": [
+      "kagoshima",
+      "鹿兒島"
+    ]
+  },
+  {
+    "code": "OIT",
+    "name": "大分機場",
+    "nameJa": "大分空港",
+    "prefecture": "大分縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 33.479444,
+    "lng": 131.737222,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "別府站",
+      "大分站"
+    ],
+    "transitSummary": "Airliner 巴士至別府約 45 分 / 大分站約 60 分",
+    "line": "大分交通巴士",
+    "recommendedStations": [],
+    "aliases": [
+      "oita",
+      "大分",
+      "別府機場"
+    ]
+  },
+  {
+    "code": "KMI",
+    "name": "宮崎機場",
+    "nameJa": "宮崎ブーゲンビリア空港",
+    "prefecture": "宮崎縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 31.877222,
+    "lng": 131.448611,
+    "isFeatured": false,
+    "hasRail": true,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "宮崎站"
+    ],
+    "transitSummary": "JR 宮崎空港線至宮崎站僅 10 分鐘",
+    "line": "JR 宮崎空港線",
+    "recommendedStations": [],
+    "aliases": [
+      "miyazaki",
+      "宮崎"
+    ]
+  },
+  {
+    "code": "HSG",
+    "name": "佐賀機場",
+    "nameJa": "九州佐賀国際空港",
+    "prefecture": "佐賀縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 33.149722,
+    "lng": 130.302222,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE"
+    ],
+    "cityHubStations": [
+      "佐賀站"
+    ],
+    "transitSummary": "機場聯絡巴士至佐賀站約 35 分",
+    "line": "佐賀市營巴士",
+    "recommendedStations": [
+      "武雄温泉站",
+      "鳥栖站"
+    ],
+    "aliases": [
+      "saga",
+      "佐賀"
+    ]
+  },
+  {
+    "code": "ISG",
+    "name": "石垣機場",
+    "nameJa": "南ぬ島 石垣空港",
+    "prefecture": "沖繩縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 24.396389,
+    "lng": 124.245,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "KHH"
+    ],
+    "cityHubStations": [],
+    "transitSummary": "離島無鐵道：路線巴士／自駕至石垣港離島航廈約 30～45 分",
+    "line": "東運輸巴士／租車自駕",
+    "recommendedStations": [],
+    "aliases": [
+      "ishigaki",
+      "石垣島",
+      "石垣"
+    ]
+  },
+  {
+    "code": "SHI",
+    "name": "宮古下地島機場",
+    "nameJa": "みやこ下地島空港",
+    "prefecture": "沖繩縣",
+    "region": "九州・沖繩",
+    "shard": "kyushu_okinawa",
+    "lat": 24.826667,
+    "lng": 125.144722,
+    "isFeatured": false,
+    "hasRail": false,
+    "twDepartures": [
+      "TPE",
+      "RMQ"
+    ],
+    "cityHubStations": [],
+    "transitSummary": "離島無鐵道：機場巴士／租車自駕至宮古島市區約 25～35 分",
+    "line": "宮古協榮／中央交通巴士／租車自駕",
+    "recommendedStations": [],
+    "aliases": [
+      "shimojishima",
+      "miyako",
+      "宮古島",
+      "下地島"
+    ]
+  }
+]

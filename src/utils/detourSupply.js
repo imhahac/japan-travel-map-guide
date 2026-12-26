@@ -5,7 +5,7 @@
  */
 
 import { calculateDistance } from './geo.js';
-import { spotMatchesContextScene } from './contextModes.js';
+import { isLateNightSpot } from './core/sceneMatchers.js';
 
 export const DEFAULT_MAX_DETOUR_METERS = 250;
 
@@ -69,7 +69,7 @@ export function findDetourSupplies(origin, hotel, allSpots = [], options = {}) {
       bestCvs = consider(bestCvs, { ...entry, kind: 'cvs', kindLabel: '🏪 超商' });
     } else if (s.category === '購物藥妝' && /藥妝|松本清|大國|札幌藥妝|唐吉訶德/.test(`${s.brand || ''} ${s.name || ''}`)) {
       bestDrug = consider(bestDrug, { ...entry, kind: 'drugstore', kindLabel: '💊 藥妝' });
-    } else if (spotMatchesContextScene(s, 'late_night') && s.category !== '便利商店') {
+    } else if (isLateNightSpot(s) && s.category !== '便利商店') {
       bestLate = consider(bestLate, { ...entry, kind: 'late_night', kindLabel: '🌙 宵夜' });
     }
   }

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { X, Calculator, BookOpen, Store, ExternalLink } from 'lucide-react';
+import { X, Calculator, BookOpen, Store, ExternalLink, ReceiptText } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 import {
   TAX_FREE_SOURCE_UPDATED,
@@ -273,6 +273,23 @@ export default function CurrencyTaxModal({
             <X size={16} />
           </button>
         </div>
+
+        {/* 手機與桌機共用：1 次直達退稅收據紀錄本 */}
+        {onOpenReceiptModal && (
+          <div className="taxfree-receipt-shortcut-row">
+            <button
+              type="button"
+              className="taxfree-receipt-shortcut-btn"
+              onClick={() => {
+                onOpenReceiptModal();
+              }}
+              aria-label="開啟退稅收據紀錄本"
+            >
+              <ReceiptText size={15} />
+              <span>退稅收據紀錄本{receiptsCount > 0 ? `（${receiptsCount} 筆）` : ''}</span>
+            </button>
+          </div>
+        )}
 
         {/* 頂部 3 分頁膠囊切換列 */}
         <div className="taxfree-tabs-bar" role="tablist" aria-label="匯率與退稅攻略分頁">

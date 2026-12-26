@@ -168,12 +168,12 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenCurrencyModal}
-              className="nav-phrase-btn"
+              className="nav-phrase-btn desktop-only"
               title="2026/11 日本新制退稅中心・匯率淨額試算與 0% 免手續費名店"
               aria-label="開啟日幣與退稅攻略中心"
             >
               <Calculator size={15} />
-              <span className="desktop-only">退稅／試算</span>
+              <span>退稅／試算</span>
             </button>
           )}
 
@@ -181,12 +181,12 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenReceiptModal}
-              className="nav-phrase-btn"
+              className="nav-phrase-btn desktop-only"
               title="2026/11 離境退稅收據紀錄本（追蹤待過海關核驗與退稅入帳）"
               aria-label="開啟退稅收據紀錄本"
             >
               <ReceiptText size={15} />
-              <span className="desktop-only">收據本</span>
+              <span>收據本</span>
               {receiptsCount > 0 && (
                 <span className="nav-fav-count">{receiptsCount}</span>
               )}
@@ -197,12 +197,12 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenPhrasebook}
-              className="nav-phrase-btn"
+              className="nav-phrase-btn desktop-only"
               title="100% 離線日語指差溝通卡（點餐／退稅／飯店寄放）"
               aria-label="開啟日語溝通卡"
             >
               <Languages size={15} />
-              <span className="desktop-only">日語卡</span>
+              <span>日語卡</span>
             </button>
           )}
 
@@ -210,7 +210,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onToggleFavoritesOnly}
-              className={`nav-fav-btn ${showFavoritesOnly ? 'active' : ''}`}
+              className={`nav-fav-btn desktop-only ${showFavoritesOnly ? 'active' : ''}`}
               aria-pressed={showFavoritesOnly}
               title={showFavoritesOnly ? '返回所有地標' : '查看已收藏地標'}
               aria-label="切換收藏清單"
@@ -220,7 +220,7 @@ export default function Navbar({
                 fill={showFavoritesOnly || favoritesCount > 0 ? (showFavoritesOnly ? '#ffffff' : '#e11d48') : 'none'}
                 color={showFavoritesOnly ? '#ffffff' : (favoritesCount > 0 ? '#e11d48' : 'currentColor')}
               />
-              <span className="desktop-only">收藏</span>
+              <span>收藏</span>
               {favoritesCount > 0 && (
                 <span className="nav-fav-count">{favoritesCount}</span>
               )}

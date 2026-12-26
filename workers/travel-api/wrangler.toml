@@ -1,0 +1,16 @@
+name = "japan-travel-map-api"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+account_id = "02671fd27d5ae23ed6316cc9f43cf113"
+
+[vars]
+DATA_BASE_URL = "https://japan-travel-map-guide.pages.dev"
+AIRPORTS_URL = "https://japan-travel-map-guide.pages.dev/data/airports.json"
+CACHE_TTL_SECONDS = "3600"
+
+# 原生 Cloudflare Workers Rate Limiting（選配：若帳戶方案啟用，解除註解即可生效）
+# [[ratelimits]]
+# name = "API_RATE_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 60, period = 60 }
+# 選配安全 Token：若欲強制 Bearer Token，請於 CF Secrets 設定 API_ACCESS_TOKEN

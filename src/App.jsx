@@ -6,6 +6,7 @@ import InteractiveMap from './components/InteractiveMap';
 import WelcomeExplorer from './components/WelcomeExplorer';
 import ResultsSidebar from './components/ResultsSidebar';
 import MobileOverlayControls from './components/MobileOverlayControls';
+import MobileBottomTabBar from './components/MobileBottomTabBar';
 import AppModals from './components/AppModals';
 import LivingHelperSheet from './components/LivingHelperSheet';
 
@@ -1239,7 +1240,31 @@ return (
             initialTab: 'calc'
           })
         }
+        onOpenReceiptModal={() => setIsReceiptModalOpen(true)}
         onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
+      />
+
+      <MobileBottomTabBar
+        activeTab={showFavoritesOnly ? 'favorites' : 'explore'}
+        favoritesCount={totalFavoritesCount}
+        receiptsCount={taxReceipts.length}
+        onSelectExplore={() => {
+          setShowFavoritesOnly(false);
+          setIsRouteMode(false);
+          setSelectedSpot(null);
+          setExternalPin(null);
+          setMobileDrawerSnap((prev) => (prev === 'full' ? 'half' : prev));
+        }}
+        onSelectFavorites={handleToggleFavoritesOnly}
+        onOpenCurrency={() =>
+          setCurrencyModal({
+            spotName: activeSelectedSpot?.name || '',
+            spotBrand: activeSelectedSpot?.brand || '',
+            initialTab: 'calc'
+          })
+        }
+        onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
+        onOpenHelper={() => setLivingHelperAnchor(selectedStation || activeSelectedSpot || userLocation || { name: '目前地圖區域' })}
       />
     </div>
     );

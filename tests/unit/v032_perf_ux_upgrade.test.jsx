@@ -44,7 +44,8 @@ describe('v0.3.2 Performance, URL Sync & Taxi Address Card Tests', () => {
     const filePath = path.resolve('public/data/search_lite.json');
     const sizeBytes = fs.statSync(filePath).size;
     const sizeKB = sizeBytes / 1024;
-    expect(sizeKB).toBeLessThan(3500);
+    // 收錄成長至 ~30,000 筆地標，總體積上限調整為 4000 KB（單筆仍維持 < 130 bytes/spot 高壓縮比）
+    expect(sizeKB).toBeLessThan(4000);
 
     const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     expect(raw.v).toBe(2);

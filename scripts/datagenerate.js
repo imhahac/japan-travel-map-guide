@@ -622,9 +622,146 @@ async function generate() {
   const searchLiteOut = path.join(publicDataDir, 'search_lite.json');
   fs.writeFileSync(searchLiteOut, JSON.stringify(searchLitePayload), 'utf8');
 
+  // Build Worker-safe mini-shards in public/data/api_grid/ (each cell <= ~400KB to respect 10ms CPU limit)
+  const apiGridDir = path.join(publicDataDir, 'api_grid');
+  if (fs.existsSync(apiGridDir)) {
+    fs.rmSync(apiGridDir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(apiGridDir, { recursive: true });
+
+  const byCell = new Map();
+  for (const spot of allSpots) {
+    // 0.15° lat (~16.7km) x 0.20° lng (~18km) mini-grid cell
+    const rLat = Math.floor(spot.lat / 0.15);
+    const rLng = Math.floor(spot.lng / 0.2);
+    const cellKey = `c_${rLat}_${rLng}`;
+    let bucket = byCell.get(cellKey);
+    if (!bucket) {
+      bucket = {
+        key: cellKey,
+        minLat: spot.lat,
+        maxLat: spot.lat,
+        minLng: spot.lng,
+        maxLng: spot.lng,
+        prefs: new Set(),
+        spots: []
+      };
+      byCell.set(cellKey, bucket);
+    }
+    bucket.minLat = Math.min(bucket.minLat, spot.lat);
+    bucket.maxLat = Math.max(bucket.maxLat, spot.lat);
+    bucket.minLng = Math.min(bucket.minLng, spot.lng);
+    bucket.maxLng = Math.max(bucket.maxLng, spot.lng);
+    if (spot.prefecture) bucket.prefs.add(spot.prefecture);
+    bucket.spots.push({
+      id: spot.id,
+      name: spot.name,
+      ...(spot.nameJa && spot.nameJa !== spot.name ? { nameJa: spot.nameJa } : {}),
+      category: spot.category,
+      ...(spot.subcategory ? { subcategory: spot.subcategory } : {}),
+      ...(spot.brand ? { brand: spot.brand } : {}),
+      ...(spot.cuisine ? { cuisine: spot.cuisine } : {}),
+      prefecture: spot.prefecture,
+      nearestStation: spot.nearestStation,
+      ...(Number.isFinite(spot.walkMinutes) ? { walkMinutes: spot.walkMinutes } : {}),
+      address: spot.address,
+      lat: Number(spot.lat.toFixed(5)),
+      lng: Number(spot.lng.toFixed(5)),
+      ...(spot.openingHours ? { openingHours: spot.openingHours } : {}),
+      ...(spot.phone ? { phone: spot.phone } : {}),
+      ...(spot.bookingUrl ? { bookingUrl: spot.bookingUrl } : {}),
+      ...(Array.isArray(spot.tags) && spot.tags.length > 0 ? { tags: spot.tags } : {})
+    });
+  }
+
+  const MAX_GRID_CELL_BYTES = 380 * 1024;
+  function splitCellIfOversized(key, spots, depth = 0) {
+    const payload = JSON.stringify(spots);
+    if (Buffer.byteLength(payload, 'utf8') <= MAX_GRID_CELL_BYTES || depth >= 4 || spots.length < 40) {
+      return [{ key, spots, payload }];
+    }
+    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+    for (const s of spots) {
+      if (s.lat < minLat) minLat = s.lat;
+      if (s.lat > maxLat) maxLat = s.lat;
+      if (s.lng < minLng) minLng = s.lng;
+      if (s.lng > maxLng) maxLng = s.lng;
+    }
+    const midLat = (minLat + maxLat) / 2;
+    const midLng = (minLng + maxLng) / 2;
+    const quads = [[], [], [], []];
+    for (const s of spots) {
+      const qi = (s.lat >= midLat ? 2 : 0) + (s.lng >= midLng ? 1 : 0);
+      quads[qi].push(s);
+    }
+    const nonEmpty = quads.filter((q) => q.length > 0);
+    if (nonEmpty.length <= 1) {
+      // Degenerate identical coords fallback: split by index halves
+      const half = Math.ceil(spots.length / 2);
+      return [
+        ...splitCellIfOversized(`${key}_a`, spots.slice(0, half), depth + 1),
+        ...splitCellIfOversized(`${key}_b`, spots.slice(half), depth + 1)
+      ];
+    }
+    const out = [];
+    quads.forEach((q, i) => {
+      if (q.length > 0) {
+        out.push(...splitCellIfOversized(`${key}_q${i}`, q, depth + 1));
+      }
+    });
+    return out;
+  }
+
+  const gridManifestCells = [];
+  let maxGridKB = 0;
+  for (const [key, bucket] of byCell.entries()) {
+    const parts = splitCellIfOversized(key, bucket.spots, 0);
+    for (const part of parts) {
+      const fileName = `${part.key}.json`;
+      const filePath = path.join(apiGridDir, fileName);
+      fs.writeFileSync(filePath, part.payload, 'utf8');
+      const sizeKB = Buffer.byteLength(part.payload, 'utf8') / 1024;
+      if (sizeKB > maxGridKB) maxGridKB = sizeKB;
+      let pMinLat = Infinity, pMaxLat = -Infinity, pMinLng = Infinity, pMaxLng = -Infinity;
+      const pPrefs = new Set();
+      for (const s of part.spots) {
+        if (s.lat < pMinLat) pMinLat = s.lat;
+        if (s.lat > pMaxLat) pMaxLat = s.lat;
+        if (s.lng < pMinLng) pMinLng = s.lng;
+        if (s.lng > pMaxLng) pMaxLng = s.lng;
+        if (s.prefecture) pPrefs.add(s.prefecture);
+      }
+      gridManifestCells.push({
+        k: part.key,
+        f: fileName,
+        n: part.spots.length,
+        b: [
+          Number(pMinLat.toFixed(4)),
+          Number(pMinLng.toFixed(4)),
+          Number(pMaxLat.toFixed(4)),
+          Number(pMaxLng.toFixed(4))
+        ],
+        p: Array.from(pPrefs)
+      });
+    }
+  }
+  fs.writeFileSync(
+    path.join(apiGridDir, 'manifest.json'),
+    JSON.stringify({ v: 1, totalCells: gridManifestCells.length, maxCellKB: Number(maxGridKB.toFixed(1)), cells: gridManifestCells }),
+    'utf8'
+  );
+
+  // Copy airports.json to public/data/ for Worker REST API & MCP Streamable HTTP
+  const srcAirportsPath = path.join(outputDir, 'airports.json');
+  const pubAirportsPath = path.join(publicDataDir, 'airports.json');
+  if (fs.existsSync(srcAirportsPath)) {
+    fs.copyFileSync(srcAirportsPath, pubAirportsPath);
+  }
+
   console.log(`📦 Generated public/data sharded assets:
   - meta_index.json: ${(fs.statSync(metaOut).size / 1024).toFixed(1)} KB
   - search_lite.json: ${(fs.statSync(searchLiteOut).size / 1024).toFixed(1)} KB
+  - api_grid mini-shards: ${gridManifestCells.length} cells (max ${maxGridKB.toFixed(1)} KB)
   - 8 shards in public/data/shards/: ${JSON.stringify(shardCounts)}`);
 
   console.log(`✅ Data generation complete! Saved:

@@ -27,7 +27,10 @@ export default function MobileOverlayControls({
 }) {
   const [failedUrl, setFailedUrl] = useState('');
   const safeImageUrl = selectedSpot ? sanitizeHttpUrl(selectedSpot.imageUrl) : '';
-  const showThumbImg = Boolean(safeImageUrl) && failedUrl !== safeImageUrl;
+  const showThumbImg =
+    Boolean(safeImageUrl) &&
+    !/images\.unsplash\.com/i.test(safeImageUrl) &&
+    failedUrl !== safeImageUrl;
   const hasQuickAnchor = Boolean(selectedStation || isNearbyMode);
 
   return (

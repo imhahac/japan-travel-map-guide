@@ -1,0 +1,592 @@
+/* ==========================================================================
+   Mobile v2: 旅途中「好查・好導航」單手 App 級 UI/UX 規範 (≤ 860px)
+   統一垂直堆疊像素表（皆含 safe-area-inset-bottom）：
+     - Bottom Tab Bar: 56px (bottom: 0, z-index: 1040)
+     - Drawer Peek Handle: 58px (bottom: 56px, z-index: 1000)
+     - MapLibre Attribution: bottom: 118px
+     - Preview Card / Floating Actions: bottom: 122px (z-index: 1020)
+     - Toast: bottom: 190px (z-index: 1200)
+     - Filter Sheet / Helper Sheet / Modals: z-index: 1150
+   ========================================================================== */
+
+.mobile-only {
+  display: none !important;
+}
+
+.taxfree-receipt-shortcut-row {
+  padding: 0.45rem 1rem 0;
+}
+
+.taxfree-receipt-shortcut-btn {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary-text, #1d4ed8);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 48px;
+    --mobile-nav-h: 56px;
+    --mobile-peek-h: 58px;
+    --mobile-safe-b: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-only {
+    display: flex !important;
+  }
+
+  /* 1. 極簡頂部 Navbar (48px: 僅留標題 + 深淺色) */
+  .navbar {
+    height: var(--header-height) !important;
+    padding: 0 0.75rem !important;
+  }
+
+  /* 2. 原生 App 感 5 格底部導覽列 (56px + safe-area) */
+  .mobile-bottom-tab-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--mobile-nav-h) + var(--mobile-safe-b));
+    padding: 0 0.25rem var(--mobile-safe-b);
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    z-index: 1040;
+  }
+
+  .mobile-tab-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    height: 100%;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .mobile-tab-item.active {
+    color: var(--primary-text, #00489d);
+  }
+
+  .mobile-tab-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mobile-tab-badge {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-tab-badge.is-blue {
+    background: #2563eb;
+  }
+
+  /* 3. Bottom Sheet 抽屜重新對齊於 Tab Bar 上方 */
+  .sidebar {
+    bottom: 0 !important;
+    height: calc(88dvh - var(--mobile-nav-h)) !important;
+    max-height: calc(88dvh - var(--mobile-nav-h)) !important;
+    padding-bottom: calc(var(--mobile-nav-h) + var(--mobile-safe-b));
+    box-sizing: border-box;
+    border-radius: 20px 20px 0 0 !important;
+  }
+
+  .sidebar.collapsed,
+  .sidebar.snap-peek {
+    transform: translateY(calc(100% - var(--mobile-peek-h) - var(--mobile-nav-h) - var(--mobile-safe-b))) !important;
+  }
+
+  .sidebar.snap-half {
+    transform: translateY(34dvh) !important;
+  }
+
+  .sidebar.snap-half .cards-scroll-container {
+    padding-bottom: calc(38dvh + var(--mobile-nav-h) + var(--mobile-safe-b)) !important;
+  }
+
+  .sidebar.snap-full {
+    transform: translateY(0) !important;
+  }
+
+  .mobile-drawer-header-bar {
+    min-height: var(--mobile-peek-h) !important;
+    padding: 0.4rem 1rem 0.5rem !important;
+  }
+
+  /* 4. 修正浮動控制列改垂直堆疊（絕不再橫向擠爆！） */
+  .mobile-floating-controls {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    bottom: calc(var(--mobile-nav-h) + var(--mobile-peek-h) + 10px + var(--mobile-safe-b)) !important;
+    z-index: 1020 !important;
+    width: calc(100% - 1rem);
+  }
+
+  .mobile-floating-controls.snap-half {
+    bottom: calc(54dvh - var(--mobile-nav-h) + 10px + var(--mobile-safe-b)) !important;
+  }
+
+  .mobile-spot-preview-card {
+    bottom: calc(var(--mobile-nav-h) + var(--mobile-peek-h) + 8px + var(--mobile-safe-b)) !important;
+    z-index: 1020 !important;
+  }
+
+  .map-toast {
+    bottom: calc(var(--mobile-nav-h) + var(--mobile-peek-h) + 114px + var(--mobile-safe-b)) !important;
+    z-index: 1200 !important;
+  }
+
+  .maplibregl-ctrl-bottom-right,
+  .maplibregl-ctrl-bottom-left {
+    bottom: calc(var(--mobile-nav-h) + var(--mobile-peek-h) + 2px + var(--mobile-safe-b)) !important;
+  }
+
+  /* 5. 右側地圖工具縮為清爽單排 3 顆（定位 / 圖層 / 更多） */
+  .map-floating-panel {
+    top: 6.4rem !important;
+    right: 0.65rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.45rem !important;
+  }
+
+  .map-floating-panel .map-control-btn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .map-more-popover {
+    position: absolute;
+    top: 0;
+    right: 52px;
+    min-width: 170px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 1120;
+  }
+
+  .map-more-popover button {
+    width: 100%;
+    min-height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 0 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  /* 6. 清單頂部「1 行快查列」 + Bottom Sheet 篩選抽屜 */
+  .sidebar-header {
+    padding: 0.45rem 0.7rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .mobile-compact-quick-row {
+    display: flex !important;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .mobile-quick-chip {
+    flex: 1;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mobile-quick-chip.active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+
+  .mobile-quick-chip.has-count {
+    border-color: var(--primary, #00489d);
+    color: var(--primary-text, #00489d);
+    background: var(--primary-light);
+  }
+
+  .mobile-filter-sheet-backdrop {
+    align-items: flex-end !important;
+    z-index: 1150 !important;
+  }
+
+  .mobile-filter-sheet {
+    width: 100%;
+    max-height: 82dvh;
+    background: var(--bg-card);
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.25);
+  }
+
+  .mobile-filter-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-filter-sheet-header h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .mobile-filter-close-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-filter-sheet-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .mobile-filter-sheet-footer {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem calc(0.75rem + var(--mobile-safe-b));
+    border-top: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+
+  .mobile-sheet-clear-btn {
+    min-height: 46px !important;
+    padding: 0 1.1rem !important;
+    flex: 0 0 auto;
+  }
+
+  .mobile-sheet-apply-btn {
+    min-height: 46px !important;
+    flex: 1;
+    justify-content: center !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* 7. 手機 SpotCard 導航導向大改版（隱藏 Unsplash 假圖，保留 5,226 真實照片，按鈕 >= 44px） */
+  .spot-card {
+    position: relative !important;
+    flex-direction: column !important;
+    padding: 0.75rem 0.8rem 0.7rem 0.95rem !important;
+    gap: 0.5rem !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+  }
+
+  .spot-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--primary, #00489d);
+  }
+
+  .spot-card[data-cat="美食餐廳"]::before { background: #ea580c; }
+  .spot-card[data-cat="Tabelog名店"]::before { background: #b45309; }
+  .spot-card[data-cat="米其林餐廳"]::before { background: #991b1b; }
+  .spot-card[data-cat="購物藥妝"]::before { background: #7c3aed; }
+  .spot-card[data-cat="便利商店"]::before { background: #16a34a; }
+
+  .spot-card.no-real-photo .card-image-box {
+    display: none !important;
+  }
+
+  .mobile-card-top-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+
+  .mobile-card-top-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .mobile-badge-brand,
+  .mobile-badge-cuisine,
+  .mobile-badge-price {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .mobile-badge-brand {
+    background: var(--primary-light);
+    color: var(--primary-text, #00489d);
+  }
+
+  .mobile-badge-cuisine {
+    background: rgba(234, 88, 12, 0.12);
+    color: #c2410c;
+  }
+
+  [data-theme="dark"] .mobile-badge-cuisine {
+    background: rgba(251, 146, 60, 0.2);
+    color: #fdba74;
+  }
+
+  .mobile-badge-price {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+  }
+
+  .spot-card.has-real-photo {
+    display: grid !important;
+    grid-template-columns: 1fr 64px !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 0.4rem 0.65rem !important;
+  }
+
+  .spot-card.has-real-photo .card-image-box {
+    grid-column: 2;
+    grid-row: 2;
+    width: 64px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    border-radius: 10px !important;
+    align-self: start;
+  }
+
+  .spot-card.has-real-photo .card-image-box .card-top-right-btns,
+  .spot-card.has-real-photo .card-image-box .card-top-badges {
+    display: none !important;
+  }
+
+  .spot-card.has-real-photo .card-body {
+    display: contents !important;
+  }
+
+  .spot-card.has-real-photo .card-body > .mobile-card-top-row {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .spot-card.has-real-photo .card-body > :not(.card-actions):not(.mobile-card-top-row) {
+    grid-column: 1;
+  }
+
+  .spot-card.has-real-photo .card-actions {
+    grid-column: 1 / -1;
+  }
+
+  .card-body {
+    min-height: 0 !important;
+    width: 100%;
+    gap: 0.3rem !important;
+  }
+
+  .card-title {
+    font-size: 0.96rem !important;
+    line-height: 1.3 !important;
+    padding-right: 0;
+  }
+
+  .mobile-inline-fav-btn {
+    position: static !important;
+    flex-shrink: 0;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    background: var(--bg-page) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+  }
+
+  .inspector-circle-empty {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    background: var(--bg-page);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin: 0.25rem 0;
+  }
+
+  .card-actions {
+    display: flex !important;
+    gap: 0.5rem !important;
+    width: 100%;
+    margin-top: 0.15rem !important;
+  }
+
+  .card-actions .btn-action {
+    min-height: 44px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    justify-content: center !important;
+  }
+
+  .card-actions .btn-action:first-child {
+    flex: 1.65;
+  }
+
+  .card-actions .btn-action:nth-child(2) {
+    flex: 1;
+  }
+
+  /* 8. Modal 與 Sheet z-index 永遠高於底部 Tab Bar */
+  .modal-backdrop,
+  .collections-modal-backdrop,
+  .taxi-modal-backdrop,
+  .embed-modal-backdrop,
+  .phrasebook-modal-backdrop {
+    z-index: 1150 !important;
+  }
+
+  .living-helper-backdrop {
+    z-index: 1160 !important;
+  }
+
+  /* 9. SpotInspector 手機專屬：固定 3 大動作 + 3 分頁 */
+  .inspector-mobile-sticky-bar {
+    flex-direction: column !important;
+    gap: 0.45rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg-card);
+    padding: 0.4rem 0 0.45rem;
+    border-bottom: 1px solid var(--border);
+    margin: 0.25rem 0 0.4rem;
+  }
+
+  .inspector-mobile-quick-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .inspector-mobile-quick-actions .btn-action {
+    min-height: 44px !important;
+    justify-content: center !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+  }
+
+  .inspector-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3rem;
+    background: var(--bg-page);
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .inspector-mobile-tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    min-height: 36px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .inspector-mobile-tab-btn.active {
+    background: var(--bg-card);
+    color: var(--primary-text, #00489d);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .inspector-card[data-mobile-tab="info"] .inspector-sec-circle,
+  .inspector-card[data-mobile-tab="info"] .inspector-sec-notes,
+  .inspector-card[data-mobile-tab="circle"] .inspector-sec-info,
+  .inspector-card[data-mobile-tab="circle"] .inspector-sec-notes,
+  .inspector-card[data-mobile-tab="notes"] .inspector-sec-info,
+  .inspector-card[data-mobile-tab="notes"] .inspector-sec-circle {
+    display: none !important;
+  }
+}
