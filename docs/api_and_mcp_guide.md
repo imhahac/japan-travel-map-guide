@@ -1,17 +1,31 @@
 # REST API 與 MCP（Model Context Protocol）串接指南
 
-本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`29,986`** 處日本地標、**`988`** 座實體車站與 **`33`** 座台灣直飛日本機場。
+本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`30,007`** 處日本地標、**`988`** 座實體車站與 **`33`** 座台灣直飛日本機場。
 
 ---
 
-## 一、遠端 REST API + Streamable HTTP MCP（Cloudflare Worker）
+## 一、遠端 REST API + Streamable HTTP MCP（Cloudflare Worker，已上線）
+
+- **正式網址**：`https://japan-travel-map-api.imhahac.workers.dev`
+- **健康檢查**：`GET https://japan-travel-map-api.imhahac.workers.dev/api/v1/health`
+- **OpenAPI 規格**：`GET https://japan-travel-map-api.imhahac.workers.dev/openapi.json`
+- **遠端 MCP 端點**：`POST https://japan-travel-map-api.imhahac.workers.dev/mcp`
 
 位於 [`workers/travel-api/`](file:///workspaces/japan-travel-map-guide/workers/travel-api/)，採用 **`api_grid` 迷你分片 + Isolate 記憶體快取 + `cf.cacheTtl`**，避開 Cloudflare Worker 免費版 `10ms` CPU 上限與 `caches.default` 子網域限制。
 
-### 部署方式
-1. 設定 GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。
-2. 透過 [`.github/workflows/deploy_travel_api.yml`](file:///workspaces/japan-travel-map-guide/.github/workflows/deploy_travel_api.yml) 自動部署（或本機執行 `cd workers/travel-api && npx wrangler deploy`）。
-3. 確認健康檢查：`GET https://<worker-url>/api/v1/health`、`GET https://<worker-url>/openapi.json`。
+### 自動部署方式
+已設定 GitHub Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），推送至 `main` 且變更涵蓋 `workers/travel-api/**`、`src/utils/core/**` 或 `.github/workflows/deploy_travel_api.yml` 時會自動執行 [`.github/workflows/deploy_travel_api.yml`](file:///workspaces/japan-travel-map-guide/.github/workflows/deploy_travel_api.yml) 部署（亦可手動 `workflow_dispatch` 觸發）。
+
+### 遠端 HTTP MCP 串接範例（支援 Streamable HTTP 之客戶端）
+```json
+{
+  "mcpServers": {
+    "japan-travel-map-remote": {
+      "url": "https://japan-travel-map-api.imhahac.workers.dev/mcp"
+    }
+  }
+}
+```
 
 ### REST 端點清單
 - `GET /api/v1/health`

@@ -242,27 +242,6 @@
     ]
   },
   {
-    "tabelogId": "13259485",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1303/A130301/13259485/",
-    "nameJa": "末冨",
-    "nameEn": "Suetomi",
-    "subcategory": "Award 銀賞",
-    "brand": "Award 銀賞",
-    "genre": "日本料理",
-    "areaText": "東京都 渋谷区",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/award2026/award_restaurants/restaurants_thumb/13259485_thumb-b505bf81d8.jpg",
-    "tags": [
-      "Award 銀賞",
-      "日本料理",
-      "兼獲百名店",
-      "百名店・日本料理"
-    ],
-    "hyakuGenres": [
-      "百名店・日本料理"
-    ]
-  },
-  {
     "tabelogId": "6012382",
     "tabelogUrl": "https://tabelog.com/yamagata/A0602/A060202/6012382/",
     "nameJa": "Stanza della SINCERITA",
@@ -461,48 +440,6 @@
     ]
   },
   {
-    "tabelogId": "13032283",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1301/A130103/13032283/",
-    "nameJa": "青空",
-    "nameEn": "Harutaka",
-    "subcategory": "Award 銀賞",
-    "brand": "Award 銀賞",
-    "genre": "寿司",
-    "areaText": "東京都 新橋駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/award2026/award_restaurants/restaurants_thumb/13032283_thumb-c8be1508a5.jpg",
-    "tags": [
-      "Award 銀賞",
-      "寿司",
-      "兼獲百名店",
-      "百名店・壽司"
-    ],
-    "hyakuGenres": [
-      "百名店・壽司"
-    ]
-  },
-  {
-    "tabelogId": "13001215",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1306/A130601/13001215/",
-    "nameJa": "樋口",
-    "nameEn": "Higuchi",
-    "subcategory": "Award 銅賞",
-    "brand": "Award 銅賞",
-    "genre": "日本料理",
-    "areaText": "東京都 北参道駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/award2026/award_restaurants/restaurants_thumb/13001215_thumb-dd5ae49868.jpg",
-    "tags": [
-      "Award 銅賞",
-      "日本料理",
-      "兼獲百名店",
-      "百名店・日本料理"
-    ],
-    "hyakuGenres": [
-      "百名店・日本料理"
-    ]
-  },
-  {
     "tabelogId": "23071169",
     "tabelogUrl": "https://tabelog.com/aichi/A2301/A230103/23071169/",
     "nameJa": "土方",
@@ -576,27 +513,6 @@
     "areaText": "鹿児島県 霧島市",
     "prefecture": "鹿兒島縣",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/award2026/award_restaurants/restaurants_thumb/46001299_thumb-2e23a23d92.jpg",
-    "tags": [
-      "Award 銅賞",
-      "日本料理",
-      "兼獲百名店",
-      "百名店・日本料理"
-    ],
-    "hyakuGenres": [
-      "百名店・日本料理"
-    ]
-  },
-  {
-    "tabelogId": "13240181",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1309/A130905/13240181/",
-    "nameJa": "森ふじ",
-    "nameEn": "Morifuji",
-    "subcategory": "Award 銅賞",
-    "brand": "Award 銅賞",
-    "genre": "日本料理",
-    "areaText": "東京都 牛込神楽坂駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/award2026/award_restaurants/restaurants_thumb/13240181_thumb-0ad8cee6ba.jpg",
     "tags": [
       "Award 銅賞",
       "日本料理",
@@ -689,101 +605,6 @@
     ],
     "hyakuGenres": [
       "百名店・法式料理"
-    ]
-  },
-  {
-    "tabelogId": "11000140",
-    "tabelogUrl": "https://tabelog.com/saitama/A1102/A110203/11000140/",
-    "nameJa": "ラー麺専門店 こしがや",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "埼玉県 越谷駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_saitama/11000140-a8d81de0aa.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
-    "tabelogId": "11045493",
-    "tabelogUrl": "https://tabelog.com/saitama/A1106/A110603/11045493/",
-    "nameJa": "中華そば専門 とんちぼ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "埼玉県 高麗駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_saitama/11045493-2ae07c2f63.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
-    "tabelogId": "11059396",
-    "tabelogUrl": "https://tabelog.com/saitama/A1101/A110103/11059396/",
-    "nameJa": "セキレイ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "埼玉県 七里駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_saitama/11059396-fa1cd7831f.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
-    "tabelogId": "11053391",
-    "tabelogUrl": "https://tabelog.com/saitama/A1102/A110203/11053391/",
-    "nameJa": "中華そば 十目一八食堂",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "埼玉県 大袋駅",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_saitama/11053391-3ec473182a.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
-    "tabelogId": "11040851",
-    "tabelogUrl": "https://tabelog.com/saitama/A1103/A110303/11040851/",
-    "nameJa": "寿製麺 よしかわ 川越店",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "埼玉県 川越市",
-    "prefecture": "埼玉縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_saitama/11040851-176aa8b2da.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
     ]
   },
   {
@@ -958,25 +779,6 @@
     ]
   },
   {
-    "tabelogId": "9011436",
-    "tabelogUrl": "https://tabelog.com/tochigi/A0905/A090501/9011436/",
-    "nameJa": "手打 焔",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "拉麵",
-    "areaText": "栃木県 那須塩原市",
-    "prefecture": "栃木縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/ramen_east/9011436-25640fef4b.jpg",
-    "tags": [
-      "百名店",
-      "百名店・拉麵"
-    ],
-    "hyakuGenres": [
-      "百名店・拉麵"
-    ]
-  },
-  {
     "tabelogId": "7000009",
     "tabelogUrl": "https://tabelog.com/fukushima/A0706/A070601/7000009/",
     "nameJa": "食堂 はせ川",
@@ -996,177 +798,6 @@
     ]
   },
   {
-    "tabelogId": "20023715",
-    "tabelogUrl": "https://tabelog.com/nagano/A2003/A200301/20023715/",
-    "nameJa": "鳥嵩",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "長野県 北佐久郡軽井沢町",
-    "prefecture": "長野縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/20023715-4c0623ff73.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "14093374",
-    "tabelogUrl": "https://tabelog.com/kanagawa/A1401/A140102/14093374/",
-    "nameJa": "焼鳥 感呼鶏",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "神奈川県 桜木町駅",
-    "prefecture": "神奈川縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/14093374-97b56e5997.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13001520",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1301/A130103/13001520/",
-    "nameJa": "三政",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 新橋駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13001520-d86fd1763d.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13232545",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1307/A130701/13232545/",
-    "nameJa": "焼鶏 ひらこ",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 乃木坂駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13232545-9853285826.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13247688",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1316/A131602/13247688/",
-    "nameJa": "やきとり 陽火",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 白金高輪駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13247688-fb04502d9f.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13322934",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1303/A130302/13322934/",
-    "nameJa": "ひき田",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 恵比寿駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13322934-260c322c2f.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "10014200",
-    "tabelogUrl": "https://tabelog.com/gunma/A1001/A100102/10014200/",
-    "nameJa": "焼鳥 コの字",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "群馬県 高崎市",
-    "prefecture": "群馬縣",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/10014200-b2d9ef59c8.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13130757",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1317/A131711/13130757/",
-    "nameJa": "焼鳥 うの",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 奥沢駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13130757-56964ca752.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13026017",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1312/A131201/13026017/",
-    "nameJa": "とり喜",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 錦糸町駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13026017-be93ae473f.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
     "tabelogId": "13255846",
     "tabelogUrl": "https://tabelog.com/tokyo/A1307/A130704/13255846/",
     "nameJa": "おみ乃 神谷町",
@@ -1177,44 +808,6 @@
     "areaText": "東京都 神谷町駅",
     "prefecture": "東京都",
     "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13255846-e6e9242b13.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13225479",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1309/A130905/13225479/",
-    "nameJa": "焼き鳥 峠",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 牛込神楽坂駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13225479-796105890b.jpg",
-    "tags": [
-      "百名店",
-      "百名店・燒鳥・串燒"
-    ],
-    "hyakuGenres": [
-      "百名店・燒鳥・串燒"
-    ]
-  },
-  {
-    "tabelogId": "13293712",
-    "tabelogUrl": "https://tabelog.com/tokyo/A1302/A130202/13293712/",
-    "nameJa": "炭焼 TORI8",
-    "nameEn": "",
-    "subcategory": "百名店",
-    "brand": "百名店",
-    "genre": "燒鳥・串燒",
-    "areaText": "東京都 日本橋駅",
-    "prefecture": "東京都",
-    "imageUrl": "https://award-cdn.tabelog.com/images/app/assets/images/hyakumeiten2026/restaurants/yakitori_east/13293712-74155fc590.jpg",
     "tags": [
       "百名店",
       "百名店・燒鳥・串燒"

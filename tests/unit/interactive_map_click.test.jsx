@@ -101,6 +101,12 @@ vi.mock('maplibre-gl', () => {
     getCanvas() {
       return this.canvas;
     }
+    getContainer() {
+      return { querySelector: () => null };
+    }
+    addControl() {
+      return this;
+    }
     flyTo() {}
     easeTo() {}
     fitBounds() {}
@@ -108,11 +114,18 @@ vi.mock('maplibre-gl', () => {
     remove() {}
   }
 
+  class MockAttributionControl {
+    constructor(opts) {
+      this.opts = opts;
+    }
+  }
+
   return {
     Map: MockMap,
     Popup: MockPopup,
     Marker: MockMarker,
     LngLatBounds: MockLngLatBounds,
+    AttributionControl: MockAttributionControl,
     setWorkerUrl: vi.fn()
   };
 });
