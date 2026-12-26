@@ -735,8 +735,12 @@
 .currency-pill-group {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.currency-toggles-row > .currency-pill-group {
   flex: 1 1 200px;
-  gap: 0.35rem;
 }
 
 .currency-result-cards {

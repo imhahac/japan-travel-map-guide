@@ -189,12 +189,14 @@ export default function TaxRefundCalcTab({
         );
       })()}
 
-        <div className="currency-pill-group" role="group" aria-label="快速金額預設">
+      <div className="fx-quick-tools-bar">
+        <div className="fx-preset-row" role="group" aria-label="快速金額預設">
+          <span className="fx-preset-label">快速金額</span>
           {[1000, 3000, 5500, 10000, 30000].map((preset) => (
             <button
               key={preset}
               type="button"
-              className={`chip-mini-btn ${Number(jpyInput) === preset ? 'active' : ''}`}
+              className={`chip-mini-btn fx-preset-chip ${Number(jpyInput) === preset ? 'active' : ''}`}
               onClick={() => onChangeJpyInput(String(preset))}
             >
               ¥{preset >= 10000 ? `${preset / 10000}萬` : preset.toLocaleString()}
@@ -202,16 +204,15 @@ export default function TaxRefundCalcTab({
           ))}
         </div>
 
-        <div className="currency-field fx-inverse-helper">
-          <span>
-            反向換算：輸入 {currencyLabel} → 自動帶入日圓（參考中價，實際入帳以發卡行／退稅平台為準）
-          </span>
+        <label className="fx-inverse-inline">
+          <span className="fx-inverse-label">{currencyLabel} → JPY</span>
           <input
             type="number"
             min="0"
             step="100"
-            placeholder={`輸入 ${currencyLabel}（例：1000）`}
+            placeholder={`反向輸入 ${currencyLabel}`}
             aria-label={`由 ${currencyLabel} 反向換算為日圓`}
+            title="依參考中價反向換算，實際入帳以發卡行／退稅平台為準"
             onChange={(e) => {
               const localVal = Number(e.target.value);
               const rate = Number(fxRateInput);
@@ -220,7 +221,8 @@ export default function TaxRefundCalcTab({
               }
             }}
           />
-        </div>
+        </label>
+      </div>
 
       <div className="currency-toggles-row">
         <div className="currency-pill-group">

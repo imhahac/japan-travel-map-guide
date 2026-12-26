@@ -86,6 +86,11 @@ test.describe('Japan Travel Map Guide - Real Browser E2E', () => {
     // Open CurrencyTaxModal (2026/11 退稅中心三合一) via mobile bottom tab bar
     await page.locator('.mobile-bottom-tab-bar button[aria-label="開啟日幣與退稅攻略中心"]').click();
     await expect(page.locator('.currency-modal-card')).toBeVisible();
+    // Guard against flex-basis:200px vertical stretching regression on preset & payout buttons
+    const presetBox = await page.locator('.fx-preset-chip').first().boundingBox();
+    expect(presetBox?.height || 999).toBeLessThan(56);
+    const payoutBox = await page.locator('button:has-text("JCB / Master")').boundingBox();
+    expect(payoutBox?.height || 999).toBeLessThan(56);
     await page.locator('.currency-modal-card input[type="number"]').first().fill('5500');
     await expect(page.locator('.taxfree-ok')).toBeVisible();
     await page.getByRole('tab', { name: /系統與避坑 Tips/ }).click();

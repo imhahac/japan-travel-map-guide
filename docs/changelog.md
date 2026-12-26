@@ -12,6 +12,10 @@
   - `Tabelog名店`：`4,444` → **`4,475`**（Award 金 `38` / 銀 `116` / 銅 `424` / 百名店 **`3,897`**），`tabelog_pending.json` `2,814` → **`2,783`**（尚餘 `2,575` 筆未查待 `GAS_WEBHOOK_URL` + `WEBHOOK_SECRET` 接續）。
   - 全站達 **`30,038`** 筆地標、`api_grid` 自動四分熱區為 **`785` 格（最大 `376.6 KB`）**、`search_lite.json` `3560.8 KB`；`src/data/tabelog_osm_index.json` 已納入 `.gitignore`。
 
+### 🎨 退稅試算器排版急修 (`TaxRefundCalcTab.jsx`、`modals_tools.css`、`commercial_polish.css`)
+- **根治按鈕垂直拉成 200px 長條 Bug**：原先 `.currency-pill-group` 在直向 `flex-direction: column` 容器（`.taxfree-tab-panel`／`.currency-field`）內套用 `flex: 1 1 200px`，導致「快速金額預設鍵」與「離境領款方式」按鈕高度被撐至 `200px`；已將 `flex: 1 1 200px` 限縮至橫向 `.currency-toggles-row > .currency-pill-group`，並將「快速金額」與「TWD → JPY 反向換算」整合為緊湊單列 `.fx-quick-tools-bar`。
+- 於 [e2e/app.spec.js](file:///workspaces/japan-travel-map-guide/e2e/app.spec.js) 加入按鈕高度 `< 56px` 幾何斷言防回歸。
+
 ## [v0.5.0] - 2026-12-26（商業級三角度審查 Plan v4 落地・30,007 地標・988 車站・33 直飛機場・API/MCP 10 工具）
 
 ### 🏆 商業級全面審查與升級（Plan v4，`fce3871`＋`30647d7`）

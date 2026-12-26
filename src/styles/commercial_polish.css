@@ -544,8 +544,83 @@ select:focus-visible {
   line-height: 1.45;
 }
 
-.fx-inverse-helper {
-  margin-top: 0.35rem;
+.fx-quick-tools-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.fx-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+}
+
+.fx-preset-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-right: 0.1rem;
+}
+
+.fx-preset-chip {
+  height: 30px;
+  padding: 0 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-inverse-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+}
+
+.fx-inverse-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fx-inverse-inline input {
+  width: 128px;
+  height: 30px;
+  padding: 0 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .fx-inverse-inline {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fx-inverse-inline input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+  }
+
+  .fx-preset-chip {
+    min-height: 36px;
+    padding: 0 0.7rem;
+  }
 }
 
 /* Tablet 861px-1100px narrow sidebar ergonomics */
