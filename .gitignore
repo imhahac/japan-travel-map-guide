@@ -36,6 +36,7 @@ blob-report/
 店舗一覧.html
 店舗一覧_files/
 
-# Cloud sync duplicate conflict files in generated api_grid shards
-public/data/api_grid/* [0-9].json
+# Cloud sync duplicate conflict files in generated data & shards
+public/data/**/* [0-9].json
+src/data/* [0-9].json
 src/data/tabelog_osm_index.json

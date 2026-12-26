@@ -10,6 +10,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import { formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { calculateDistance } from '../core/geo.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -71,12 +72,17 @@ async function queryStationBox(centerLat, centerLng, maxPerStation = 6) {
 export async function crawlSevenElevenStationCircle(stationsList = [], options = {}) {
   const {
     airportsList = [],
+    formatStationsList = null,
     maxPerStation = 6,
     maxRadiusMeters = 1200,
+    airportRadiusMeters = Math.max(maxRadiusMeters, 1500),
     concurrency = 5,
     forceBenchmark = Boolean(process.env.VITEST),
     verbose = true
   } = options;
+  const referenceStations = Array.isArray(formatStationsList) && formatStationsList.length > 0
+    ? formatStationsList
+    : stationsList;
 
   if (forceBenchmark) {
     return SEVEN_ELEVEN_BENCHMARK_STORES.map((item) =>
@@ -93,12 +99,12 @@ export async function crawlSevenElevenStationCircle(stationsList = [], options =
   }
 
   const anchors = [
-    ...(stationsList || []),
-    ...(airportsList || [])
+    ...(stationsList || []).map((a) => ({ ...a, _radius: maxRadiusMeters })),
+    ...(airportsList || []).map((a) => ({ ...a, _radius: airportRadiusMeters }))
   ].filter((a) => a && Number.isFinite(Number(a.lat)) && Number.isFinite(Number(a.lng)));
 
   if (verbose) {
-    console.log(`🚀 [7-Eleven] 開始掃描全日本 ${anchors.length} 座車站／機場 1.2km 生活圈門市...`);
+    console.log(`🚀 [7-Eleven] 開始掃描全日本 ${anchors.length} 座車站／機場（站圈 ${maxRadiusMeters}m / 機場 ${airportRadiusMeters}m）門市...`);
   }
 
   const hitById = new Map();
@@ -111,20 +117,20 @@ export async function crawlSevenElevenStationCircle(stationsList = [], options =
         const aLat = Number(anchor.lat);
         const aLng = Number(anchor.lng);
         const hits = await queryStationBox(aLat, aLng, maxPerStation);
-        return { aLat, aLng, hits };
+        return { aLat, aLng, hits, radius: anchor._radius };
       })
     );
 
     for (const r of results) {
       if (r.status !== 'fulfilled') continue;
-      const { aLat, aLng, hits } = r.value;
+      const { aLat, aLng, hits, radius } = r.value;
       for (const h of hits) {
         const f = h.fields || {};
         const lat = parseFloat(f.lat_en);
         const lng = parseFloat(f.lon_en);
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
         if (lat < 24 || lat > 46 || lng < 122 || lng > 146) continue;
-        if (calculateDistance(aLat, aLng, lat, lng) > maxRadiusMeters) continue;
+        if (calculateDistance(aLat, aLng, lat, lng) > radius) continue;
         const kyoId = String(f.kyo_id || h.id || '');
         if (!kyoId || hitById.has(kyoId)) continue;
         hitById.set(kyoId, { kyoId, fields: f, lat, lng });
@@ -178,7 +184,7 @@ export async function crawlSevenElevenStationCircle(stationsList = [], options =
         '車站補給圈'
       ],
       notes: `${displayName}，郵遞區號：${fields.zip_code || ''}，電話：${phone || '無'}。`
-    }, stationsList);
+    }, referenceStations);
 
     if (spot) spots.push(spot);
   }
@@ -192,19 +198,53 @@ export async function crawlSevenElevenStationCircle(stationsList = [], options =
 }
 
 async function run() {
+  const args = process.argv.slice(2);
+  const missingOnly = args.includes('--missing-only');
+  const radiusArg = args.find((a) => a.startsWith('--radius='));
+  const maxPerArg = args.find((a) => a.startsWith('--max-per-station='));
+  const maxRadiusMeters = radiusArg ? parseInt(radiusArg.split('=')[1], 10) : 1200;
+  const maxPerStation = maxPerArg ? parseInt(maxPerArg.split('=')[1], 10) : 6;
+
+  const stationMasterPath = path.resolve('src/data/station_master.json');
   const stationsPath = path.resolve('src/data/stations.json');
   const airportsPath = path.resolve('src/data/airports.json');
-  const stations = fs.existsSync(stationsPath) ? JSON.parse(fs.readFileSync(stationsPath, 'utf8')) : [];
+  const outPath = path.resolve('src/data/7eleven_seed.json');
+
+  const allStations = fs.existsSync(stationMasterPath)
+    ? JSON.parse(fs.readFileSync(stationMasterPath, 'utf8'))
+    : (fs.existsSync(stationsPath) ? JSON.parse(fs.readFileSync(stationsPath, 'utf8')) : []);
   const airports = fs.existsSync(airportsPath) ? JSON.parse(fs.readFileSync(airportsPath, 'utf8')) : [];
-  const spots = await crawlSevenElevenStationCircle(stations, { airportsList: airports, forceBenchmark: false });
-  if (spots.length > 0) {
-    const outPath = path.resolve('src/data/7eleven_seed.json');
-    fs.writeFileSync(outPath, JSON.stringify(spots, null, 2), 'utf8');
-    console.log(`💾 檔案已儲存至: ${outPath} (${spots.length} 間)`);
+  const existing = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : [];
+
+  let targetStations = allStations;
+  let targetAirports = airports;
+  if (missingOnly && existing.length > 0) {
+    const hasNear = (pt, rad) => existing.some((x) =>
+      Math.abs(x.lat - pt.lat) <= 0.02 &&
+      Math.abs(x.lng - pt.lng) <= 0.025 &&
+      calculateDistance(pt.lat, pt.lng, x.lat, x.lng) <= rad
+    );
+    targetStations = allStations.filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng) && !hasNear(s, maxRadiusMeters));
+    targetAirports = airports.filter((a) => Number.isFinite(a.lat) && Number.isFinite(a.lng) && !hasNear(a, 1500));
+    console.log(`🎯 [7-Eleven] --missing-only：既有 ${existing.length} 間，待補齊車站 ${targetStations.length}/${allStations.length}、機場 ${targetAirports.length}/${airports.length}`);
+  }
+
+  const crawled = await crawlSevenElevenStationCircle(targetStations, {
+    airportsList: targetAirports,
+    formatStationsList: allStations,
+    maxPerStation,
+    maxRadiusMeters,
+    airportRadiusMeters: 1500,
+    forceBenchmark: false
+  });
+  const merged = missingOnly ? deduplicateSpots([...existing, ...crawled], 20).uniqueSpots : crawled;
+  if (merged.length > 0 && (!missingOnly || merged.length >= existing.length)) {
+    fs.writeFileSync(outPath, JSON.stringify(merged, null, 2), 'utf8');
+    console.log(`💾 檔案已儲存至: ${outPath} (${merged.length} 間，本次新增 ${merged.length - existing.length} 間)`);
   }
   process.exit(0);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run();
 }

@@ -88,7 +88,8 @@ function buildOsmAddress(tags = {}, fallbackPrefecture = '') {
   const suburb = tags['addr:quarter'] || tags['addr:suburb'] || tags['addr:neighbourhood'] || '';
   const block = [tags['addr:block_number'], tags['addr:housenumber']].filter(Boolean).join('-');
   const street = tags['addr:street'] || '';
-  const body = `${pref}${city}${suburb}${street}${block}`.replace(/\s+/g, '').trim();
+  const prefPrefix = pref && city.startsWith(pref) ? '' : pref;
+  const body = `${prefPrefix}${city}${suburb}${street}${block}`.replace(/\s+/g, '').trim();
   return body || fallbackPrefecture || '';
 }
 
@@ -311,7 +312,12 @@ export async function runCvsOsmCrawl({ limitCells = 999, dryRun = false, resetCa
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
     if (Array.isArray(cache[cell.key])) {
-      collectedRecords.push(...cache[cell.key]);
+      for (const rec of cache[cell.key]) {
+        if (rec && rec.bookingUrl && !/^https?:\/\//i.test(rec.bookingUrl)) {
+          rec.bookingUrl = BRAND_META[rec.brand]?.bookingUrl || '';
+        }
+        collectedRecords.push(rec);
+      }
       continue;
     }
     if (fetchedCells >= limitCells) break;
@@ -330,10 +336,10 @@ export async function runCvsOsmCrawl({ limitCells = 999, dryRun = false, resetCa
     collectedRecords.push(...recs);
     console.log(`  ✓ [${fetchedCells}/${Math.min(limitCells, cells.length)}] ${cell.key} (樞紐 ${cell.hubCount}): OSM ${elements.length} 筆 → 500m站圈 ${recs.length} 筆`);
 
-    if (!dryRun && fetchedCells % 5 === 0) {
+    if (!dryRun && fetchedCells % 2 === 0) {
       fs.writeFileSync(CACHE_PATH, JSON.stringify(cache), 'utf8');
     }
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 2500));
   }
 
   if (!dryRun) {

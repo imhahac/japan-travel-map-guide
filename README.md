@@ -1,17 +1,17 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **版本：`v0.5.0`**（2026-12-26 最新更新：**商業級全面審查與升級**、Tabelog 百名店擴增至 **4,482 筆**（`+31` OSM+GSI 免配額＋`+7` GAS，已全數同步 Google Sheet **`4,482 / 4,482`**）、三大超商 **3,517 筆**、權威車站 **988 座**、台灣直飛日本機場 **33 座**、開放免費 **REST API + 10 大工具 MCP Server**）
+> **版本：`v0.5.0`**（2026-12-26 最新更新：**便利商店車站生活圈補齊至 4,851 筆**（`+1,334`：7-Eleven 官方 API `+864`、OSM FM+Lawson `+470`，500m 車站覆蓋率 `43.3% → 84.1%`）、**商業級全面審查與升級**、Tabelog 百名店 **4,482 筆**、權威車站 **993 座**、台灣直飛日本機場 **33 座**、開放免費 **REST API + 10 大工具 MCP Server**）
 >
 > **專為赴日自由行旅人打造的「車站生活圈 × 美食評選 × 2026/11 新制退稅實戰 PWA 導覽地圖」**。搭載 **MapLibre GL 6 + OpenFreeMap 60fps 3D 向量地圖引擎**（含 WebGL context lost 恢復、離線列島＋車站輪廓向量備援、Strict CSP 無行內腳本）、8 大區按需分片＋`search_lite.json` v2 字典壓縮極速載入、**2026/11 日本事後退稅攻略中心與獨立「退稅收據紀錄本」**、**即時免費匯率 API（含來源標示）**、**英文／羅馬拼音模糊搜尋**、**三態日本時間 (JST) 即時營業狀態**、**「深夜／雨天／機場快線」一鍵情境快篩**、**100% 離線日語指差溝通卡（含發音）**、**飯店 7 維生活圈雷達與 PK 比較**、**多日行程 Day 1～14 排程與每日行程分享 PNG 卡**，以及 **Cloudflare Worker REST API + MCP 10 大工具**。
 >
-> **完整收錄全日本 30,045 處通過日本國土範圍與門牌驗證的真實地標、988 座權威物理車站與 33 座台灣直飛日本機場**。
+> **完整收錄全日本 31,379 處通過日本國土範圍與門牌驗證的真實地標、993 座權威物理車站與 33 座台灣直飛日本機場**。
 
 ![Version](https://img.shields.io/badge/Version-v0.5.0-00489d?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%206%20%2B%20OpenFreeMap%203D-green?style=flat-square)
-![Database](https://img.shields.io/badge/Database-8%20Shards%20%2B%20785%20API%20Grid-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-30%2C045-orange?style=flat-square)
-![Hubs](https://img.shields.io/badge/Hubs-988%20Stations%20%2B%2033%20Airports-red?style=flat-square)
+![Database](https://img.shields.io/badge/Database-8%20Shards%20%2B%20787%20API%20Grid-amber?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-31%2C379-orange?style=flat-square)
+![Hubs](https://img.shields.io/badge/Hubs-993%20Stations%20%2B%2033%20Airports-red?style=flat-square)
 ![Vitest](https://img.shields.io/badge/Vitest-53%20Files%20%2F%20330%20Passed-brightgreen?style=flat-square)
 ![Playwright](https://img.shields.io/badge/Playwright%20E2E-11%2F11%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
 ![Lint](https://img.shields.io/badge/Oxlint-0%20Errors%20%2F%200%20Warnings-brightgreen?style=flat-square)
@@ -20,8 +20,8 @@
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 最新：商業級審查 Plan v4 全數落地、API/MCP 10 工具、手機改版 v2、30,007 筆地標與 33 直飛機場）。
-- 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：模組化 React Hooks/元件/15 支 CSS 分層、共用純核心 `src/utils/core/`、`api_grid` 785 格、7 維生活圈雷達與 CSP/Offline Fallback 設計。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 最新：便利商店車站生活圈補齊至 **4,851 筆**、商業級審查 Plan v4 全數落地、API/MCP 10 工具、**31,379 筆**地標與 33 直飛機場）。
+- 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：模組化 React Hooks/元件/15 支 CSS 分層、共用純核心 `src/utils/core/`、`api_grid` 787 格、7 維生活圈雷達與 CSP/Offline Fallback 設計。
 - 🔌 **[REST API 與 MCP 串接指南 (docs/api_and_mcp_guide.md)](docs/api_and_mcp_guide.md)**：Cloudflare Worker 免費唯讀 REST API、Streamable HTTP `/mcp` 與本機 `stdio` MCP Server（10 工具＋3 Resources）。
 - 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：Cloudflare Pages 主站＋GitHub Pages 備援雙軌部署、8 條 GitHub Actions 工作流、Node 24 CI/CD 與 Playwright 11/11 E2E。
 - 📊 **[Google 試算表對齊與 GAS Webhook 手冊 (docs/google_sheets_guide.md)](docs/google_sheets_guide.md)**：`gas/Code.gs` 20 欄批次原子寫入、SSRF 加固、常數時間密鑰比對與最新同步實測統計。
@@ -31,7 +31,7 @@
 
 ## 📊 全國已收錄地標與分類統計（實測數據）
 
-全站總計 **30,045 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區、0 筆 `駅` 結尾塌縮地址**）：
+全站總計 **31,379 筆** 通過 Schema、日本國土邊界盒（`24°~46°N, 122°~154°E`）與 47 都道府縣標準化驗證的實體門市與餐廳（**0 筆海外誤植、0 筆未分類地區、0 筆 `駅` 結尾塌縮地址**）：
 
 | Tier 1 大類 | 收錄筆數 | 主要內容與來源 |
 | :--- | :---: | :--- |
@@ -40,8 +40,8 @@
 | **米其林餐廳 (`米其林餐廳`)** | **1,068 間** | 日本米其林指南官方三星 / 二星 / 一星 / 必比登推介 / 米其林入選（含 27 類料理類型與 `¥` 價位） |
 | **Tabelog 名店 (`Tabelog名店`)** | **4,482 間** | The Tabelog Award 2026（金 38 / 銀 116 / 銅 424）與 食べログ百名店（3,904 筆精準門牌） |
 | **購物藥妝 (`購物藥妝`)** | **7,942 間** | **7 大子分類**：平價百貨 (DAISO 3,661)、生活雜貨 (無印良品 767 / 3COINS 394 / LOFT 193)、藥妝量販 (1,200，含大國 130 / 札幌 194 / 松本清 / 唐吉訶德)、流行服飾 (UNIQLO 788)、**鞋履・運動 (766，含 Alpen 集團 431 / Xebio 175 / ABC-MART GRAND STAGE 116 / 鬼塚虎 44)**、3C家電 (124，含 Bic Camera / 友都八喜)、**Outlet・大型商場 (49，含 三井 Outlet Park 14 / LaLaport 20 / AEON 12 / 多慶屋 / ASHIBINAA / PARCO CITY)** |
-| **便利商店 (`便利商店`)** | **3,517 間** | 7-Eleven (1,582)、FamilyMart (1,130)、Lawson (805) 全日本車站與街道門市 |
-| **全站總計** | **30,045 筆** | **6 大領域、988 座權威物理車站、33 座台灣直飛機場、8 區按需分片、785 格 `api_grid`** |
+| **便利商店 (`便利商店`)** | **4,851 間** | 7-Eleven (2,446)、FamilyMart (1,368)、Lawson (1,037) 全日本車站與生活圈門市（500m 車站覆蓋率 **84.1%**） |
+| **全站總計** | **31,379 筆** | **6 大領域、993 座權威物理車站、33 座台灣直飛機場、8 區按需分片、787 格 `api_grid`** |
 
 ---
 
@@ -75,7 +75,7 @@ npm run dev
 # 3. 靜態檢查、全部測試與生產建置
 npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/ # 0 errors, 0 warnings
 npm test              # Vitest 53 份測試檔 / 330 項測試通過 (9 live-scraper 預設略過)
-npm run build         # 執行 datagenerate.js 重產 8 分片 + 785 格 api_grid 並打包 dist/
+npm run build         # 執行 datagenerate.js 重產 8 分片 + 787 格 api_grid 並打包 dist/
 npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機真實觸控 11/11 E2E
 ```
 

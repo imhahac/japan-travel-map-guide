@@ -4,7 +4,18 @@
 
 ---
 
-## [v0.5.0] - 2026-12-26（最新：Cloud Crawl `crawl_tabelog.yml` +7 筆・全數同步 Google Sheet 4,482/4,482・30,045 地標）
+## [v0.5.0] - 2026-12-26（最新：便利商店車站生活圈補齊 +1,334 間・500m 覆蓋率 43.3% → 84.1%・31,379 地標）
+
+### Added & Data Expansion
+- **7-Eleven 官方門市 API（`scripts/scrapers/crawl_7eleven.js`）**：新增 `--missing-only`、`--radius=`、`--max-per-station=`、`formatStationsList` 與獨立 `airportRadiusMeters` 參數並修正 CLI entry check；保留既有 `1,574` 筆後增量掃描缺漏 `696/998` 座車站（500m 取最近 3 間）與 `28/33` 座直飛機場（1.5km），**新增 `+864` 筆**（總數 `1,574 → 2,438`，覆蓋全日本 47 都道府縣，`岐阜` `0 → 9`、`和歌山` `0 → 6`、`沖繩` `0 → 23`；單品牌 500m 車站覆蓋率 `30.6% → 79.3%`）。
+- **FamilyMart & Lawson OSM Overpass（`scripts/scrapers/crawl_cvs_osm.js`）**：接續快取推進至 **`44 / 176` 網格**（`+15` 網格落盤，剩餘 `132` 格因 Overpass 限流留待續傳），並回放既有快取與修正 `bookingUrl` 非 `http(s)` 格式（2 筆）及 `北海道北海道` 重複字首（1 筆），將請求間隔由 `900ms` 調升至 `2,500ms`、每 `2` 格自動存檔；`convenience_seed.json` **`1,943 → 2,413`（`+470`：FamilyMart `1,130 → 1,368`、Lawson `805 → 1,037`）**。
+- **覆蓋率與分片驗證**：
+  - 全站 **`便利商店` `3,517 → 4,851`（`+1,334`）**、**全站總計 `30,045 → 31,379` 筆驗證地標**、**權威活躍車站 `988 → 993` 座**（`station_master.json` `998` 座）、`岐阜縣` **`1 → 17`** 間。
+  - **500m 車站超商覆蓋率**：`43.3% (428/988)` → **`84.1% (835/993)`**（`800m: 85.4%`、`1km: 86.0%`）；飯店 `500m`: `72.3%` → **`78.4%`（`800m: 83.9%`）**。
+  - **台灣直飛樞紐站（`cityHubStations` `49` 站）**：0 超商站點 **`5 → 1`**（`別府`、`小松`、`道後温泉`、`高岡` 已補齊，僅餘 `新青森站`）；缺 FamilyMart 或 Lawson 由 `34 → 20` 站（雙缺 `32 → 15` 站）。
+  - 產出驗證：`0` schema 警告、`oxlint 0/0`（216 檔）、`meta_index.json` **`175.2 KB`**、`search_lite.json` **`3761.0 KB`**（`122.7 B/spot < 130 B/spot`）、`api_grid` **`787` 格（最大 `379.7 KB`）**。
+
+## [v0.5.0] - 2026-12-26（Cloud Crawl `crawl_tabelog.yml` +7 筆・全數同步 Google Sheet 4,482/4,482・30,045 地標）
 
 ### ☁️ 安全雲端補抓工作流與 Google Sheet 全量對齊（Run `#51960407417`，`e700044`）
 - 新增 `.github/workflows/crawl_tabelog.yml`，直接透過 GitHub Secrets（`GAS_WEBHOOK_URL` + `WEBHOOK_SECRET`）零密鑰外洩執行 `crawl_tabelog.js`、重產分片、`oxlint` + 核心測試驗證並回寫 Google Sheet。
