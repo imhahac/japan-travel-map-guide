@@ -307,6 +307,7 @@ export async function runCvsOsmCrawl({ limitCells = 999, dryRun = false, resetCa
 
   let fetchedCells = 0;
   let failedCells = 0;
+  let consecutiveFailures = 0;
   const collectedRecords = [];
 
   for (let i = 0; i < cells.length; i++) {
@@ -326,9 +327,16 @@ export async function runCvsOsmCrawl({ limitCells = 999, dryRun = false, resetCa
     const elements = await fetchOverpassCell(cell, i);
     if (elements === null) {
       failedCells += 1;
+      consecutiveFailures += 1;
       console.warn(`  ⚠️ [${fetchedCells}] 網格 ${cell.key} Overpass 查詢逾時，略過（下次續傳）`);
+      if (consecutiveFailures >= 4) {
+        console.warn(`  🛑 連續失敗 ${consecutiveFailures} 格，提前停止並保存快取，避免觸發限流。`);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 4000));
       continue;
     }
+    consecutiveFailures = 0;
     const recs = elements
       .map((el) => osmElementToCvsRecord(el, stations, airports))
       .filter(Boolean);
@@ -339,7 +347,7 @@ export async function runCvsOsmCrawl({ limitCells = 999, dryRun = false, resetCa
     if (!dryRun && fetchedCells % 2 === 0) {
       fs.writeFileSync(CACHE_PATH, JSON.stringify(cache), 'utf8');
     }
-    await new Promise((r) => setTimeout(r, 2500));
+    await new Promise((r) => setTimeout(r, 3000));
   }
 
   if (!dryRun) {

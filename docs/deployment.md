@@ -27,7 +27,7 @@
   - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `cloudflare/wrangler-action@v4` 部署，套用 `public/_headers`）
   - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
   - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
-- **資料規模**：**`31,379` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,482`、便利商店 `4,851`）、**`993` 座**權威物理車站、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `787` 格 `api_grid`（最大 `379.7 KB`）**
+- **資料規模**：**`31,477` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,482`、便利商店 `4,949`）、**`993` 座**權威物理車站、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `788` 格 `api_grid`（最大 `379.7 KB`）**
 
 ---
 
@@ -45,7 +45,7 @@ npm run dev
 # 3. 靜態檢查、單元整合測試、生產建置與 E2E 實機瀏覽器測試
 npx oxlint src/ workers/ gas/ scripts/ tests/ e2e/
 npm test               # Vitest 53 份測試檔 / 330 項測試通過 (9 live-scraper 預設略過)
-npm run build          # 執行 scripts/datagenerate.js 重產 8 分片 + 787 格 api_grid 並打包 dist/
+npm run build          # 執行 scripts/datagenerate.js 重產 8 分片 + 788 格 api_grid 並打包 dist/
 npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機真實觸控 11/11 E2E
 ```
 
@@ -68,7 +68,7 @@ npm run test:e2e:fresh # 清空 dist/ 重建後執行 Playwright 桌面 + 手機
 
 ## 四、GitHub Repository Secrets & Variables 設定表
 
-即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **`31,379` 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
+即使不設定 Google Sheet 變數，`scripts/datagenerate.js` 仍會使用專案內建 **`31,477` 筆**離線種子庫建置。若啟用雲端連動與自動部署，請於 **Settings → Secrets and variables → Actions** 配置：
 
 | 變數名稱 | 存放位置 | 必要性 | 說明與範例 |
 | :--- | :---: | :---: | :--- |

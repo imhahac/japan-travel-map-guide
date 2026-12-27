@@ -160,11 +160,11 @@ const TARGET_CONFIGS = {
     { file: 'src/data/marugame_seed.json', sheetName: '美食餐廳', label: '丸亀製麺 (丸龜製麵)' }
   ],
   '7eleven': [
-    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (1,574門市)' }
+    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (2,438門市)' }
   ],
   convenience: [
     { file: 'src/data/convenience_seed.json', sheetName: '便利商店', label: '便利商店 (FamilyMart/Lawson)' },
-    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (1,574門市)' }
+    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (2,438門市)' }
   ],
   all: [
     { file: 'src/data/toyoko_seed.json', sheetName: '飯店', label: '東橫 INN' },
@@ -196,7 +196,7 @@ const TARGET_CONFIGS = {
     { file: 'src/data/michelin_seed.json', sheetName: '米其林餐廳', label: '米其林餐廳 (日本全區)' },
     { file: 'src/data/tabelog_seed.json', sheetName: 'Tabelog名店', label: 'Tabelog 名店 (Award + 百名店)' },
     { file: 'src/data/convenience_seed.json', sheetName: '便利商店', label: '便利商店 (FamilyMart/Lawson)' },
-    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (1,574門市)' }
+    { file: 'src/data/7eleven_seed.json', sheetName: '便利商店', label: '7-Eleven 車站生活圈 (2,438門市)' }
   ]
 };
 
