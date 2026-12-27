@@ -10,6 +10,7 @@ import { spotMatchesContextScene } from '../../src/utils/contextModes.js';
 import { buildSpotPopupHtml } from '../../src/utils/mapMarkers.js';
 import { JAPAN_OFFLINE_STATIONS_GEOJSON, getSpotPinColor } from '../../src/utils/mapGeoJson.js';
 import { normalizeStationName, PRECISE_STATION_COORDS } from '../../scripts/core/station_anchors.js';
+import { mergeToyokoExistingFields } from '../../scripts/crawl_toyoko.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -128,5 +129,33 @@ describe('Multi-Perspective Audit v3.1 Regression Suite', () => {
     expect(stations.every((st) => typeof st.nameJa === 'string' && st.nameJa.length > 0)).toBe(true);
     expect(stations.some((st) => st.name === '天王寺站')).toBe(true);
     expect(stations.some((st) => st.name === '惠比壽站')).toBe(true);
+  });
+
+  it('crawl_toyoko mergeToyokoExistingFields 保留既有日文地址、nameJa 與車站名避免被英文 API 覆寫', () => {
+    const existing = {
+      id: 'toyoko-00059',
+      address: '〒060-0003 北海道札幌市中央区北3条西1-1-16',
+      nameJa: '東横INN札幌駅南口',
+      nearestStation: '札幌站',
+      openingHours: '15:00-10:00',
+      googlePlaceId: 'ChIJ_TEST'
+    };
+    const incoming = {
+      id: 'toyoko-00059',
+      address: '〒060-0003 Sapporo city 1-1-16 Kita 3-jo, Nishi, Chuou-ku',
+      nameJa: 'Toyoko Inn Hokkaido Sapporo-eki Minami-guchi',
+      nearestStation: 'Sapporo站',
+      openingHours: '',
+      googlePlaceId: ''
+    };
+    const merged = mergeToyokoExistingFields(incoming, existing);
+    expect(merged.address).toBe(existing.address);
+    expect(merged.nameJa).toBe(existing.nameJa);
+    expect(merged.nearestStation).toBe(existing.nearestStation);
+    expect(merged.openingHours).toBe(existing.openingHours);
+    expect(merged.googlePlaceId).toBe(existing.googlePlaceId);
+    // 若 incoming 本身已有日文，允許正常更新
+    const jaIncoming = { ...incoming, address: '〒060-0003 北海道札幌市中央区北3条西1-1-99' };
+    expect(mergeToyokoExistingFields(jaIncoming, existing).address).toBe(jaIncoming.address);
   });
 });

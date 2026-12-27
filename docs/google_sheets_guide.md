@@ -107,6 +107,7 @@ GAS_WEBHOOK_URL="..." WEBHOOK_SECRET="..." node scripts/sync_to_sheet.js --targe
 
 於 `2026-12-26` 最新盤點與同步狀態：
 - **`Tabelog名店`**：已透過 GitHub Actions `crawl_tabelog.yml`（Run `#51960407417`）完成全量同步：**`4,482 / 4,482` 筆成功寫入**（含先前 `+31` OSM+GSI 命中與本批 `+7` GAS 新增）；尚餘 `2,776` 筆待補（未查 `2,571` 筆）。
+- **`飯店`（東橫 INN 修復）**：已修復 `crawl_toyoko.js` 保留日文地址與 `crawl_toyoko.yml`「先測後寫」順序，並將透過 `sync_to_sheet.yml`（`target=toyoko`）將 `347/347` 筆正確日文地址還原至「飯店」分頁。
 - **`飯店`（921 間）**：Super Hotel 繁中正名版 **`182 / 182`**、東橫 INN **`347 / 347`**、APA 飯店 **`287 / 287`**、Dormy Inn **`90 / 90`**、御宿 野乃 **`15 / 15`**。
 - **`美食餐廳`**：`ねぎし` 清洗版 **`52 / 52`** 筆寫入成功。
 - **提醒**：請確認 GitHub Actions Secret `GAS_WEBHOOK_URL` 已更新為最新 `/exec` 網址：

@@ -1,5 +1,31 @@
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
+
+const HAS_JA_TEXT = /[\u3040-\u30ff\u4e00-\u9faf]/;
+
+export function mergeToyokoExistingFields(incoming, existing) {
+  if (!existing || typeof existing !== 'object') return incoming;
+  const merged = { ...incoming };
+  if (HAS_JA_TEXT.test(existing.address || '') && !HAS_JA_TEXT.test(incoming.address || '')) {
+    merged.address = existing.address;
+  }
+  if (HAS_JA_TEXT.test(existing.nameJa || '') && !HAS_JA_TEXT.test(incoming.nameJa || '')) {
+    merged.nameJa = existing.nameJa;
+  }
+  const incomingStationCore = String(incoming.nearestStation || '').replace(/[站駅]$/, '').trim();
+  const existingStationCore = String(existing.nearestStation || '').replace(/[站駅]$/, '').trim();
+  if (HAS_JA_TEXT.test(existingStationCore) && !HAS_JA_TEXT.test(incomingStationCore)) {
+    merged.nearestStation = existing.nearestStation;
+  }
+  if (!merged.openingHours && existing.openingHours) {
+    merged.openingHours = existing.openingHours;
+  }
+  if (!merged.googlePlaceId && existing.googlePlaceId) {
+    merged.googlePlaceId = existing.googlePlaceId;
+  }
+  return merged;
+}
 
 const PREFECTURES = {
   1: '北海道', 2: '青森縣', 3: '岩手縣', 4: '宮城縣', 5: '秋田縣',
@@ -80,6 +106,23 @@ async function fetchHotelDetail(hotelCode) {
 
 async function run() {
   console.log('=== Starting Toyoko Inn Japan Crawler ===');
+
+  const outDir = path.resolve('src/data');
+  const seedPath = path.join(outDir, 'toyoko_seed.json');
+  const existingById = new Map();
+  if (fs.existsSync(seedPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+      if (Array.isArray(prev)) {
+        prev.forEach((item) => {
+          if (item && item.id) existingById.set(item.id, item);
+        });
+      }
+      console.log(`Loaded ${existingById.size} existing Toyoko Inn records for Japanese field preservation.`);
+    } catch (err) {
+      console.warn('[WARN] Could not parse existing toyoko_seed.json:', err.message);
+    }
+  }
   
   // 1. Load hotel list from temp_query_0.json or fetch live
   let rawList;
@@ -157,7 +200,7 @@ async function run() {
         continue;
       }
 
-      finalHotels.push({
+      const rawRecord = {
         id: `toyoko-${h.hotelCode}`,
         hotelCode: h.hotelCode,
         category: '飯店',
@@ -181,7 +224,8 @@ async function run() {
         images: images,
         tags: tags.join(', '),
         notes: `東橫 INN 連鎖飯店，提供免費自助早餐與便利交通。`
-      });
+      };
+      finalHotels.push(mergeToyokoExistingFields(rawRecord, existingById.get(rawRecord.id)));
     }
 
     // Small breathing pause
@@ -191,18 +235,17 @@ async function run() {
   console.log('\nAll hotels processed successfully!');
   
   // Output paths
-  const outDir = path.resolve('src/data');
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-  const seedPath = path.join(outDir, 'toyoko_seed.json');
   fs.writeFileSync(seedPath, JSON.stringify(finalHotels, null, 2), 'utf8');
   console.log(`Saved seed dataset to: ${seedPath} (${(fs.statSync(seedPath).size / 1024).toFixed(1)} KB)`);
   console.log(`ℹ️ 請執行 npm run generate 以合併全部種子資料並重新生成 spots.json 與 stations.json`);
 
-  // Auto-sync to Google Sheet if GAS_WEBHOOK_URL is configured
+  // Auto-sync to Google Sheet ONLY when --sync is explicitly passed (so CI runs npm test first!)
+  const shouldSync = process.argv.includes('--sync');
   const GAS_WEBHOOK_URL = process.env.GAS_WEBHOOK_URL;
-  if (GAS_WEBHOOK_URL) {
-    console.log(`\n☁️ 偵測到 GAS_WEBHOOK_URL，全自動推送至 Google Sheet [飯店] 分頁...`);
+  if (shouldSync && GAS_WEBHOOK_URL) {
+    console.log(`\n☁️ 偵測到 --sync 與 GAS_WEBHOOK_URL，全自動推送至 Google Sheet [飯店] 分頁...`);
     const batchSize = 50;
     for (let i = 0; i < finalHotels.length; i += batchSize) {
       const chunk = finalHotels.slice(i, i + batchSize);
@@ -231,7 +274,10 @@ async function run() {
   }
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isCli = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isCli) {
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

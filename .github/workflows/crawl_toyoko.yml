@@ -29,14 +29,23 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Run Toyoko Inn Crawler in Cloud
-        env:
-          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
-          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+      - name: Run Toyoko Inn Crawler & Verify Tests Before Sync
         run: |
           npm run crawl:toyoko
           npm run generate
           npm test
+
+      - name: Sync Verified Toyoko Inn Data to Google Sheet
+        if: success()
+        env:
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          if [ -n "$GAS_WEBHOOK_URL" ]; then
+            node scripts/sync_to_sheet.js --target=toyoko
+          else
+            echo "GAS_WEBHOOK_URL not configured; skipping Sheet sync."
+          fi
 
       - name: Commit Updated Seed Data
         run: |

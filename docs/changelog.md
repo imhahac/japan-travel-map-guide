@@ -4,7 +4,14 @@
 
 ---
 
-## [v0.5.0] - 2026-12-27（最新：便利商店突破 5,007 筆・49/49 直飛樞紐 100% 有超商・500m 覆蓋率 85.6%・31,535 地標）
+## [v0.5.0] - 2026-12-27（最新：修復 `crawl_toyoko.js` 英文地址覆寫並還原 Google Sheet 347 筆日文地址）
+
+### Fixed
+- **修復週日排程 `crawl_toyoko.yml`（Run `#52079262621`）失敗根因**：`toyoko-inn.com` `/china/hotel_list/` 與 `public.hotels.byId` 皆回傳英文／羅馬拼音地址與店名，導致 `crawl_toyoko.js` 覆寫既有 `347/347` 筆日文地址並在 `npm test` 前就推送英文資料至 Google Sheet「飯店」分頁。
+- **`scripts/crawl_toyoko.js`**：新增並匯出 `mergeToyokoExistingFields()`，優先保留既有 `toyoko_seed.json` 的日文 `address`、`nameJa`、`nearestStation` 以及 `openingHours`／`googlePlaceId`；內建推送改為明確 `--sync` 旗標才執行，並以 `pathToFileURL` 保護 CLI 進入點。
+- **`.github/workflows/crawl_toyoko.yml`**：順序改為 `crawl` → `generate` → `npm test`（通過才執行）→ `node scripts/sync_to_sheet.js --target=toyoko` → `commit & push`，杜絕未通過回歸測試即寫入雲端試算表；並新增單元測試覆蓋 `tests/unit/audit_v3_regressions.test.js`。
+
+## [v0.5.0] - 2026-12-27（便利商店突破 5,007 筆・49/49 直飛樞紐 100% 有超商・500m 覆蓋率 85.6%・31,535 地標）
 
 ### Added & Data Milestone
 - **OSM Overpass 第三批（`--limit-cells=20`，`20/20` 成功、`0` 失敗）**：`cvs_osm_cache.json` 推進至 **`88 / 176` 網格（50.0%）**，剩餘 `88` 格待續傳；**新增 `+58` 筆**（`FamilyMart 1,428 → 1,464`、`Lawson 1,075 → 1,097`、`convenience_seed.json 2,511 → 2,569`）。
