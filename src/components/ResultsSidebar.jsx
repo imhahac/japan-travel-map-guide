@@ -660,11 +660,11 @@ export default function ResultsSidebar({
           }}
           onClearContextScene={() => {
             setContextScene('all');
-            if (activeFilterCount <= 1) { setSelectedSpot(null); setHasUserInteracted(false); }
+            if (activeFilterCount <= 1 && combinedSpots.length === 0) { setSelectedSpot(null); setHasUserInteracted(false); }
           }}
           onClearOpenNow={() => {
             setOpenNowOnly(false);
-            if (activeFilterCount <= 1) { setSelectedSpot(null); setHasUserInteracted(false); }
+            if (activeFilterCount <= 1 && combinedSpots.length === 0) { setSelectedSpot(null); setHasUserInteracted(false); }
           }}
         />
         )}

@@ -17,6 +17,8 @@ export default function MobileOverlayControls({
   selectedSpot,
   selectedStation = null,
   isNearbyMode = false,
+  hasUserLocation = false,
+  isExploreMode = false,
   mobileDrawerSnap,
   isMobileDrawerPeek,
   inBoundsCount,
@@ -30,7 +32,8 @@ export default function MobileOverlayControls({
     Boolean(safeImageUrl) &&
     !/images\.unsplash\.com/i.test(safeImageUrl) &&
     failedUrl !== safeImageUrl;
-  const hasQuickAnchor = Boolean(selectedStation || isNearbyMode);
+  const hasQuickAnchor = Boolean(selectedStation || isNearbyMode || hasUserLocation);
+  const showExploreLabel = isExploreMode && inBoundsCount === 0;
 
   return (
     <>
@@ -108,12 +111,12 @@ export default function MobileOverlayControls({
             type="button"
             className="mobile-view-switch-btn"
             onClick={() => onSetDrawerSnap((prev) => (prev === 'peek' ? 'half' : 'peek'))}
-            aria-label={isMobileDrawerPeek ? '查看列表' : '查看地圖'}
+            aria-label={isMobileDrawerPeek ? (showExploreLabel ? '探索分類' : '查看列表') : '查看地圖'}
           >
             {isMobileDrawerPeek ? (
               <>
                 <List size={16} />
-                <span>查看列表 ({inBoundsCount})</span>
+                <span>{showExploreLabel ? '探索分類' : `查看列表 (${inBoundsCount})`}</span>
               </>
             ) : (
               <>

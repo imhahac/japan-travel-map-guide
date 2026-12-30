@@ -4,7 +4,18 @@
 
 ---
 
-## [v0.5.0] - 2026-12-29（最新：全國便利商店補齊收官！175/176 網格・5,087 筆・500m 覆蓋率 86.3%・31,615 地標）
+## [v0.5.0] - 2026-12-30（最新：修復手機版「查看列表 (N)」點開未顯示店家與地圖空圖釘問題）
+
+### Fixed
+- **修復「視野內 106 處地標／查看列表 (106)」與地圖空圖釘／空白探索頁不同步**：
+  - 根因：先前在 GPS `我附近` 關閉（`onExitNearby`）或清除篩選晶片時，已載入之 `tokyo` 分片仍留在記憶體使 `inBoundsSpots.length > 0`（顯示 `查看列表 (106)` 與 `視野內 106 處地標`），但 `isExploreMode` 被重設為 `true`，導致 `<InteractiveMap />` 收到 `[]`（無任何圖釘）且點開列表顯示 `WelcomeExplorer` 而非店家清單。
+  - **[src/App.jsx](file:///workspaces/japan-travel-map-guide/src/App.jsx)**：`onExitNearby`／取消分類晶片／清除搜尋／取消收藏在區域已有載入門市時保留圖釘與列表；集中 `handleSetMobileDrawerSnapWithList` 確保只要視野內有門市，點開列表／上滑抽屜／切回探索分頁皆直接顯示 `<ResultsSidebar />` 真實店家；統一 `InteractiveMap` 與抽屜計數來源；冷啟動未載入分片時抽屜標題改顯示 `🧭 探索分類與熱門車站`。
+  - **[src/components/MobileOverlayControls.jsx](file:///workspaces/japan-travel-map-guide/src/components/MobileOverlayControls.jsx)**：冷啟動無門市時浮動按鈕誠實顯示 `探索分類`（不再出現誤導性 `查看列表 (0)`）；GPS 已定位（`hasUserLocation`）時常駐顯示單手生活圈快捷列（超商／藥妝／吃飯／回飯店）。
+  - **[src/components/ResultsSidebar.jsx](file:///workspaces/japan-travel-map-guide/src/components/ResultsSidebar.jsx)**：清除情境／營業中晶片時若區域已有門市不再踢回探索首頁。
+  - **[src/components/WelcomeExplorer.jsx](file:///workspaces/japan-travel-map-guide/src/components/WelcomeExplorer.jsx)**：更新預設統計回退數值為 `31,615` / `995`。
+  - **[e2e/mobile.spec.js](file:///workspaces/japan-travel-map-guide/e2e/mobile.spec.js)**：新增 `M3` 手機真機回歸測試（冷啟動 `探索分類` → 馬喰町 GPS 載入 → 退出 `我附近` → 驗證生活圈快捷列與 `查看列表 (N)` 必顯示真實卡片）。
+
+## [v0.5.0] - 2026-12-29（全國便利商店補齊收官！175/176 網格・5,087 筆・500m 覆蓋率 86.3%・31,615 地標）
 
 ### Completed Data Expansion
 - **OSM Overpass 最終批（第七批，`22/23` 成功）**：`cvs_osm_cache.json` 推進至 **`175 / 176` 網格（99.4%）**，全日本本島／北海道／沖繩鐵路與機場網格 **100% 掃描完畢**（僅餘離島 `對馬嚴原站` 飯店回退點 `97:369` 逾時）；**新增 `+4` 筆**（`FamilyMart 1,501 → 1,503`、`Lawson 1,136 → 1,138`、`convenience_seed.json 2,645 → 2,649`）。

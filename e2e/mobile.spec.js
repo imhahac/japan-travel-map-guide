@@ -46,4 +46,32 @@ test.describe('Japan Travel Map Guide - Mobile Touch E2E (hasTouch: true)', () =
     expect(consoleErrors.errors).toEqual([]);
     expect(consoleErrors.pageErrors).toEqual([]);
   });
+
+  test('M3. Cold start shows 探索分類; after GPS exit in Tokyo, 查看列表 (N) always displays real spot cards', async ({ page, context, consoleErrors }) => {
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: 35.6939, longitude: 139.7825, accuracy: 20 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.navbar .brand-title')).toBeVisible({ timeout: 15_000 });
+
+    // Cold start (no shards loaded yet) shows honest "探索分類" label instead of misleading "查看列表 (0)"
+    await expect(page.locator('.mobile-view-switch-btn')).toContainText('探索分類');
+
+    // Trigger GPS 我附近 to load Tokyo shard & fly to 馬喰町
+    await page.locator('.map-quick-chips-row button', { hasText: '我附近' }).tap();
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 15_000 });
+
+    // Exit 我附近 mode: quick bar stays available with GPS dot, and viewport spots stay synced
+    await page.locator('.map-quick-chips-row button', { hasText: '我附近' }).tap();
+    await page.locator('.mobile-view-switch-btn').tap(); // collapse to peek
+    await expect(page.locator('.mobile-living-quick-bar')).toBeVisible();
+    await expect(page.locator('.mobile-view-switch-btn')).toContainText(/查看列表 \(\d+\)/);
+
+    // Tapping 查看列表 (N) must display real store cards (never empty WelcomeExplorer)
+    await page.locator('.mobile-view-switch-btn').tap();
+    await expect(page.locator('.sidebar .spot-card').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.welcome-explorer-container')).toHaveCount(0);
+
+    expect(consoleErrors.errors).toEqual([]);
+    expect(consoleErrors.pageErrors).toEqual([]);
+  });
 });

@@ -185,7 +185,10 @@ export default function App() {
       const f = filtersRef.current;
       if (f && f.activeFilterCount === 0) {
         setSelectedSpot(null);
-        f.setHasUserInteracted(false);
+        // 若目前地圖區域已載入門市，保留圖釘與列表讓旅人繼續自由瀏覽視野內店家
+        if (spotsRef.current.length === 0) {
+          f.setHasUserInteracted(false);
+        }
       }
     }
   });
@@ -705,7 +708,7 @@ export default function App() {
       setSelectedCuisine('all');
       setSelectedFeatures([]);
       setSelectedSpot(null);
-      if (!hasNonCategoryFilter) setHasUserInteracted(false);
+      if (!hasNonCategoryFilter && spotsRef.current.length === 0) setHasUserInteracted(false);
       return;
     }
     setShowFavoritesOnly(false);
@@ -749,7 +752,7 @@ export default function App() {
       if (favSpots.length > 0) mapControlsRef.current?.fitSpotsBounds?.(favSpots);
     } else {
       setIsRouteMode(false);
-      if (!hasNonSearchFilter && !searchQuery.trim() && !selectedStation) {
+      if (!hasNonSearchFilter && !searchQuery.trim() && !selectedStation && spotsRef.current.length === 0) {
         setSelectedSpot(null);
         setHasUserInteracted(false);
       }
@@ -807,6 +810,15 @@ export default function App() {
     mapControlsRef.current?.fitSpotsBounds?.(nearest);
   }, [filteredSpots, mapViewport]);
 
+  const handleSetMobileDrawerSnapWithList = useCallback((nextOrUpdater) => {
+    const next = typeof nextOrUpdater === 'function' ? nextOrUpdater(mobileDrawerSnap) : nextOrUpdater;
+    // 只要視野內已有載入門市，點開列表或上滑抽屜一律直接顯示店家清單（絕不出現空白探索頁）
+    if (next !== 'peek' && isExploreMode && inBoundsSpots.length > 0) {
+      setHasUserInteracted(true);
+    }
+    setMobileDrawerSnap(next);
+  }, [mobileDrawerSnap, isExploreMode, inBoundsSpots.length, setHasUserInteracted]);
+
   const handleDrawerTouchStart = (e) => {
   touchStartYRef.current = e.touches?.[0]?.clientY ?? null;
 };
@@ -816,7 +828,7 @@ const handleDrawerTouchEnd = (e) => {
   const endY = e.changedTouches?.[0]?.clientY ?? touchStartYRef.current;
   const deltaY = endY - touchStartYRef.current;
   touchStartYRef.current = null;
-  setMobileDrawerSnap((prev) => resolveDrawerSnap(prev, deltaY));
+  handleSetMobileDrawerSnapWithList((prev) => resolveDrawerSnap(prev, deltaY));
 };
 
 return (
@@ -860,11 +872,11 @@ return (
 
         <div
           className="mobile-drawer-header-bar"
-          onClick={() => setMobileDrawerSnap((prev) => cycleDrawerSnapOnTap(prev))}
+          onClick={() => handleSetMobileDrawerSnapWithList((prev) => cycleDrawerSnapOnTap(prev))}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              setMobileDrawerSnap((prev) => cycleDrawerSnapOnTap(prev));
+              handleSetMobileDrawerSnapWithList((prev) => cycleDrawerSnapOnTap(prev));
             }
           }}
           onTouchStart={handleDrawerTouchStart}
@@ -884,6 +896,8 @@ return (
                 <>🚉 已聚焦 <strong>{selectedStation.name}</strong> 生活圈 ({inBoundsSpots.length} 間)</>
               ) : searchQuery.trim() ? (
                 <>🔍 搜尋「<strong>{searchQuery}</strong>」({inBoundsSpots.length} 處)</>
+              ) : isExploreMode && inBoundsSpots.length === 0 ? (
+                <>🧭 探索分類與熱門車站</>
               ) : syncWithMapBounds ? (
                 <>📍 視野內 <strong>{inBoundsSpots.length}</strong> 處地標</>
               ) : (
@@ -1046,7 +1060,7 @@ return (
               setSelectedStation(null);
               setExternalPin(null);
               setExternalPins([]);
-              if (!hasNonSearchFilter) {
+              if (!hasNonSearchFilter && spotsRef.current.length === 0) {
                 setSelectedSpot(null);
                 setHasUserInteracted(false);
               }
@@ -1056,7 +1070,7 @@ return (
           />
 
           <InteractiveMap
-            spots={isExploreMode ? [] : filteredSpots}
+            spots={isExploreMode && inBoundsSpots.length === 0 ? [] : filteredSpots}
             selectedSpot={activeSelectedSpot}
             selectedStation={selectedStation}
             externalPin={externalPin}
@@ -1124,10 +1138,12 @@ return (
             selectedSpot={activeSelectedSpot}
             selectedStation={selectedStation}
             isNearbyMode={isNearbyMode}
+            hasUserLocation={Boolean(userLocation)}
+            isExploreMode={isExploreMode}
             mobileDrawerSnap={mobileDrawerSnap}
             isMobileDrawerPeek={isMobileDrawerPeek}
             inBoundsCount={inBoundsSpots.length}
-            onSetDrawerSnap={setMobileDrawerSnap}
+            onSetDrawerSnap={handleSetMobileDrawerSnapWithList}
             onMobileQuickAction={handleMobileQuickAction}
             onOpenLivingHelper={() => setLivingHelperAnchor(selectedStation || userLocation || { name: '目前地圖區域' })}
             onClearSelectedSpot={() => {
@@ -1268,6 +1284,9 @@ return (
           setIsRouteMode(false);
           setSelectedSpot(null);
           setExternalPin(null);
+          if (isExploreMode && inBoundsSpots.length > 0) {
+            setHasUserInteracted(true);
+          }
           setMobileDrawerSnap((prev) => (prev === 'full' ? 'half' : prev));
         }}
         onSelectFavorites={handleToggleFavoritesOnly}
