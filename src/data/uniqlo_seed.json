@@ -19747,9 +19747,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "大阪府泉佐野市泉州空港北1関西国際空港2階",
-    "coordinates": "34.4358, 135.2435",
-    "lat": 34.4358,
-    "lng": 135.2435,
+    "coordinates": "34.435189, 135.243497",
+    "lat": 34.435189,
+    "lng": 135.243497,
     "phone": "0724-68-6625",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E5%87%BA%E5%9B%BD%E3%82%A8%E3%83%AA%E3%82%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E6%B3%89%E5%B7%9E%E7%A9%BA%E6%B8%AF%E5%8C%971%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF2%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80",
@@ -19757,7 +19757,10 @@
       "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "流行服飾, 免稅退稅, 小型店, 停車場あり, ウィメンズ, メンズ",
-    "notes": "UNIQLO 日本全國連鎖門市，地址：大阪府泉佐野市泉州空港北1関西国際空港2階。"
+    "notes": "UNIQLO 日本全國連鎖門市，地址：大阪府泉佐野市泉州空港北1関西国際空港2階。",
+    "coordSource": "official_verified",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-uniqlo-10100995",

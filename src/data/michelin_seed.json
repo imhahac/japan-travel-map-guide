@@ -767,9 +767,9 @@
     "stationAccess": "鄰近 新橋站 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒105-0002 港区愛宕 1-1-1 虎ノ門ヒルズレジデンシャルタワー 1F",
-    "coordinates": "35.6658, 139.748",
-    "lat": 35.6658,
-    "lng": 139.748,
+    "coordinates": "35.66621, 139.748352",
+    "lat": 35.66621,
+    "lng": 139.748352,
     "phone": "+81 3-6459-0176",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%82%93%E3%81%A0%20%E6%B8%AF%E5%8C%BA%E6%84%9B%E5%AE%95%201-1-1%20%E8%99%8E%E3%83%8E%E9%96%80%E3%83%92%E3%83%AB%E3%82%BA%E3%83%AC%E3%82%B8%E3%83%87%E3%83%B3%E3%82%B7%E3%83%A3%E3%83%AB%E3%82%BF%E3%83%AF%E3%83%BC%201F",
     "imageUrl": "https://prod-pics.guide.michelin.com/api/public/content/fcdaadaf0a8d4e0c8b0bf406e818a951.jpg?format=jpeg&w=1000&h=1000",
@@ -777,7 +777,10 @@
       "https://prod-pics.guide.michelin.com/api/public/content/fcdaadaf0a8d4e0c8b0bf406e818a951.jpg?format=jpeg&w=1000&h=1000"
     ],
     "tags": "米其林三星, 日本料理, ¥¥¥¥, 可線上訂位",
-    "notes": "米其林三星 · 日本料理 · ¥¥¥¥，地址：〒105-0002 港区愛宕 1-1-1 虎ノ門ヒルズレジデンシャルタワー 1F。"
+    "notes": "米其林三星 · 日本料理 · ¥¥¥¥，地址：〒105-0002 港区愛宕 1-1-1 虎ノ門ヒルズレジデンシャルタワー 1F。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "michelin-1193830",

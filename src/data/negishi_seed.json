@@ -258,7 +258,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：渋谷 東京都渋谷区道玄坂2-29-8道玄坂センタービルB1。"
+    "notes": "ねぎし 日本全國門市，地址：渋谷 東京都渋谷区道玄坂2-29-8道玄坂センタービルB1。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi-------------10",
@@ -448,9 +451,9 @@
     "stationAccess": "鄰近 日本橋站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "東京都中央区八重洲2-1八重洲地下2番通り",
-    "coordinates": "35.6794, 139.7711",
-    "lat": 35.6794,
-    "lng": 139.7711,
+    "coordinates": "35.679859, 139.769608",
+    "lat": 35.679859,
+    "lng": 139.769608,
     "phone": "03-3281-2188",
     "openingHours": "10:30～22:00",
     "googlePlaceId": "",
@@ -461,7 +464,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：東京都中央区八重洲2-1八重洲地下2番通り。"
+    "notes": "ねぎし 日本全國門市，地址：東京都中央区八重洲2-1八重洲地下2番通り。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi------------17",
@@ -593,9 +599,9 @@
     "stationAccess": "鄰近 龜戶站 步行約 20 分鐘",
     "walkMinutes": 20,
     "address": "東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー",
-    "coordinates": "35.697, 139.8132",
-    "lat": 35.697,
-    "lng": 139.8132,
+    "coordinates": "35.697327, 139.813919",
+    "lat": 35.697327,
+    "lng": 139.813919,
     "phone": "03-5608-6077",
     "openingHours": "11:00～22:00",
     "googlePlaceId": "",
@@ -606,7 +612,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー。"
+    "notes": "ねぎし 日本全國門市，地址：東京都墨田区錦糸1-2-47錦糸町駅テルミナ2テルミナ・ダイナー。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi------------22",
@@ -867,7 +876,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：高田馬場 東京都新宿区高田馬場2-18-11稲門ビル2F。"
+    "notes": "ねぎし 日本全國門市，地址：高田馬場 東京都新宿区高田馬場2-18-11稲門ビル2F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi----------31",
@@ -983,7 +995,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：吉祥寺 東京都武蔵野市吉祥寺本町1-11-30ダイアパレス吉祥寺2F。"
+    "notes": "ねぎし 日本全國門市，地址：吉祥寺 東京都武蔵野市吉祥寺本町1-11-30ダイアパレス吉祥寺2F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi-----------35",
@@ -1012,7 +1027,10 @@
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "牛舌定食, 山藥麥飯, 日式定食",
-    "notes": "ねぎし 日本全國門市，地址：吉祥寺公園口 東京都武蔵野市吉祥寺南町1-1-2徳竹南口ビルB1。"
+    "notes": "ねぎし 日本全國門市，地址：吉祥寺公園口 東京都武蔵野市吉祥寺南町1-1-2徳竹南口ビルB1。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-negishi--------36",

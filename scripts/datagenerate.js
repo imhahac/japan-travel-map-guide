@@ -128,12 +128,10 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     normalizeOpeningHoursText(row.OpeningHours || row.openingHours || row.hours || '') ||
     extractHoursFromLegacyNotes(notesVal, tags);
 
-  // Policy A: 移除 generic images.unsplash.com 假示意圖，保留官方/實體門市圖或改用品牌色視覺卡片
-  const rawImg = row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '';
-  const isUnsplash = (u) => /images\.unsplash\.com/i.test(String(u || ''));
-  const cleanImageUrl = rawImg && !isUnsplash(rawImg) ? rawImg : '';
-  const rawImagesArr = Array.isArray(row.images) ? row.images : (cleanImageUrl ? [cleanImageUrl] : []);
-  const cleanImages = rawImagesArr.filter((u) => u && !isUnsplash(u));
+  // Policy A+: 移除所有未授權第三方 CDN 熱連結圖片（含 Unsplash、Tabelog、米其林、飯店官網 CDN），
+  // 徹底消除熱連結封鎖／版權與 ToS 風險，前端以品牌色視覺卡片呈現並保留 bookingUrl 供使用者直達官網檢視。
+  const cleanImageUrl = '';
+  const cleanImages = [];
 
   // 座標溯源與精度中繼資料（依資料來源推斷預設層級，爬蟲寫入之已驗證欄位優先）
   const idStr = String(row.ID || row.id || fallbackId);

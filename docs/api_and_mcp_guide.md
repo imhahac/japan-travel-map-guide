@@ -1,6 +1,6 @@
 # REST API 與 MCP（Model Context Protocol）串接指南
 
-本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`31,601`** 處日本地標、**`998`** 座實體車站與 **`33`** 座台灣直飛日本機場。
+本專案提供 **\$0 免費** 的雙模式唯讀查詢介面，共用同一套純核心引擎 [`src/utils/core/travelApiCore.js`](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js)，涵蓋最新 **`31,601`** 處日本地標（Policy A+ 零第三方圖片熱連結、`<=4` 位小數僅剩 `19` 筆地下街／機場特例）、**`998`** 座實體車站與 **`33`** 座台灣直飛日本機場。
 
 ---
 

@@ -65749,9 +65749,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府京都市下京区烏丸通塩小路下ル東塩小路町901",
-    "coordinates": "34.9865, 135.7575",
-    "lat": 34.9865,
-    "lng": 135.7575,
+    "coordinates": "34.986393, 135.75824",
+    "lat": 34.986393,
+    "lng": 135.75824,
     "phone": "075-353-7220",
     "bookingUrl": "https://www.family.co.jp/",
     "googleMapUrl": "https://maps.google.com/?q=34.9865,135.7575",
@@ -65760,7 +65760,10 @@
       "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "24小時營業, E-net ATM, 京都站大樓內, 熱門熟食櫃",
-    "notes": "京都站中央剪票口出站即是，早班車旅客熱咖啡與飯糰必買。"
+    "notes": "京都站中央剪票口出站即是，早班車旅客熱咖啡與飯糰必買。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "convenience-familymart-nagoya-sakuradori",
@@ -65873,7 +65876,10 @@
       "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "24小時營業, 京都站烏丸口步行2分, 傳統町家黑白看板風格, ATM 服務",
-    "notes": "配合京都景觀條例之古風黑白招牌設計，出站拍照打卡熱門點。"
+    "notes": "配合京都景觀條例之古風黑白招牌設計，出站拍照打卡熱門點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "convenience-lawson-hakata-ekimae2",

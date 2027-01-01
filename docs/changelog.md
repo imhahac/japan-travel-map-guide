@@ -4,7 +4,14 @@
 
 ---
 
-## [v0.5.0] - 2027-01-01（最新：全專案座標偏移根治＋26 條防錯鐵律 `AGENTS.md`＋商業級品質閘門＋P0/P1 商用功能）
+## [v0.5.0] - 2027-01-01（最新：Policy A+ 零第三方圖片熱連結＋再修 43 筆零星 `<=4` 位小數偏移＋擴充 Google Sheet 同步目標）
+
+### Compliance & Data Accuracy
+- **Policy A+ 圖片合規（零第三方 CDN 熱連結）**：[scripts/datagenerate.js](file:///workspaces/japan-travel-map-guide/scripts/datagenerate.js) 移除全部 `5,285` 筆未授權第三方 CDN 圖片熱連結（`award-cdn.tabelog.com`、`toyoko-inn.imagewave.pictures`、`prod-pics.guide.michelin.com`、`www.superhotel.co.jp`、`dormy-hotels.com`、`imagedelivery.net`），全站改採精緻品牌色向量卡片呈現（保留 `bookingUrl` 直達官網）；[scripts/audit_coords.js](file:///workspaces/japan-travel-map-guide/scripts/audit_coords.js) 硬閘門升級為 `hotlinkCount === 0`。
+- **複核修復剩餘 62 筆 `<=4` 位小數門市（降至 `19` 筆）**：透過 GSI 逐筆重驗證，修復 `43` 筆 `>15m` 偏差（含 `くら寿司 西陣店` **1,312m**、`友都八喜 京都` **203m**、`DAISO 深谷原郷` **226m**、`ひたちなか` **224m**、`草津` **217m**、`ねぎし ヤエチカ` **144m**、以及濱松 2024 行政區更名 `中区 → 中央区` 修復 Bic Camera / 松本清）；保留關西機場 T1 出境區實測座標與 JR 京都站西口 Bic Camera 實體座標。
+- **Google Sheet 同步工作流擴充**：[.github/workflows/sync_to_sheet.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/sync_to_sheet.yml) 新增 `loft`、`matsufuji`、`jojoen`、`bluebottle` 獨立同步選項，並修正 [scripts/sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js) 品牌門市數標籤。
+
+## [v0.5.0] - 2027-01-01（全專案座標偏移根治＋26 條防錯鐵律 `AGENTS.md`＋商業級品質閘門＋P0/P1 商用功能）
 
 ### Fixed & Data Integrity
 - **統一地理編碼核心 [scripts/core/geocoder.js](file:///workspaces/japan-travel-map-guide/scripts/core/geocoder.js)**：建立唯一座標解析入口，剝離 `日本、` 字首（消滅 GSI 誤中 `長野県麻績村日` 179–702 km）、雙重驗證都道府縣與行政區、自動剝離京都 `通り上る/下る` 街名描述、拒絕 `city`/`pref` 質心退回、全面停用 Google Maps iframe `!2d!3d` 直用與 `+0.0024` 魔術常數。

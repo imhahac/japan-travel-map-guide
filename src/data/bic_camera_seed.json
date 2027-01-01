@@ -735,9 +735,9 @@
     "stationAccess": "鄰近 京都站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府京都市下京区東塩小路町927 JR京都駅西口直結",
-    "coordinates": "34.9858, 135.7562",
-    "lat": 34.9858,
-    "lng": 135.7562,
+    "coordinates": "34.985842, 135.756235",
+    "lat": 34.985842,
+    "lng": 135.756235,
     "phone": "075-353-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20JR%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA927%20JR%E4%BA%AC%E9%83%BD%E9%A7%85%E8%A5%BF%E5%8F%A3%E7%9B%B4%E7%B5%90",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -745,7 +745,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR京都站直通, 山陰線月台直達",
-    "notes": "JR 京都站 30 號月台直通，1 至 7 樓京都核心免稅電器據點。"
+    "notes": "JR 京都站 30 號月台直通，1 至 7 樓京都核心免稅電器據點。",
+    "coordSource": "official_verified",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-abeno-qs",
@@ -876,10 +879,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 濱松站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "静岡県浜松市中区砂山町322-1 プレスタワー / 遠鉄百貨店新館",
-    "coordinates": "34.7042, 137.7345",
-    "lat": 34.7042,
-    "lng": 137.7345,
+    "address": "静岡県浜松市中央区砂山町322-1 プレスタワー / 遠鉄百貨店新館",
+    "coordinates": "34.703125, 137.733734",
+    "lat": 34.703125,
+    "lng": 137.733734,
     "phone": "053-455-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B5%9C%E6%9D%BE%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%8C%BA%E7%A0%82%E5%B1%B1%E7%94%BA322-1%20%E3%83%97%E3%83%AC%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC%20%2F%20%E9%81%A0%E9%89%84%E7%99%BE%E8%B2%A8%E5%BA%97%E6%96%B0%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -887,7 +890,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 濱松站前直通, 車站步行3分內",
-    "notes": "JR 濱松站前遠鐵百貨新館，靜岡西部最大電器百貨。"
+    "notes": "JR 濱松站前遠鐵百貨新館，靜岡西部最大電器百貨。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shizuoka",

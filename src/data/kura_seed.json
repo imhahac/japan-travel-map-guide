@@ -4511,9 +4511,9 @@
     "stationAccess": "鄰近 Nijojo-mae站 步行約 24 分鐘",
     "walkMinutes": 24,
     "address": "京都府 京都市上京区今出川通智恵光院西入西北小路町224-1",
-    "coordinates": "35.0211, 135.7556",
-    "lat": 35.0211,
-    "lng": 135.7556,
+    "coordinates": "35.03014, 135.746338",
+    "lat": 35.03014,
+    "lng": 135.746338,
     "phone": "075-417-0333",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E8%A5%BF%E9%99%A3%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8A%E4%BA%AC%E5%8C%BA%E4%BB%8A%E5%87%BA%E5%B7%9D%E9%80%9A%E6%99%BA%E6%81%B5%E5%85%89%E9%99%A2%E8%A5%BF%E5%85%A5%E8%A5%BF%E5%8C%97%E5%B0%8F%E8%B7%AF%E7%94%BA224-1",
     "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
@@ -4521,7 +4521,10 @@
       "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "無添加壽司, 扭蛋遊戲 (Bikkura Pon), 抗菌壽司罩",
-    "notes": "藏壽司 西陣店，地址：京都府 京都市上京区今出川通智恵光院西入西北小路町224-1，電話：075-417-0333。"
+    "notes": "藏壽司 西陣店，地址：京都府 京都市上京区今出川通智恵光院西入西北小路町224-1，電話：075-417-0333。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-kura-166",

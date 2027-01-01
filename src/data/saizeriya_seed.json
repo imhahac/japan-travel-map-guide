@@ -20163,9 +20163,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "愛知県稲沢市天池五反田町1ｱﾋﾟﾀ稲沢1Ｆ",
-    "coordinates": "35.2515, 136.7722",
-    "lat": 35.2515,
-    "lng": 136.7722,
+    "coordinates": "35.252556, 136.771484",
+    "lat": 35.252556,
+    "lng": 136.771484,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4%20%E3%82%A2%E3%83%94%E3%82%BF%E7%A8%B2%E6%B2%A2%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%A8%B2%E6%B2%A2%E5%B8%82%E5%A4%A9%E6%B1%A0%E4%BA%94%E5%8F%8D%E7%94%B0%E7%94%BA1%EF%BD%B1%EF%BE%8B%EF%BE%9F%EF%BE%80%E7%A8%B2%E6%B2%A21%EF%BC%A6",
     "imageUrl": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80",
@@ -20173,7 +20173,10 @@
       "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "義式家庭餐廳, 平價義大利麵, 現烤披薩, 百元紅酒, 米蘭風多利亞",
-    "notes": "薩莉亞 (サイゼリヤ) 日本人氣義式家庭餐廳，地址：愛知県稲沢市天池五反田町1ｱﾋﾟﾀ稲沢1Ｆ。"
+    "notes": "薩莉亞 (サイゼリヤ) 日本人氣義式家庭餐廳，地址：愛知県稲沢市天池五反田町1ｱﾋﾟﾀ稲沢1Ｆ。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-saizeriya-1325",

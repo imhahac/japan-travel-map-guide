@@ -15534,9 +15534,9 @@
     "stationAccess": "鄰近 京站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "京都府京都市下京区七条通烏丸西入る東境町187",
-    "coordinates": "34.989100, 135.759200",
-    "lat": 34.9891,
-    "lng": 135.7592,
+    "coordinates": "34.989056, 135.759064",
+    "lat": 34.989056,
+    "lng": 135.759064,
     "phone": "0570-037-121",
     "bookingUrl": "https://www.donki.com/store/shop_detail.php?shop_id=653",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E4%BA%AC%E9%83%BD%E7%83%8F%E4%B8%B8%E4%B8%83%E6%9D%A1%E5%BA%97",
@@ -15545,7 +15545,10 @@
       "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 生活量販",
-    "notes": "營業時間: 9:00～ 1:00。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。"
+    "notes": "營業時間: 9:00～ 1:00。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "donki-418",

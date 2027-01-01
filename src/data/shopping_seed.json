@@ -15508,9 +15508,9 @@
     "stationAccess": "鄰近 京站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "京都府京都市下京区七条通烏丸西入る東境町187",
-    "coordinates": "34.989100, 135.759200",
-    "lat": 34.9891,
-    "lng": 135.7592,
+    "coordinates": "34.989056, 135.759064",
+    "lat": 34.989056,
+    "lng": 135.759064,
     "phone": "0570-037-121",
     "bookingUrl": "https://www.donki.com/store/shop_detail.php?shop_id=653",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E4%BA%AC%E9%83%BD%E7%83%8F%E4%B8%B8%E4%B8%83%E6%9D%A1%E5%BA%97",
@@ -15519,7 +15519,10 @@
       "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 生活量販",
-    "notes": "營業時間: 9:00～ 1:00。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。"
+    "notes": "營業時間: 9:00～ 1:00。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "donki-418",
@@ -21335,9 +21338,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "京都府京都市下京区四条通小橋西入真町88",
-    "coordinates": "35.0038, 135.7705",
-    "lat": 35.0038,
-    "lng": 135.7705,
+    "coordinates": "35.003597, 135.769852",
+    "lat": 35.003597,
+    "lng": 135.769852,
     "phone": "075-257-2270",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.0038,135.7705",
@@ -21346,7 +21349,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 阪急河原町站出口, 祇園商圈入口",
-    "notes": "阪急京都河原町站出口直達，前往祇園與鴨川必經熱門旗艦店。"
+    "notes": "阪急京都河原町站出口直達，前往祇園與鴨川必經熱門旗艦店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-shinkyogoku",
@@ -21390,9 +21396,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "京都府京都市中京区寺町通四条上る中之町561",
-    "coordinates": "35.0048, 135.7668",
-    "lat": 35.0048,
-    "lng": 135.7668,
+    "coordinates": "35.00407, 135.767029",
+    "lat": 35.00407,
+    "lng": 135.767029,
     "phone": "075-254-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.0048,135.7668",
@@ -21401,7 +21407,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 寺町京極商店街, 老字號商圈, 車站步行3分內",
-    "notes": "寺町京極商店街南入口，古典拱廊街與現代藥妝完美結合。"
+    "notes": "寺町京極商店街南入口，古典拱廊街與現代藥妝完美結合。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-porta",
@@ -21416,9 +21425,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "京都府京都市下京区烏丸通塩小路下る東塩小路町902",
-    "coordinates": "34.9858, 135.7588",
-    "lat": 34.9858,
-    "lng": 135.7588,
+    "coordinates": "34.986393, 135.75824",
+    "lat": 34.986393,
+    "lng": 135.75824,
     "phone": "075-343-2615",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.9858,135.7588",
@@ -21427,7 +21436,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 京都站地下街直通, 新幹線旁",
-    "notes": "京都站地下街 Porta 內，搭乘新幹線或 HARUKA 前補貨最便利。"
+    "notes": "京都站地下街 Porta 內，搭乘新幹線或 HARUKA 前補貨最便利。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-hachijoguchi",
@@ -22618,10 +22630,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "静岡県浜松市中区砂山町6-1 メイワン エキマチ 1F",
-    "coordinates": "34.7038, 137.7345",
-    "lat": 34.7038,
-    "lng": 137.7345,
+    "address": "静岡県浜松市中央区砂山町6-1 メイワン エキマチ 1F",
+    "coordinates": "34.703781, 137.734451",
+    "lat": 34.703781,
+    "lng": 137.734451,
     "phone": "053-457-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.7038,137.7345",
@@ -22630,7 +22642,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR濱松站直結, 新幹線停靠站",
-    "notes": "JR 濱松站共構商場 MAY-ONE 1 樓，東海道新幹線旅客中繼站。"
+    "notes": "JR 濱松站共構商場 MAY-ONE 1 樓，東海道新幹線旅客中繼站。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-karuizawa-ekimae",
@@ -23544,9 +23559,9 @@
     "stationAccess": "鄰近 京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "京都府京都市下京区烏丸通七条下る東塩小路町590-2",
-    "coordinates": "34.9875, 135.7592",
-    "lat": 34.9875,
-    "lng": 135.7592,
+    "coordinates": "34.988712, 135.757538",
+    "lat": 34.988712,
+    "lng": 135.757538,
     "phone": "075-351-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0083/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%BA%AC%E9%83%BD",
@@ -23555,7 +23570,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, JR京都站烏丸口直結, 京都旗艦館, 地下街直通",
-    "notes": "JR 京都站烏丸口地下通道直接相連，B1 至 3 樓電器城，高樓層有 UNIQLO、玩具與美食街。"
+    "notes": "JR 京都站烏丸口地下通道直接相連，B1 至 3 樓電器城，高樓層有 UNIQLO、玩具與美食街。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-nagoya",
@@ -25234,9 +25252,9 @@
     "stationAccess": "鄰近 京都站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府京都市下京区東塩小路町927 JR京都駅西口直結",
-    "coordinates": "34.9858, 135.7562",
-    "lat": 34.9858,
-    "lng": 135.7562,
+    "coordinates": "34.985842, 135.756235",
+    "lat": 34.985842,
+    "lng": 135.756235,
     "phone": "075-353-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20JR%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA927%20JR%E4%BA%AC%E9%83%BD%E9%A7%85%E8%A5%BF%E5%8F%A3%E7%9B%B4%E7%B5%90",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25244,7 +25262,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR京都站直通, 山陰線月台直達",
-    "notes": "JR 京都站 30 號月台直通，1 至 7 樓京都核心免稅電器據點。"
+    "notes": "JR 京都站 30 號月台直通，1 至 7 樓京都核心免稅電器據點。",
+    "coordSource": "official_verified",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-abeno-qs",
@@ -25375,10 +25396,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 濱松站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "静岡県浜松市中区砂山町322-1 プレスタワー / 遠鉄百貨店新館",
-    "coordinates": "34.7042, 137.7345",
-    "lat": 34.7042,
-    "lng": 137.7345,
+    "address": "静岡県浜松市中央区砂山町322-1 プレスタワー / 遠鉄百貨店新館",
+    "coordinates": "34.703125, 137.733734",
+    "lat": 34.703125,
+    "lng": 137.733734,
     "phone": "053-455-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B5%9C%E6%9D%BE%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%8C%BA%E7%A0%82%E5%B1%B1%E7%94%BA322-1%20%E3%83%97%E3%83%AC%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC%20%2F%20%E9%81%A0%E9%89%84%E7%99%BE%E8%B2%A8%E5%BA%97%E6%96%B0%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25386,7 +25407,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 濱松站前直通, 車站步行3分內",
-    "notes": "JR 濱松站前遠鐵百貨新館，靜岡西部最大電器百貨。"
+    "notes": "JR 濱松站前遠鐵百貨新館，靜岡西部最大電器百貨。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shizuoka",

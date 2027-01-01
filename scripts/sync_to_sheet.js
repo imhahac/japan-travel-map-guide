@@ -62,7 +62,7 @@ const TARGET_CONFIGS = {
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' }
   ],
   '3coins': [
-    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' }
+    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (394門市)' }
   ],
   loft: [
     { file: 'src/data/loft_seed.json', sheetName: '購物藥妝', label: 'LOFT 生活雜貨 (193門市)' }
@@ -102,7 +102,7 @@ const TARGET_CONFIGS = {
     { file: 'src/data/afuri_seed.json', sheetName: '美食餐廳', label: 'AFURI 阿夫利拉麵 (16門市)' }
   ],
   jojoen: [
-    { file: 'src/data/jojoen_seed.json', sheetName: '美食餐廳', label: '敘敘苑 燒肉 (69門市)' }
+    { file: 'src/data/jojoen_seed.json', sheetName: '美食餐廳', label: '敘敘苑 燒肉 (68門市)' }
   ],
   kamukura: [
     { file: 'src/data/kamukura_seed.json', sheetName: '美食餐廳', label: '神座拉麵 (128門市)' }

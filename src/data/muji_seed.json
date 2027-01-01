@@ -6019,9 +6019,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "新潟県新潟市南区田中１５ー２",
-    "coordinates": "37.7556, 139.0194",
-    "lat": 37.7556,
-    "lng": 139.0194,
+    "coordinates": "37.755459, 139.018829",
+    "lat": 37.755459,
+    "lng": 139.018829,
     "phone": "025-211-8786",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%99%BD%E6%A0%B9%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E5%8D%97%E5%8C%BA%E7%94%B0%E4%B8%AD%EF%BC%91%EF%BC%95%E3%83%BC%EF%BC%92",
     "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
@@ -6029,7 +6029,10 @@
       "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 極簡美學, 文具收納",
-    "notes": "無印良品 日本全國連鎖門市，地址：新潟県新潟市南区田中１５ー２。"
+    "notes": "無印良品 日本全國連鎖門市，地址：新潟県新潟市南区田中１５ー２。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-muji-061621",

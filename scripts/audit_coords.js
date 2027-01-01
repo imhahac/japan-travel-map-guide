@@ -29,7 +29,10 @@ export function runOfflineAudit(spots, stations = []) {
   const htmlLeaks = [];
   const garbageAddrs = [];
   const ultraLowPrec = [];
-  const unsplashCount = spots.filter((s) => /images\.unsplash\.com/i.test(String(s.imageUrl || ''))).length;
+  const hotlinkCount = spots.filter((s) => {
+    const urls = [s.imageUrl, ...(Array.isArray(s.images) ? s.images : [])].filter(Boolean);
+    return urls.some((u) => /^https?:\/\//i.test(String(u)));
+  }).length;
 
   for (const s of spots) {
     const warns = getQualityWarnings(s);
@@ -59,7 +62,7 @@ export function runOfflineAudit(spots, stations = []) {
     garbageAddrs,
     ultraLowPrec,
     coarse4Count,
-    unsplashCount,
+    hotlinkCount,
     fakeStationCount
   };
 }
@@ -109,7 +112,7 @@ async function main() {
   if (report.garbageAddrs.length > 0) console.log('  Sample:', report.garbageAddrs.slice(0, 5));
   console.log(`Ultra-low precision (<=3 dec): ${report.ultraLowPrec.length}`);
   console.log(`Coarse precision (<=4 dec, advisory): ${report.coarse4Count}`);
-  console.log(`Generic Unsplash URLs (Policy A): ${report.unsplashCount}`);
+  console.log(`3rd-party hotlinked image URLs (Policy A+): ${report.hotlinkCount}`);
   console.log(`seed_hotel_* fallback stations: ${report.fakeStationCount}`);
 
   let failed = false;
@@ -119,7 +122,7 @@ async function main() {
     if (report.garbageAddrs.length > 0) { console.error('❌ FAIL: garbageAddrs > 0'); failed = true; }
     if (report.ultraLowPrec.length > 0) { console.error('❌ FAIL: ultraLowPrec > 0'); failed = true; }
     if (report.crossStacks.length > 0) { console.error('❌ FAIL: cross-brand centroid stacks > 0'); failed = true; }
-    if (report.unsplashCount > 0) { console.error('❌ FAIL: Policy A violation (Unsplash URLs present)'); failed = true; }
+    if (report.hotlinkCount > 0) { console.error('❌ FAIL: Policy A+ violation (3rd-party hotlinked images present)'); failed = true; }
     if (report.fakeStationCount > 0) { console.error('❌ FAIL: seed_hotel_* fake station anchors > 0'); failed = true; }
   }
 

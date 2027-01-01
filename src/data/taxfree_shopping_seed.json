@@ -2768,9 +2768,9 @@
     "stationAccess": "鄰近 四橋站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒542-0085 大阪市中央区心斎橋筋2丁目1-24心斎橋筋二丁目北ビル",
-    "coordinates": "34.6718, 135.5016",
-    "lat": 34.6718,
-    "lng": 135.5016,
+    "coordinates": "34.671825, 135.501373",
+    "lat": 34.671825,
+    "lng": 135.501373,
     "phone": "06-6755-8095",
     "openingHours": "10:05～22:50",
     "googlePlaceId": "",
@@ -2781,7 +2781,10 @@
       "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅, 0%手續費退稅, 藥妝量販",
-    "notes": "大國藥妝免稅門市（J-TaxRefund 0% 免系統手續費）。交通：大阪メトロ 心斎橋駅"
+    "notes": "大國藥妝免稅門市（J-TaxRefund 0% 免系統手續費）。交通：大阪メトロ 心斎橋駅",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-daikoku-636",
