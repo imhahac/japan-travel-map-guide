@@ -142,7 +142,7 @@ export default function WelcomeExplorer({
             <span className="welcome-stat-label">驗證地標</span>
           </div>
           <div className="welcome-stat-item" role="listitem">
-            <span className="welcome-stat-value">{stations.length > 0 ? stations.length.toLocaleString() : '995'}</span>
+            <span className="welcome-stat-value">{stations.length > 0 ? stations.length.toLocaleString() : '998'}</span>
             <span className="welcome-stat-label">鐵道車站</span>
           </div>
           <div className="welcome-stat-item" role="listitem">

@@ -4,6 +4,7 @@ import {
   buildDiningSpots,
   DINING_STORES_SEED
 } from '../../scripts/scrapers/dining.js';
+import { cleanShakeShackAddress, cleanShakeShackHours } from '../../scripts/scrapers/crawl_shakeshack.js';
 import { validateSpot } from '../../scripts/core/validator.js';
 import sampleStations from '../fixtures/sample_station.json';
 import sampleDining from '../fixtures/sample_dining.json';
@@ -70,6 +71,27 @@ describe('Dining & 500m Station Proximity Filter Tests', () => {
       const komeda = spots.find(s => s.brand === '客美多咖啡');
       expect(komeda).toBeDefined();
       expect(komeda.tags).toContain('買飲料送早餐');
+    });
+  });
+
+  describe('Shake Shack 資料清理與座標防偏移', () => {
+    it('cleanShakeShackAddress 移除交通與設施雜訊並保留樓層/館名', () => {
+      expect(cleanShakeShackAddress('〒150-0042 東京都渋谷区宇田川町１２－９ JouLe SHIBUYA 2階 渋谷駅 徒歩10分')).toBe(
+        '〒150-0042 東京都渋谷区宇田川町１２－９ JouLe SHIBUYA 2階'
+      );
+      expect(cleanShakeShackAddress('〒151-8583 東京都渋谷区代々木2-2-1 新宿サザンテラス内 新宿駅 徒歩3分 ・キッズチェア ・無料Wi-Fi有り')).toBe(
+        '〒151-8583 東京都渋谷区代々木2-2-1 新宿サザンテラス内'
+      );
+      expect(cleanShakeShackAddress('〒530-8224 大阪府大阪市北区梅田1-13-13 阪神梅田本店1F')).toBe(
+        '〒530-8224 大阪府大阪市北区梅田1-13-13 阪神梅田本店1F'
+      );
+    });
+
+    it('cleanShakeShackHours 移除年末年始公告且不回傳空字串', () => {
+      expect(cleanShakeShackHours('OPEN 11:00 - L.O. 22:00 年末年始 1/1 CLOSE')).toBe('OPEN 11:00 - L.O. 22:00');
+      expect(cleanShakeShackHours('年末年始は休まず営業 【東京ドームのイベントがない平日】 OPEN 11:00 - L.O. 18:30')).toBe(
+        '【東京ドームのイベントがない平日】 OPEN 11:00 - L.O. 18:30'
+      );
     });
   });
 });

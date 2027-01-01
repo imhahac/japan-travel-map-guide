@@ -1,6 +1,6 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
-> **適用版本**：`v0.5.0`（2026-12-29 最新修訂，對應全站 **`31,615`** 筆驗證資料與 20 欄標準結構）
+> **適用版本**：`v0.5.0`（2027-01-01 最新修訂，對應全站 **`31,615`** 筆驗證資料與 20 欄標準結構）
 >
 > **目標**：完整說明 Google Sheets 與 [`gas/Code.gs`](file:///workspaces/japan-travel-map-guide/gas/Code.gs) 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**常數時間密鑰比對與 Fail-Closed 防護**、**HTTP(S) URL 消毒**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 
@@ -48,7 +48,7 @@ ID | Category | Brand | Name | NameJa | Region | Prefecture | NearestStation | S
 | 5 | `NameJa` | 字串 | 日文官方店名 |
 | 6 | `Region` | 字串 | 日本地理分區（關東、近畿、中部、北海道、東北、中國、四國、九州、沖繩） |
 | 7 | `Prefecture` | 字串 | 標準化都道府縣（例如 `東京都`、`大阪府`、`千葉県`） |
-| 8 | `NearestStation` | 字串 | 依 `station_master.json` (`998` 站，前端 `995` 站) 計算之最近車站（超過 2.5km 為 `周邊生活圈`） |
+| 8 | `NearestStation` | 字串 | 依 `station_master.json` (`1,001` 站，前端 `998` 站) 計算之最近車站（超過 2.5km 為 `周邊生活圈`） |
 | 9 | `StationAccess` | 字串 | 步行交通指引文字（例：`鄰近 海濱幕張站 步行約 2 分鐘`） |
 | 10 | `WalkMinutes` | 整數 | 採 `1.25x` 街廓係數 ÷ `80m/min` 計算之實際步行分鐘數 |
 | 11 | `Address` | 字串 | 日文實體完整地址（自動過濾特約停車場與高速公路雜訊） |

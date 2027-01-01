@@ -4,7 +4,18 @@
 
 ---
 
-## [v0.5.0] - 2026-12-30（最新：修復手機版「查看列表 (N)」點開未顯示店家與地圖空圖釘問題）
+## [v0.5.0] - 2027-01-01（最新：修復 Shake Shack 渋谷偏移 308m／六本木館別誤植＋補齊 3 座東京核心車站至 998 站）
+
+### Fixed & Data Accuracy
+- **[scripts/scrapers/crawl_shakeshack.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawl_shakeshack.js)**：改為**一律抓取官網詳細頁＋日本國土地理院 GSI 座標優先**（備援 `SHAKE_SHACK_FALLBACK_COORDS` 僅作離線降級且已全面對齊 GSI）；新增 `cleanShakeShackAddress()`（清除設施／交通說明雜訊並保留館名）、`cleanShakeShackHours()`（移除年末年始公告且保留活動時段不為空字串），修正電話正則支援 Unicode 破折號（補齊 `tokyo-int`、`hakata`），並以 `pathToFileURL` 保護 CLI 進入點。
+- **全面修正 `dining_seed.json`（及 `shakeshack_seed.json`）內 20 間 Shake Shack**：
+  - **`Shake Shack 渋谷`**：修正硬編碼偏移 **`308m`**（`35.661667, 139.701389` → GSI `35.661480, 139.697983`，補齊電話與營業時間）。
+  - **`Shake Shack 六本木`**：修正錯誤館別（原 `ヒルサイド 1F` → 官網 `ノースタワー1F`，`35.662037, 139.730408`）；**`ミナモア広島`** 修正為 `ミナモア 東2F`。
+  - 同步校正 `東京ドーム`（`237m`）、`みなとみらい`（`177m`）、`外苑いちょう並木`（`89m`）、`西新宿`（`77m`）、`大丸心斎橋`（`66m`）。
+- **[scripts/core/station_anchors.js](file:///workspaces/japan-travel-map-guide/scripts/core/station_anchors.js)**：依 HeartRails Express API 補齊 **`外苑前站`**、**`青山一丁目站`**、**`二子玉川站`**（`station_master.json` `998 → 1,001` 座、活躍車站 `995 → 998` 座、`meta_index.json` `176.0 KB`）；`外苑いちょう並木` 正確配對 `外苑前站 (6m)`、`二子玉川` 配對 `二子玉川站 (6m)`、`大丸心斎橋` 配對 `心齋橋站 (4m)`。
+- **測試**：於 [tests/unit/dining_scraper.test.js](file:///workspaces/japan-travel-map-guide/tests/unit/dining_scraper.test.js) 新增 `cleanShakeShackAddress` / `cleanShakeShackHours` 單元測試（`oxlint 0/0`、Vitest 相關 6 套件 `41/41 passed`）。
+
+## [v0.5.0] - 2026-12-30（修復手機版「查看列表 (N)」點開未顯示店家與地圖空圖釘問題）
 
 ### Fixed
 - **修復「視野內 106 處地標／查看列表 (106)」與地圖空圖釘／空白探索頁不同步**：
