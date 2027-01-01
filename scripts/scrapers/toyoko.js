@@ -130,8 +130,12 @@ export async function processToyokoHotels(rawRegionGroups, detailGetter = fetchH
       ? detail.hotelImages.slice(0, 5)
       : ['https://www.toyoko-inn.com/images/ogp/ogp_default.png'];
 
-    const lat = detail?.geo?.lat || 35.6895;
-    const lng = detail?.geo?.lng || 139.6917;
+    const lat = detail?.geo?.lat;
+    const lng = detail?.geo?.lng;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      console.warn(`[Toyoko Scraper] 跳過無座標飯店: ${h.hotelCode} ${h.name}`);
+      continue;
+    }
 
     finalHotels.push({
       id: `toyoko-${h.hotelCode}`,

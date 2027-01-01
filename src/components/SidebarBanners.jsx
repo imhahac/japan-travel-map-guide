@@ -16,6 +16,7 @@ import {
 import { NEARBY_RADIUS_OPTIONS, isLowAccuracy } from '../utils/nearby.js';
 import { buildTabelogStationSearchUrl } from '../utils/navigation.js';
 import { AIRPORT_BY_CODE, getAirportTransitMeta, isSubHubAirport } from '../utils/airports.js';
+import { getStationTransitBadges } from '../utils/transitBadges.js';
 import { computeLivingCircleProfile } from '../utils/livingCircleScore.js';
 import { evaluateItineraryHealth } from '../utils/itineraryHealth.js';
 import LivingCircleRadar from './LivingCircleRadar.jsx';
@@ -309,6 +310,30 @@ export default function SidebarBanners({
               解除
             </button>
           </div>
+          {(() => {
+            const badges = getStationTransitBadges(selectedStation.name);
+            if (!badges.length) return null;
+            return (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginTop: '0.12rem' }} aria-label="特快列車與周遊券提示">
+                {badges.map((badge) => (
+                  <span
+                    key={badge}
+                    style={{
+                      fontSize: '0.66rem',
+                      fontWeight: 600,
+                      padding: '1px 7px',
+                      borderRadius: '999px',
+                      background: 'rgba(14, 165, 233, 0.14)',
+                      color: '#0369a1',
+                      border: '1px solid rgba(14, 165, 233, 0.3)'
+                    }}
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            );
+          })()}
           {(() => {
             const apInfo = selectedStation.code ? AIRPORT_BY_CODE[selectedStation.code] : null;
             const transitSummary = selectedStation.transitSummary || apInfo?.transitSummary || '';

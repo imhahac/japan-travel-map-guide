@@ -38,6 +38,7 @@ import {
 import { ALL_SHARD_IDS } from '../utils/shards.js';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 import { loadTaxReceipts, summarizeTaxReceipts } from '../utils/taxReceiptsStorage.js';
+import { parseExternalSpotsText } from '../utils/externalImport.js';
 
 export default function CollectionsModal({
   isOpen,
@@ -66,6 +67,7 @@ export default function CollectionsModal({
   const [preloadBusy, setPreloadBusy] = useState(false);
   const [preloadSummary, setPreloadSummary] = useState('');
   const [storageEstimateText, setStorageEstimateText] = useState('');
+  const [importText, setImportText] = useState('');
   const fileInputRef = useRef(null);
   const modalCardRef = useRef(null);
   const copyTimerRef = useRef(null);
@@ -348,6 +350,31 @@ export default function CollectionsModal({
     };
     reader.readAsText(file, 'utf-8');
     e.target.value = '';
+  };
+
+  const handleExternalTextImport = () => {
+    const { spots, skipped } = parseExternalSpotsText(importText);
+    if (spots.length === 0) {
+      onNotify?.('未解析到有效日本地點（請確認每行格式為「名稱, Google Maps 網址」或「名稱, 緯度, 經度」）');
+      return;
+    }
+    const targetGroupId = activeGroup?.id || 'grp-import';
+    const customSpots = {};
+    spots.forEach((s) => { customSpots[s.id] = s; });
+    const payload = {
+      version: 2,
+      groups: [
+        {
+          id: targetGroupId,
+          name: activeGroup?.name || '外部匯入清單',
+          spotIds: spots.map((s) => s.id)
+        }
+      ],
+      customSpots
+    };
+    onImportJson?.(JSON.stringify(payload));
+    setImportText('');
+    onNotify?.(`已成功匯入 ${spots.length} 筆自訂地點${skipped > 0 ? `（略過 ${skipped} 筆無效）` : ''}`);
   };
 
   return (
@@ -675,6 +702,38 @@ export default function CollectionsModal({
                 style={{ display: 'none' }}
                 onChange={handleFileChange}
               />
+            </div>
+
+            <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed var(--border-color, #cbd5e1)' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 600, marginBottom: '6px' }}>
+                從 Google Maps 連結 / CSV / JSON 批次匯入自訂地點
+              </div>
+              <textarea
+                value={importText}
+                onChange={(e) => setImportText(e.target.value)}
+                rows={3}
+                placeholder={'每行一筆，例：\n敘敘苑 晴空塔, 35.7101, 139.8107, 東京都墨田区押上1-1-2\n阿夫利 惠比壽, https://www.google.com/maps/@35.6467,139.7101,17z'}
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  borderRadius: '8px',
+                  border: '1px solid var(--border-color, #cbd5e1)',
+                  padding: '8px',
+                  fontSize: '0.76rem',
+                  fontFamily: 'inherit',
+                  resize: 'vertical'
+                }}
+              />
+              <button
+                type="button"
+                className="btn-action btn-secondary"
+                disabled={!importText.trim()}
+                onClick={handleExternalTextImport}
+                style={{ marginTop: '6px' }}
+              >
+                <Upload size={14} />
+                <span>解析並匯入目前分組</span>
+              </button>
             </div>
           </div>
         </div>

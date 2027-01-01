@@ -19772,9 +19772,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都新宿区新宿3-22-6",
-    "coordinates": "35.6924, 139.7022",
-    "lat": 35.6924,
-    "lng": 139.7022,
+    "coordinates": "35.693138, 139.701233",
+    "lat": 35.693138,
+    "lng": 139.701233,
     "phone": "03-5360-4231",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6924,139.7022",
@@ -19783,7 +19783,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新宿東口商圈, 深夜營業, 退稅專屬通道, 車站步行3分內",
-    "notes": "緊鄰 JR 新宿站東口，地下 1 樓至地上 3 樓藥品、美妝、保健品一應俱全。"
+    "notes": "緊鄰 JR 新宿站東口，地下 1 樓至地上 3 樓藥品、美妝、保健品一應俱全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinjuku-west",
@@ -19798,9 +19801,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "東京都新宿区西新宿1-5-1",
-    "coordinates": "35.6918, 139.6995",
-    "lat": 35.6918,
-    "lng": 139.6995,
+    "coordinates": "35.6926, 139.699112",
+    "lat": 35.6926,
+    "lng": 139.699112,
     "phone": "03-3343-2228",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6918,139.6995",
@@ -19809,7 +19812,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新宿西口直通, 小田急百貨旁",
-    "notes": "新宿站西口地下街出口即達，轉乘小田急、京王線前免稅採買首選。"
+    "notes": "新宿站西口地下街出口即達，轉乘小田急、京王線前免稅採買首選。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinjuku-3chome",
@@ -19824,9 +19830,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都新宿区新宿3-17-3",
-    "coordinates": "35.6908, 139.7042",
-    "lat": 35.6908,
-    "lng": 139.7042,
+    "coordinates": "35.691662, 139.703354",
+    "lat": 35.691662,
+    "lng": 139.703354,
     "phone": "03-5367-6601",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6908,139.7042",
@@ -19835,7 +19841,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 伊勢丹百貨旁, 新宿三丁目站直達",
-    "notes": "鄰近伊勢丹百貨與紀伊國屋書店，多國語言標籤與充足熱門美妝庫存。"
+    "notes": "鄰近伊勢丹百貨與紀伊國屋書店，多國語言標籤與充足熱門美妝庫存。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kabukicho",
@@ -19850,9 +19859,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "東京都新宿区歌舞伎町1-14-3",
-    "coordinates": "35.6948, 139.7018",
-    "lat": 35.6948,
-    "lng": 139.7018,
+    "coordinates": "35.694466, 139.701889",
+    "lat": 35.694466,
+    "lng": 139.701889,
     "phone": "03-5272-1080",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6948,139.7018",
@@ -19861,7 +19870,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 歌舞伎町入口, 24小時營業, 深夜購物, 車站步行3分內",
-    "notes": "哥吉拉大道周邊，24小時不打烊，夜間退稅與急需常備藥品超便利。"
+    "notes": "哥吉拉大道周邊，24小時不打烊，夜間退稅與急需常備藥品超便利。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shibuya-part1",
@@ -19876,9 +19888,9 @@
     "stationAccess": "步行約 25 分鐘 (1.6 公里)",
     "walkMinutes": 25,
     "address": "東京都渋谷区宇田川町22-3",
-    "coordinates": "35.6601, 139.6998",
-    "lat": 35.6601,
-    "lng": 139.6998,
+    "coordinates": "35.659779, 139.699753",
+    "lat": 35.659779,
+    "lng": 139.699753,
     "phone": "03-3463-8728",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6601,139.6998",
@@ -19887,7 +19899,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 澀谷十字路口旁, 熱門美妝保養",
-    "notes": "澀谷八公口十字路口步行 2 分鐘，外國觀光客超人氣採購點。"
+    "notes": "澀谷八公口十字路口步行 2 分鐘，外國觀光客超人氣採購點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shibuya-part2",
@@ -19902,9 +19917,9 @@
     "stationAccess": "步行約 24 分鐘 (1.5 公里)",
     "walkMinutes": 24,
     "address": "東京都渋谷区宇田川町23-4",
-    "coordinates": "35.6606, 139.6994",
-    "lat": 35.6606,
-    "lng": 139.6994,
+    "coordinates": "35.659691, 139.699478",
+    "lat": 35.659691,
+    "lng": 139.699478,
     "phone": "03-3463-8730",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6606,139.6994",
@@ -19913,7 +19928,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 澀谷井之頭通, 專櫃彩妝齊全",
-    "notes": "緊鄰 Part 1 店，兩層樓美妝保養與美髮用品極為齊全。"
+    "notes": "緊鄰 Part 1 店，兩層樓美妝保養與美髮用品極為齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shibuya-dogenzaka",
@@ -19928,9 +19946,9 @@
     "stationAccess": "步行約 28 分鐘 (1.7 公里)",
     "walkMinutes": 28,
     "address": "東京都渋谷区道玄坂2-29-14",
-    "coordinates": "35.6592, 139.6975",
-    "lat": 35.6592,
-    "lng": 139.6975,
+    "coordinates": "35.659885, 139.697754",
+    "lat": 35.659885,
+    "lng": 139.697754,
     "phone": "03-3461-1250",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6592,139.6975",
@@ -19939,7 +19957,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), SHIBUYA 109旁, 道玄坂",
-    "notes": "SHIBUYA 109 旁，道玄坂潮流購物街必經免稅店。"
+    "notes": "SHIBUYA 109 旁，道玄坂潮流購物街必經免稅店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-harajuku-takeshita",
@@ -19954,9 +19975,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都渋谷区神宮前1-8-5",
-    "coordinates": "35.6712, 139.7045",
-    "lat": 35.6712,
-    "lng": 139.7045,
+    "coordinates": "35.670151, 139.706558",
+    "lat": 35.670151,
+    "lng": 139.706558,
     "phone": "03-3478-4330",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6712,139.7045",
@@ -19965,7 +19986,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 原宿竹下通, 潮流美妝推薦",
-    "notes": "原宿竹下通核心商圈，年輕流行彩妝與保養品牌最齊全。"
+    "notes": "原宿竹下通核心商圈，年輕流行彩妝與保養品牌最齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-omotesando",
@@ -19980,9 +20004,9 @@
     "stationAccess": "步行約 10 分鐘 (0.6 公里)",
     "walkMinutes": 10,
     "address": "東京都渋谷区神宮前4-30-3",
-    "coordinates": "35.6685, 139.7065",
-    "lat": 35.6685,
-    "lng": 139.7065,
+    "coordinates": "35.668392, 139.706177",
+    "lat": 35.668392,
+    "lng": 139.706177,
     "phone": "03-5775-6805",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6685,139.7065",
@@ -19991,7 +20015,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 表參道神宮前, 高階保養彩妝",
-    "notes": "神宮前路口，東急PLAZA表參道原宿對面，高質感旗艦店。"
+    "notes": "神宮前路口，東急PLAZA表參道原宿對面，高質感旗艦店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ikebukuro-part2",
@@ -20006,9 +20033,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都豊島区東池袋1-22-8",
-    "coordinates": "35.7305, 139.7152",
-    "lat": 35.7305,
-    "lng": 139.7152,
+    "coordinates": "35.729836, 139.715485",
+    "lat": 35.729836,
+    "lng": 139.715485,
     "phone": "03-5951-3181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7305,139.7152",
@@ -20017,7 +20044,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 太陽城通, 營業至深夜",
-    "notes": "池袋東口太陽城 60 通道上，營業至深夜 23:00。"
+    "notes": "池袋東口太陽城 60 通道上，營業至深夜 23:00。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ikebukuro-east",
@@ -20032,9 +20062,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都豊島区東池袋1-3-5",
-    "coordinates": "35.7301, 139.7125",
-    "lat": 35.7301,
-    "lng": 139.7125,
+    "coordinates": "35.730476, 139.713181",
+    "lat": 35.730476,
+    "lng": 139.713181,
     "phone": "03-3982-8280",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7301,139.7125",
@@ -20043,7 +20073,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 池袋東口正對面, 出站即達, 車站步行3分內",
-    "notes": "JR 池袋站東口出站直達，交通超便利，退稅服務快速。"
+    "notes": "JR 池袋站東口出站直達，交通超便利，退稅服務快速。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ikebukuro-west",
@@ -20058,9 +20091,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都豊島区西池袋1-20-1",
-    "coordinates": "35.7312, 139.7092",
-    "lat": 35.7312,
-    "lng": 139.7092,
+    "coordinates": "35.73138, 139.709656",
+    "lat": 35.73138,
+    "lng": 139.709656,
     "phone": "03-3988-5188",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7312,139.7092",
@@ -20069,7 +20102,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 池袋西口公園旁, Tobu百貨周邊",
-    "notes": "池袋站西口出站 1 分鐘，東武百貨與西口公園商圈核心。"
+    "notes": "池袋站西口出站 1 分鐘，東武百貨與西口公園商圈核心。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ginza-5chome",
@@ -20084,9 +20120,9 @@
     "stationAccess": "步行約 20 分鐘 (1.2 公里)",
     "walkMinutes": 20,
     "address": "東京都中央区銀座5-5-1",
-    "coordinates": "35.6705, 139.7635",
-    "lat": 35.6705,
-    "lng": 139.7635,
+    "coordinates": "35.671856, 139.763916",
+    "lat": 35.671856,
+    "lng": 139.763916,
     "phone": "03-3289-0260",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6705,139.7635",
@@ -20095,7 +20131,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 銀座中央通, 高端專櫃品牌",
-    "notes": "座落於銀座晴海通與中央通交會處，專櫃級美妝與專屬退稅通道。"
+    "notes": "座落於銀座晴海通與中央通交會處，專櫃級美妝與專屬退稅通道。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ginza-namiki",
@@ -20110,9 +20149,9 @@
     "stationAccess": "步行約 20 分鐘 (1.2 公里)",
     "walkMinutes": 20,
     "address": "東京都中央区銀座6-8-7",
-    "coordinates": "35.6698, 139.7622",
-    "lat": 35.6698,
-    "lng": 139.7622,
+    "coordinates": "35.670124, 139.763062",
+    "lat": 35.670124,
+    "lng": 139.763062,
     "phone": "03-3571-0810",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6698,139.7622",
@@ -20121,7 +20160,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 銀座並木通精品街, 頂級保養",
-    "notes": "鄰近 GINZA SIX，各類頂級日本藥妝及健康食品齊備。"
+    "notes": "鄰近 GINZA SIX，各類頂級日本藥妝及健康食品齊備。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-yurakucho-itocia",
@@ -20136,9 +20178,9 @@
     "stationAccess": "步行約 12 分鐘 (0.7 公里)",
     "walkMinutes": 12,
     "address": "東京都千代田区有楽町2-7-1 イトシア B1F",
-    "coordinates": "35.6748, 139.7645",
-    "lat": 35.6748,
-    "lng": 139.7645,
+    "coordinates": "35.674213, 139.763657",
+    "lat": 35.674213,
+    "lng": 139.763657,
     "phone": "03-5224-6010",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6748,139.7645",
@@ -20147,7 +20189,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 有樂町站直結, 銀座入口",
-    "notes": "JR 有樂町站中央口直結 ITOCiA 地下 1 樓，前往銀座必經。"
+    "notes": "JR 有樂町站中央口直結 ITOCiA 地下 1 樓，前往銀座必經。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ueno-ameyoko",
@@ -20162,9 +20207,9 @@
     "stationAccess": "步行約 9 分鐘 (0.5 公里)",
     "walkMinutes": 9,
     "address": "東京都台東区上野4-7-17",
-    "coordinates": "35.7108, 139.7745",
-    "lat": 35.7108,
-    "lng": 139.7745,
+    "coordinates": "35.70916, 139.774689",
+    "lat": 35.70916,
+    "lng": 139.774689,
     "phone": "03-3836-9730",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7108,139.7745",
@@ -20173,7 +20218,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 阿美橫丁入口, 折扣力度大, 中文對應",
-    "notes": "上野站不忍口正對面，阿美橫町熱門伴手禮與常備藥品免稅專賣。"
+    "notes": "上野站不忍口正對面，阿美橫町熱門伴手禮與常備藥品免稅專賣。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-ueno-hirokouji",
@@ -20188,9 +20236,9 @@
     "stationAccess": "步行約 15 分鐘 (0.9 公里)",
     "walkMinutes": 15,
     "address": "東京都台東区上野2-1-10",
-    "coordinates": "35.7078, 139.7725",
-    "lat": 35.7078,
-    "lng": 139.7725,
+    "coordinates": "35.708157, 139.772919",
+    "lat": 35.708157,
+    "lng": 139.772919,
     "phone": "03-5818-7010",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7078,139.7725",
@@ -20199,7 +20247,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 上野廣小路站直結, 松坂屋旁",
-    "notes": "銀座線廣小路站與大江戶線上野御徒町站旁，老牌商業街藥妝指標。"
+    "notes": "銀座線廣小路站與大江戶線上野御徒町站旁，老牌商業街藥妝指標。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-asakusa-kaminarimon",
@@ -20214,9 +20265,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "東京都台東区浅草1-1-16",
-    "coordinates": "35.7115, 139.7968",
-    "lat": 35.7115,
-    "lng": 139.7968,
+    "coordinates": "35.711182, 139.797623",
+    "lat": 35.711182,
+    "lng": 139.797623,
     "phone": "03-5806-0310",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7115,139.7968",
@@ -20225,7 +20276,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 淺草雷門正對面, 觀光客必訪, 車站步行3分內",
-    "notes": "雷門斜對角，觀光客參拜雷門淺草寺後必經的免稅補貨大站。"
+    "notes": "雷門斜對角，觀光客參拜雷門淺草寺後必經的免稅補貨大站。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-asakusa-nitenmon",
@@ -20240,9 +20294,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "東京都台東区浅草2-34-3",
-    "coordinates": "35.7148, 139.7979",
-    "lat": 35.7148,
-    "lng": 139.7979,
+    "coordinates": "35.714489, 139.797791",
+    "lat": 35.714489,
+    "lng": 139.797791,
     "phone": "03-3847-1951",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7148,139.7979",
@@ -20251,7 +20305,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 淺草寺周邊, 傳統伴手禮",
-    "notes": "淺草寺二天門前，觀光客參拜後採購常備藥品熱門門市。"
+    "notes": "淺草寺二天門前，觀光客參拜後採購常備藥品熱門門市。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-akihabara-ekimae",
@@ -20266,9 +20323,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都千代田区外神田1-13-1",
-    "coordinates": "35.6985, 139.7712",
-    "lat": 35.6985,
-    "lng": 139.7712,
+    "coordinates": "35.698811, 139.7715",
+    "lat": 35.698811,
+    "lng": 139.7715,
     "phone": "03-5297-8811",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6985,139.7712",
@@ -20277,7 +20334,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 秋葉原電氣街口旁, 車站步行1分內",
-    "notes": "JR 秋葉原站電氣街口出站即達，周邊動漫與 3C 商場林立。"
+    "notes": "JR 秋葉原站電氣街口出站即達，周邊動漫與 3C 商場林立。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-akihabara-suehirocho",
@@ -20292,9 +20352,9 @@
     "stationAccess": "步行約 12 分鐘 (0.8 公里)",
     "walkMinutes": 12,
     "address": "東京都千代田区外神田4-7-5",
-    "coordinates": "35.7025, 139.7715",
-    "lat": 35.7025,
-    "lng": 139.7715,
+    "coordinates": "35.702839, 139.771988",
+    "lat": 35.702839,
+    "lng": 139.771988,
     "phone": "03-5298-5010",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7025,139.7715",
@@ -20303,7 +20363,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 秋葉原中央通北側, 末廣町站直達",
-    "notes": "秋葉原中央通北端，神田明神與女僕咖啡街中心地帶。"
+    "notes": "秋葉原中央通北端，神田明神與女僕咖啡街中心地帶。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-tokyo-yaesu",
@@ -20318,9 +20381,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都中央区八重洲2-1 八重洲地下街中1号",
-    "coordinates": "35.6802, 139.7695",
-    "lat": 35.6802,
-    "lng": 139.7695,
+    "coordinates": "35.679859, 139.769608",
+    "lat": 35.679859,
+    "lng": 139.769608,
     "phone": "03-3275-2260",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6802,139.7695",
@@ -20329,7 +20392,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 東京站八重洲地下街, 搭乘新幹線首選",
-    "notes": "東京車站 Yaesu Underground 直通，搭新幹線出發前必買醫藥美妝。"
+    "notes": "東京車站 Yaesu Underground 直通，搭新幹線出發前必買醫藥美妝。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinbashi-ginzaguchi",
@@ -20344,9 +20410,9 @@
     "stationAccess": "步行約 18 分鐘 (1.1 公里)",
     "walkMinutes": 18,
     "address": "東京都港区新橋1-12-9",
-    "coordinates": "35.6668, 139.7592",
-    "lat": 35.6668,
-    "lng": 139.7592,
+    "coordinates": "35.667625, 139.758774",
+    "lat": 35.667625,
+    "lng": 139.758774,
     "phone": "03-3571-0810",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6668,139.7592",
@@ -20355,7 +20421,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新橋站出口即達, 銀座南端入口",
-    "notes": "JR 新橋站銀座口步行 1 分鐘，直通銀座商圈與汐留。"
+    "notes": "JR 新橋站銀座口步行 1 分鐘，直通銀座商圈與汐留。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinagawa-konan",
@@ -20370,9 +20439,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "東京都港区港南2-15-2 品川インターシティB1F",
-    "coordinates": "35.6268, 139.7408",
-    "lat": 35.6268,
-    "lng": 139.7408,
+    "coordinates": "35.626335, 139.742004",
+    "lat": 35.626335,
+    "lng": 139.742004,
     "phone": "03-5715-1811",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6268,139.7408",
@@ -20381,7 +20450,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 品川站空橋直通, 羽田/新幹線樞紐",
-    "notes": "品川站港南口空橋直通，往返羽田機場或新幹線旅客補貨熱門門市。"
+    "notes": "品川站港南口空橋直通，往返羽田機場或新幹線旅客補貨熱門門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-roppongi",
@@ -20396,9 +20468,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "東京都港区六本木4-11-11",
-    "coordinates": "35.6635, 139.7328",
-    "lat": 35.6635,
-    "lng": 139.7328,
+    "coordinates": "35.664223, 139.731812",
+    "lat": 35.664223,
+    "lng": 139.731812,
     "phone": "03-3478-5771",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6635,139.7328",
@@ -20407,7 +20479,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 六本木交差點, 深夜營業",
-    "notes": "六本木交差點步行 1 分鐘，支援多國語言退稅與醫藥諮詢。"
+    "notes": "六本木交差點步行 1 分鐘，支援多國語言退稅與醫藥諮詢。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-skytree",
@@ -20422,9 +20497,9 @@
     "stationAccess": "步行約 24 分鐘 (1.5 公里)",
     "walkMinutes": 24,
     "address": "東京都墨田区押上1-1-2",
-    "coordinates": "35.7102, 139.8118",
-    "lat": 35.7102,
-    "lng": 139.8118,
+    "coordinates": "35.710083, 139.808609",
+    "lat": 35.710083,
+    "lng": 139.808609,
     "phone": "03-5619-7510",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.7102,139.8118",
@@ -20433,7 +20508,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 晴空塔商圈, 觀光伴手禮",
-    "notes": "晴空塔站旁，登塔觀光與墨田水族館遊客免稅購物熱門門市。"
+    "notes": "晴空塔站旁，登塔觀光與墨田水族館遊客免稅購物熱門門市。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-odaiba-aquacity",
@@ -20448,9 +20526,9 @@
     "stationAccess": "步行約 34 分鐘 (2.2 公里)",
     "walkMinutes": 34,
     "address": "東京都港区台場1-7-1 アクアシティお台場 4F",
-    "coordinates": "35.6278, 139.7712",
-    "lat": 35.6278,
-    "lng": 139.7712,
+    "coordinates": "35.627804, 139.77359",
+    "lat": 35.627804,
+    "lng": 139.77359,
     "phone": "03-3599-5110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6278,139.7712",
@@ -20459,7 +20537,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 台場海濱公園, 商場免稅專區",
-    "notes": "臨海線台場站直通 Aqua City 4 樓，自由女神像與彩虹大橋觀景勝地。"
+    "notes": "臨海線台場站直通 Aqua City 4 樓，自由女神像與彩虹大橋觀景勝地。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-haneda-garden",
@@ -20474,9 +20555,9 @@
     "stationAccess": "步行約 41 分鐘 (2.6 公里)",
     "walkMinutes": 41,
     "address": "東京都大田区羽田空港2-7-1 羽田エアポートガーデン 2F",
-    "coordinates": "35.5458, 139.7695",
-    "lat": 35.5458,
-    "lng": 139.7695,
+    "coordinates": "35.543854, 139.764679",
+    "lat": 35.543854,
+    "lng": 139.764679,
     "phone": "03-5579-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.5458,139.7695",
@@ -20485,7 +20566,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 羽田機場第3航廈直通, 出境前最後採購",
-    "notes": "直通羽田機場第 3 航廈國際線，登機返台前最後免稅採買據點。"
+    "notes": "直通羽田機場第 3 航廈國際線，登機返台前最後免稅採買據點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-yokohama-west",
@@ -20500,9 +20584,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県横浜市西区南幸1-5-1",
-    "coordinates": "35.4658, 139.6205",
-    "lat": 35.4658,
-    "lng": 139.6205,
+    "coordinates": "35.464867, 139.620514",
+    "lat": 35.464867,
+    "lng": 139.620514,
     "phone": "045-317-5711",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.4658,139.6205",
@@ -20511,7 +20595,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 橫濱站西口相鐵口, 人氣美妝, 車站步行3分內",
-    "notes": "橫濱站西口高島屋與相鐵口旁，神奈川縣客流量最大免稅門市。"
+    "notes": "橫濱站西口高島屋與相鐵口旁，神奈川縣客流量最大免稅門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-yokohama-chinatown",
@@ -20526,9 +20613,9 @@
     "stationAccess": "步行約 10 分鐘 (0.6 公里)",
     "walkMinutes": 10,
     "address": "神奈川県横浜市中区山下町144",
-    "coordinates": "35.4435, 139.6452",
-    "lat": 35.4435,
-    "lng": 139.6452,
+    "coordinates": "35.442642, 139.644714",
+    "lat": 35.442642,
+    "lng": 139.644714,
     "phone": "045-662-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.4435,139.6452",
@@ -20537,7 +20624,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 橫濱中華街善鄰門旁, 觀光客專區",
-    "notes": "元町・中華街觀光區核心，美食巡禮後購買保健醫藥之熱案。"
+    "notes": "元町・中華街觀光區核心，美食巡禮後購買保健醫藥之熱案。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-minatomirai",
@@ -20552,9 +20642,9 @@
     "stationAccess": "步行約 15 分鐘 (1 公里)",
     "walkMinutes": 15,
     "address": "神奈川県横浜市西区みなとみらい3-5-1 MARK IS B4F",
-    "coordinates": "35.4578, 139.6322",
-    "lat": 35.4578,
-    "lng": 139.6322,
+    "coordinates": "35.456959, 139.631927",
+    "lat": 35.456959,
+    "lng": 139.631927,
     "phone": "045-683-3310",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.4578,139.6322",
@@ -20563,7 +20653,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 港未來站直結, 橫濱美術館旁",
-    "notes": "港未來站直結 Mark Is 商場地下，橫濱親子與夜景觀光旅客首選。"
+    "notes": "港未來站直結 Mark Is 商場地下，橫濱親子與夜景觀光旅客首選。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kawasaki-ekimae",
@@ -20578,9 +20671,9 @@
     "stationAccess": "步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "神奈川県川崎市川崎区駅前本町5-1",
-    "coordinates": "35.5312, 139.7005",
-    "lat": 35.5312,
-    "lng": 139.7005,
+    "coordinates": "35.530285, 139.698959",
+    "lat": 35.530285,
+    "lng": 139.698959,
     "phone": "044-245-1210",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.5312,139.7005",
@@ -20589,7 +20682,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 川崎站東口, 地下街Azalea直通, 車站步行3分內",
-    "notes": "JR 川崎站東口與京急川崎站之間，羽田機場進入東京首站。"
+    "notes": "JR 川崎站東口與京急川崎站之間，羽田機場進入東京首站。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kamakura-komachi",
@@ -20604,9 +20700,9 @@
     "stationAccess": "步行約 102 分鐘 (6.5 公里)",
     "walkMinutes": 102,
     "address": "神奈川県鎌倉市小町1-6-15",
-    "coordinates": "35.3198, 139.5512",
-    "lat": 35.3198,
-    "lng": 139.5512,
+    "coordinates": "35.319695, 139.551392",
+    "lat": 35.319695,
+    "lng": 139.551392,
     "phone": "0467-61-3810",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.3198,139.5512",
@@ -20615,7 +20711,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 鎌倉小町通, 鶴岡八幡宮參道",
-    "notes": "鎌倉站東口出站進入小町通即達，古都散策免稅補給站。"
+    "notes": "鎌倉站東口出站進入小町通即達，古都散策免稅補給站。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-makuhari",
@@ -20630,9 +20729,9 @@
     "stationAccess": "步行約 113 分鐘 (7.2 公里)",
     "walkMinutes": 113,
     "address": "千葉県千葉市美浜区豊砂1-1 グランドモール 1F",
-    "coordinates": "35.6542, 140.0195",
-    "lat": 35.6542,
-    "lng": 140.0195,
+    "coordinates": "35.656086, 140.02652",
+    "lat": 35.656086,
+    "lng": 140.02652,
     "phone": "043-350-0210",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.6542,140.0195",
@@ -20641,7 +20740,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 永旺夢樂城幕張, 旗艦巨型商場",
-    "notes": "JR 幕張豐砂站前，千葉旗艦巨型購物中心內免稅藥妝門市。"
+    "notes": "JR 幕張豐砂站前，千葉旗艦巨型購物中心內免稅藥妝門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinsaibashi-chuo",
@@ -20656,9 +20758,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市中央区心斎橋筋2-1-21",
-    "coordinates": "34.6712, 135.5008",
-    "lat": 34.6712,
-    "lng": 135.5008,
+    "coordinates": "34.671551, 135.501373",
+    "lat": 34.671551,
+    "lng": 135.501373,
     "phone": "06-6213-7761",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6712,135.5008",
@@ -20667,7 +20769,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 心齋橋商店街核心, 中文店員常駐",
-    "notes": "大阪最熱門的心齋橋筋商店街中央，台灣旅客掃貨首選據點。"
+    "notes": "大阪最熱門的心齋橋筋商店街中央，台灣旅客掃貨首選據點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinsaibashi-south",
@@ -20682,9 +20787,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "大阪府大阪市中央区心斎橋筋2-5-5",
-    "coordinates": "34.6698, 135.5011",
-    "lat": 34.6698,
-    "lng": 135.5011,
+    "coordinates": "34.669502, 135.501266",
+    "lat": 34.669502,
+    "lng": 135.501266,
     "phone": "06-6214-3011",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6698,135.5011",
@@ -20693,7 +20798,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 近道頓堀橋, 美妝旗艦",
-    "notes": "心齋橋筋南端，步行 1 分鐘即可到道頓堀戎橋，客流極旺。"
+    "notes": "心齋橋筋南端，步行 1 分鐘即可到道頓堀戎橋，客流極旺。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shinsaibashi-north",
@@ -20708,9 +20816,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "大阪府大阪市中央区南船場3-11-2",
-    "coordinates": "34.6752, 135.5005",
-    "lat": 34.6752,
-    "lng": 135.5005,
+    "coordinates": "34.676537, 135.501389",
+    "lat": 34.676537,
+    "lng": 135.501389,
     "phone": "06-4704-5810",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6752,135.5005",
@@ -20719,7 +20827,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 南船場精品商圈, 人少逛街舒適",
-    "notes": "心齋橋筋往本町方向，品項豐富齊全，結帳排隊較為輕鬆。"
+    "notes": "心齋橋筋往本町方向，品項豐富齊全，結帳排隊較為輕鬆。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-osaka-ebisubashi",
@@ -20734,9 +20845,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "大阪府大阪市中央区難波1-5-16",
-    "coordinates": "34.6678, 135.5015",
-    "lat": 34.6678,
-    "lng": 135.5015,
+    "coordinates": "34.667805, 135.501358",
+    "lat": 34.667805,
+    "lng": 135.501358,
     "phone": "06-6211-1378",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6678,135.5015",
@@ -20745,7 +20856,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 道頓堀跑跑人橋旁, 難波站步行3分",
-    "notes": "緊鄰道頓堀戎橋與固力果招牌，位置極度顯眼方便。"
+    "notes": "緊鄰道頓堀戎橋與固力果招牌，位置極度顯眼方便。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-namba-sennichimae",
@@ -20760,9 +20874,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "大阪府大阪市中央区難波千日前13-10",
-    "coordinates": "34.6661, 135.5028",
-    "lat": 34.6661,
-    "lng": 135.5028,
+    "coordinates": "34.663971, 135.502686",
+    "lat": 34.663971,
+    "lng": 135.502686,
     "phone": "06-6644-8810",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6661,135.5028",
@@ -20771,7 +20885,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 千日前商店街, 難波花月旁, 車站步行3分內",
-    "notes": "千日前商店街核心，吉本難波花月劇場旁，美妝藥品一網打盡。"
+    "notes": "千日前商店街核心，吉本難波花月劇場旁，美妝藥品一網打盡。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nankai-namba",
@@ -20786,9 +20903,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市中央区難波5-1-60 南海難波駅2F中央改札口",
-    "coordinates": "34.6632, 135.5021",
-    "lat": 34.6632,
-    "lng": 135.5021,
+    "coordinates": "34.664921, 135.501114",
+    "lat": 34.664921,
+    "lng": 135.501114,
     "phone": "06-6630-8010",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6632,135.5021",
@@ -20797,7 +20914,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Rapi:t機場特急改札旁, 關空直通樞紐",
-    "notes": "搭乘南海 Rapi:t 前往關西機場改札口旁，出發前補齊免稅戰利品。"
+    "notes": "搭乘南海 Rapi:t 前往關西機場改札口旁，出發前補齊免稅戰利品。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-dotonbori-1chome",
@@ -20812,9 +20932,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市中央区道頓堀1-4-25",
-    "coordinates": "34.6688, 135.5038",
-    "lat": 34.6688,
-    "lng": 135.5038,
+    "coordinates": "34.668701, 135.503906",
+    "lat": 34.668701,
+    "lng": 135.503906,
     "phone": "06-6214-7710",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6688,135.5038",
@@ -20823,7 +20943,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 道頓堀河畔, 深夜營業至凌晨",
-    "notes": "道頓堀一丁目運河旁，蟹道樂對岸，深夜逛街採購勝地。"
+    "notes": "道頓堀一丁目運河旁，蟹道樂對岸，深夜逛街採購勝地。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kuromon",
@@ -20838,9 +20961,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "大阪府大阪市中央区日本橋1-22-25",
-    "coordinates": "34.6655, 135.5068",
-    "lat": 34.6655,
-    "lng": 135.5068,
+    "coordinates": "34.666046, 135.507065",
+    "lat": 34.666046,
+    "lng": 135.507065,
     "phone": "06-6632-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6655,135.5068",
@@ -20849,7 +20972,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 黑門市場入口, 生鮮美食巡禮",
-    "notes": "大阪廚房黑門市場拱廊內，品嚐神戶牛海鮮後直接免稅採買。"
+    "notes": "大阪廚房黑門市場拱廊內，品嚐神戶牛海鮮後直接免稅採買。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-umeda-hankyu-sanbangai",
@@ -20864,9 +20990,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "大阪府大阪市北区芝田1-1-3 阪急三番街南館 B1F",
-    "coordinates": "34.7045, 135.4988",
-    "lat": 34.7045,
-    "lng": 135.4988,
+    "coordinates": "34.70414, 135.499008",
+    "lat": 34.70414,
+    "lng": 135.499008,
     "phone": "06-6372-5110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.7045,135.4988",
@@ -20875,7 +21001,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 阪急梅田站直結, 地下街商圈, 車站步行3分內",
-    "notes": "阪急大阪梅田站南館 B1F，交通要道，退稅流程流暢迅速。"
+    "notes": "阪急大阪梅田站南館 B1F，交通要道，退稅流程流暢迅速。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-whity-umeda",
@@ -20916,9 +21045,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市北区芝田2-1-3",
-    "coordinates": "34.7055, 135.4975",
-    "lat": 34.7055,
-    "lng": 135.4975,
+    "coordinates": "34.705276, 135.496658",
+    "lat": 34.705276,
+    "lng": 135.496658,
     "phone": "06-6376-1181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.7055,135.4975",
@@ -20927,7 +21056,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Yodobashi梅田對面, 芝田商圈",
-    "notes": "友都八喜梅田店北側對面，電器買完直接到松本清補齊藥妝。"
+    "notes": "友都八喜梅田店北側對面，電器買完直接到松本清補齊藥妝。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-tennoji-abeno",
@@ -20942,9 +21074,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "大阪府大阪市阿倍野区阿倍野筋1-6-1 あべのキューズモール B1F",
-    "coordinates": "34.6468, 135.5125",
-    "lat": 34.6468,
-    "lng": 135.5125,
+    "coordinates": "34.646053, 135.512772",
+    "lat": 34.646053,
+    "lng": 135.512772,
     "phone": "06-6649-0110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6468,135.5125",
@@ -20953,7 +21085,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 阿倍野HARUKAS旁, Q's Mall商場",
-    "notes": "大阪最高展望台阿倍野 HARUKAS 旁，Q's Mall B1F 寬敞免稅店。"
+    "notes": "大阪最高展望台阿倍野 HARUKAS 旁，Q's Mall B1F 寬敞免稅店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-tennoji-mio",
@@ -20968,9 +21103,9 @@
     "stationAccess": "步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "大阪府大阪市天王寺区悲田院町10-39 天王寺ミオ本館 2F",
-    "coordinates": "34.6478, 135.5142",
-    "lat": 34.6478,
-    "lng": 135.5142,
+    "coordinates": "34.647064, 135.513474",
+    "lat": 34.647064,
+    "lng": 135.513474,
     "phone": "06-6770-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6478,135.5142",
@@ -20979,7 +21114,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR天王寺站直結, 關空HARUKA停靠站",
-    "notes": "JR 天王寺站直結 Mio 百貨內，關空特急 HARUKA 與大和路快速要衝。"
+    "notes": "JR 天王寺站直結 Mio 百貨內，關空特急 HARUKA 與大和路快速要衝。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shin-osaka-ekimarche",
@@ -20994,9 +21132,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "大阪府大阪市淀川区西中島5-16-1 エキマルシェ新大阪 3F改札内",
-    "coordinates": "34.7335, 135.5005",
-    "lat": 34.7335,
-    "lng": 135.5005,
+    "coordinates": "34.733185, 135.500671",
+    "lat": 34.733185,
+    "lng": 135.500671,
     "phone": "06-6309-8010",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.7335,135.5005",
@@ -21005,7 +21143,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新大阪站改札內, 山陽/東海道新幹線",
-    "notes": "JR 新大阪站在來線與新幹線改札口商場內，轉搭新幹線免稅採買。"
+    "notes": "JR 新大阪站在來線與新幹線改札口商場內，轉搭新幹線免稅採買。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-universal-citywalk",
@@ -21020,9 +21161,9 @@
     "stationAccess": "步行約 43 分鐘 (2.7 公里)",
     "walkMinutes": 43,
     "address": "大阪府大阪市此花区島屋6-2-61 シティウォーク 3F",
-    "coordinates": "34.6672, 135.4385",
-    "lat": 34.6672,
-    "lng": 135.4385,
+    "coordinates": "34.668201, 135.436172",
+    "lat": 34.668201,
+    "lng": 135.436172,
     "phone": "06-4804-1180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6672,135.4385",
@@ -21031,7 +21172,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), USJ環球影城門前, 休足時間/防曬",
-    "notes": "USJ 環球影城出口商業街，提供休足時間、防曬乳與急需護理藥品。"
+    "notes": "USJ 環球影城出口商業街，提供休足時間、防曬乳與急需護理藥品。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kix-t1",
@@ -21046,9 +21190,9 @@
     "stationAccess": "超出搜尋半徑（建議搭乘大眾交通工具）",
     "walkMinutes": 360,
     "address": "大阪府泉佐野市泉州空港北1番地 エアロプラザ 2F",
-    "coordinates": "34.4362, 135.2445",
-    "lat": 34.4362,
-    "lng": 135.2445,
+    "coordinates": "34.436893, 135.253601",
+    "lat": 34.436893,
+    "lng": 135.253601,
     "phone": "072-456-6510",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.4362,135.2445",
@@ -21057,7 +21201,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 關西國際機場Aeroplaza, 搭機前採購",
-    "notes": "關西國際機場第 1 航廈與車站連通 Aeroplaza 2F，出境旅客最後補給站。"
+    "notes": "關西國際機場第 1 航廈與車站連通 Aeroplaza 2F，出境旅客最後補給站。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kobe-sannomiya-chuo",
@@ -21072,9 +21219,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "兵庫県神戸市中央区三宮町1-6-18",
-    "coordinates": "34.6922, 135.1925",
-    "lat": 34.6922,
-    "lng": 135.1925,
+    "coordinates": "34.691307, 135.192245",
+    "lat": 34.691307,
+    "lng": 135.192245,
     "phone": "078-335-1811",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6922,135.1925",
@@ -21083,7 +21230,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 三宮Center街, 神戶最熱鬧商圈, 車站步行3分內",
-    "notes": "神戶三宮中心街拱廊內，神戶市區客流量最大免稅門市。"
+    "notes": "神戶三宮中心街拱廊內，神戶市區客流量最大免稅門市。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kobe-santica",
@@ -21098,9 +21248,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "兵庫県神戸市中央区三宮町1-10-1 さんちか 6番街",
-    "coordinates": "34.6935, 135.1948",
-    "lat": 34.6935,
-    "lng": 135.1948,
+    "coordinates": "34.693146, 135.193771",
+    "lat": 34.693146,
+    "lng": 135.193771,
     "phone": "078-393-2110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6935,135.1948",
@@ -21109,7 +21259,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Santica地下街直結, JR/阪神/阪急三宮直達, 車站步行3分內",
-    "notes": "神戶三宮 Santica 地下街 6 號街，轉乘阪神電車與神戶地鐵無縫免稅購物。"
+    "notes": "神戶三宮 Santica 地下街 6 號街，轉乘阪神電車與神戶地鐵無縫免稅購物。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kobe-motomachi",
@@ -21124,9 +21277,9 @@
     "stationAccess": "步行約 10 分鐘 (0.6 公里)",
     "walkMinutes": 10,
     "address": "兵庫県神戸市中央区元町通1-8-2",
-    "coordinates": "34.6895, 135.1885",
-    "lat": 34.6895,
-    "lng": 135.1885,
+    "coordinates": "34.688831, 135.188965",
+    "lat": 34.688831,
+    "lng": 135.188965,
     "phone": "078-333-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6895,135.1885",
@@ -21135,7 +21288,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 元町商店街, 南京町中華街旁",
-    "notes": "JR 元町站東口南側，南京町中華街入口旁，神戶散策必逛。"
+    "notes": "JR 元町站東口南側，南京町中華街入口旁，神戶散策必逛。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-himeji-ekimae",
@@ -21150,9 +21306,9 @@
     "stationAccess": "步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "兵庫県姫路市駅前町254",
-    "coordinates": "34.8312, 134.6918",
-    "lat": 34.8312,
-    "lng": 134.6918,
+    "coordinates": "34.828773, 134.691101",
+    "lat": 34.828773,
+    "lng": 134.691101,
     "phone": "079-287-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.8312,134.6918",
@@ -21161,7 +21317,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 姬路城參道, みゆき通り商店街",
-    "notes": "JR 姬路站前往世界遺產姬路城必經之 Miyuki 拱廊商店街內。"
+    "notes": "JR 姬路站前往世界遺產姬路城必經之 Miyuki 拱廊商店街內。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-shijo-kawaramachi",
@@ -21202,9 +21361,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府京都市中京区東側町503-17",
-    "coordinates": "35.0055, 135.7675",
-    "lat": 35.0055,
-    "lng": 135.7675,
+    "coordinates": "35.006134, 135.767487",
+    "lat": 35.006134,
+    "lng": 135.767487,
     "phone": "075-256-8210",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.0055,135.7675",
@@ -21213,7 +21372,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新京極商店街核心, 錦市場旁",
-    "notes": "京都最著名購物街新京極通內，錦市場走出來即達，旅客極度集中。"
+    "notes": "京都最著名購物街新京極通內，錦市場走出來即達，旅客極度集中。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-teramachi",
@@ -21306,9 +21468,9 @@
     "stationAccess": "步行約 16 分鐘 (1 公里)",
     "walkMinutes": 16,
     "address": "京都府京都市東山区祇園町北側281",
-    "coordinates": "35.0036, 135.7765",
-    "lat": 35.0036,
-    "lng": 135.7765,
+    "coordinates": "35.004166, 135.77626",
+    "lat": 35.004166,
+    "lng": 135.77626,
     "phone": "075-533-7210",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.0036,135.7765",
@@ -21317,7 +21479,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 八坂神社西樓門前, 祇園花見小路旁",
-    "notes": "祇園四條通正路上，八坂神社參道前，身穿和服觀光客必訪免稅門市。"
+    "notes": "祇園四條通正路上，八坂神社參道前，身穿和服觀光客必訪免稅門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kyoto-arashiyama",
@@ -21332,9 +21497,9 @@
     "stationAccess": "步行約 102 分鐘 (6.5 公里)",
     "walkMinutes": 102,
     "address": "京都府京都市右京区嵯峨天龍寺造路町20-2",
-    "coordinates": "35.0152, 135.6775",
-    "lat": 35.0152,
-    "lng": 135.6775,
+    "coordinates": "35.015362, 135.677887",
+    "lat": 35.015362,
+    "lng": 135.677887,
     "phone": "075-873-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.0152,135.6775",
@@ -21343,7 +21508,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 京福嵐電嵐山站前, 渡月橋/竹林小徑",
-    "notes": "嵐山天龍寺門前大街，嵐電嵐山站出站即達，觀光景點免稅專賣。"
+    "notes": "嵐山天龍寺門前大街，嵐電嵐山站出站即達，觀光景點免稅專賣。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sapporo-tanukikoji-3chome",
@@ -21358,9 +21526,9 @@
     "stationAccess": "步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "北海道札幌市中央区南2条西3丁目1-5",
-    "coordinates": "43.0575, 141.3545",
-    "lat": 43.0575,
-    "lng": 141.3545,
+    "coordinates": "43.057663, 141.353653",
+    "lat": 43.057663,
+    "lng": 141.353653,
     "phone": "011-209-7030",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=43.0575,141.3545",
@@ -21369,7 +21537,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 狸小路商店街, 北海道藥妝伴手禮, 車站步行3分內",
-    "notes": "狸小路 3 丁目拱廊商店街內，馬油、保濕面膜與熱門藥品齊全。"
+    "notes": "狸小路 3 丁目拱廊商店街內，馬油、保濕面膜與熱門藥品齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sapporo-tanukikoji-2chome",
@@ -21384,9 +21555,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "北海道札幌市中央区南2条西2丁目4",
-    "coordinates": "43.0578, 141.3548",
-    "lat": 43.0578,
-    "lng": 141.3548,
+    "coordinates": "43.057877, 141.355225",
+    "lat": 43.057877,
+    "lng": 141.355225,
     "phone": "011-219-5581",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=43.0578,141.3548",
@@ -21395,7 +21566,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 狸小路商店街, 大型旗艦店, 中文對應, 車站步行3分內",
-    "notes": "狸小路 2 丁目拱廊商店街內，全札幌規模最大、遊客必訪的松本清。"
+    "notes": "狸小路 2 丁目拱廊商店街內，全札幌規模最大、遊客必訪的松本清。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sapporo-paseo",
@@ -21410,9 +21584,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "北海道札幌市北区北6条西4丁目3-1",
-    "coordinates": "43.0688, 141.3508",
-    "lat": 43.0688,
-    "lng": 141.3508,
+    "coordinates": "43.068409, 141.349335",
+    "lat": 43.068409,
+    "lng": 141.349335,
     "phone": "011-213-5011",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=43.0688,141.3508",
@@ -21421,7 +21595,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 札幌站直通, 防雪地下道直連, 車站步行3分內",
-    "notes": "JR 札幌站直結地下街，搭乘 JR 前後免出站即可輕鬆免稅購物。"
+    "notes": "JR 札幌站直結地下街，搭乘 JR 前後免出站即可輕鬆免稅購物。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sapporo-susukino",
@@ -21436,9 +21613,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "北海道札幌市中央区南4条西3丁目1-1 COCONO SUSUKINO B1F",
-    "coordinates": "43.0555, 141.3538",
-    "lat": 43.0555,
-    "lng": 141.3538,
+    "coordinates": "43.055405, 141.354202",
+    "lat": 43.055405,
+    "lng": 141.354202,
     "phone": "011-522-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=43.0555,141.3538",
@@ -21447,7 +21624,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 薄野地標商場COCONO, 深夜購物",
-    "notes": "札幌夜生活核心薄野十字路口，COCONO SUSUKINO 地下 1 樓。"
+    "notes": "札幌夜生活核心薄野十字路口，COCONO SUSUKINO 地下 1 樓。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-chitose-domestic",
@@ -21488,9 +21668,9 @@
     "stationAccess": "超出搜尋半徑（建議搭乘大眾交通工具）",
     "walkMinutes": 489,
     "address": "北海道小樽市堺町5-32",
-    "coordinates": "43.1935, 141.0068",
-    "lat": 43.1935,
-    "lng": 141.0068,
+    "coordinates": "43.194084, 141.006592",
+    "lat": 43.194084,
+    "lng": 141.006592,
     "phone": "0134-31-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=43.1935,141.0068",
@@ -21499,7 +21679,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 小樽運河與音樂盒堂旁, 浪漫堺町通",
-    "notes": "小樽堺町通商店街核心，鄰近北一硝子與小樽音樂盒堂。"
+    "notes": "小樽堺町通商店街核心，鄰近北一硝子與小樽音樂盒堂。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hakodate-ekimae",
@@ -21514,9 +21697,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "北海道函館市若松町12-8 ハコビバ 1F",
-    "coordinates": "41.7725, 140.7275",
-    "lat": 41.7725,
-    "lng": 140.7275,
+    "coordinates": "41.774517, 140.727844",
+    "lat": 41.774517,
+    "lng": 140.727844,
     "phone": "0138-24-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=41.7725,140.7275",
@@ -21525,7 +21708,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 函館站出站即達, HAKOVIVA商場, 車站步行3分內",
-    "notes": "JR 函館站出站 1 分鐘，複合商場 HAKOVIVA 內，朝市與路面電車旁。"
+    "notes": "JR 函館站出站 1 分鐘，複合商場 HAKOVIVA 內，朝市與路面電車旁。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hakodate-goryokaku",
@@ -21540,9 +21726,9 @@
     "stationAccess": "步行約 49 分鐘 (3.1 公里)",
     "walkMinutes": 49,
     "address": "北海道函館市本町32-15 丸井今井函館店 B1F",
-    "coordinates": "41.7915, 140.7538",
-    "lat": 41.7915,
-    "lng": 140.7538,
+    "coordinates": "41.78915, 140.751923",
+    "lat": 41.78915,
+    "lng": 140.751923,
     "phone": "0138-32-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=41.7915,140.7538",
@@ -21551,7 +21737,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 五稜郭塔旁, 丸井今井百貨直通",
-    "notes": "五稜郭繁華街中心，五稜郭公園參觀櫻花與星形城郭後免稅購物首選。"
+    "notes": "五稜郭繁華街中心，五稜郭公園參觀櫻花與星形城郭後免稅購物首選。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-asahikawa-kaimono",
@@ -21592,9 +21781,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "沖縄県那覇市松尾2-8-16",
-    "coordinates": "26.2158, 127.6888",
-    "lat": 26.2158,
-    "lng": 127.6888,
+    "coordinates": "26.215956, 127.687431",
+    "lat": 26.215956,
+    "lng": 127.687431,
     "phone": "098-860-2670",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2158,127.6888",
@@ -21603,7 +21792,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 國際通核心, 防曬美白專區",
-    "notes": "那霸國際通中心地帶，沖繩限定美妝、防曬與伴手禮專賣。"
+    "notes": "那霸國際通中心地帶，沖繩限定美妝、防曬與伴手禮專賣。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-naha-kokusai-matsuo",
@@ -21618,9 +21810,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "沖縄県那覇市松尾2-8-19",
-    "coordinates": "26.2142, 127.6842",
-    "lat": 26.2142,
-    "lng": 127.6842,
+    "coordinates": "26.216045, 127.687714",
+    "lat": 26.216045,
+    "lng": 127.687714,
     "phone": "098-860-6181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2142,127.6842",
@@ -21629,7 +21821,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 國際通松尾交差點, 第一牧志公設市場旁",
-    "notes": "國際通近縣廳前方向，周邊伴手禮與在地美食聚集。"
+    "notes": "國際通近縣廳前方向，周邊伴手禮與在地美食聚集。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-naha-kokusai-makishi",
@@ -21644,9 +21839,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "沖縄県那覇市牧志2-1-1",
-    "coordinates": "26.2168, 127.6875",
-    "lat": 26.2168,
-    "lng": 127.6875,
+    "coordinates": "26.216391, 127.688072",
+    "lat": 26.216391,
+    "lng": 127.688072,
     "phone": "098-860-9181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2168,127.6875",
@@ -21655,7 +21850,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 國際通大街, 沖繩必逛, 單軌牧志站旁",
-    "notes": "那霸國際通正中心，沖繩旅行觀光客指名度最高藥妝店。"
+    "notes": "那霸國際通正中心，沖繩旅行觀光客指名度最高藥妝店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-naha-palette-kumoji",
@@ -21670,9 +21868,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "沖縄県那覇市久茂地1-1-1 パレットくもじ 1F",
-    "coordinates": "26.2135, 127.6802",
-    "lat": 26.2135,
-    "lng": 127.6802,
+    "coordinates": "26.213209, 127.678604",
+    "lat": 26.213209,
+    "lng": 127.678604,
     "phone": "098-867-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2135,127.6802",
@@ -21681,7 +21879,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 單軌縣廳前站直達, 國際通入口",
-    "notes": "單軌電車縣廳前站直通 Palette 久茂地百貨 1 樓，國際通起點。"
+    "notes": "單軌電車縣廳前站直通 Palette 久茂地百貨 1 樓，國際通起點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-naha-shintoshin",
@@ -21696,9 +21897,9 @@
     "stationAccess": "步行約 16 分鐘 (1 公里)",
     "walkMinutes": 16,
     "address": "沖縄県那覇市天久1-2-1 樂市商場內",
-    "coordinates": "26.2325, 127.6938",
-    "lat": 26.2325,
-    "lng": 127.6938,
+    "coordinates": "26.229887, 127.689957",
+    "lat": 26.229887,
+    "lng": 127.689957,
     "phone": "098-860-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2325,127.6938",
@@ -21707,7 +21908,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新都心樂市商場, 超大免費停車場, 沖繩自駕必訪",
-    "notes": "那霸新都心天久琉球樂市商場內，鄰近大國藥妝、無印良品與大創。"
+    "notes": "那霸新都心天久琉球樂市商場內，鄰近大國藥妝、無印良品與大創。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-okinawa-american-village",
@@ -21722,9 +21926,9 @@
     "stationAccess": "步行約 113 分鐘 (7.2 公里)",
     "walkMinutes": 113,
     "address": "沖縄県中頭郡北谷町美浜9-1 デポアイランド 1F",
-    "coordinates": "26.3165, 127.7568",
-    "lat": 26.3165,
-    "lng": 127.7568,
+    "coordinates": "26.315735, 127.754196",
+    "lat": 26.315735,
+    "lng": 127.754196,
     "phone": "098-982-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.3165,127.7568",
@@ -21733,7 +21937,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 美國村Depot Island, 落日海灘旁, 自駕渡假商圈",
-    "notes": "北谷美國村 Depot Island 內，夕陽海灘散策後最佳免稅購物點。"
+    "notes": "北谷美國村 Depot Island 內，夕陽海灘散策後最佳免稅購物點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-okinawa-rycom",
@@ -21748,9 +21955,9 @@
     "stationAccess": "步行約 149 分鐘 (9.5 公里)",
     "walkMinutes": 149,
     "address": "沖縄県中頭郡北中城村ライカム1番地 イオンモール沖縄ライカム 1F",
-    "coordinates": "26.3145, 127.7952",
-    "lat": 26.3145,
-    "lng": 127.7952,
+    "coordinates": "26.314575, 127.796043",
+    "lat": 26.314575,
+    "lng": 127.796043,
     "phone": "098-931-9110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.3145,127.7952",
@@ -21759,7 +21966,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 永旺來客夢巨型商場, 沖繩中部自駕必逛",
-    "notes": "沖繩最大購物中心 AEON Mall Rycom 1 樓，寬敞挑高，貨源超充足。"
+    "notes": "沖繩最大購物中心 AEON Mall Rycom 1 樓，寬敞挑高，貨源超充足。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-okinawa-ashibinaa",
@@ -21774,9 +21984,9 @@
     "stationAccess": "步行約 101 分鐘 (6.5 公里)",
     "walkMinutes": 101,
     "address": "沖縄県豊見城市豊崎1-188 沖縄アウトレットモール あしびなー",
-    "coordinates": "26.1585, 127.6575",
-    "lat": 26.1585,
-    "lng": 127.6575,
+    "coordinates": "26.158119, 127.655182",
+    "lat": 26.158119,
+    "lng": 127.655182,
     "phone": "098-851-2110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.1585,127.6575",
@@ -21785,7 +21995,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 沖繩Ashibinaa Outlet, 那霸機場15分",
-    "notes": "沖繩 Ashibinaa Outlet 購物城內，還車或前往那霸機場前絕佳掃貨點。"
+    "notes": "沖繩 Ashibinaa Outlet 購物城內，還車或前往那霸機場前絕佳掃貨點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-naha-airport",
@@ -21800,9 +22013,9 @@
     "stationAccess": "步行約 48 分鐘 (3 公里)",
     "walkMinutes": 48,
     "address": "沖縄県那覇市字鏡水150 那覇空港 国際線エリア 3F",
-    "coordinates": "26.2065, 127.6468",
-    "lat": 26.2065,
-    "lng": 127.6468,
+    "coordinates": "26.210526, 127.649277",
+    "lat": 26.210526,
+    "lng": 127.649277,
     "phone": "098-859-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=26.2065,127.6468",
@@ -21811,7 +22024,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 那霸機場國際線3F, 返台登機前最後採買",
-    "notes": "那霸機場國際線 3 樓出境前大廳，過安檢前補齊免稅藥妝伴手禮。"
+    "notes": "那霸機場國際線 3 樓出境前大廳，過安檢前補齊免稅藥妝伴手禮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hakata-chikagai",
@@ -21826,9 +22042,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "福岡県福岡市博多区博多駅中央街1-1 地下1F",
-    "coordinates": "33.5902, 130.4195",
-    "lat": 33.5902,
-    "lng": 130.4195,
+    "coordinates": "33.589912, 130.420395",
+    "lat": 33.589912,
+    "lng": 130.420395,
     "phone": "092-474-0610",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.5902,130.4195",
@@ -21837,7 +22053,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 博多車站地下街直通, 全天候不受天氣影響, 車站步行3分內",
-    "notes": "JR 博多站中央地下街直通，免出站即可完成免稅採買。"
+    "notes": "JR 博多站中央地下街直通，免出站即可完成免稅採買。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hakata-chikushiguchi",
@@ -21852,9 +22071,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "福岡県福岡市博多区博多駅中央街4-23",
-    "coordinates": "33.5895, 130.4215",
-    "lat": 33.5895,
-    "lng": 130.4215,
+    "coordinates": "33.590565, 130.421951",
+    "lat": 33.590565,
+    "lng": 130.421951,
     "phone": "092-432-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.5895,130.4215",
@@ -21863,7 +22082,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 新幹線筑紫口旁, 都飯店周邊, 車站步行3分內",
-    "notes": "新幹線筑紫口出站步行 1 分鐘，鄰近博多都酒店，搭新幹線極便利。"
+    "notes": "新幹線筑紫口出站步行 1 分鐘，鄰近博多都酒店，搭新幹線極便利。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-fukuoka-tenjin-nishi",
@@ -21878,9 +22100,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "福岡県福岡市中央区天神2-7-14",
-    "coordinates": "33.5898, 130.3975",
-    "lat": 33.5898,
-    "lng": 130.3975,
+    "coordinates": "33.589912, 130.396057",
+    "lat": 33.589912,
+    "lng": 130.396057,
     "phone": "092-739-1181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.5898,130.3975",
@@ -21889,7 +22111,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 天神西通潮流商圈, 深夜營業",
-    "notes": "天神西通潮流一級戰區，營業至深夜 23:00，美妝與藥品庫存充足。"
+    "notes": "天神西通潮流一級戰區，營業至深夜 23:00，美妝與藥品庫存充足。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-fukuoka-tenjin-underground",
@@ -21930,9 +22155,9 @@
     "stationAccess": "步行約 12 分鐘 (0.7 公里)",
     "walkMinutes": 12,
     "address": "福岡県福岡市博多区住吉1-2 キャナルシティ博多 B1F",
-    "coordinates": "33.5898, 130.4108",
-    "lat": 33.5898,
-    "lng": 130.4108,
+    "coordinates": "33.589481, 130.41095",
+    "lat": 33.589481,
+    "lng": 130.41095,
     "phone": "092-263-2110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.5898,130.4108",
@@ -21941,7 +22166,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 博多運河城B1F, 水舞秀旁",
-    "notes": "福岡人氣指標購物中心 Canal City 地下 1 樓，觀看水舞秀前後順逛。"
+    "notes": "福岡人氣指標購物中心 Canal City 地下 1 樓，觀看水舞秀前後順逛。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nakasu-kawabata",
@@ -21956,9 +22184,9 @@
     "stationAccess": "步行約 10 分鐘 (0.6 公里)",
     "walkMinutes": 10,
     "address": "福岡県福岡市博多区中洲3-7-24 gate's 1F",
-    "coordinates": "33.5938, 130.4065",
-    "lat": 33.5938,
-    "lng": 130.4065,
+    "coordinates": "33.593967, 130.405731",
+    "lat": 33.593967,
+    "lng": 130.405731,
     "phone": "092-283-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.5938,130.4065",
@@ -21967,7 +22195,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 中洲川端站直結, 24小時營業, 一蘭總本店旁",
-    "notes": "地下鐵中洲川端站直通 gate's 大樓 1 樓，一蘭拉麵總本店對面，深夜營業。"
+    "notes": "地下鐵中洲川端站直通 gate's 大樓 1 樓，一蘭拉麵總本店對面，深夜營業。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kumamoto-shimotori",
@@ -21982,9 +22213,9 @@
     "stationAccess": "步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "熊本県熊本市中央区手取本町5-1",
-    "coordinates": "32.8028, 130.7085",
-    "lat": 32.8028,
-    "lng": 130.7085,
+    "coordinates": "32.802979, 130.710022",
+    "lat": 32.802979,
+    "lng": 130.710022,
     "phone": "096-312-3310",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=32.8028,130.7085",
@@ -21993,7 +22224,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 下通拱廊商店街, 鶴屋百貨旁",
-    "notes": "熊本最長拱廊商店街下通入口，鄰近通町筋路面電車站與鶴屋百貨。"
+    "notes": "熊本最長拱廊商店街下通入口，鄰近通町筋路面電車站與鶴屋百貨。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kumamoto-sakuramachi",
@@ -22008,9 +22242,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "熊本県熊本市中央区桜町3-10 SAKURA MACHI Kumamoto B1F",
-    "coordinates": "32.7995, 130.7032",
-    "lat": 32.7995,
-    "lng": 130.7032,
+    "coordinates": "32.800598, 130.7043",
+    "lat": 32.800598,
+    "lng": 130.7043,
     "phone": "096-327-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=32.7995,130.7032",
@@ -22019,7 +22253,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 熊本櫻町巴士總站直結, 熊本熊廣場旁",
-    "notes": "全九州最大巴士總站與 SAKURA MACHI 商場 B1F，自駕與搭車樞紐。"
+    "notes": "全九州最大巴士總站與 SAKURA MACHI 商場 B1F，自駕與搭車樞紐。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kagoshima-tenmonkan",
@@ -22034,9 +22271,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "鹿児島県鹿児島市中町1-1",
-    "coordinates": "31.5912, 130.5552",
-    "lat": 31.5912,
-    "lng": 130.5552,
+    "coordinates": "31.591089, 130.555649",
+    "lat": 31.591089,
+    "lng": 130.555649,
     "phone": "099-219-3180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=31.5912,130.5552",
@@ -22045,7 +22282,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 天文館電車通, 南九州最大商圈, 車站步行3分內",
-    "notes": "鹿兒島最繁華的天文館通商店街入口，南九州藥妝免稅重鎮。"
+    "notes": "鹿兒島最繁華的天文館通商店街入口，南九州藥妝免稅重鎮。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kagoshima-chuo",
@@ -22060,9 +22300,9 @@
     "stationAccess": "步行約 16 分鐘 (1 公里)",
     "walkMinutes": 16,
     "address": "鹿児島県鹿児島市中央町1-1 アミュプラザ鹿児島 本館 B1F",
-    "coordinates": "31.5835, 130.5432",
-    "lat": 31.5835,
-    "lng": 130.5432,
+    "coordinates": "31.58415, 130.542221",
+    "lat": 31.58415,
+    "lng": 130.542221,
     "phone": "099-812-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=31.5835,130.5432",
@@ -22071,7 +22311,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 鹿兒島中央站直結, 九州新幹線起迄站",
-    "notes": "九州新幹線起迄站鹿兒島中央站直結 AMU PLAZA 地下 1 樓。"
+    "notes": "九州新幹線起迄站鹿兒島中央站直結 AMU PLAZA 地下 1 樓。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagasaki-hamamachi",
@@ -22086,9 +22329,9 @@
     "stationAccess": "步行約 13 分鐘 (0.8 公里)",
     "walkMinutes": 13,
     "address": "長崎県長崎市浜町7-11",
-    "coordinates": "32.7435, 129.8785",
-    "lat": 32.7435,
-    "lng": 129.8785,
+    "coordinates": "32.743839, 129.878799",
+    "lat": 32.743839,
+    "lng": 129.878799,
     "phone": "095-818-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=32.7435,129.8785",
@@ -22097,7 +22340,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 長崎濱町拱廊街, 觀光通電車站旁",
-    "notes": "長崎規模最大之濱町拱廊商店街中央，眼鏡橋與思案橋觀光必逛。"
+    "notes": "長崎規模最大之濱町拱廊商店街中央，眼鏡橋與思案橋觀光必逛。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagasaki-ekimae",
@@ -22112,9 +22358,9 @@
     "stationAccess": "步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "長崎県長崎市尾上町1-1 アミュプラザ長崎 本館 1F",
-    "coordinates": "32.7525, 129.8705",
-    "lat": 32.7525,
-    "lng": 129.8705,
+    "coordinates": "32.753613, 129.868652",
+    "lat": 32.753613,
+    "lng": 129.868652,
     "phone": "095-808-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=32.7525,129.8705",
@@ -22123,7 +22369,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 西九州新幹線直通, 長崎站直達",
-    "notes": "西九州新幹線長崎站直通 AMU PLAZA 1 樓，前往佐世保/福岡樞紐。"
+    "notes": "西九州新幹線長崎站直通 AMU PLAZA 1 樓，前往佐世保/福岡樞紐。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-beppu-ekimae",
@@ -22138,9 +22387,9 @@
     "stationAccess": "超出搜尋半徑（建議搭乘大眾交通工具）",
     "walkMinutes": 175,
     "address": "大分県別府市駅前町12-1",
-    "coordinates": "33.2795, 131.5015",
-    "lat": 33.2795,
-    "lng": 131.5015,
+    "coordinates": "33.278854, 131.501205",
+    "lat": 33.278854,
+    "lng": 131.501205,
     "phone": "0977-27-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.2795,131.5015",
@@ -22149,7 +22398,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 別府車站東口, 別府溫泉巡禮",
-    "notes": "JR 別府站東口出站步行 1 分鐘，日本溫泉之鄉中心免稅門市。"
+    "notes": "JR 別府站東口出站步行 1 分鐘，日本溫泉之鄉中心免稅門市。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagoya-sakae",
@@ -22164,9 +22416,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "愛知県名古屋市中区栄2-2-5",
-    "coordinates": "35.1685, 136.9035",
-    "lat": 35.1685,
-    "lng": 136.9035,
+    "coordinates": "35.168232, 136.899261",
+    "lat": 35.168232,
+    "lng": 136.899261,
     "phone": "052-229-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.1685,136.9035",
@@ -22175,7 +22427,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 榮商圈廣小路通, 名古屋核心",
-    "notes": "名古屋市區最繁華的榮商圈廣小路通，鄰近各大百貨公司。"
+    "notes": "名古屋市區最繁華的榮商圈廣小路通，鄰近各大百貨公司。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagoya-sakae-mori",
@@ -22190,9 +22445,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "愛知県名古屋市中区栄3-5-12 森の地下街",
-    "coordinates": "35.1698, 136.9085",
-    "lat": 35.1698,
-    "lng": 136.9085,
+    "coordinates": "35.168533, 136.908096",
+    "lat": 35.168533,
+    "lng": 136.908096,
     "phone": "052-953-6110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.1698,136.9085",
@@ -22201,7 +22456,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 榮地下街中央通, 綠洲21旁, 車站步行3分內",
-    "notes": "榮站直結森之地下街，鄰近綠洲 21 (Oasis 21) 與中部電力電視塔。"
+    "notes": "榮站直結森之地下街，鄰近綠洲 21 (Oasis 21) 與中部電力電視塔。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagoya-meieki-taiko",
@@ -22216,9 +22474,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "愛知県名古屋市中村区椿町6-9",
-    "coordinates": "35.1702, 136.8808",
-    "lat": 35.1702,
-    "lng": 136.8808,
+    "coordinates": "35.170307, 136.879837",
+    "lat": 35.170307,
+    "lng": 136.879837,
     "phone": "052-459-3180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.1702,136.8808",
@@ -22227,7 +22485,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 名古屋站新幹線口, BicCamera對面",
-    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，Bic Camera 對角。"
+    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，Bic Camera 對角。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagoya-meitetsu",
@@ -22242,9 +22503,9 @@
     "stationAccess": "步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "愛知県名古屋市中村区名駅1-2-1 名鉄百貨店 メンズ館 B1F",
-    "coordinates": "35.1688, 136.8845",
-    "lat": 35.1688,
-    "lng": 136.8845,
+    "coordinates": "35.169827, 136.884384",
+    "lat": 35.169827,
+    "lng": 136.884384,
     "phone": "052-585-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.1688,136.8845",
@@ -22253,7 +22514,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 名鐵巨大人形Nana醬旁, 中部機場特急改札直達",
-    "notes": "名鐵百貨 B1F，名鐵特急 μ-SKY 前往中部國際機場必經之路。"
+    "notes": "名鐵百貨 B1F，名鐵特急 μ-SKY 前往中部國際機場必經之路。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagoya-osu",
@@ -22268,9 +22532,9 @@
     "stationAccess": "步行約 16 分鐘 (1 公里)",
     "walkMinutes": 16,
     "address": "愛知県名古屋市中区大須2-18-28",
-    "coordinates": "35.1592, 136.8995",
-    "lat": 35.1592,
-    "lng": 136.8995,
+    "coordinates": "35.159088, 136.900986",
+    "lat": 35.159088,
+    "lng": 136.900986,
     "phone": "052-220-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=35.1592,136.8995",
@@ -22279,7 +22543,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大須商店街, 大須觀音寺旁",
-    "notes": "大須觀音寺參道仁王門通商店街內，名古屋最熱鬧的次文化與古町街區。"
+    "notes": "大須觀音寺參道仁王門通商店街內，名古屋最熱鬧的次文化與古町街區。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-centrair",
@@ -22294,9 +22561,9 @@
     "stationAccess": "步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "愛知県常滑市セントレア1-1 第1ターミナル 3F",
-    "coordinates": "34.8585, 136.8152",
-    "lat": 34.8585,
-    "lng": 136.8152,
+    "coordinates": "34.858509, 136.809021",
+    "lat": 34.858509,
+    "lng": 136.809021,
     "phone": "0569-38-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.8585,136.8152",
@@ -22305,7 +22572,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 中部國際機場3F, 離境登機前",
-    "notes": "中部國際機場新特麗亞第 1 航廈 3 樓出發大廳，離境前最後免稅店。"
+    "notes": "中部國際機場新特麗亞第 1 航廈 3 樓出發大廳，離境前最後免稅店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-shizuoka-ekimae",
@@ -22320,9 +22590,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "静岡県静岡市葵区黒金町49 パルシェ食彩館 1F",
-    "coordinates": "34.9715, 138.3892",
-    "lat": 34.9715,
-    "lng": 138.3892,
+    "coordinates": "34.971794, 138.388901",
+    "lat": 34.971794,
+    "lng": 138.388901,
     "phone": "054-273-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.9715,138.3892",
@@ -22331,7 +22601,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR靜岡站直通, PARCHE商場",
-    "notes": "JR 靜岡站直通 PARCHE 食彩館 1 樓，富士山觀光玄關免稅門市。"
+    "notes": "JR 靜岡站直通 PARCHE 食彩館 1 樓，富士山觀光玄關免稅門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hamamatsu-ekimae",
@@ -22372,9 +22645,9 @@
     "stationAccess": "步行約 134 分鐘 (8.5 公里)",
     "walkMinutes": 134,
     "address": "長野県北佐久郡軽井沢町軽井沢1178-1",
-    "coordinates": "36.3432, 138.6355",
-    "lat": 36.3432,
-    "lng": 138.6355,
+    "coordinates": "36.342827, 138.634674",
+    "lat": 36.342827,
+    "lng": 138.634674,
     "phone": "0267-41-2180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.3432,138.6355",
@@ -22383,7 +22656,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 輕井澤站北口, 渡假避暑首選",
-    "notes": "北陸新幹線輕井澤站北口步行 2 分鐘，前進雲場池與舊輕井澤必經。"
+    "notes": "北陸新幹線輕井澤站北口步行 2 分鐘，前進雲場池與舊輕井澤必經。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-nagano-ekimae",
@@ -22398,9 +22674,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "長野県長野市南千歳1-22-6 MIDORI長野 1F",
-    "coordinates": "36.6432, 138.1888",
-    "lat": 36.6432,
-    "lng": 138.1888,
+    "coordinates": "36.643913, 138.188766",
+    "lat": 36.643913,
+    "lng": 138.188766,
     "phone": "026-224-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.6432,138.1888",
@@ -22409,7 +22685,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 長野站直結MIDORI, 善光寺參拜參道, 車站步行3分內",
-    "notes": "JR 長野站共構 MIDORI 商場 1 樓，前往善光寺與地獄谷野猿公苑前哨站。"
+    "notes": "JR 長野站共構 MIDORI 商場 1 樓，前往善光寺與地獄谷野猿公苑前哨站。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kanazawa-ekimae",
@@ -22424,9 +22703,9 @@
     "stationAccess": "步行約 10 分鐘 (0.6 公里)",
     "walkMinutes": 10,
     "address": "石川県金沢市広岡1-9-1",
-    "coordinates": "36.5795, 136.6475",
-    "lat": 36.5795,
-    "lng": 136.6475,
+    "coordinates": "36.57732, 136.646545",
+    "lat": 36.57732,
+    "lng": 136.646545,
     "phone": "076-260-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.5795,136.6475",
@@ -22435,7 +22714,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 金澤站西口出站即達, 金澤鼓門旁",
-    "notes": "JR 金澤站西口出站 1 分鐘，北陸新幹線重要交通樞紐。"
+    "notes": "JR 金澤站西口出站 1 分鐘，北陸新幹線重要交通樞紐。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kanazawa-rinto",
@@ -22450,9 +22732,9 @@
     "stationAccess": "步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "石川県金沢市木ノ新保町1-1 金沢百番街 Rinto 1F",
-    "coordinates": "36.5782, 136.6488",
-    "lat": 36.5782,
-    "lng": 136.6488,
+    "coordinates": "36.577168, 136.647675",
+    "lat": 36.577168,
+    "lng": 136.647675,
     "phone": "076-260-3180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.5782,136.6488",
@@ -22461,7 +22743,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 金澤百番街直通, 車站商場內",
-    "notes": "金澤站百番街 Rinto 購物中心內，免出站即可輕鬆選購免稅美妝。"
+    "notes": "金澤站百番街 Rinto 購物中心內，免出站即可輕鬆選購免稅美妝。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-kanazawa-korinbo",
@@ -22476,9 +22761,9 @@
     "stationAccess": "步行約 22 分鐘 (1.4 公里)",
     "walkMinutes": 22,
     "address": "石川県金沢市香林坊1-1-1 香林坊アトリオ B1F",
-    "coordinates": "36.5622, 136.6538",
-    "lat": 36.5622,
-    "lng": 136.6538,
+    "coordinates": "36.562408, 136.654358",
+    "lat": 36.562408,
+    "lng": 136.654358,
     "phone": "076-220-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.5622,136.6538",
@@ -22487,7 +22772,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 金澤兼六園旁, 香林坊百貨商圈",
-    "notes": "金澤名勝兼六園與金澤 21 世紀美術館旁，香林坊 Atrio 百貨地下 1 樓。"
+    "notes": "金澤名勝兼六園與金澤 21 世紀美術館旁，香林坊 Atrio 百貨地下 1 樓。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-toyama-ekimae",
@@ -22502,9 +22790,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "富山県富山市桜町1-1-61 マリエとやま 1F",
-    "coordinates": "36.7012, 137.2138",
-    "lat": 36.7012,
-    "lng": 137.2138,
+    "coordinates": "36.70055, 137.213669",
+    "lat": 36.70055,
+    "lng": 137.213669,
     "phone": "076-445-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=36.7012,137.2138",
@@ -22513,7 +22801,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 富山站南口直通, 立山黑部玄關",
-    "notes": "JR 富山站直結 MARIER 百貨 1 樓，立山黑部阿爾卑斯路線玄關口。"
+    "notes": "JR 富山站直結 MARIER 百貨 1 樓，立山黑部阿爾卑斯路線玄關口。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hiroshima-hondori",
@@ -22528,9 +22819,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "広島県広島市中区本通3-10",
-    "coordinates": "34.3928, 132.4585",
-    "lat": 34.3928,
-    "lng": 132.4585,
+    "coordinates": "34.392868, 132.460052",
+    "lat": 34.392868,
+    "lng": 132.460052,
     "phone": "082-545-5681",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.3928,132.4585",
@@ -22539,7 +22830,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 廣島本通商店街, 和平紀念公園旁",
-    "notes": "廣島本通商店街正中心，廣島最大型松本清免稅專門店。"
+    "notes": "廣島本通商店街正中心，廣島最大型松本清免稅專門店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-hiroshima-ekie",
@@ -22554,9 +22848,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "広島県広島市南区松原町1-2 ekie WEST 1F",
-    "coordinates": "34.3975, 132.4752",
-    "lat": 34.3975,
-    "lng": 132.4752,
+    "coordinates": "34.398319, 132.475952",
+    "lat": 34.398319,
+    "lng": 132.475952,
     "phone": "082-263-1110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.3975,132.4752",
@@ -22565,7 +22859,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR廣島站直結, 新幹線北口直通, 車站步行3分內",
-    "notes": "廣島站共構 ekie 購物商場 1 樓，轉乘新幹線或前往宮島前絕佳補給點。"
+    "notes": "廣島站共構 ekie 購物商場 1 樓，轉乘新幹線或前往宮島前絕佳補給點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-okayama-ekimae-matsu",
@@ -22580,9 +22877,9 @@
     "stationAccess": "步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "岡山県岡山市北区駅前町1-8-18",
-    "coordinates": "34.6652, 133.9212",
-    "lat": 34.6652,
-    "lng": 133.9212,
+    "coordinates": "34.665909, 133.922012",
+    "lat": 34.665909,
+    "lng": 133.922012,
     "phone": "086-235-5181",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6652,133.9212",
@@ -22591,7 +22888,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 岡山站東口直達, ICOT NICOT旁",
-    "notes": "JR 岡山站東口出站步行 2 分鐘，山陽新幹線交通樞紐核心店。"
+    "notes": "JR 岡山站東口出站步行 2 分鐘，山陽新幹線交通樞紐核心店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-okayama-ichibangai",
@@ -22606,9 +22906,9 @@
     "stationAccess": "步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "岡山県岡山市北区駅元町一番街地下",
-    "coordinates": "34.6658, 133.9188",
-    "lat": 34.6658,
-    "lng": 133.9188,
+    "coordinates": "34.665607, 133.918015",
+    "lat": 34.665607,
+    "lng": 133.918015,
     "phone": "086-224-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.6658,133.9188",
@@ -22617,7 +22917,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 岡山站地下街直結, 避雨地下商圈, 車站步行3分內",
-    "notes": "岡山一番街地下商場內，直達岡山高島屋與永旺夢樂城岡山。"
+    "notes": "岡山一番街地下商場內，直達岡山高島屋與永旺夢樂城岡山。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-takamatsu-marugamemachi",
@@ -22632,9 +22935,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "香川県高松市丸亀町7-16 丸亀町グリーン",
-    "coordinates": "34.3418, 134.0505",
-    "lat": 34.3418,
-    "lng": 134.0505,
+    "coordinates": "34.342182, 134.049591",
+    "lat": 34.342182,
+    "lng": 134.049591,
     "phone": "087-811-6681",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=34.3418,134.0505",
@@ -22643,7 +22946,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 丸龜町GREEN商場, 四國核心商圈",
-    "notes": "高松丸龜町 GREEN 商場 1 樓，四國最時髦拱廊購物街指標店。"
+    "notes": "高松丸龜町 GREEN 商場 1 樓，四國最時髦拱廊購物街指標店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-matsuyama-okaido",
@@ -22658,9 +22964,9 @@
     "stationAccess": "步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "愛媛県松山市大街道2-3-5",
-    "coordinates": "33.8402, 132.7695",
-    "lat": 33.8402,
-    "lng": 132.7695,
+    "coordinates": "33.839588, 132.770004",
+    "lat": 33.839588,
+    "lng": 132.770004,
     "phone": "089-913-7110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=33.8402,132.7695",
@@ -22669,7 +22975,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大街道商店街, 松山城纜車道入口",
-    "notes": "松山最熱鬧的大街道拱廊內，道後溫泉與松山城觀光客必訪門市。"
+    "notes": "松山最熱鬧的大街道拱廊內，道後溫泉與松山城觀光客必訪門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sendai-chuo",
@@ -22684,9 +22993,9 @@
     "stationAccess": "步行約 9 分鐘 (0.5 公里)",
     "walkMinutes": 9,
     "address": "宮城県仙台市青葉区中央2-5-5",
-    "coordinates": "38.2612, 140.8758",
-    "lat": 38.2612,
-    "lng": 140.8758,
+    "coordinates": "38.261436, 140.876755",
+    "lat": 38.261436,
+    "lng": 140.876755,
     "phone": "022-263-8180",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=38.2612,140.8758",
@@ -22695,7 +23004,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 克里斯羅德商店街, 東北最大繁華街",
-    "notes": "仙台 Chris Road 拱廊商店街中央，東北地區美妝藥妝最大免稅旗艦店。"
+    "notes": "仙台 Chris Road 拱廊商店街中央，東北地區美妝藥妝最大免稅旗艦店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-sendai-ichibancho",
@@ -22710,9 +23022,9 @@
     "stationAccess": "步行約 15 分鐘 (0.9 公里)",
     "walkMinutes": 15,
     "address": "宮城県仙台市青葉区一番町4-3-22",
-    "coordinates": "38.2625, 140.8715",
-    "lat": 38.2625,
-    "lng": 140.8715,
+    "coordinates": "38.26334, 140.871017",
+    "lat": 38.26334,
+    "lng": 140.871017,
     "phone": "022-716-6081",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=38.2625,140.8715",
@@ -22721,7 +23033,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 一番町Vlandome商店街, 東北核心繁華街",
-    "notes": "仙台一番町拱廊商店街核心，東北最大藥妝聚集點。"
+    "notes": "仙台一番町拱廊商店街核心，東北最大藥妝聚集點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-morioka-ekimae",
@@ -22736,9 +23051,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "岩手県盛岡市盛岡駅前通1-44 盛岡駅ビル フェザン B1F",
-    "coordinates": "39.7015, 141.1362",
-    "lat": 39.7015,
-    "lng": 141.1362,
+    "coordinates": "39.696392, 141.139297",
+    "lat": 39.696392,
+    "lng": 141.139297,
     "phone": "019-654-8110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=39.7015,141.1362",
@@ -22747,7 +23062,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR盛岡站直結, 秋田/東北新幹線樞紐, 車站步行3分內",
-    "notes": "JR 盛岡站 FES\"AN 購物中心 B1F，前往青森、秋田新幹線交會點。"
+    "notes": "JR 盛岡站 FES\"AN 購物中心 B1F，前往青森、秋田新幹線交會點。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "matsukiyo-matsukiyo-aomori-ekimae",
@@ -22762,9 +23080,9 @@
     "stationAccess": "步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "青森県青森市柳川1-2-3 ラビナ 1F",
-    "coordinates": "40.8295, 140.7342",
-    "lat": 40.8295,
-    "lng": 140.7342,
+    "coordinates": "40.827938, 140.734375",
+    "lat": 40.827938,
+    "lng": 140.734375,
     "phone": "017-732-3110",
     "bookingUrl": "https://www.matsukiyococokara-online.com/",
     "googleMapUrl": "https://maps.google.com/?q=40.8295,140.7342",
@@ -22773,7 +23091,10 @@
       "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), JR青森站東口直達, LOVINA商場, 車站步行3分內",
-    "notes": "JR 青森站共構 LOVINA 商場 1 樓，睡魔之家 WARASSE 與八甲田丸旁。"
+    "notes": "JR 青森站共構 LOVINA 商場 1 樓，睡魔之家 WARASSE 與八甲田丸旁。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-akiba",
@@ -22788,9 +23109,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都千代田区神田花岡町1-1",
-    "coordinates": "35.6989, 139.7747",
-    "lat": 35.6989,
-    "lng": 139.7747,
+    "coordinates": "35.698639, 139.774612",
+    "lat": 35.698639,
+    "lng": 139.774612,
     "phone": "03-5209-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0018/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba",
@@ -22799,7 +23120,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 日本最大旗艦店, 秋葉原站直結, 美食街, 退稅專屬通道",
-    "notes": "全日本最知名、面積最大的電器旗艦百貨！1 至 6 樓電器 3C、相機、手錶與玩具，7 樓書店，8 樓美食餐廳街，營業至 22:00。"
+    "notes": "全日本最知名、面積最大的電器旗艦百貨！1 至 6 樓電器 3C、相機、手錶與玩具，7 樓書店，8 樓美食餐廳街，營業至 22:00。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-shinjuku-west",
@@ -22814,9 +23138,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都新宿区西新宿1-11-1",
-    "coordinates": "35.6905, 139.6984",
-    "lat": 35.6905,
-    "lng": 139.6984,
+    "coordinates": "35.689968, 139.698013",
+    "lat": 35.689968,
+    "lng": 139.698013,
     "phone": "03-3346-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0011/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E6%9C%AC%E5%BA%97",
@@ -22825,7 +23149,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 發祥總店, 新宿站西口, 多棟專門館",
-    "notes": "友都八喜誕生之發祥總店，由相機館、電腦館、鐘錶綜合館、電視館等 6 棟大樓組成，專業度極高。"
+    "notes": "友都八喜誕生之發祥總店，由相機館、電腦館、鐘錶綜合館、電視館等 6 棟大樓組成，專業度極高。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-shinjuku-east",
@@ -22840,9 +23167,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都新宿区新宿3-26-7",
-    "coordinates": "35.6912, 139.7018",
-    "lat": 35.6912,
-    "lng": 139.7018,
+    "coordinates": "35.691727, 139.701691",
+    "lat": 35.691727,
+    "lng": 139.701691,
     "phone": "03-3356-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0013/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%96%B0%E5%AE%BF%E6%9D%B1%E5%8F%A3",
@@ -22851,7 +23178,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 新宿東口, 地下街直通",
-    "notes": "JR 新宿站東口出站步行 1 分鐘，相機、智慧型手機、美妝家電一站購足。"
+    "notes": "JR 新宿站東口出站步行 1 分鐘，相機、智慧型手機、美妝家電一站購足。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-ikebukuro",
@@ -22866,9 +23196,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都豊島区南池袋1-28-1 西武池袋本店",
-    "coordinates": "35.7289, 139.7118",
-    "lat": 35.7289,
-    "lng": 139.7118,
+    "coordinates": "35.727081, 139.710495",
+    "lat": 35.727081,
+    "lng": 139.710495,
     "phone": "03-3988-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0016/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%B1%A0%E8%A2%8B",
@@ -22877,7 +23207,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 池袋站東口直結, 西武池袋百貨",
-    "notes": "JR / 東武 / 西武池袋站直結，全館最新進駐旗艦型展示。"
+    "notes": "JR / 東武 / 西武池袋站直結，全館最新進駐旗艦型展示。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-ueno",
@@ -22892,9 +23225,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都台東区上野4-10-10",
-    "coordinates": "35.7115, 139.7744",
-    "lat": 35.7115,
-    "lng": 139.7744,
+    "coordinates": "35.711361, 139.774506",
+    "lat": 35.711361,
+    "lng": 139.774506,
     "phone": "03-3837-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0025/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%B8%8A%E9%87%8E",
@@ -22903,7 +23236,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 上野阿美橫町旁, JR上野站不忍口",
-    "notes": "JR 上野站不忍口對面、阿美橫町入口旁，分為 1 號館與 2 號館。"
+    "notes": "JR 上野站不忍口對面、阿美橫町入口旁，分為 1 號館與 2 號館。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kinshicho",
@@ -22918,9 +23254,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都墨田区江東橋3-14-5 テルミナ 1F-3F",
-    "coordinates": "35.6963, 139.8142",
-    "lat": 35.6963,
-    "lng": 139.8142,
+    "coordinates": "35.696247, 139.814499",
+    "lat": 35.696247,
+    "lng": 139.814499,
     "phone": "03-3632-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0023/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E9%8C%A6%E7%B3%B8%E7%94%BA",
@@ -22929,7 +23265,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 錦糸町站直通, TERMINA百貨",
-    "notes": "JR 錦糸町站南口 TERMINA 百貨 1 至 3 樓，晴空塔旁大型電器商城。"
+    "notes": "JR 錦糸町站南口 TERMINA 百貨 1 至 3 樓，晴空塔旁大型電器商城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kichijoji",
@@ -22944,9 +23283,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都武蔵野市吉祥寺本町1-19-1",
-    "coordinates": "35.7046, 139.5808",
-    "lat": 35.7046,
-    "lng": 139.5808,
+    "coordinates": "35.704605, 139.581177",
+    "lat": 35.704605,
+    "lng": 139.581177,
     "phone": "0422-29-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0029/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%90%89%E7%A5%A5%E5%AF%BA",
@@ -22955,7 +23294,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 吉祥寺站北口, 大型專門店",
-    "notes": "JR 吉祥寺站北口步行 3 分鐘，B1 至 5 樓電器城，6 至 8 樓為 GU、UNIQLO 等商場。"
+    "notes": "JR 吉祥寺站北口步行 3 分鐘，B1 至 5 樓電器城，6 至 8 樓為 GU、UNIQLO 等商場。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-machida",
@@ -22970,9 +23312,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都町田市原町田1-1-11",
-    "coordinates": "35.5418, 139.4475",
-    "lat": 35.5418,
-    "lng": 139.4475,
+    "coordinates": "35.54221, 139.444901",
+    "lat": 35.54221,
+    "lng": 139.444901,
     "phone": "042-721-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0027/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E7%94%BA%E7%94%B0",
@@ -22981,7 +23323,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, JR町田站南口直通",
-    "notes": "JR 町田站南口出站即達，獨立大樓全館電器商城。"
+    "notes": "JR 町田站南口出站即達，獨立大樓全館電器商城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-hachioji",
@@ -22996,9 +23341,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都八王子市明神町3-27-1",
-    "coordinates": "35.6582, 139.3402",
-    "lat": 35.6582,
-    "lng": 139.3402,
+    "coordinates": "35.65781, 139.343063",
+    "lat": 35.65781,
+    "lng": 139.343063,
     "phone": "042-643-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0028/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%85%AB%E7%8E%8B%E5%AD%90%E5%BA%97",
@@ -23007,7 +23352,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 京王八王子站直結",
-    "notes": "京王八王子站大樓直結，西東京大型電器據點。"
+    "notes": "京王八王子站大樓直結，西東京大型電器據點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-yokohama",
@@ -23022,9 +23370,9 @@
     "stationAccess": "鄰近 橫濱站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県横浜市西区北幸1-2-7",
-    "coordinates": "35.4668, 139.6208",
-    "lat": 35.4668,
-    "lng": 139.6208,
+    "coordinates": "35.467499, 139.620193",
+    "lat": 35.467499,
+    "lng": 139.620193,
     "phone": "045-313-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0033/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%A8%AA%E6%B5%9C",
@@ -23033,7 +23381,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 橫濱站西口直通, 地下街直結, 餐廳街",
-    "notes": "橫濱站西口地下街直結，B1 至 7 樓超大型電器旗艦店，8 樓為美食餐廳街。"
+    "notes": "橫濱站西口地下街直結，B1 至 7 樓超大型電器旗艦店，8 樓為美食餐廳街。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kawasaki",
@@ -23048,9 +23399,9 @@
     "stationAccess": "鄰近 川崎站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県川崎市川崎区日進町1-11 川崎ルフロン B1F-4F",
-    "coordinates": "35.5292, 139.6994",
-    "lat": 35.5292,
-    "lng": 139.6994,
+    "coordinates": "35.528065, 139.695099",
+    "lat": 35.528065,
+    "lng": 139.695099,
     "phone": "044-221-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0034/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%B7%9D%E5%B4%8E%E3%83%AB%E3%83%95%E3%83%AD%E3%83%B3",
@@ -23059,7 +23410,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 川崎站東口, LeFront商場",
-    "notes": "JR 川崎站東口步行 2 分鐘 LeFront 商場 B1 至 4 樓，品項豐富。"
+    "notes": "JR 川崎站東口步行 2 分鐘 LeFront 商場 B1 至 4 樓，品項豐富。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kamiooka",
@@ -23074,9 +23428,9 @@
     "stationAccess": "鄰近 京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県横浜市港南区上大岡西1-6-1 京急百貨店 6F-9F",
-    "coordinates": "35.4085, 139.5962",
-    "lat": 35.4085,
-    "lng": 139.5962,
+    "coordinates": "35.408283, 139.596436",
+    "lat": 35.408283,
+    "lng": 139.596436,
     "phone": "045-845-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0037/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%BA%AC%E6%80%A5%E4%B8%8A%E5%A4%A7%E5%B2%A1",
@@ -23085,7 +23439,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 京急上大岡站直結, 京急百貨內",
-    "notes": "京急線與橫濱市營地下鐵上大岡站直結京急百貨 6 至 9 樓，橫濱南部最大型家電專門百貨。"
+    "notes": "京急線與橫濱市營地下鐵上大岡站直結京急百貨 6 至 9 樓，橫濱南部最大型家電專門百貨。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-saitama",
@@ -23100,9 +23457,9 @@
     "stationAccess": "鄰近 大宮站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "埼玉県さいたま市大宮区吉敷町4-263-6 コクーン3",
-    "coordinates": "35.8953, 139.6362",
-    "lat": 35.8953,
-    "lng": 139.6362,
+    "coordinates": "35.896694, 139.634338",
+    "lat": 35.896694,
+    "lng": 139.634338,
     "phone": "048-645-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0031/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E6%96%B0%E9%83%BD%E5%BF%83%E9%A7%85%E5%89%8D%E5%BA%97",
@@ -23111,7 +23468,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 埼玉新都心站直通, Cocoon City",
-    "notes": "JR 埼玉新都心站東口直通 Cocoon 3 整棟，埼玉縣最大規模友都八喜。"
+    "notes": "JR 埼玉新都心站東口直通 Cocoon 3 整棟，埼玉縣最大規模友都八喜。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-chiba",
@@ -23126,9 +23486,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "千葉県千葉市中央区富士見2-3-1 塚本大千葉ビル",
-    "coordinates": "35.6118, 140.1165",
-    "lat": 35.6118,
-    "lng": 140.1165,
+    "coordinates": "35.611683, 140.116653",
+    "lat": 35.611683,
+    "lng": 140.116653,
     "phone": "043-224-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0038/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%8D%83%E8%91%89",
@@ -23137,7 +23497,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 千葉站東口",
-    "notes": "JR 千葉站東口出站步行 2 分鐘，千葉縣核心電器專門百貨。"
+    "notes": "JR 千葉站東口出站步行 2 分鐘，千葉縣核心電器專門百貨。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-umeda",
@@ -23152,9 +23515,9 @@
     "stationAccess": "鄰近 大阪站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "大阪府大阪市北区大深町1-1 LINKS UMEDA",
-    "coordinates": "34.7038, 135.4965",
-    "lat": 34.7038,
-    "lng": 135.4965,
+    "coordinates": "34.70417, 135.497269",
+    "lat": 34.70417,
+    "lng": 135.497269,
     "phone": "06-4802-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0081/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%A2%85%E7%94%B0",
@@ -23163,7 +23526,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 關西最大旗艦店, 大阪站直通, LINKS UMEDA, 退稅專屬通道",
-    "notes": "全關西規模最大、營收第一的超巨型購物地標！B2 至 8 樓電器城＋LINKS 百貨，與 JR 大阪站、阪急梅田站地下街直接貫通。"
+    "notes": "全關西規模最大、營收第一的超巨型購物地標！B2 至 8 樓電器城＋LINKS 百貨，與 JR 大阪站、阪急梅田站地下街直接貫通。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kyoto",
@@ -23204,9 +23570,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "愛知県名古屋市中区栄3-16-1 松坂屋名古屋店 南館 4F-6F",
-    "coordinates": "35.1648, 136.9085",
-    "lat": 35.1648,
-    "lng": 136.9085,
+    "coordinates": "35.165657, 136.90744",
+    "lat": 35.165657,
+    "lng": 136.90744,
     "phone": "052-265-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0085/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%9D%BE%E5%9D%82%E5%B1%8B%E5%BA%97",
@@ -23215,7 +23581,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 榮商圈, 松坂屋百貨南館",
-    "notes": "地鐵名城線矢場町站直通松坂屋南館 4 至 6 樓，榮商圈核心大型電器城。"
+    "notes": "地鐵名城線矢場町站直通松坂屋南館 4 至 6 樓，榮商圈核心大型電器城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-sapporo",
@@ -23230,9 +23599,9 @@
     "stationAccess": "鄰近 札幌站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "北海道札幌市北区北6条西5-1-22",
-    "coordinates": "43.0694, 141.3488",
-    "lat": 43.0694,
-    "lng": 141.3488,
+    "coordinates": "43.068291, 141.347672",
+    "lat": 43.068291,
+    "lng": 141.347672,
     "phone": "011-808-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0063/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%9C%AD%E5%B9%8C",
@@ -23241,7 +23610,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 札幌站北口出站即達, 北海道旗艦館",
-    "notes": "JR 札幌站北口出站步行 1 分鐘，北海道規模最大電器量販，冬季直通地下道便利防雪。"
+    "notes": "JR 札幌站北口出站步行 1 分鐘，北海道規模最大電器量販，冬季直通地下道便利防雪。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-sendai",
@@ -23256,9 +23628,9 @@
     "stationAccess": "鄰近 仙台站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "宮城県仙台市宮城野区榴岡1-3-1 ヨドバシ仙台第1ビル",
-    "coordinates": "38.2595, 140.8845",
-    "lat": 38.2595,
-    "lng": 140.8845,
+    "coordinates": "38.259232, 140.884476",
+    "lat": 38.259232,
+    "lng": 140.884476,
     "phone": "022-295-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0058/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%BB%99%E5%8F%B0",
@@ -23267,7 +23639,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 仙台站東口直結, 東北最大旗艦",
-    "notes": "JR 仙台站東口天橋直接相連，全新第 1 大樓完工，全東北面積最大的電器旗艦店。"
+    "notes": "JR 仙台站東口天橋直接相連，全新第 1 大樓完工，全東北面積最大的電器旗艦店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-koriyama",
@@ -23282,9 +23657,9 @@
     "stationAccess": "鄰近 福島站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "福島県郡山市駅前1-16-7 ATi郡山 B1F-3F",
-    "coordinates": "37.3975, 140.3878",
-    "lat": 37.3975,
-    "lng": 140.3878,
+    "coordinates": "37.397274, 140.387558",
+    "lat": 37.397274,
+    "lng": 140.387558,
     "phone": "024-931-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0053/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E9%83%A1%E5%B1%B1",
@@ -23293,7 +23668,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 郡山站西口直通, ATi郡山商場",
-    "notes": "JR 郡山站西口步行 1 分鐘 ATi 郡山，南東北交通核心店。"
+    "notes": "JR 郡山站西口步行 1 分鐘 ATi 郡山，南東北交通核心店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-utsunomiya",
@@ -23308,9 +23686,9 @@
     "stationAccess": "鄰近 宇都宮站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "栃木県宇都宮市駅前通り1-4-6 トナリエ宇都宮 B1F-2F",
-    "coordinates": "36.5605, 139.8972",
-    "lat": 36.5605,
-    "lng": 139.8972,
+    "coordinates": "36.55999, 139.897095",
+    "lat": 36.55999,
+    "lng": 139.897095,
     "phone": "028-600-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0052/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%AE%87%E9%83%BD%E5%AE%AE",
@@ -23319,7 +23697,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 宇都宮站西口直通, Tonarie宇都宮",
-    "notes": "JR 宇都宮站西口天橋直結商場，北關東旗艦電器店。"
+    "notes": "JR 宇都宮站西口天橋直結商場，北關東旗艦電器店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-niigata",
@@ -23334,9 +23715,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "新潟県新潟市中央区弁天1-2-6",
-    "coordinates": "37.9128, 139.0608",
-    "lat": 37.9128,
-    "lng": 139.0608,
+    "coordinates": "37.913021, 139.059586",
+    "lat": 37.913021,
+    "lng": 139.059586,
     "phone": "025-249-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0051/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%96%B0%E6%BD%9F%E9%A7%85%E5%89%8D%E5%BA%97",
@@ -23345,7 +23726,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, JR新潟站萬代口",
-    "notes": "JR 新潟站萬代口出站步行 1 分鐘，北陸甲信越大型電器專賣店。"
+    "notes": "JR 新潟站萬代口出站步行 1 分鐘，北陸甲信越大型電器專賣店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-kofu",
@@ -23360,9 +23744,9 @@
     "stationAccess": "鄰近 甲府站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "山梨県甲府市丸の内1-3-3",
-    "coordinates": "35.6662, 138.5684",
-    "lat": 35.6662,
-    "lng": 138.5684,
+    "coordinates": "35.666103, 138.568924",
+    "lat": 35.666103,
+    "lng": 138.568924,
     "phone": "055-230-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0055/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E7%94%B2%E5%BA%9C",
@@ -23371,7 +23755,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 甲府站南口出站即達",
-    "notes": "JR 甲府站南口出站即達，山梨縣最大型電器 3C 與生活用品城。"
+    "notes": "JR 甲府站南口出站即達，山梨縣最大型電器 3C 與生活用品城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "yodobashi-hakata",
@@ -23386,9 +23773,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "福岡県福岡市博多区博多駅中央街6-12",
-    "coordinates": "33.5882, 130.4225",
-    "lat": 33.5882,
-    "lng": 130.4225,
+    "coordinates": "33.588547, 130.42218",
+    "lat": 33.588547,
+    "lng": 130.42218,
     "phone": "092-471-1010",
     "bookingUrl": "https://www.yodobashi.com/ec/store/0088/index.html",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E5%8D%9A%E5%A4%9A",
@@ -23397,7 +23784,10 @@
       "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 九州最大旗艦店, 博多站筑紫口直達, 退稅專屬通道, 美食街",
-    "notes": "全九州最大型電器百貨！JR 博多站筑紫口出站步行 1 分鐘，地下 1 樓至地上 3 樓電器城，4 樓為美食餐廳街與動漫商場。"
+    "notes": "全九州最大型電器百貨！JR 博多站筑紫口出站步行 1 分鐘，地下 1 樓至地上 3 樓電器城，4 樓為美食餐廳街與動漫商場。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "kojima-naha",
@@ -23776,9 +24166,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都千代田区外神田3-13-12 IMYビル",
-    "coordinates": "35.7005, 139.7712",
-    "lat": 35.7005,
-    "lng": 139.7712,
+    "coordinates": "35.700275, 139.770996",
+    "lat": 35.700275,
+    "lng": 139.770996,
     "phone": "03-3253-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=akiba_pc",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20AKIBA%20%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%83%BB%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%A4%A8",
@@ -23787,7 +24177,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 秋葉原電氣街, 自組電腦電競, 二手3C, Apple專門",
-    "notes": "秋葉原中央通指標門市，PC/Mac 自組電腦、電競周邊與優質二手 3C 免稅旗艦。"
+    "notes": "秋葉原中央通指標門市，PC/Mac 自組電腦、電競周邊與優質二手 3C 免稅旗艦。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-akiba-anime",
@@ -23802,9 +24195,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都千代田区外神田1-10-8 平岡ビル",
-    "coordinates": "35.6985, 139.7718",
-    "lat": 35.6985,
-    "lng": 139.7718,
+    "coordinates": "35.698902, 139.771103",
+    "lat": 35.698902,
+    "lng": 139.771103,
     "phone": "03-3253-3030",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=akiba_ams",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20AKIBA%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A1%E3%83%B3%E3%83%88%E9%A4%A8",
@@ -23813,7 +24206,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 動漫模型, TV遊戲電玩, 偶像周邊, 秋葉原站前",
-    "notes": "JR 秋葉原站電氣街口步行 2 分鐘，電視遊戲、模型公仔、Anime DVD 免稅專賣。"
+    "notes": "JR 秋葉原站電氣街口步行 2 分鐘，電視遊戲、模型公仔、Anime DVD 免稅專賣。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-shinjuku",
@@ -23828,9 +24224,9 @@
     "stationAccess": "鄰近 東京站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都新宿区西新宿1-5-1 小田急ハルク 2F",
-    "coordinates": "35.6923, 139.6991",
-    "lat": 35.6923,
-    "lng": 139.6991,
+    "coordinates": "35.6926, 139.699112",
+    "lat": 35.6926,
+    "lng": 139.699112,
     "phone": "03-3343-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=shinjuku",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E6%96%B0%E5%AE%BF%E5%BA%97",
@@ -23839,7 +24235,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 新宿西口HALC, 車站直結",
-    "notes": "小田急 HALC 百貨 2 樓與 Bic Camera 專門區連通，相機、筆電二手與免稅服務。"
+    "notes": "小田急 HALC 百貨 2 樓與 Bic Camera 專門區連通，相機、筆電二手與免稅服務。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-omiya",
@@ -23854,9 +24253,9 @@
     "stationAccess": "鄰近 大宮站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "埼玉県さいたま市大宮区桜木町2-1-1 大宮アルシェ 1F",
-    "coordinates": "35.9062, 139.6228",
-    "lat": 35.9062,
-    "lng": 139.6228,
+    "coordinates": "35.906166, 139.622147",
+    "lat": 35.906166,
+    "lng": 139.622147,
     "phone": "048-648-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=omiya",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E5%A4%A7%E5%AE%AE%E3%82%A2%E3%83%AB%E3%82%B7%E3%82%A7%E5%BA%97",
@@ -23865,7 +24264,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 大宮站西口直結, ARCHE商場",
-    "notes": "JR 大宮站西口天橋直結 ARCHE 百貨 1 樓，電玩動漫與數位商品齊全。"
+    "notes": "JR 大宮站西口天橋直結 ARCHE 百貨 1 樓，電玩動漫與數位商品齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-kawasaki",
@@ -23880,9 +24282,9 @@
     "stationAccess": "鄰近 川崎站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎プラザ 4F",
-    "coordinates": "35.5328, 139.6965",
-    "lat": 35.5328,
-    "lng": 139.6965,
+    "coordinates": "35.531395, 139.695801",
+    "lat": 35.531395,
+    "lng": 139.695801,
     "phone": "044-520-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=kawasaki",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E5%B7%9D%E5%B4%8E%E5%BA%97",
@@ -23891,7 +24293,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 川崎站直結, Lazona商場",
-    "notes": "Lazona 川崎廣場 4 樓，Bic Camera 門市內專門館，主打遊戲電玩與動漫。"
+    "notes": "Lazona 川崎廣場 4 樓，Bic Camera 門市內專門館，主打遊戲電玩與動漫。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-nagoya",
@@ -23906,9 +24311,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "愛知県名古屋市中村区椿町6-9 ビックカメラ名古屋駅西店 B1F",
-    "coordinates": "35.1704, 136.8804",
-    "lat": 35.1704,
-    "lng": 136.8804,
+    "coordinates": "35.170307, 136.879837",
+    "lat": 35.170307,
+    "lng": 136.879837,
     "phone": "052-459-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=nagoya",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E8%A5%BF%E5%BA%97",
@@ -23917,7 +24322,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 名古屋站太閤通口, BicCamera地下1樓",
-    "notes": "名古屋站新幹線口 Bic Camera 地下 1 樓，中部動漫電玩與二手 3C 指標店。"
+    "notes": "名古屋站新幹線口 Bic Camera 地下 1 樓，中部動漫電玩與二手 3C 指標店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-namba",
@@ -23932,9 +24340,9 @@
     "stationAccess": "鄰近 大阪站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "大阪府大阪市浪速区日本橋3-6-18",
-    "coordinates": "34.6642, 135.5058",
-    "lat": 34.6642,
-    "lng": 135.5058,
+    "coordinates": "34.662689, 135.505112",
+    "lat": 34.662689,
+    "lng": 135.505112,
     "phone": "06-6634-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=nanba",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97",
@@ -23943,7 +24351,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 大阪日本橋電氣街, 關西動漫電玩聖地",
-    "notes": "大阪日本橋 Ota Road (オタロード) 動漫電玩街正中心，關西 Sofmap 旗艦總店。"
+    "notes": "大阪日本橋 Ota Road (オタロード) 動漫電玩街正中心，關西 Sofmap 旗艦總店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-kobe",
@@ -23958,9 +24369,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "兵庫県神戸市中央区東川崎町1-7-2 umie NORTH MALL 6F",
-    "coordinates": "34.6798, 135.1812",
-    "lat": 34.6798,
-    "lng": 135.1812,
+    "coordinates": "34.67952, 135.182602",
+    "lat": 34.67952,
+    "lng": 135.182602,
     "phone": "078-360-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=kobe",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E5%BA%97",
@@ -23969,7 +24380,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 神戶港umie商場, JR神戶站直通",
-    "notes": "神戶 Harborland umie 北館 6 樓，神戶地區綜合 3C 電玩旗艦。"
+    "notes": "神戶 Harborland umie 北館 6 樓，神戶地區綜合 3C 電玩旗艦。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-sendai",
@@ -23984,9 +24398,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "宮城県仙台市青葉区中央4-1-1 4F",
-    "coordinates": "38.2588, 140.8805",
-    "lat": 38.2588,
-    "lng": 140.8805,
+    "coordinates": "38.258888, 140.880264",
+    "lat": 38.258888,
+    "lng": 140.880264,
     "phone": "022-726-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=sendai",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E4%BB%99%E5%8F%B0%E9%A7%85%E8%A5%BF%E5%8F%A3%E5%BA%97",
@@ -23995,7 +24409,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 仙台站西口直通, 東北電玩動漫",
-    "notes": "Bic Camera 仙台店 4 樓，東北最大動漫模型與遊戲專門館。"
+    "notes": "Bic Camera 仙台店 4 樓，東北最大動漫模型與遊戲專門館。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "sofmap-tenjin",
@@ -24010,9 +24427,9 @@
     "stationAccess": "鄰近 中央站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "福岡県福岡市中央区今泉1-25-1 ビックカメラ天神1号館 2F",
-    "coordinates": "33.5878, 130.3995",
-    "lat": 33.5878,
-    "lng": 130.3995,
+    "coordinates": "33.586903, 130.401108",
+    "lat": 33.586903,
+    "lng": 130.401108,
     "phone": "092-732-1111",
     "bookingUrl": "https://www.sofmap.com/tenpo/contents/?id=shops&sid=tenjin",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%83%95%E3%83%9E%E3%83%83%E3%83%97%20%E5%A4%A9%E7%A5%9E1%E5%8F%B7%E9%A4%A8%E5%BA%97",
@@ -24021,7 +24438,10 @@
       "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), Sofmap, 福岡天神商圈, 西鐵天神站直達",
-    "notes": "Bic Camera 天神 1 號館 2 樓，九州動漫電玩二手 3C 旗艦。"
+    "notes": "Bic Camera 天神 1 號館 2 樓，九州動漫電玩二手 3C 旗艦。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-yurakucho",
@@ -24037,9 +24457,9 @@
     "stationAccess": "鄰近 東京站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "東京都千代田区有楽町1-11-1",
-    "coordinates": "35.6751, 139.7634",
-    "lat": 35.6751,
-    "lng": 139.7634,
+    "coordinates": "35.675388, 139.762878",
+    "lat": 35.675388,
+    "lng": 139.762878,
     "phone": "03-5221-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9C%89%E6%A5%BD%E7%94%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%9C%89%E6%A5%BD%E7%94%BA1-11-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24047,7 +24467,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 銀座商圈, 旗艦館, 直通車站",
-    "notes": "JR 有樂町站日比谷口直通，B2 至 7 樓全日本指標性旗艦店，中文退稅專櫃、美妝、相機、生活家電、手錶一應俱全。"
+    "notes": "JR 有樂町站日比谷口直通，B2 至 7 樓全日本指標性旗艦店，中文退稅專櫃、美妝、相機、生活家電、手錶一應俱全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-ikebukuro-honten",
@@ -24063,9 +24486,9 @@
     "stationAccess": "鄰近 池袋站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都豊島区東池袋1-41-5",
-    "coordinates": "35.7315, 139.7126",
-    "lat": 35.7315,
-    "lng": 139.7126,
+    "coordinates": "35.73156, 139.713013",
+    "lat": 35.73156,
+    "lng": 139.713013,
     "phone": "03-5396-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B1%A0%E8%A2%8B%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-41-5",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24073,7 +24496,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 池袋商圈, 發祥總店",
-    "notes": "JR 池袋站東口出站即達，B1 至 8 樓大型旗艦總店，動漫、遊戲、3C 電腦、家電最齊全。"
+    "notes": "JR 池袋站東口出站即達，B1 至 8 樓大型旗艦總店，動漫、遊戲、3C 電腦、家電最齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-ikebukuro-west",
@@ -24089,9 +24515,9 @@
     "stationAccess": "鄰近 池袋站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "東京都豊島区西池袋1-16-3",
-    "coordinates": "35.7303, 139.7093",
-    "lat": 35.7303,
-    "lng": 139.7093,
+    "coordinates": "35.730747, 139.708893",
+    "lat": 35.730747,
+    "lng": 139.708893,
     "phone": "03-5960-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B1%A0%E8%A2%8B%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-16-3",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24099,7 +24525,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 池袋商圈, 車站步行1分內, 車站步行3分內",
-    "notes": "池袋站西口地下街出口直結，主打相機、手機、影音配件與退稅專區。"
+    "notes": "池袋站西口地下街出口直結，主打相機、手機、影音配件與退稅專區。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-east",
@@ -24115,9 +24544,9 @@
     "stationAccess": "鄰近 新宿站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都新宿区新宿3-29-1",
-    "coordinates": "35.6908, 139.7032",
-    "lat": 35.6908,
-    "lng": 139.7032,
+    "coordinates": "35.691151, 139.703278",
+    "lat": 35.691151,
+    "lng": 139.703278,
     "phone": "03-3226-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-29-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24125,7 +24554,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 新宿商圈, 地下街直通",
-    "notes": "原 Bicqlo 旗艦大樓，新宿三丁目與新宿東口地下通道直結，全館各樓層免稅退稅，品項海量。"
+    "notes": "原 Bicqlo 旗艦大樓，新宿三丁目與新宿東口地下通道直結，全館各樓層免稅退稅，品項海量。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-west",
@@ -24141,9 +24573,9 @@
     "stationAccess": "鄰近 新宿站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "東京都新宿区西新宿1-5-1 小田急ハルク",
-    "coordinates": "35.6923, 139.6991",
-    "lat": 35.6923,
-    "lng": 139.6991,
+    "coordinates": "35.6926, 139.699112",
+    "lat": 35.6926,
+    "lng": 139.699112,
     "phone": "03-5326-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-5-1%20%E5%B0%8F%E7%94%B0%E6%80%A5%E3%83%8F%E3%83%AB%E3%82%AF",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24151,7 +24583,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 小田急HALC, 車站直通",
-    "notes": "JR 新宿站西口小田急 HALC 百貨 2 至 7 樓，交通樞紐最便利電器購物站。"
+    "notes": "JR 新宿站西口小田急 HALC 百貨 2 至 7 樓，交通樞紐最便利電器購物站。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-pepe",
@@ -24167,9 +24602,9 @@
     "stationAccess": "鄰近 Higashi-shinjyuku站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "東京都新宿区歌舞伎町1-30-1 西武新宿PePe 6F-8F",
-    "coordinates": "35.6948, 139.7009",
-    "lat": 35.6948,
-    "lng": 139.7009,
+    "coordinates": "35.695972, 139.699722",
+    "lat": 35.695972,
+    "lng": 139.699722,
     "phone": "03-5155-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BFPePe%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-30-1%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BFPePe%206F-8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24177,7 +24612,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 歌舞伎町旁, 西武新宿直結",
-    "notes": "西武新宿站直結 PePe 百貨高樓層，營業至晚間，採購免稅家電便利。"
+    "notes": "西武新宿站直結 PePe 百貨高樓層，營業至晚間，採購免稅家電便利。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shibuya-east",
@@ -24193,9 +24631,9 @@
     "stationAccess": "鄰近 澀谷站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都渋谷区渋谷1-24-12",
-    "coordinates": "35.6599, 139.7028",
-    "lat": 35.6599,
-    "lng": 139.7028,
+    "coordinates": "35.659901, 139.702164",
+    "lat": 35.659901,
+    "lng": 139.702164,
     "phone": "03-5466-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B8%8B%E8%B0%B7%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-24-12",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24203,7 +24641,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 澀谷商圈, 宮下公園旁",
-    "notes": "澀谷宮下公園 MIYASHITA PARK 與澀谷站宮益坂口旁，潮流電器與美妝齊備。"
+    "notes": "澀谷宮下公園 MIYASHITA PARK 與澀谷站宮益坂口旁，潮流電器與美妝齊備。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shibuya-hachiko",
@@ -24219,9 +24660,9 @@
     "stationAccess": "鄰近 澀谷站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都渋谷区道玄坂2-5-9",
-    "coordinates": "35.6593, 139.6997",
-    "lat": 35.6593,
-    "lng": 139.6997,
+    "coordinates": "35.659386, 139.699554",
+    "lat": 35.659386,
+    "lng": 139.699554,
     "phone": "03-3477-0002",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B8%8B%E8%B0%B7%E3%83%8F%E3%83%81%E5%85%AC%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-5-9",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24229,7 +24670,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 澀谷十字路口旁, 車站步行2分內",
-    "notes": "澀谷十字路口八公犬方向，道玄坂入口超便利位置。"
+    "notes": "澀谷十字路口八公犬方向，道玄坂入口超便利位置。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-akiba",
@@ -24245,9 +24689,9 @@
     "stationAccess": "鄰近 末廣町站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都千代田区外神田4-1-1",
-    "coordinates": "35.6998, 139.7711",
-    "lat": 35.6998,
-    "lng": 139.7711,
+    "coordinates": "35.699734, 139.771606",
+    "lat": 35.699734,
+    "lng": 139.771606,
     "phone": "03-6260-8111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20AKIBA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24255,7 +24699,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 秋葉原電氣街, 動漫遊戲",
-    "notes": "秋葉原中央通指標門市，全館 1 至 7 樓，相機、電競、模型公仔與免稅伴手禮。"
+    "notes": "秋葉原中央通指標門市，全館 1 至 7 樓，相機、電競、模型公仔與免稅伴手禮。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-akasaka",
@@ -24271,9 +24718,9 @@
     "stationAccess": "鄰近 赤坂站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都港区赤坂3-1-6",
-    "coordinates": "35.6766, 139.7369",
-    "lat": 35.6766,
-    "lng": 139.7369,
+    "coordinates": "35.677105, 139.736816",
+    "lat": 35.677105,
+    "lng": 139.736816,
     "phone": "03-6230-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%B5%A4%E5%9D%82%E8%A6%8B%E9%99%84%E9%A7%85%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%823-1-6",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24281,7 +24728,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 地鐵站直通, 商務客首選, 車站步行3分內",
-    "notes": "丸之內線與銀座線赤坂見附站直接出站即抵達，生活家電、美妝與酒類免稅。"
+    "notes": "丸之內線與銀座線赤坂見附站直接出站即抵達，生活家電、美妝與酒類免稅。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tachikawa",
@@ -24297,9 +24747,9 @@
     "stationAccess": "鄰近 京立川站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "東京都立川市曙町2-12-2",
-    "coordinates": "35.6988, 139.4144",
-    "lat": 35.6988,
-    "lng": 139.4144,
+    "coordinates": "35.699322, 139.414337",
+    "lat": 35.699322,
+    "lng": 139.414337,
     "phone": "042-548-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%AB%8B%E5%B7%9D%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%9D%E5%B8%82%E6%9B%99%E7%94%BA2-12-2",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24307,7 +24757,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 立川站北口直結",
-    "notes": "JR 立川站北口天橋直結，多摩地區最大型電器百貨。"
+    "notes": "JR 立川站北口天橋直結，多摩地區最大型電器百貨。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hachioji",
@@ -24323,9 +24776,9 @@
     "stationAccess": "鄰近 京八王子站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都八王子市旭町1-17 セレオ八王子南館",
-    "coordinates": "35.6548, 139.3385",
-    "lat": 35.6548,
-    "lng": 139.3385,
+    "coordinates": "35.655796, 139.336212",
+    "lat": 35.655796,
+    "lng": 139.336212,
     "phone": "042-646-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%85%AB%E7%8E%8B%E5%AD%90%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B8%82%E6%97%AD%E7%94%BA1-17%20%E3%82%BB%E3%83%AC%E3%82%AA%E5%85%AB%E7%8E%8B%E5%AD%90%E5%8D%97%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24333,7 +24786,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, CELEO八王子南館直通",
-    "notes": "JR 八王子站南館直結，全館 1 至 5 樓大型電器量販。"
+    "notes": "JR 八王子站南館直結，全館 1 至 5 樓大型電器量販。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-machida",
@@ -24349,9 +24805,9 @@
     "stationAccess": "鄰近 町田站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都町田市原町田6-12-20 小田急百貨店町田店 7F-8F",
-    "coordinates": "35.5434, 139.4452",
-    "lat": 35.5434,
-    "lng": 139.4452,
+    "coordinates": "35.544312, 139.445557",
+    "lat": 35.544312,
+    "lng": 139.445557,
     "phone": "042-794-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%94%BA%E7%94%B0%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%8E%9F%E7%94%BA%E7%94%B06-12-20%20%E5%B0%8F%E7%94%B0%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%E7%94%BA%E7%94%B0%E5%BA%97%207F-8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24359,7 +24815,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 小田急百貨直通, 車站步行3分內",
-    "notes": "小田急町田站直通百貨高樓層，相機、3C 與日常家電。"
+    "notes": "小田急町田站直通百貨高樓層，相機、3C 與日常家電。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-air-haneda",
@@ -24375,9 +24834,9 @@
     "stationAccess": "鄰近 羽田機場第3航廈站 步行約 18 分鐘",
     "walkMinutes": 18,
     "address": "東京都大田区羽田空港2-6-5 羽田空港第3旅客ターミナル 2F",
-    "coordinates": "35.5494, 139.7798",
-    "lat": 35.5494,
-    "lng": 139.7798,
+    "coordinates": "35.545406, 139.767288",
+    "lat": 35.545406,
+    "lng": 139.767288,
     "phone": "03-5579-7565",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF2-6-5%20%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24385,7 +24844,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 羽田國際線",
-    "notes": "羽田機場國際線出境/入境大廳，熱門美容儀器、保溫杯、耳機與伴手禮。"
+    "notes": "羽田機場國際線出境/入境大廳，熱門美容儀器、保溫杯、耳機與伴手禮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-air-narita-t2",
@@ -24427,9 +24889,9 @@
     "stationAccess": "鄰近 橫濱站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "神奈川県横浜市西区南幸2-1-29",
-    "coordinates": "35.4655, 139.6192",
-    "lat": 35.4655,
-    "lng": 139.6192,
+    "coordinates": "35.464462, 139.618927",
+    "lat": 35.464462,
+    "lng": 139.618927,
     "phone": "045-320-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%A8%AA%E6%B5%9C%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B82-1-29",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24437,7 +24899,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 橫濱站商圈",
-    "notes": "橫濱站西口相鐵出口步行 2 分鐘，全館 1 至 6 樓電器城。"
+    "notes": "橫濱站西口相鐵出口步行 2 分鐘，全館 1 至 6 樓電器城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shin-yokohama",
@@ -24479,9 +24944,9 @@
     "stationAccess": "鄰近 川崎站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎プラザ 1F-4F",
-    "coordinates": "35.5328, 139.6965",
-    "lat": 35.5328,
-    "lng": 139.6965,
+    "coordinates": "35.531395, 139.695801",
+    "lat": 35.531395,
+    "lng": 139.695801,
     "phone": "044-520-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%A9%E3%82%BE%E3%83%BC%E3%83%8A%E5%B7%9D%E5%B4%8E%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B9%B8%E5%8C%BA%E5%A0%80%E5%B7%9D%E7%94%BA72-1%20%E3%83%A9%E3%82%BE%E3%83%BC%E3%83%8A%E5%B7%9D%E5%B4%8E%E3%83%97%E3%83%A9%E3%82%B6%201F-4F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24489,7 +24954,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 川崎站直通, Lazona商場",
-    "notes": "JR 川崎站西口直通 Lazona 大型購物中心 1 至 4 樓，規模宏大。"
+    "notes": "JR 川崎站西口直通 Lazona 大型購物中心 1 至 4 樓，規模宏大。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-omiya-sogo",
@@ -24505,9 +24973,9 @@
     "stationAccess": "鄰近 大宮站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "埼玉県さいたま市大宮区桜木町1-6-2 そごう大宮店 パーキング館",
-    "coordinates": "35.9056, 139.6225",
-    "lat": 35.9056,
-    "lng": 139.6225,
+    "coordinates": "35.904758, 139.62207",
+    "lat": 35.904758,
+    "lng": 139.62207,
     "phone": "048-647-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A7%E5%AE%AE%E8%A5%BF%E5%8F%A3%E3%81%9D%E3%81%94%E3%81%86%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%A4%A7%E5%AE%AE%E5%8C%BA%E6%A1%9C%E6%9C%A8%E7%94%BA1-6-2%20%E3%81%9D%E3%81%94%E3%81%86%E5%A4%A7%E5%AE%AE%E5%BA%97%20%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24515,7 +24983,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 大宮站西口直結, 車站步行3分內",
-    "notes": "JR 大宮站西口天橋直結 SOGO 大宮店，全埼玉交通樞紐大型旗艦。"
+    "notes": "JR 大宮站西口天橋直結 SOGO 大宮店，全埼玉交通樞紐大型旗艦。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kashiwa",
@@ -24531,9 +25002,9 @@
     "stationAccess": "鄰近 柏站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "千葉県柏市柏1-1-20 ファミリかしわ",
-    "coordinates": "35.8622, 139.9715",
-    "lat": 35.8622,
-    "lng": 139.9715,
+    "coordinates": "35.862251, 139.972305",
+    "lat": 35.862251,
+    "lng": 139.972305,
     "phone": "04-7165-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9F%8F%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E6%9F%8F%E5%B8%82%E6%9F%8F1-1-20%20%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%81%8B%E3%81%97%E3%82%8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24541,7 +25012,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 柏站東口直結, 車站步行3分內",
-    "notes": "JR 與東武柏站東口直通，千葉常磐線最大型電器量販。"
+    "notes": "JR 與東武柏站東口直通，千葉常磐線最大型電器量販。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-funabashi-tobu",
@@ -24557,9 +25031,9 @@
     "stationAccess": "鄰近 西船橋站 步行約 40 分鐘",
     "walkMinutes": 40,
     "address": "千葉県船橋市本町7-1-1 東武百貨店船橋店 2F-3F",
-    "coordinates": "35.7018, 139.9852",
-    "lat": 35.7018,
-    "lng": 139.9852,
+    "coordinates": "35.702137, 139.983231",
+    "lat": 35.702137,
+    "lng": 139.983231,
     "phone": "047-420-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%88%B9%E6%A9%8B%E6%9D%B1%E6%AD%A6%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E8%88%B9%E6%A9%8B%E5%B8%82%E6%9C%AC%E7%94%BA7-1-1%20%E6%9D%B1%E6%AD%A6%E7%99%BE%E8%B2%A8%E5%BA%97%E8%88%B9%E6%A9%8B%E5%BA%97%202F-3F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24567,7 +25041,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 船橋站直通, 東武百貨內",
-    "notes": "JR 船橋站直結東武百貨，免稅退稅專櫃齊全。"
+    "notes": "JR 船橋站直結東武百貨，免稅退稅專櫃齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-mito",
@@ -24583,9 +25060,9 @@
     "stationAccess": "鄰近 水戶站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "茨城県水戸市宮町1-7-31 エクセルみなみ 4F-5F",
-    "coordinates": "36.3702, 140.4765",
-    "lat": 36.3702,
-    "lng": 140.4765,
+    "coordinates": "36.369995, 140.476166",
+    "lat": 36.369995,
+    "lng": 140.476166,
     "phone": "029-303-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B0%B4%E6%88%B8%E9%A7%85%E5%BA%97%20%E8%8C%A8%E5%9F%8E%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82%E5%AE%AE%E7%94%BA1-7-31%20%E3%82%A8%E3%82%AF%E3%82%BB%E3%83%AB%E3%81%BF%E3%81%AA%E3%81%BF%204F-5F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24593,7 +25070,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 水戶站南口直結",
-    "notes": "JR 水戶站南口 Excel Minami 4 至 5 樓直結，茨城縣唯一大型 Bic Camera 旗艦。"
+    "notes": "JR 水戶站南口 Excel Minami 4 至 5 樓直結，茨城縣唯一大型 Bic Camera 旗艦。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-takasaki",
@@ -24609,9 +25089,9 @@
     "stationAccess": "鄰近 高崎站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "群馬県高崎市栄町1-1",
-    "coordinates": "36.3218, 139.0142",
-    "lat": 36.3218,
-    "lng": 139.0142,
+    "coordinates": "36.323841, 139.013245",
+    "lat": 36.323841,
+    "lng": 139.013245,
     "phone": "027-321-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%AB%98%E5%B4%8E%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E6%A0%84%E7%94%BA1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24619,7 +25099,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 高崎站東口直結",
-    "notes": "北陸/上越新幹線高崎站東口出站直達，發祥歷史悠久之大型量販店。"
+    "notes": "北陸/上越新幹線高崎站東口出站直達，發祥歷史悠久之大型量販店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sagamiono",
@@ -24635,9 +25118,9 @@
     "stationAccess": "鄰近 相模大野站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県相模原市南区相模大野3-8-1 相模大野ステーションスクエア B館 6F",
-    "coordinates": "35.5315, 139.4372",
-    "lat": 35.5315,
-    "lng": 139.4372,
+    "coordinates": "35.531628, 139.436768",
+    "lat": 35.531628,
+    "lng": 139.436768,
     "phone": "042-701-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E%E9%A7%85%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E7%9B%B8%E6%A8%A1%E5%8E%9F%E5%B8%82%E5%8D%97%E5%8C%BA%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E3-8-1%20%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20B%E9%A4%A8%206F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24645,7 +25128,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 小田急相模大野直通, 車站步行3分內",
-    "notes": "小田急相模大野站共構商場 6 樓，生活家電與 3C 數位齊全。"
+    "notes": "小田急相模大野站共構商場 6 樓，生活家電與 3C 數位齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tamaplaza",
@@ -24661,9 +25147,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "神奈川県横浜市青葉区美しが丘1-6-1 イトーヨーカドーたまプラーザ店 3F",
-    "coordinates": "35.5788, 139.5582",
-    "lat": 35.5788,
-    "lng": 139.5582,
+    "coordinates": "35.578476, 139.556152",
+    "lat": 35.578476,
+    "lng": 139.556152,
     "phone": "045-909-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E7%BE%8E%E3%81%97%E3%81%8C%E4%B8%981-6-1%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E5%BA%97%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24671,7 +25157,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 東急たまプラーザ站旁",
-    "notes": "東急田園都市線 Tama Plaza 站步行 2 分鐘，高質感生活家電專門。"
+    "notes": "東急田園都市線 Tama Plaza 站步行 2 分鐘，高質感生活家電專門。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tokorozawa",
@@ -24687,9 +25176,9 @@
     "stationAccess": "鄰近 所澤站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "埼玉県所沢市くすのき台1-14-5 西武所沢S.C. 6F",
-    "coordinates": "35.7865, 139.4735",
-    "lat": 35.7865,
-    "lng": 139.4735,
+    "coordinates": "35.78746, 139.473984",
+    "lat": 35.78746,
+    "lng": 139.473984,
     "phone": "04-2903-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%89%80%E6%B2%A2%E9%A7%85%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E3%81%8F%E3%81%99%E3%81%AE%E3%81%8D%E5%8F%B01-14-5%20%E8%A5%BF%E6%AD%A6%E6%89%80%E6%B2%A2S.C.%206F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24697,7 +25186,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 所澤站東口直結",
-    "notes": "西武所澤站東口直通西武所澤 S.C. 6 樓，埼玉南部大型電器專門。"
+    "notes": "西武所澤站東口直通西武所澤 S.C. 6 樓，埼玉南部大型電器專門。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-namba",
@@ -24713,9 +25205,9 @@
     "stationAccess": "鄰近 難波站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "大阪府大阪市中央区千日前2-10-1",
-    "coordinates": "34.6663, 135.5032",
-    "lat": 34.6663,
-    "lng": 135.5032,
+    "coordinates": "34.666668, 135.503174",
+    "lat": 34.666668,
+    "lng": 135.503174,
     "phone": "06-6634-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D2-10-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24723,7 +25215,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 道頓堀千日前, 關西旗艦館",
-    "notes": "座落於千日前商圈與道頓堀旁，地下 1 樓至地上 7 樓關西超大型旗艦店，外國觀光客退稅服務最完善。"
+    "notes": "座落於千日前商圈與道頓堀旁，地下 1 樓至地上 7 樓關西超大型旗艦店，外國觀光客退稅服務最完善。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kyoto-station",
@@ -24765,9 +25260,9 @@
     "stationAccess": "鄰近 Dobutsuen-mae Staion站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市阿倍野区阿倍野筋1-6-1 あべのキューズモール 3F",
-    "coordinates": "34.6468, 135.5098",
-    "lat": 34.6468,
-    "lng": 135.5098,
+    "coordinates": "34.646053, 135.512772",
+    "lat": 34.646053,
+    "lng": 135.512772,
     "phone": "06-6631-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B1-6-1%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24775,7 +25270,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 天王寺阿倍野, 大型購物中心",
-    "notes": "天王寺站阿倍野 Harukas 旁 Q's Mall 3 樓，南大阪家庭與遊客核心店。"
+    "notes": "天王寺站阿倍野 Harukas 旁 Q's Mall 3 樓，南大阪家庭與遊客核心店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-air-kansai-t1",
@@ -24791,9 +25289,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "大阪府泉佐野市泉州空港北1番地 関西国際空港第1ターミナル 3F",
-    "coordinates": "34.4347, 135.2442",
-    "lat": 34.4347,
-    "lng": 135.2442,
+    "coordinates": "34.436893, 135.253601",
+    "lat": 34.436893,
+    "lng": 135.253601,
     "phone": "072-456-6511",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E6%B3%89%E5%B7%9E%E7%A9%BA%E6%B8%AF%E5%8C%971%E7%95%AA%E5%9C%B0%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24801,7 +25299,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 關西機場出境",
-    "notes": "關西國際機場第 1 航廈 3 樓，登機前免稅採購專區。"
+    "notes": "關西國際機場第 1 航廈 3 樓，登機前免稅採購專區。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-nagoya-west",
@@ -24817,9 +25318,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "愛知県名古屋市中村区椿町6-9",
-    "coordinates": "35.1704, 136.8804",
-    "lat": 35.1704,
-    "lng": 136.8804,
+    "coordinates": "35.170307, 136.879837",
+    "lat": 35.170307,
+    "lng": 136.879837,
     "phone": "052-459-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E8%A5%BF%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E6%A4%BF%E7%94%BA6-9",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24827,7 +25328,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 名古屋站太閤通口, 車站步行3分內",
-    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，地下 1 樓至地上 5 樓電器城。"
+    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，地下 1 樓至地上 5 樓電器城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-nagoya-gate-tower",
@@ -24843,9 +25347,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "愛知県名古屋市中村区名駅1-1-3 JRゲートタワー 9F-10F",
-    "coordinates": "35.1718, 136.8828",
-    "lat": 35.1718,
-    "lng": 136.8828,
+    "coordinates": "35.171558, 136.883072",
+    "lat": 35.171558,
+    "lng": 136.883072,
     "phone": "052-569-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%90%8D%E5%8F%A4%E5%B1%8BJR%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851-1-3%20JR%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%209F-10F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24853,7 +25357,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR Gate Tower, 最新旗艦, 車站步行3分內",
-    "notes": "JR 名古屋站直通 Gate Tower 9 至 10 樓，全中部最新旗艦店，體驗型展示豐富。"
+    "notes": "JR 名古屋站直通 Gate Tower 9 至 10 樓，全中部最新旗艦店，體驗型展示豐富。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hamamatsu",
@@ -24895,9 +25402,9 @@
     "stationAccess": "鄰近 靜岡站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "静岡県静岡市葵区黒金町49 パルシェ 5F",
-    "coordinates": "34.9715, 138.3892",
-    "lat": 34.9715,
-    "lng": 138.3892,
+    "coordinates": "34.971794, 138.388901",
+    "lat": 34.971794,
+    "lng": 138.388901,
     "phone": "054-205-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%9D%99%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B7%E3%82%A7%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E9%BB%92%E9%87%91%E7%94%BA49%20%E3%83%91%E3%83%AB%E3%82%B7%E3%82%A7%205F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24905,7 +25412,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, JR靜岡站直通, PARCHE百貨, 車站步行3分內",
-    "notes": "JR 靜岡站共構 PARCHE 百貨 5 樓，新幹線與在來線出站即達。"
+    "notes": "JR 靜岡站共構 PARCHE 百貨 5 樓，新幹線與在來線出站即達。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-niigata",
@@ -24921,9 +25431,9 @@
     "stationAccess": "鄰近 新潟站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "新潟県新潟市中央区花園1-1-21 CoCoLo新潟 2F",
-    "coordinates": "37.9122, 139.0615",
-    "lat": 37.9122,
-    "lng": 139.0615,
+    "coordinates": "37.911247, 139.063141",
+    "lat": 37.911247,
+    "lng": 139.063141,
     "phone": "025-248-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E6%BD%9F%E5%BA%97%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%8A%B1%E5%9C%921-1-21%20CoCoLo%E6%96%B0%E6%BD%9F%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24931,7 +25441,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR新潟站直通, CoCoLo新潟, 車站步行3分內",
-    "notes": "上越新幹線新潟站共構 CoCoLo 新潟 2 樓，全新潟最具規模之免稅電器旗艦。"
+    "notes": "上越新幹線新潟站共構 CoCoLo 新潟 2 樓，全新潟最具規模之免稅電器旗艦。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sapporo",
@@ -24947,9 +25460,9 @@
     "stationAccess": "鄰近 札幌站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "北海道札幌市中央区北4条西2丁目1 東急百貨店さっぽろ店 5F-6F",
-    "coordinates": "43.0673, 141.3534",
-    "lat": 43.0673,
-    "lng": 141.3534,
+    "coordinates": "43.066486, 141.353043",
+    "lat": 43.066486,
+    "lng": 141.353043,
     "phone": "011-261-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9C%AD%E5%B9%8C%E5%BA%97%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%974%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE1%20%E6%9D%B1%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E5%BA%97%205F-6F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24957,7 +25470,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 札幌站南口, 東急百貨內",
-    "notes": "札幌站南口東急百貨店 5 至 6 樓，北海道核心電器免稅重鎮。"
+    "notes": "札幌站南口東急百貨店 5 至 6 樓，北海道核心電器免稅重鎮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sendai",
@@ -24973,9 +25489,9 @@
     "stationAccess": "鄰近 仙台站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "宮城県仙台市青葉区中央4-1-1",
-    "coordinates": "38.2588, 140.8805",
-    "lat": 38.2588,
-    "lng": 140.8805,
+    "coordinates": "38.258888, 140.880264",
+    "lat": 38.258888,
+    "lng": 140.880264,
     "phone": "022-726-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E4%BB%99%E5%8F%B0%E9%A7%85%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E4%B8%AD%E5%A4%AE4-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -24983,7 +25499,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 仙台站西口直達",
-    "notes": "JR 仙台站西口天橋直結，東北最大型 Bic Camera 旗艦店。"
+    "notes": "JR 仙台站西口天橋直結，東北最大型 Bic Camera 旗艦店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-okayama",
@@ -24999,9 +25518,9 @@
     "stationAccess": "鄰近 岡山站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "岡山県岡山市北区駅前町1-1-1",
-    "coordinates": "34.6658, 133.9195",
-    "lat": 34.6658,
-    "lng": 133.9195,
+    "coordinates": "34.665981, 133.919373",
+    "lat": 34.665981,
+    "lng": 133.919373,
     "phone": "086-236-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%B2%A1%E5%B1%B1%E9%A7%85%E5%89%8D%E5%BA%97%20%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E9%A7%85%E5%89%8D%E7%94%BA1-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25009,7 +25528,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 岡山站東口直結, 車站步行3分內",
-    "notes": "JR 岡山站東口廣場正前方，地下街直接相連，全岡山最具規模電器店。"
+    "notes": "JR 岡山站東口廣場正前方，地下街直接相連，全岡山最具規模電器店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hiroshima",
@@ -25025,9 +25547,9 @@
     "stationAccess": "鄰近 廣島站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "広島県広島市南区松原町5-1 BIG FRONTひろしま B2F-3F",
-    "coordinates": "34.3971, 132.4745",
-    "lat": 34.3971,
-    "lng": 132.4745,
+    "coordinates": "34.395699, 132.474686",
+    "lat": 34.395699,
+    "lng": 132.474686,
     "phone": "082-506-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%BA%83%E5%B3%B6%E9%A7%85%E5%89%8D%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%BE%E5%8E%9F%E7%94%BA5-1%20BIG%20FRONT%E3%81%B2%E3%82%8D%E3%81%97%E3%81%BE%20B2F-3F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25035,7 +25557,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 廣島站南口直通, BIG FRONT, 車站步行3分內",
-    "notes": "JR 廣島站南口地下道直結 BIG FRONT 廣島，全中國地區最新旗艦店。"
+    "notes": "JR 廣島站南口地下道直結 BIG FRONT 廣島，全中國地區最新旗艦店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tenjin-1",
@@ -25051,9 +25576,9 @@
     "stationAccess": "鄰近 天神站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "福岡県福岡市中央区今泉1-25-1",
-    "coordinates": "33.5878, 130.3995",
-    "lat": 33.5878,
-    "lng": 130.3995,
+    "coordinates": "33.586903, 130.401108",
+    "lat": 33.586903,
+    "lng": 130.401108,
     "phone": "092-732-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A9%E7%A5%9E1%E5%8F%B7%E9%A4%A8%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-25-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25061,7 +25586,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 天神商圈, 西鐵福岡站旁",
-    "notes": "西鐵福岡（天神）站南口出站即達，A/B 兩棟相連，主打手機、數位相機、筆電與免稅品。"
+    "notes": "西鐵福岡（天神）站南口出站即達，A/B 兩棟相連，主打手機、數位相機、筆電與免稅品。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tenjin-2",
@@ -25077,9 +25605,9 @@
     "stationAccess": "鄰近 天神站 步行約 9 分鐘",
     "walkMinutes": 9,
     "address": "福岡県福岡市中央区天神2-4-5",
-    "coordinates": "33.5888, 130.3988",
-    "lat": 33.5888,
-    "lng": 130.3988,
+    "coordinates": "33.587387, 130.398438",
+    "lat": 33.587387,
+    "lng": 130.398438,
     "phone": "092-732-1112",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A9%E7%A5%9E2%E5%8F%B7%E9%A4%A8%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A9%E7%A5%9E2-4-5",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25087,7 +25615,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 天神商圈, 生活家電",
-    "notes": "天神新川通旁，地下 1 樓至地上 6 樓，生活家電、美妝儀器、藥妝與酒類最齊全。"
+    "notes": "天神新川通旁，地下 1 樓至地上 6 樓，生活家電、美妝儀器、藥妝與酒類最齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kumamoto",
@@ -25103,9 +25634,9 @@
     "stationAccess": "鄰近 熊本站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "熊本県熊本市西区春日3-15-26 アミュプラザくまもと 2F",
-    "coordinates": "32.7895, 130.6888",
-    "lat": 32.7895,
-    "lng": 130.6888,
+    "coordinates": "32.788967, 130.688232",
+    "lat": 32.788967,
+    "lng": 130.688232,
     "phone": "096-353-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8F%E3%81%BE%E3%82%82%E3%81%A8%E5%BA%97%20%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E8%A5%BF%E5%8C%BA%E6%98%A5%E6%97%A53-15-26%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8F%E3%81%BE%E3%82%82%E3%81%A8%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25113,7 +25644,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 熊本站直通, Amu Plaza, 車站步行3分內",
-    "notes": "JR 熊本站共構 Amu Plaza 2 樓，九州新幹線樞紐核心免稅店。"
+    "notes": "JR 熊本站共構 Amu Plaza 2 樓，九州新幹線樞紐核心免稅店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kagoshima",
@@ -25129,9 +25663,9 @@
     "stationAccess": "鄰近 鹿兒島中央站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "鹿児島県鹿児島市中央町1-1 えきマチ1丁目鹿児島",
-    "coordinates": "31.5835, 130.5428",
-    "lat": 31.5835,
-    "lng": 130.5428,
+    "coordinates": "31.58415, 130.542221",
+    "lat": 31.58415,
+    "lng": 130.542221,
     "phone": "099-814-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1%20%E3%81%88%E3%81%8D%E3%83%9E%E3%83%811%E4%B8%81%E7%9B%AE%E9%B9%BF%E5%85%90%E5%B3%B6",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25139,7 +25673,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 鹿兒島中央站直通, 車站步行3分內",
-    "notes": "九州新幹線鹿兒島中央站直結商場，南九州旗艦門市。"
+    "notes": "九州新幹線鹿兒島中央站直結商場，南九州旗艦門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-air-naha",
@@ -25155,9 +25692,9 @@
     "stationAccess": "鄰近 那霸機場站 步行約 9 分鐘",
     "walkMinutes": 9,
     "address": "沖縄県那覇市鏡水150 那覇空港 国際線エリア 2F",
-    "coordinates": "26.2064, 127.6465",
-    "lat": 26.2064,
-    "lng": 127.6465,
+    "coordinates": "26.210526, 127.649277",
+    "lat": 26.210526,
+    "lng": 127.649277,
     "phone": "098-891-8111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E5%BA%97%20%E6%B2%96%E7%B8%84%E7%9C%8C%E9%82%A3%E8%A6%87%E5%B8%82%E9%8F%A1%E6%B0%B4150%20%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%A8%E3%83%AA%E3%82%A2%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25165,7 +25702,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 那霸國際線",
-    "notes": "那霸機場國際線航廈出境區，沖繩返程免稅電器最後採買點。"
+    "notes": "那霸機場國際線航廈出境區，沖繩返程免稅電器最後採買點。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-koji-rycom",
@@ -25181,9 +25721,9 @@
     "stationAccess": "鄰近 沖縄縣主要車站 步行約 38 分鐘",
     "walkMinutes": 38,
     "address": "沖縄県中頭郡北中城村ライカム1番地 イオンモール沖縄ライカム 1F",
-    "coordinates": "26.3142, 127.7958",
-    "lat": 26.3142,
-    "lng": 127.7958,
+    "coordinates": "26.314575, 127.796043",
+    "lat": 26.314575,
+    "lng": 127.796043,
     "phone": "098-931-1500",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B8%E3%83%9E%C3%97%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0%E5%BA%97%20%E6%B2%96%E7%B8%84%E7%9C%8C%E4%B8%AD%E9%A0%AD%E9%83%A1%E5%8C%97%E4%B8%AD%E5%9F%8E%E6%9D%91%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A01%E7%95%AA%E5%9C%B0%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0%201F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -25191,7 +25731,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 永旺來客夢, 自駕必訪",
-    "notes": "沖繩最大型購物中心永旺夢樂城來客夢 1 樓，全沖繩面積最廣電器城。"
+    "notes": "沖繩最大型購物中心永旺夢樂城來客夢 1 樓，全沖繩面積最廣電器城。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-live-133",

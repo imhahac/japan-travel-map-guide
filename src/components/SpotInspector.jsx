@@ -42,6 +42,7 @@ import {
   checkScheduleConflict
 } from '../utils/collectionsStorage.js';
 import { evaluateJapanOpenStatus } from '../utils/features.js';
+import { getCoordConfidenceMeta, getClosingSoonAlert, extractDiningNuanceTags } from '../utils/spotInsights.js';
 import { extractHotelSupplyBundle } from '../utils/hotelCompare.js';
 import { computeLivingCircleProfile } from '../utils/livingCircleScore.js';
 import { findDetourSupplies } from '../utils/detourSupply.js';
@@ -124,6 +125,9 @@ export default function SpotInspector({
   const safeBookingUrl = sanitizeHttpUrl(spot.bookingUrl);
   const safeTelHref = sanitizeTelHref(spot.phone);
   const openStatusMeta = evaluateJapanOpenStatus(spot.openingHours);
+  const closingSoonAlert = getClosingSoonAlert(spot.openingHours);
+  const coordConfidence = getCoordConfidenceMeta(spot);
+  const diningNuanceTags = extractDiningNuanceTags(spot);
   const taxFreeRule = spot.category === '購物藥妝' ? matchTaxFreeBrandRule(spot) : null;
   const taxFreePlatform = taxFreeRule ? TAX_FREE_PLATFORMS[taxFreeRule.platformId] : null;
   const safeTaxFreeCouponUrl = taxFreeRule?.couponUrl ? sanitizeHttpUrl(taxFreeRule.couponUrl) : '';
@@ -132,7 +136,7 @@ export default function SpotInspector({
       ? `https://github.com/imhahac/japan-travel-map-guide/issues/new?title=${encodeURIComponent(
           `[資料回報] ${spot.name} (${spot.id})`
         )}&body=${encodeURIComponent(
-          `地標 ID：\`${spot.id}\`\n店名：${spot.name}\n座標：${spot.lat}, ${spot.lng}\n地址：${spot.address || '未填'}\n\n問題類型（請勾選）：\n- [ ] 已歇業 / 搬遷\n- [ ] 地圖定位偏移\n- [ ] 營業時間 / 電話有誤\n- [ ] 退稅資訊有誤\n\n補充說明：\n`
+          `地標 ID：\`${spot.id}\`\n店名：${spot.name}\n座標：${spot.lat}, ${spot.lng}\n座標來源/精度：${spot.coordSource || 'unknown'} / ${spot.coordPrecision || 'unknown'}\n地址：${spot.address || '未填'}\n\n問題類型（請勾選）：\n- [ ] 已歇業 / 搬遷\n- [ ] 地圖定位偏移\n- [ ] 營業時間 / 電話有誤\n- [ ] 退稅資訊有誤\n\n補充說明：\n`
         )}`
       : '';
 
@@ -299,6 +303,75 @@ export default function SpotInspector({
             </button>
           )}
         </div>
+
+        {/* Nearest Station + Coord Confidence + Closing-Soon + Bilingual Dining Nuance */}
+        {(coordConfidence || closingSoonAlert || diningNuanceTags.length > 0) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.45rem' }}>
+            {closingSoonAlert && (
+              <span
+                style={{
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: '999px',
+                  background: '#fef3c7',
+                  color: '#92400e',
+                  border: '1px solid #fcd34d'
+                }}
+              >
+                ⏰ {closingSoonAlert.label}
+              </span>
+            )}
+            {coordConfidence && (
+              <span
+                title={coordConfidence.title}
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 600,
+                  padding: '2px 8px',
+                  borderRadius: '999px',
+                  background:
+                    coordConfidence.level === 'high'
+                      ? '#ecfdf5'
+                      : coordConfidence.level === 'medium'
+                        ? '#eff6ff'
+                        : '#fff7ed',
+                  color:
+                    coordConfidence.level === 'high'
+                      ? '#047857'
+                      : coordConfidence.level === 'medium'
+                        ? '#1d4ed8'
+                        : '#c2410c',
+                  border:
+                    coordConfidence.level === 'high'
+                      ? '1px solid #a7f3d0'
+                      : coordConfidence.level === 'medium'
+                        ? '1px solid #bfdbfe'
+                        : '1px solid #fed7aa'
+                }}
+              >
+                {coordConfidence.level === 'high' ? '✓ ' : coordConfidence.level === 'low' ? '⚠ ' : '◎ '}
+                {coordConfidence.label}
+              </span>
+            )}
+            {diningNuanceTags.map((tag) => (
+              <span
+                key={tag.id}
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 600,
+                  padding: '2px 7px',
+                  borderRadius: '999px',
+                  background: '#f8fafc',
+                  color: '#334155',
+                  border: '1px solid #cbd5e1'
+                }}
+              >
+                {tag.label}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Nearest Station */}
         {spot.nearestStation && (

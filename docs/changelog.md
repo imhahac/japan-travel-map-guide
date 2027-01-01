@@ -4,7 +4,30 @@
 
 ---
 
-## [v0.5.0] - 2027-01-01（最新：修復 Shake Shack 渋谷偏移 308m／六本木館別誤植＋補齊 3 座東京核心車站至 998 站）
+## [v0.5.0] - 2027-01-01（最新：全專案座標偏移根治＋26 條防錯鐵律 `AGENTS.md`＋商業級品質閘門＋P0/P1 商用功能）
+
+### Fixed & Data Integrity
+- **統一地理編碼核心 [scripts/core/geocoder.js](file:///workspaces/japan-travel-map-guide/scripts/core/geocoder.js)**：建立唯一座標解析入口，剝離 `日本、` 字首（消滅 GSI 誤中 `長野県麻績村日` 179–702 km）、雙重驗證都道府縣與行政區、自動剝離京都 `通り上る/下る` 街名描述、拒絕 `city`/`pref` 質心退回、全面停用 Google Maps iframe `!2d!3d` 直用與 `+0.0024` 魔術常數。
+- **全面修復 6 大偏移族群**：
+  - **`Dormy Inn + 御宿野乃`（95 / 105 間修正）**：根治 `!2d` 系統性西偏 150–243m（含 `長野` 誤中北郷 8.5 km 與 `小松` OSM 精準節點）。
+  - **`LOFT`（20 筆髒地址重抓＋大偏移修正）**：重抓官方 `<dl><dt>住所</dt>` 並以 GSI 重定位，修正 `有明ロフト`（**8,549m**）、`おのだサンパーク`（**13,725m**）、`徳島`（**5,728m**）、`川崎`（**5,015m**）、`福井`（**3,634m**）、`松本`（**2,789m**）、`宇都宮 FKD` 與 `小豆沢`。
+  - **`六厘舎 / 舎鈴`（27+ 間修正）**：`羽田空港店`（241m）、`上野店`（235m）、`ソラマチ店`（313m）、`ゲートシティ大崎`（383m）、`KITTE大阪`（387m）；`東京ラーメンストリート店` 保留東京車站一番街八重洲側實測入口座標（`35.680594, 139.768080`）。
+  - **京都中京區質心堆疊（5 間解除）**：`Super Hotel 京都四条河原町`、`くら寿司` ×2、`藍瓶咖啡`（補齊完整地址與清除 HTML）、`鬼塚虎 京都` 全數還原為真實町名番地座標。
+  - **HTML / 粗精度 / 重複清理**：清除 `敘敘苑` 28 筆 `<br>`；重定位 `shopping_seed.json`（181 筆）、`bic_camera_seed.json`（39 筆＋刪 3 筆機場重複）、`convenience_seed.json`（20 筆＋刪 14 筆重複，`5,087 → 5,073`），總計 **`31,601`** 筆地標。
+  - **車站主檔淨化**：以 HeartRails Express / OSM 補齊 `茅崎站`、`熊本櫻町巴士總站`、`對馬比田站`、`對馬嚴原站`、`沖繩石垣站`，**`seed_hotel` 假車站退回數降為 `0`**。
+- **爬蟲防呆升級**：移除 `crawl_donki.js`、`crawl_all_apa.js`、`crawl_ippudo.js`、`crawl_ichiran.js`、`toyoko.js`、`crawl_kura.js` 靜默退回東京站／新宿／縣廳邏輯。
+
+### Added (Commercial Readiness & P0+P1 Features)
+- **防錯規範與授權**：新增根目錄 [AGENTS.md](file:///workspaces/japan-travel-map-guide/AGENTS.md)（26 條真實歷史防錯鐵律）與 [LICENSE](file:///workspaces/japan-travel-map-guide/LICENSE)（MIT＋第三方資料歸屬）。
+- **Policy A 圖片合規與座標溯源**：`datagenerate.js` 全面移除 `26,118` 筆 `images.unsplash.com` 通用假圖，並為全體地標標註 `coordSource` / `coordPrecision` / `coordVerifiedAt`。
+- **永久 CI 品質閘門與週檢**：升級 [scripts/core/validator.js](file:///workspaces/japan-travel-map-guide/scripts/core/validator.js)（跨品牌質心堆疊、HTML 外洩、髒地址偵測）、新增 [scripts/audit_coords.js](file:///workspaces/japan-travel-map-guide/scripts/audit_coords.js) 接進 `ci_test.yml`，並新增每週自動巡檢 [audit_coords.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/audit_coords.yml)（離線全項 `0` 錯誤；live GSI 抽樣 `33` 筆 `>150m` 偏移 = **`0.0%`**）。
+- **P0 + P1 新功能**：
+  - [SpotInspector.jsx](file:///workspaces/japan-travel-map-guide/src/components/SpotInspector.jsx) 整合 **座標信心度徽章**、**即將打烊警示（≤45 分）**、**台日雙語餐飲規則標籤**，回報 Issue 自動帶入座標來源與精度。
+  - [OfflinePackModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/OfflinePackModal.jsx)（Cache Storage 分區離線包下載／更新／清除）、[LegalInfoModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/LegalInfoModal.jsx)（隱私權／授權歸屬／免責聲明／透明度揭露）接入生活圈小幫手。
+  - [CollectionsModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/CollectionsModal.jsx) 新增 **Google Maps 連結／CSV／JSON 批次匯入**。
+  - [SidebarBanners.jsx](file:///workspaces/japan-travel-map-guide/src/components/SidebarBanners.jsx) 新增 **特快列車與周遊券徽章**（N'EX / Skyliner / Haruka / Rapi:t / 富士回遊等）。
+
+## [v0.5.0] - 2027-01-01（修復 Shake Shack 渋谷偏移 308m／六本木館別誤植＋補齊 3 座東京核心車站至 998 站）
 
 ### Fixed & Data Accuracy
 - **[scripts/scrapers/crawl_shakeshack.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawl_shakeshack.js)**：改為**一律抓取官網詳細頁＋日本國土地理院 GSI 座標優先**（備援 `SHAKE_SHACK_FALLBACK_COORDS` 僅作離線降級且已全面對齊 GSI）；新增 `cleanShakeShackAddress()`（清除設施／交通說明雜訊並保留館名）、`cleanShakeShackHours()`（移除年末年始公告且保留活動時段不為空字串），修正電話正則支援 Unicode 破折號（補齊 `tokyo-int`、`hakata`），並以 `pathToFileURL` 保護 CLI 進入點。

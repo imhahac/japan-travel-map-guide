@@ -124,34 +124,12 @@ export function isValidJpCoord(lat, lng) {
   );
 }
 
-export async function geocodeAddressViaGsi(address = '') {
-  const cleaned = String(address || '')
-    .replace(/〒?\s*\d{3}[-－]?\d{4}[\s\u3000]*/g, '')
-    .replace(/\s+\S*(ビル|階|F|Ｆ|\d+F).*$/i, '')
-    .trim();
-  if (!cleaned) return null;
-  try {
-    const res = await fetch(
-      `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(cleaned)}`,
-      {
-        signal: AbortSignal.timeout(7000),
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
-        }
-      }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) return null;
-    const [lng, lat] = data[0]?.geometry?.coordinates || [];
-    if (isValidJpCoord(lat, lng)) {
-      return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
-    }
-  } catch {
-    // ignore transient GSI errors
-  }
-  return null;
+import { geocodeGsiStrict } from '../core/geocoder.js';
+
+export async function geocodeAddressViaGsi(address = '', options = {}) {
+  const res = await geocodeGsiStrict(address, { minPrecision: options.minPrecision || 'block', timeoutMs: 8000 });
+  if (!res) return null;
+  return { lat: res.lat, lng: res.lng, coordSource: res.coordSource, coordPrecision: res.coordPrecision, matchedTitle: res.matchedTitle };
 }
 
 export async function runPool(items, concurrency, fn) {

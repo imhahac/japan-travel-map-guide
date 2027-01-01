@@ -10,6 +10,8 @@ import MobileOverlayControls from './components/MobileOverlayControls';
 import MobileBottomTabBar from './components/MobileBottomTabBar';
 import AppModals from './components/AppModals';
 import LivingHelperSheet from './components/LivingHelperSheet';
+import LegalInfoModal from './components/LegalInfoModal.jsx';
+import OfflinePackModal from './components/OfflinePackModal.jsx';
 
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
 import { PREFECTURE_CENTERS, REGION_CENTERS } from './utils/search.js';
@@ -35,6 +37,8 @@ export default function App() {
   const [currencyModal, setCurrencyModal] = useState(null);
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
   const [livingHelperAnchor, setLivingHelperAnchor] = useState(null);
+  const [isOfflinePackModalOpen, setIsOfflinePackModalOpen] = useState(false);
+  const [isLegalInfoModalOpen, setIsLegalInfoModalOpen] = useState(false);
   const {
     taxReceipts,
     handleSaveTaxReceipt,
@@ -1273,6 +1277,19 @@ return (
         onOpenReceiptModal={() => setIsReceiptModalOpen(true)}
         onOpenPhrasebook={() => setPhrasebookModal({ spot: activeSelectedSpot || null })}
         onOpenHotelTaxiCard={(h) => setTaxiCardSpot(h)}
+        onOpenOfflinePacks={() => setIsOfflinePackModalOpen(true)}
+        onOpenLegalInfo={() => setIsLegalInfoModalOpen(true)}
+      />
+
+      <OfflinePackModal
+        isOpen={isOfflinePackModalOpen}
+        onClose={() => setIsOfflinePackModalOpen(false)}
+        onNotify={showToast}
+      />
+
+      <LegalInfoModal
+        isOpen={isLegalInfoModalOpen}
+        onClose={() => setIsLegalInfoModalOpen(false)}
       />
 
       <MobileBottomTabBar

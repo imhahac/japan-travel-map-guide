@@ -98,8 +98,12 @@ export async function crawlAllApaHotels() {
     const stationName = matchedStation ? matchedStation.name : `${item.prefecture}主要車站`;
     const walkMin = matchedStation ? 3 : 5;
 
-    const lat = matchedStation ? matchedStation.lat : 35.6812;
-    const lng = matchedStation ? matchedStation.lng : 139.7671;
+    if (!matchedStation || !Number.isFinite(matchedStation.lat) || !Number.isFinite(matchedStation.lng)) {
+      console.warn(`[APA Scraper] 跳過無法定位飯店（禁止退回東京站）: ${item.name}`);
+      continue;
+    }
+    const lat = matchedStation.lat;
+    const lng = matchedStation.lng;
 
     spots.push({
       id: `apa-no${item.no}`,

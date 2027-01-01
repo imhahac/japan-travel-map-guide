@@ -5,7 +5,8 @@ import csv from 'csv-parser';
 import { Readable } from 'stream';
 import { buildAuthoritativeStationMaster, isInvalidStationName, normalizeStationName, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { calculateDistance, calculateWalkingMinutes } from './core/geo.js';
-import { detectCoordinateClusters, validateSpotsBatch } from './core/validator.js';
+import { detectCoordinateClusters, detectCrossBrandCentroidStacks, validateSpotsBatch } from './core/validator.js';
+import { sanitizeAddressText, stripHtmlAndEntities } from './core/geocoder.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
 import { ALL_SHARD_IDS, getShardIdForSpot } from '../src/utils/shards.js';
 import { extractSpotFeatures } from '../src/utils/features.js';
@@ -109,7 +110,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
   const { cleanName, status, statusNote } = sanitizeClosureStatus(row.Name || row.name || '未命名地點', row.Notes || row.notes || '');
   const { cleanName: cleanNameJa } = sanitizeClosureStatus(row.NameJa || row.nameJa || cleanName, '');
   const subcategory = row.Subcategory || row.subcategory || determineSubcategory(category, brand, cleanName);
-  const address = row.Address || row.address || '';
+  const address = sanitizeAddressText(row.Address || row.address || '');
 
   // 過濾誤抓之海外門市（僅對地址檢測，或當地址非日本郵遞區號/都道府縣時才檢查店名，避免誤殺「錦福 香港美食」等東京餐廳）
   const hasJapaneseAddress = /(〒?\s*\d{3}[-－]?\d{4}|北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|三重県|滋賀県|京都府|大阪府|兵庫県|奈良県|和歌山県|鳥取県|島根県|岡山県|広島県|山口県|徳島県|香川県|愛媛県|高知県|福岡県|佐賀県|長崎県|熊本県|大分県|宮崎県|鹿児島県|沖縄県)/.test(address);
@@ -122,13 +123,48 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
 
   const fallbackId = `spot-${crypto.createHash('sha1').update(`${category}|${cleanName}|${lat}|${lng}`).digest('hex').slice(0, 10)}`;
 
-  const notesVal = row.Notes || row.notes || '';
+  const notesVal = stripHtmlAndEntities(row.Notes || row.notes || '');
   const rawHours =
     normalizeOpeningHoursText(row.OpeningHours || row.openingHours || row.hours || '') ||
     extractHoursFromLegacyNotes(notesVal, tags);
 
+  // Policy A: 移除 generic images.unsplash.com 假示意圖，保留官方/實體門市圖或改用品牌色視覺卡片
+  const rawImg = row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '';
+  const isUnsplash = (u) => /images\.unsplash\.com/i.test(String(u || ''));
+  const cleanImageUrl = rawImg && !isUnsplash(rawImg) ? rawImg : '';
+  const rawImagesArr = Array.isArray(row.images) ? row.images : (cleanImageUrl ? [cleanImageUrl] : []);
+  const cleanImages = rawImagesArr.filter((u) => u && !isUnsplash(u));
+
+  // 座標溯源與精度中繼資料（依資料來源推斷預設層級，爬蟲寫入之已驗證欄位優先）
+  const idStr = String(row.ID || row.id || fallbackId);
+  const inferCoordMeta = () => {
+    if (row.coordSource && row.coordPrecision) {
+      return {
+        coordSource: String(row.coordSource),
+        coordPrecision: String(row.coordPrecision),
+        ...(row.coordVerifiedAt ? { coordVerifiedAt: String(row.coordVerifiedAt) } : {})
+      };
+    }
+    if (/^convenience-(fm|lw)-/.test(idStr)) {
+      return { coordSource: 'osm_node', coordPrecision: 'building' };
+    }
+    if (/^convenience-711-/.test(idStr) || /^toyoko-/.test(idStr) || /^apa-/.test(idStr) || /^hotel-superhotel-/.test(idStr)) {
+      return { coordSource: 'official_api', coordPrecision: 'building' };
+    }
+    const ld = (String(lat).split('.')[1] || '').length;
+    const gd = (String(lng).split('.')[1] || '').length;
+    if (ld <= 4 && gd <= 4) {
+      return { coordSource: 'legacy_coarse', coordPrecision: 'estimated' };
+    }
+    if (/^(tabelog|michelin)-/.test(idStr)) {
+      return { coordSource: 'geocoded_verified', coordPrecision: 'block' };
+    }
+    return { coordSource: 'official_or_gsi', coordPrecision: 'block' };
+  };
+  const coordMeta = inferCoordMeta();
+
   return {
-    id: String(row.ID || row.id || fallbackId),
+    id: idStr,
     category: category,
     subcategory: subcategory,
     brand: brand,
@@ -142,10 +178,11 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     stationLine: row.StationLine || row.stationLine || '',
     stationAccess: row.StationAccess || row.stationAccess || (walkMin !== null ? `步行約 ${walkMin} 分鐘` : ''),
     walkMinutes: walkMin,
-    address: row.Address || row.address || '',
+    address,
     coordinates: `${lat}, ${lng}`,
     lat: lat,
     lng: lng,
+    ...coordMeta,
     phone: row.Phone || row.phone || '',
     openingHours: rawHours,
     googlePlaceId: String(row.GooglePlaceId || row.googlePlaceId || '').trim(),
@@ -153,7 +190,7 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     googleMapUrl: (() => {
       const existing = row.GoogleMapUrl || row.googleMapUrl || '';
       const nameStr = (row.NameJa || row.nameJa || row.Name || row.name || '').trim();
-      const addrStr = (row.Address || row.address || '').trim().replace(/〒?\s*\d{3}[-－]?\d{4}\s*/g, '');
+      const addrStr = address.replace(/〒?\s*\d{3}[-－]?\d{4}\s*/g, '');
       const isLegacyCoordUrl = /^https?:\/\/(www\.)?google\.com\/maps\/search\/\?api=1&query=[0-9.-]+,[0-9.-]+$/i.test(existing);
       if (!existing || isLegacyCoordUrl) {
         const q = nameStr && addrStr ? `${nameStr} ${addrStr}` : (nameStr || addrStr || `${lat},${lng}`);
@@ -161,8 +198,8 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
       }
       return existing;
     })(),
-    imageUrl: row.ImageUrl || row.imageUrl || (Array.isArray(row.images) ? row.images[0] : '') || '',
-    images: Array.isArray(row.images) ? row.images : (row.ImageUrl ? [row.ImageUrl] : []),
+    imageUrl: cleanImageUrl,
+    images: cleanImages,
     tags: tags,
     features: extractSpotFeatures({
       name: cleanName,
@@ -288,6 +325,10 @@ async function generate() {
   const clusterAlerts = detectCoordinateClusters(allSpots, 5);
   if (clusterAlerts.length > 0) {
     console.warn(`⚠️ 偵測到 ${clusterAlerts.length} 組單一品牌同點座標異常聚集 (>= 5 筆):`, clusterAlerts);
+  }
+  const crossStacks = detectCrossBrandCentroidStacks(allSpots, 4);
+  if (crossStacks.length > 0) {
+    console.warn(`⚠️ 偵測到 ${crossStacks.length} 組跨品牌不同地址同點堆疊 (疑似質心退回):`, crossStacks);
   }
 
   // Build Authoritative Station Master (Fixed physical coordinates, no dynamic averaging!)

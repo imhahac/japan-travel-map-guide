@@ -3261,9 +3261,9 @@
     "stationAccess": "鄰近 二條城前站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒604-8042 京都府京都市中京区新京極通り四条上る中之町538-1",
-    "coordinates": "35.009998, 135.751389",
-    "lat": 35.009998,
-    "lng": 135.751389,
+    "coordinates": "35.004993, 135.767776",
+    "lat": 35.004993,
+    "lng": 135.767776,
     "phone": "075-255-9000",
     "openingHours": "Check-in 15:00 / Check-out 11:00",
     "googlePlaceId": "",
@@ -3274,7 +3274,10 @@
       "https://www.superhotel.co.jp/img/common/outer/shijyo.jpg"
     ],
     "tags": "連鎖飯店, 免費早餐, 大浴場, 天然溫泉, Welcome Bar",
-    "notes": "Super Hotel 超級酒店：提供免費健康早餐與環保安心住宿；附設天然溫泉大浴場；提供免費 Welcome Bar 飲品服務；官網交通：從阪急電車河原町站步行3分鐘。"
+    "notes": "Super Hotel 超級酒店：提供免費健康早餐與環保安心住宿；附設天然溫泉大浴場；提供免費 Welcome Bar 飲品服務；官網交通：從阪急電車河原町站步行3分鐘。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-superhotel-lohasnara",

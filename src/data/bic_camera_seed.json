@@ -13,9 +13,9 @@
     "stationAccess": "鄰近 東京站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "東京都千代田区有楽町1-11-1",
-    "coordinates": "35.6751, 139.7634",
-    "lat": 35.6751,
-    "lng": 139.7634,
+    "coordinates": "35.675388, 139.762878",
+    "lat": 35.675388,
+    "lng": 139.762878,
     "phone": "03-5221-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9C%89%E6%A5%BD%E7%94%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%9C%89%E6%A5%BD%E7%94%BA1-11-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -23,7 +23,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 銀座商圈, 旗艦館, 直通車站",
-    "notes": "JR 有樂町站日比谷口直通，B2 至 7 樓全日本指標性旗艦店，中文退稅專櫃、美妝、相機、生活家電、手錶一應俱全。"
+    "notes": "JR 有樂町站日比谷口直通，B2 至 7 樓全日本指標性旗艦店，中文退稅專櫃、美妝、相機、生活家電、手錶一應俱全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-ikebukuro-honten",
@@ -39,9 +42,9 @@
     "stationAccess": "鄰近 池袋站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都豊島区東池袋1-41-5",
-    "coordinates": "35.7315, 139.7126",
-    "lat": 35.7315,
-    "lng": 139.7126,
+    "coordinates": "35.73156, 139.713013",
+    "lat": 35.73156,
+    "lng": 139.713013,
     "phone": "03-5396-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B1%A0%E8%A2%8B%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-41-5",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -49,7 +52,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 池袋商圈, 發祥總店",
-    "notes": "JR 池袋站東口出站即達，B1 至 8 樓大型旗艦總店，動漫、遊戲、3C 電腦、家電最齊全。"
+    "notes": "JR 池袋站東口出站即達，B1 至 8 樓大型旗艦總店，動漫、遊戲、3C 電腦、家電最齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-ikebukuro-west",
@@ -65,9 +71,9 @@
     "stationAccess": "鄰近 池袋站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "東京都豊島区西池袋1-16-3",
-    "coordinates": "35.7303, 139.7093",
-    "lat": 35.7303,
-    "lng": 139.7093,
+    "coordinates": "35.730747, 139.708893",
+    "lat": 35.730747,
+    "lng": 139.708893,
     "phone": "03-5960-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B1%A0%E8%A2%8B%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-16-3",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -75,7 +81,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 池袋商圈, 車站步行1分內, 車站步行3分內",
-    "notes": "池袋站西口地下街出口直結，主打相機、手機、影音配件與退稅專區。"
+    "notes": "池袋站西口地下街出口直結，主打相機、手機、影音配件與退稅專區。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-east",
@@ -91,9 +100,9 @@
     "stationAccess": "鄰近 新宿站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都新宿区新宿3-29-1",
-    "coordinates": "35.6908, 139.7032",
-    "lat": 35.6908,
-    "lng": 139.7032,
+    "coordinates": "35.691151, 139.703278",
+    "lat": 35.691151,
+    "lng": 139.703278,
     "phone": "03-3226-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-29-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -101,7 +110,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 新宿商圈, 地下街直通",
-    "notes": "原 Bicqlo 旗艦大樓，新宿三丁目與新宿東口地下通道直結，全館各樓層免稅退稅，品項海量。"
+    "notes": "原 Bicqlo 旗艦大樓，新宿三丁目與新宿東口地下通道直結，全館各樓層免稅退稅，品項海量。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-west",
@@ -117,9 +129,9 @@
     "stationAccess": "鄰近 新宿站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "東京都新宿区西新宿1-5-1 小田急ハルク",
-    "coordinates": "35.6923, 139.6991",
-    "lat": 35.6923,
-    "lng": 139.6991,
+    "coordinates": "35.6926, 139.699112",
+    "lat": 35.6926,
+    "lng": 139.699112,
     "phone": "03-5326-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-5-1%20%E5%B0%8F%E7%94%B0%E6%80%A5%E3%83%8F%E3%83%AB%E3%82%AF",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -127,7 +139,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 小田急HALC, 車站直通",
-    "notes": "JR 新宿站西口小田急 HALC 百貨 2 至 7 樓，交通樞紐最便利電器購物站。"
+    "notes": "JR 新宿站西口小田急 HALC 百貨 2 至 7 樓，交通樞紐最便利電器購物站。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shinjuku-pepe",
@@ -143,9 +158,9 @@
     "stationAccess": "鄰近 Higashi-shinjyuku站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "東京都新宿区歌舞伎町1-30-1 西武新宿PePe 6F-8F",
-    "coordinates": "35.6948, 139.7009",
-    "lat": 35.6948,
-    "lng": 139.7009,
+    "coordinates": "35.695972, 139.699722",
+    "lat": 35.695972,
+    "lng": 139.699722,
     "phone": "03-5155-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BFPePe%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-30-1%20%E8%A5%BF%E6%AD%A6%E6%96%B0%E5%AE%BFPePe%206F-8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -153,7 +168,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 歌舞伎町旁, 西武新宿直結",
-    "notes": "西武新宿站直結 PePe 百貨高樓層，營業至晚間，採購免稅家電便利。"
+    "notes": "西武新宿站直結 PePe 百貨高樓層，營業至晚間，採購免稅家電便利。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shibuya-east",
@@ -169,9 +187,9 @@
     "stationAccess": "鄰近 澀谷站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都渋谷区渋谷1-24-12",
-    "coordinates": "35.6599, 139.7028",
-    "lat": 35.6599,
-    "lng": 139.7028,
+    "coordinates": "35.659901, 139.702164",
+    "lat": 35.659901,
+    "lng": 139.702164,
     "phone": "03-5466-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B8%8B%E8%B0%B7%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-24-12",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -179,7 +197,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 澀谷商圈, 宮下公園旁",
-    "notes": "澀谷宮下公園 MIYASHITA PARK 與澀谷站宮益坂口旁，潮流電器與美妝齊備。"
+    "notes": "澀谷宮下公園 MIYASHITA PARK 與澀谷站宮益坂口旁，潮流電器與美妝齊備。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shibuya-hachiko",
@@ -195,9 +216,9 @@
     "stationAccess": "鄰近 澀谷站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都渋谷区道玄坂2-5-9",
-    "coordinates": "35.6593, 139.6997",
-    "lat": 35.6593,
-    "lng": 139.6997,
+    "coordinates": "35.659386, 139.699554",
+    "lat": 35.659386,
+    "lng": 139.699554,
     "phone": "03-3477-0002",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B8%8B%E8%B0%B7%E3%83%8F%E3%83%81%E5%85%AC%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-5-9",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -205,7 +226,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 澀谷十字路口旁, 車站步行2分內",
-    "notes": "澀谷十字路口八公犬方向，道玄坂入口超便利位置。"
+    "notes": "澀谷十字路口八公犬方向，道玄坂入口超便利位置。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-akiba",
@@ -221,9 +245,9 @@
     "stationAccess": "鄰近 末廣町站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "東京都千代田区外神田4-1-1",
-    "coordinates": "35.6998, 139.7711",
-    "lat": 35.6998,
-    "lng": 139.7711,
+    "coordinates": "35.699734, 139.771606",
+    "lat": 35.699734,
+    "lng": 139.771606,
     "phone": "03-6260-8111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20AKIBA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -231,7 +255,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 秋葉原電氣街, 動漫遊戲",
-    "notes": "秋葉原中央通指標門市，全館 1 至 7 樓，相機、電競、模型公仔與免稅伴手禮。"
+    "notes": "秋葉原中央通指標門市，全館 1 至 7 樓，相機、電競、模型公仔與免稅伴手禮。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-akasaka",
@@ -247,9 +274,9 @@
     "stationAccess": "鄰近 赤坂站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都港区赤坂3-1-6",
-    "coordinates": "35.6766, 139.7369",
-    "lat": 35.6766,
-    "lng": 139.7369,
+    "coordinates": "35.677105, 139.736816",
+    "lat": 35.677105,
+    "lng": 139.736816,
     "phone": "03-6230-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%B5%A4%E5%9D%82%E8%A6%8B%E9%99%84%E9%A7%85%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%823-1-6",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -257,7 +284,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 地鐵站直通, 商務客首選, 車站步行3分內",
-    "notes": "丸之內線與銀座線赤坂見附站直接出站即抵達，生活家電、美妝與酒類免稅。"
+    "notes": "丸之內線與銀座線赤坂見附站直接出站即抵達，生活家電、美妝與酒類免稅。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tachikawa",
@@ -273,9 +303,9 @@
     "stationAccess": "鄰近 京立川站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "東京都立川市曙町2-12-2",
-    "coordinates": "35.6988, 139.4144",
-    "lat": 35.6988,
-    "lng": 139.4144,
+    "coordinates": "35.699322, 139.414337",
+    "lat": 35.699322,
+    "lng": 139.414337,
     "phone": "042-548-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%AB%8B%E5%B7%9D%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%9D%E5%B8%82%E6%9B%99%E7%94%BA2-12-2",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -283,7 +313,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 立川站北口直結",
-    "notes": "JR 立川站北口天橋直結，多摩地區最大型電器百貨。"
+    "notes": "JR 立川站北口天橋直結，多摩地區最大型電器百貨。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hachioji",
@@ -299,9 +332,9 @@
     "stationAccess": "鄰近 京八王子站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "東京都八王子市旭町1-17 セレオ八王子南館",
-    "coordinates": "35.6548, 139.3385",
-    "lat": 35.6548,
-    "lng": 139.3385,
+    "coordinates": "35.655796, 139.336212",
+    "lat": 35.655796,
+    "lng": 139.336212,
     "phone": "042-646-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%85%AB%E7%8E%8B%E5%AD%90%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B8%82%E6%97%AD%E7%94%BA1-17%20%E3%82%BB%E3%83%AC%E3%82%AA%E5%85%AB%E7%8E%8B%E5%AD%90%E5%8D%97%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -309,7 +342,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, CELEO八王子南館直通",
-    "notes": "JR 八王子站南館直結，全館 1 至 5 樓大型電器量販。"
+    "notes": "JR 八王子站南館直結，全館 1 至 5 樓大型電器量販。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-machida",
@@ -325,9 +361,9 @@
     "stationAccess": "鄰近 町田站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "東京都町田市原町田6-12-20 小田急百貨店町田店 7F-8F",
-    "coordinates": "35.5434, 139.4452",
-    "lat": 35.5434,
-    "lng": 139.4452,
+    "coordinates": "35.544312, 139.445557",
+    "lat": 35.544312,
+    "lng": 139.445557,
     "phone": "042-794-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%94%BA%E7%94%B0%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%94%BA%E7%94%B0%E5%B8%82%E5%8E%9F%E7%94%BA%E7%94%B06-12-20%20%E5%B0%8F%E7%94%B0%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%E7%94%BA%E7%94%B0%E5%BA%97%207F-8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -335,59 +371,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 小田急百貨直通, 車站步行3分內",
-    "notes": "小田急町田站直通百貨高樓層，相機、3C 與日常家電。"
-  },
-  {
-    "id": "shopping-bic-air-haneda",
-    "category": "購物藥妝",
-    "subcategory": "3C家電",
-    "brand": "Bic Camera",
-    "name": "Air BIC CAMERA 羽田機場第3航廈店",
-    "nameJa": "Air BIC CAMERA 羽田空港第3ターミナル店",
-    "region": "關東",
-    "prefecture": "東京都",
-    "nearestStation": "羽田機場第3航廈站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 羽田機場第3航廈站 步行約 18 分鐘",
-    "walkMinutes": 18,
-    "address": "東京都大田区羽田空港2-6-5 羽田空港第3旅客ターミナル 2F",
-    "coordinates": "35.5494, 139.7798",
-    "lat": 35.5494,
-    "lng": 139.7798,
-    "phone": "03-5579-7565",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF2-6-5%20%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%202F",
-    "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 羽田國際線",
-    "notes": "羽田機場國際線出境/入境大廳，熱門美容儀器、保溫杯、耳機與伴手禮。"
-  },
-  {
-    "id": "shopping-bic-air-narita-t2",
-    "category": "購物藥妝",
-    "subcategory": "3C家電",
-    "brand": "Bic Camera",
-    "name": "Air BIC CAMERA 成田機場第2航廈店",
-    "nameJa": "Air BIC CAMERA 成田空港第2ターミナル店",
-    "region": "關東",
-    "prefecture": "千葉縣",
-    "nearestStation": "成田機場站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 成田機場站 步行約 21 分鐘",
-    "walkMinutes": 21,
-    "address": "千葉県成田市古込字込前1-1 成田空港第2旅客ターミナル 4F",
-    "coordinates": "35.7725, 140.3929",
-    "lat": 35.7725,
-    "lng": 140.3929,
-    "phone": "0476-34-8031",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E5%8F%A4%E8%BE%BC%E5%AD%97%E8%BE%BC%E5%89%8D1-1%20%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%204F",
-    "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 成田國際線",
-    "notes": "成田機場第 2 航廈出境前商城 4 樓，最後採購日本電器與旅行用品首選。"
+    "notes": "小田急町田站直通百貨高樓層，相機、3C 與日常家電。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-yokohama-west",
@@ -403,9 +390,9 @@
     "stationAccess": "鄰近 橫濱站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "神奈川県横浜市西区南幸2-1-29",
-    "coordinates": "35.4655, 139.6192",
-    "lat": 35.4655,
-    "lng": 139.6192,
+    "coordinates": "35.464462, 139.618927",
+    "lat": 35.464462,
+    "lng": 139.618927,
     "phone": "045-320-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%A8%AA%E6%B5%9C%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B82-1-29",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -413,7 +400,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 橫濱站商圈",
-    "notes": "橫濱站西口相鐵出口步行 2 分鐘，全館 1 至 6 樓電器城。"
+    "notes": "橫濱站西口相鐵出口步行 2 分鐘，全館 1 至 6 樓電器城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-shin-yokohama",
@@ -455,9 +445,9 @@
     "stationAccess": "鄰近 川崎站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎プラザ 1F-4F",
-    "coordinates": "35.5328, 139.6965",
-    "lat": 35.5328,
-    "lng": 139.6965,
+    "coordinates": "35.531395, 139.695801",
+    "lat": 35.531395,
+    "lng": 139.695801,
     "phone": "044-520-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%A9%E3%82%BE%E3%83%BC%E3%83%8A%E5%B7%9D%E5%B4%8E%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B9%B8%E5%8C%BA%E5%A0%80%E5%B7%9D%E7%94%BA72-1%20%E3%83%A9%E3%82%BE%E3%83%BC%E3%83%8A%E5%B7%9D%E5%B4%8E%E3%83%97%E3%83%A9%E3%82%B6%201F-4F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -465,7 +455,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 川崎站直通, Lazona商場",
-    "notes": "JR 川崎站西口直通 Lazona 大型購物中心 1 至 4 樓，規模宏大。"
+    "notes": "JR 川崎站西口直通 Lazona 大型購物中心 1 至 4 樓，規模宏大。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-omiya-sogo",
@@ -481,9 +474,9 @@
     "stationAccess": "鄰近 大宮站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "埼玉県さいたま市大宮区桜木町1-6-2 そごう大宮店 パーキング館",
-    "coordinates": "35.9056, 139.6225",
-    "lat": 35.9056,
-    "lng": 139.6225,
+    "coordinates": "35.904758, 139.62207",
+    "lat": 35.904758,
+    "lng": 139.62207,
     "phone": "048-647-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A7%E5%AE%AE%E8%A5%BF%E5%8F%A3%E3%81%9D%E3%81%94%E3%81%86%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%A4%A7%E5%AE%AE%E5%8C%BA%E6%A1%9C%E6%9C%A8%E7%94%BA1-6-2%20%E3%81%9D%E3%81%94%E3%81%86%E5%A4%A7%E5%AE%AE%E5%BA%97%20%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E9%A4%A8",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -491,7 +484,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 大宮站西口直結, 車站步行3分內",
-    "notes": "JR 大宮站西口天橋直結 SOGO 大宮店，全埼玉交通樞紐大型旗艦。"
+    "notes": "JR 大宮站西口天橋直結 SOGO 大宮店，全埼玉交通樞紐大型旗艦。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kashiwa",
@@ -507,9 +503,9 @@
     "stationAccess": "鄰近 柏站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "千葉県柏市柏1-1-20 ファミリかしわ",
-    "coordinates": "35.8622, 139.9715",
-    "lat": 35.8622,
-    "lng": 139.9715,
+    "coordinates": "35.862251, 139.972305",
+    "lat": 35.862251,
+    "lng": 139.972305,
     "phone": "04-7165-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9F%8F%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E6%9F%8F%E5%B8%82%E6%9F%8F1-1-20%20%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%81%8B%E3%81%97%E3%82%8F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -517,7 +513,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 柏站東口直結, 車站步行3分內",
-    "notes": "JR 與東武柏站東口直通，千葉常磐線最大型電器量販。"
+    "notes": "JR 與東武柏站東口直通，千葉常磐線最大型電器量販。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-funabashi-tobu",
@@ -533,9 +532,9 @@
     "stationAccess": "鄰近 西船橋站 步行約 40 分鐘",
     "walkMinutes": 40,
     "address": "千葉県船橋市本町7-1-1 東武百貨店船橋店 2F-3F",
-    "coordinates": "35.7018, 139.9852",
-    "lat": 35.7018,
-    "lng": 139.9852,
+    "coordinates": "35.702137, 139.983231",
+    "lat": 35.702137,
+    "lng": 139.983231,
     "phone": "047-420-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E8%88%B9%E6%A9%8B%E6%9D%B1%E6%AD%A6%E5%BA%97%20%E5%8D%83%E8%91%89%E7%9C%8C%E8%88%B9%E6%A9%8B%E5%B8%82%E6%9C%AC%E7%94%BA7-1-1%20%E6%9D%B1%E6%AD%A6%E7%99%BE%E8%B2%A8%E5%BA%97%E8%88%B9%E6%A9%8B%E5%BA%97%202F-3F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -543,7 +542,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 船橋站直通, 東武百貨內",
-    "notes": "JR 船橋站直結東武百貨，免稅退稅專櫃齊全。"
+    "notes": "JR 船橋站直結東武百貨，免稅退稅專櫃齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-mito",
@@ -559,9 +561,9 @@
     "stationAccess": "鄰近 水戶站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "茨城県水戸市宮町1-7-31 エクセルみなみ 4F-5F",
-    "coordinates": "36.3702, 140.4765",
-    "lat": 36.3702,
-    "lng": 140.4765,
+    "coordinates": "36.369995, 140.476166",
+    "lat": 36.369995,
+    "lng": 140.476166,
     "phone": "029-303-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%B0%B4%E6%88%B8%E9%A7%85%E5%BA%97%20%E8%8C%A8%E5%9F%8E%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82%E5%AE%AE%E7%94%BA1-7-31%20%E3%82%A8%E3%82%AF%E3%82%BB%E3%83%AB%E3%81%BF%E3%81%AA%E3%81%BF%204F-5F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -569,7 +571,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 水戶站南口直結",
-    "notes": "JR 水戶站南口 Excel Minami 4 至 5 樓直結，茨城縣唯一大型 Bic Camera 旗艦。"
+    "notes": "JR 水戶站南口 Excel Minami 4 至 5 樓直結，茨城縣唯一大型 Bic Camera 旗艦。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-takasaki",
@@ -585,9 +590,9 @@
     "stationAccess": "鄰近 高崎站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "群馬県高崎市栄町1-1",
-    "coordinates": "36.3218, 139.0142",
-    "lat": 36.3218,
-    "lng": 139.0142,
+    "coordinates": "36.323841, 139.013245",
+    "lat": 36.323841,
+    "lng": 139.013245,
     "phone": "027-321-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%AB%98%E5%B4%8E%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E6%A0%84%E7%94%BA1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -595,7 +600,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 高崎站東口直結",
-    "notes": "北陸/上越新幹線高崎站東口出站直達，發祥歷史悠久之大型量販店。"
+    "notes": "北陸/上越新幹線高崎站東口出站直達，發祥歷史悠久之大型量販店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sagamiono",
@@ -611,9 +619,9 @@
     "stationAccess": "鄰近 相模大野站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "神奈川県相模原市南区相模大野3-8-1 相模大野ステーションスクエア B館 6F",
-    "coordinates": "35.5315, 139.4372",
-    "lat": 35.5315,
-    "lng": 139.4372,
+    "coordinates": "35.531628, 139.436768",
+    "lat": 35.531628,
+    "lng": 139.436768,
     "phone": "042-701-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E%E9%A7%85%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E7%9B%B8%E6%A8%A1%E5%8E%9F%E5%B8%82%E5%8D%97%E5%8C%BA%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E3-8-1%20%E7%9B%B8%E6%A8%A1%E5%A4%A7%E9%87%8E%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20B%E9%A4%A8%206F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -621,7 +629,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 小田急相模大野直通, 車站步行3分內",
-    "notes": "小田急相模大野站共構商場 6 樓，生活家電與 3C 數位齊全。"
+    "notes": "小田急相模大野站共構商場 6 樓，生活家電與 3C 數位齊全。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tamaplaza",
@@ -637,9 +648,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "神奈川県横浜市青葉区美しが丘1-6-1 イトーヨーカドーたまプラーザ店 3F",
-    "coordinates": "35.5788, 139.5582",
-    "lat": 35.5788,
-    "lng": 139.5582,
+    "coordinates": "35.578476, 139.556152",
+    "lat": 35.578476,
+    "lng": 139.556152,
     "phone": "045-909-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E7%BE%8E%E3%81%97%E3%81%8C%E4%B8%981-6-1%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E5%BA%97%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -647,7 +658,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 東急たまプラーザ站旁",
-    "notes": "東急田園都市線 Tama Plaza 站步行 2 分鐘，高質感生活家電專門。"
+    "notes": "東急田園都市線 Tama Plaza 站步行 2 分鐘，高質感生活家電專門。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tokorozawa",
@@ -663,9 +677,9 @@
     "stationAccess": "鄰近 所澤站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "埼玉県所沢市くすのき台1-14-5 西武所沢S.C. 6F",
-    "coordinates": "35.7865, 139.4735",
-    "lat": 35.7865,
-    "lng": 139.4735,
+    "coordinates": "35.78746, 139.473984",
+    "lat": 35.78746,
+    "lng": 139.473984,
     "phone": "04-2903-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%89%80%E6%B2%A2%E9%A7%85%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E3%81%8F%E3%81%99%E3%81%AE%E3%81%8D%E5%8F%B01-14-5%20%E8%A5%BF%E6%AD%A6%E6%89%80%E6%B2%A2S.C.%206F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -673,7 +687,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 所澤站東口直結",
-    "notes": "西武所澤站東口直通西武所澤 S.C. 6 樓，埼玉南部大型電器專門。"
+    "notes": "西武所澤站東口直通西武所澤 S.C. 6 樓，埼玉南部大型電器專門。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-namba",
@@ -689,9 +706,9 @@
     "stationAccess": "鄰近 難波站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "大阪府大阪市中央区千日前2-10-1",
-    "coordinates": "34.6663, 135.5032",
-    "lat": 34.6663,
-    "lng": 135.5032,
+    "coordinates": "34.666668, 135.503174",
+    "lat": 34.666668,
+    "lng": 135.503174,
     "phone": "06-6634-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D2-10-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -699,7 +716,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 道頓堀千日前, 關西旗艦館",
-    "notes": "座落於千日前商圈與道頓堀旁，地下 1 樓至地上 7 樓關西超大型旗艦店，外國觀光客退稅服務最完善。"
+    "notes": "座落於千日前商圈與道頓堀旁，地下 1 樓至地上 7 樓關西超大型旗艦店，外國觀光客退稅服務最完善。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kyoto-station",
@@ -741,9 +761,9 @@
     "stationAccess": "鄰近 Dobutsuen-mae Staion站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "大阪府大阪市阿倍野区阿倍野筋1-6-1 あべのキューズモール 3F",
-    "coordinates": "34.6468, 135.5098",
-    "lat": 34.6468,
-    "lng": 135.5098,
+    "coordinates": "34.646053, 135.512772",
+    "lat": 34.646053,
+    "lng": 135.512772,
     "phone": "06-6631-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B1-6-1%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -751,7 +771,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 天王寺阿倍野, 大型購物中心",
-    "notes": "天王寺站阿倍野 Harukas 旁 Q's Mall 3 樓，南大阪家庭與遊客核心店。"
+    "notes": "天王寺站阿倍野 Harukas 旁 Q's Mall 3 樓，南大阪家庭與遊客核心店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-air-kansai-t1",
@@ -767,9 +790,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "大阪府泉佐野市泉州空港北1番地 関西国際空港第1ターミナル 3F",
-    "coordinates": "34.4347, 135.2442",
-    "lat": 34.4347,
-    "lng": 135.2442,
+    "coordinates": "34.436893, 135.253601",
+    "lat": 34.436893,
+    "lng": 135.253601,
     "phone": "072-456-6511",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E6%B3%89%E5%B7%9E%E7%A9%BA%E6%B8%AF%E5%8C%971%E7%95%AA%E5%9C%B0%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%203F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -777,7 +800,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 關西機場出境",
-    "notes": "關西國際機場第 1 航廈 3 樓，登機前免稅採購專區。"
+    "notes": "關西國際機場第 1 航廈 3 樓，登機前免稅採購專區。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-nagoya-west",
@@ -793,9 +819,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "愛知県名古屋市中村区椿町6-9",
-    "coordinates": "35.1704, 136.8804",
-    "lat": 35.1704,
-    "lng": 136.8804,
+    "coordinates": "35.170307, 136.879837",
+    "lat": 35.170307,
+    "lng": 136.879837,
     "phone": "052-459-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E8%A5%BF%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E6%A4%BF%E7%94%BA6-9",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -803,7 +829,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 名古屋站太閤通口, 車站步行3分內",
-    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，地下 1 樓至地上 5 樓電器城。"
+    "notes": "JR 名古屋站太閤通口（新幹線口）出站即達，地下 1 樓至地上 5 樓電器城。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-nagoya-gate-tower",
@@ -819,9 +848,9 @@
     "stationAccess": "鄰近 名古屋站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "愛知県名古屋市中村区名駅1-1-3 JRゲートタワー 9F-10F",
-    "coordinates": "35.1718, 136.8828",
-    "lat": 35.1718,
-    "lng": 136.8828,
+    "coordinates": "35.171558, 136.883072",
+    "lat": 35.171558,
+    "lng": 136.883072,
     "phone": "052-569-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%90%8D%E5%8F%A4%E5%B1%8BJR%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851-1-3%20JR%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%209F-10F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -829,7 +858,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR Gate Tower, 最新旗艦, 車站步行3分內",
-    "notes": "JR 名古屋站直通 Gate Tower 9 至 10 樓，全中部最新旗艦店，體驗型展示豐富。"
+    "notes": "JR 名古屋站直通 Gate Tower 9 至 10 樓，全中部最新旗艦店，體驗型展示豐富。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hamamatsu",
@@ -871,9 +903,9 @@
     "stationAccess": "鄰近 靜岡站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "静岡県静岡市葵区黒金町49 パルシェ 5F",
-    "coordinates": "34.9715, 138.3892",
-    "lat": 34.9715,
-    "lng": 138.3892,
+    "coordinates": "34.971794, 138.388901",
+    "lat": 34.971794,
+    "lng": 138.388901,
     "phone": "054-205-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%9D%99%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B7%E3%82%A7%E5%BA%97%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E9%BB%92%E9%87%91%E7%94%BA49%20%E3%83%91%E3%83%AB%E3%82%B7%E3%82%A7%205F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -881,7 +913,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, JR靜岡站直通, PARCHE百貨, 車站步行3分內",
-    "notes": "JR 靜岡站共構 PARCHE 百貨 5 樓，新幹線與在來線出站即達。"
+    "notes": "JR 靜岡站共構 PARCHE 百貨 5 樓，新幹線與在來線出站即達。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-niigata",
@@ -897,9 +932,9 @@
     "stationAccess": "鄰近 新潟站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "新潟県新潟市中央区花園1-1-21 CoCoLo新潟 2F",
-    "coordinates": "37.9122, 139.0615",
-    "lat": 37.9122,
-    "lng": 139.0615,
+    "coordinates": "37.911247, 139.063141",
+    "lat": 37.911247,
+    "lng": 139.063141,
     "phone": "025-248-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E6%BD%9F%E5%BA%97%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%8A%B1%E5%9C%921-1-21%20CoCoLo%E6%96%B0%E6%BD%9F%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -907,7 +942,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, JR新潟站直通, CoCoLo新潟, 車站步行3分內",
-    "notes": "上越新幹線新潟站共構 CoCoLo 新潟 2 樓，全新潟最具規模之免稅電器旗艦。"
+    "notes": "上越新幹線新潟站共構 CoCoLo 新潟 2 樓，全新潟最具規模之免稅電器旗艦。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sapporo",
@@ -923,9 +961,9 @@
     "stationAccess": "鄰近 札幌站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "北海道札幌市中央区北4条西2丁目1 東急百貨店さっぽろ店 5F-6F",
-    "coordinates": "43.0673, 141.3534",
-    "lat": 43.0673,
-    "lng": 141.3534,
+    "coordinates": "43.066486, 141.353043",
+    "lat": 43.066486,
+    "lng": 141.353043,
     "phone": "011-261-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%9C%AD%E5%B9%8C%E5%BA%97%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%974%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE1%20%E6%9D%B1%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E5%BA%97%205F-6F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -933,7 +971,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 札幌站南口, 東急百貨內",
-    "notes": "札幌站南口東急百貨店 5 至 6 樓，北海道核心電器免稅重鎮。"
+    "notes": "札幌站南口東急百貨店 5 至 6 樓，北海道核心電器免稅重鎮。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-sendai",
@@ -949,9 +990,9 @@
     "stationAccess": "鄰近 仙台站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "宮城県仙台市青葉区中央4-1-1",
-    "coordinates": "38.2588, 140.8805",
-    "lat": 38.2588,
-    "lng": 140.8805,
+    "coordinates": "38.258888, 140.880264",
+    "lat": 38.258888,
+    "lng": 140.880264,
     "phone": "022-726-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E4%BB%99%E5%8F%B0%E9%A7%85%E8%A5%BF%E5%8F%A3%E5%BA%97%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E4%B8%AD%E5%A4%AE4-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -959,7 +1000,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 仙台站西口直達",
-    "notes": "JR 仙台站西口天橋直結，東北最大型 Bic Camera 旗艦店。"
+    "notes": "JR 仙台站西口天橋直結，東北最大型 Bic Camera 旗艦店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-okayama",
@@ -975,9 +1019,9 @@
     "stationAccess": "鄰近 岡山站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "岡山県岡山市北区駅前町1-1-1",
-    "coordinates": "34.6658, 133.9195",
-    "lat": 34.6658,
-    "lng": 133.9195,
+    "coordinates": "34.665981, 133.919373",
+    "lat": 34.665981,
+    "lng": 133.919373,
     "phone": "086-236-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%B2%A1%E5%B1%B1%E9%A7%85%E5%89%8D%E5%BA%97%20%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E9%A7%85%E5%89%8D%E7%94%BA1-1-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -985,7 +1029,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 岡山站東口直結, 車站步行3分內",
-    "notes": "JR 岡山站東口廣場正前方，地下街直接相連，全岡山最具規模電器店。"
+    "notes": "JR 岡山站東口廣場正前方，地下街直接相連，全岡山最具規模電器店。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-hiroshima",
@@ -1001,9 +1048,9 @@
     "stationAccess": "鄰近 廣島站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "広島県広島市南区松原町5-1 BIG FRONTひろしま B2F-3F",
-    "coordinates": "34.3971, 132.4745",
-    "lat": 34.3971,
-    "lng": 132.4745,
+    "coordinates": "34.395699, 132.474686",
+    "lat": 34.395699,
+    "lng": 132.474686,
     "phone": "082-506-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%BA%83%E5%B3%B6%E9%A7%85%E5%89%8D%E5%BA%97%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%BE%E5%8E%9F%E7%94%BA5-1%20BIG%20FRONT%E3%81%B2%E3%82%8D%E3%81%97%E3%81%BE%20B2F-3F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1011,7 +1058,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 廣島站南口直通, BIG FRONT, 車站步行3分內",
-    "notes": "JR 廣島站南口地下道直結 BIG FRONT 廣島，全中國地區最新旗艦店。"
+    "notes": "JR 廣島站南口地下道直結 BIG FRONT 廣島，全中國地區最新旗艦店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tenjin-1",
@@ -1027,9 +1077,9 @@
     "stationAccess": "鄰近 天神站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "福岡県福岡市中央区今泉1-25-1",
-    "coordinates": "33.5878, 130.3995",
-    "lat": 33.5878,
-    "lng": 130.3995,
+    "coordinates": "33.586903, 130.401108",
+    "lat": 33.586903,
+    "lng": 130.401108,
     "phone": "092-732-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A9%E7%A5%9E1%E5%8F%B7%E9%A4%A8%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-25-1",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1037,7 +1087,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 天神商圈, 西鐵福岡站旁",
-    "notes": "西鐵福岡（天神）站南口出站即達，A/B 兩棟相連，主打手機、數位相機、筆電與免稅品。"
+    "notes": "西鐵福岡（天神）站南口出站即達，A/B 兩棟相連，主打手機、數位相機、筆電與免稅品。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-tenjin-2",
@@ -1053,9 +1106,9 @@
     "stationAccess": "鄰近 天神站 步行約 9 分鐘",
     "walkMinutes": 9,
     "address": "福岡県福岡市中央区天神2-4-5",
-    "coordinates": "33.5888, 130.3988",
-    "lat": 33.5888,
-    "lng": 130.3988,
+    "coordinates": "33.587387, 130.398438",
+    "lat": 33.587387,
+    "lng": 130.398438,
     "phone": "092-732-1112",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%A4%A9%E7%A5%9E2%E5%8F%B7%E9%A4%A8%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A9%E7%A5%9E2-4-5",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1063,7 +1116,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 天神商圈, 生活家電",
-    "notes": "天神新川通旁，地下 1 樓至地上 6 樓，生活家電、美妝儀器、藥妝與酒類最齊全。"
+    "notes": "天神新川通旁，地下 1 樓至地上 6 樓，生活家電、美妝儀器、藥妝與酒類最齊全。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kumamoto",
@@ -1079,9 +1135,9 @@
     "stationAccess": "鄰近 熊本站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "熊本県熊本市西区春日3-15-26 アミュプラザくまもと 2F",
-    "coordinates": "32.7895, 130.6888",
-    "lat": 32.7895,
-    "lng": 130.6888,
+    "coordinates": "32.788967, 130.688232",
+    "lat": 32.788967,
+    "lng": 130.688232,
     "phone": "096-353-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8F%E3%81%BE%E3%82%82%E3%81%A8%E5%BA%97%20%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E8%A5%BF%E5%8C%BA%E6%98%A5%E6%97%A53-15-26%20%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8F%E3%81%BE%E3%82%82%E3%81%A8%202F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1089,7 +1145,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 熊本站直通, Amu Plaza, 車站步行3分內",
-    "notes": "JR 熊本站共構 Amu Plaza 2 樓，九州新幹線樞紐核心免稅店。"
+    "notes": "JR 熊本站共構 Amu Plaza 2 樓，九州新幹線樞紐核心免稅店。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-kagoshima",
@@ -1105,9 +1164,9 @@
     "stationAccess": "鄰近 鹿兒島中央站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "鹿児島県鹿児島市中央町1-1 えきマチ1丁目鹿児島",
-    "coordinates": "31.5835, 130.5428",
-    "lat": 31.5835,
-    "lng": 130.5428,
+    "coordinates": "31.58415, 130.542221",
+    "lat": 31.58415,
+    "lng": 130.542221,
     "phone": "099-814-1111",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1%20%E3%81%88%E3%81%8D%E3%83%9E%E3%83%811%E4%B8%81%E7%9B%AE%E9%B9%BF%E5%85%90%E5%B3%B6",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1115,33 +1174,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 出示折價券, 鹿兒島中央站直通, 車站步行3分內",
-    "notes": "九州新幹線鹿兒島中央站直結商場，南九州旗艦門市。"
-  },
-  {
-    "id": "shopping-bic-air-naha",
-    "category": "購物藥妝",
-    "subcategory": "3C家電",
-    "brand": "Bic Camera",
-    "name": "Air BIC CAMERA 那霸機場店",
-    "nameJa": "Air BIC CAMERA 那覇空港店",
-    "region": "九州・沖繩",
-    "prefecture": "沖繩縣",
-    "nearestStation": "那霸機場站",
-    "stationLine": "JR / 地鐵",
-    "stationAccess": "鄰近 那霸機場站 步行約 9 分鐘",
-    "walkMinutes": 9,
-    "address": "沖縄県那覇市鏡水150 那覇空港 国際線エリア 2F",
-    "coordinates": "26.2064, 127.6465",
-    "lat": 26.2064,
-    "lng": 127.6465,
-    "phone": "098-891-8111",
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=Air%20BIC%20CAMERA%20%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E5%BA%97%20%E6%B2%96%E7%B8%84%E7%9C%8C%E9%82%A3%E8%A6%87%E5%B8%82%E9%8F%A1%E6%B0%B4150%20%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%A8%E3%83%AA%E3%82%A2%202F",
-    "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
-    ],
-    "tags": "免稅 (Tax-Free), 機場免稅店, 出示折價券, 那霸國際線",
-    "notes": "那霸機場國際線航廈出境區，沖繩返程免稅電器最後採買點。"
+    "notes": "九州新幹線鹿兒島中央站直結商場，南九州旗艦門市。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-koji-rycom",
@@ -1157,9 +1193,9 @@
     "stationAccess": "鄰近 沖縄縣主要車站 步行約 38 分鐘",
     "walkMinutes": 38,
     "address": "沖縄県中頭郡北中城村ライカム1番地 イオンモール沖縄ライカム 1F",
-    "coordinates": "26.3142, 127.7958",
-    "lat": 26.3142,
-    "lng": 127.7958,
+    "coordinates": "26.314575, 127.796043",
+    "lat": 26.314575,
+    "lng": 127.796043,
     "phone": "098-931-1500",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B8%E3%83%9E%C3%97%E3%83%93%E3%83%83%E3%82%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0%E5%BA%97%20%E6%B2%96%E7%B8%84%E7%9C%8C%E4%B8%AD%E9%A0%AD%E9%83%A1%E5%8C%97%E4%B8%AD%E5%9F%8E%E6%9D%91%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A01%E7%95%AA%E5%9C%B0%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0%201F",
     "imageUrl": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80",
@@ -1167,7 +1203,10 @@
       "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅 (Tax-Free), 大型電器城, 出示折價券, 永旺來客夢, 自駕必訪",
-    "notes": "沖繩最大型購物中心永旺夢樂城來客夢 1 樓，全沖繩面積最廣電器城。"
+    "notes": "沖繩最大型購物中心永旺夢樂城來客夢 1 樓，全沖繩面積最廣電器城。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-bic-live-133",

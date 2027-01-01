@@ -143,6 +143,10 @@ export async function crawlAllIchiranStores(stationsList = []) {
           const codeMatch = item.url.match(/\/shop\/([a-z0-9-]+)\/([a-z0-9-]+)\//);
           const shopCode = codeMatch ? `ichiran-${codeMatch[1]}-${codeMatch[2]}` : `ichiran-${Math.random().toString(36).slice(2, 8)}`;
 
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+            console.warn(`[Ichiran] 跳過無座標門市: ${nameJa}`);
+            return;
+          }
           results.push({
             id: shopCode,
             category: '美食餐廳',
@@ -157,8 +161,8 @@ export async function crawlAllIchiranStores(stationsList = []) {
             walkMinutes: walkMin,
             address: cleanAddr,
             coordinates: `${lat}, ${lng}`,
-            lat: lat || 35.6812,
-            lng: lng || 139.7671,
+            lat,
+            lng,
             phone: '050-3733-3838', // 一蘭全國顧客服務代表號
             bookingUrl: item.url,
             googleMapUrl: lat && lng ? `https://maps.google.com/?q=${lat},${lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('一蘭 ' + nameJa)}`,

@@ -21,6 +21,7 @@ import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 import { buildAuthoritativeStationMaster } from '../core/station_anchors.js';
+import { resolveVerifiedCoord, sanitizeAddressText } from '../core/geocoder.js';
 
 // 六厘舎 6 間官方旗艦店黃金權威基準（經 Navitime / 實地建物物理位置驗證）
 export const ROKURINSHA_GOLDEN = {
@@ -365,31 +366,30 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
     const golden = ROKURINSHA_GOLDEN[store.name] ||
       Object.entries(ROKURINSHA_GOLDEN).find(([k]) => store.name.includes(k.replace('六厘舎 ', '').trim()))?.[1];
 
-    if (golden) {
+    // 2. 全面統一以 GSI / OSM 嚴格驗證座標，禁止使用 !2d!3d 魔術補償 (+0.0024) 與東京站預設兜底
+    const cleanAddr = sanitizeAddressText(store.address);
+    const verified = await resolveVerifiedCoord({
+      address: cleanAddr,
+      name: store.name,
+      isIframeEmbed: true,
+      minPrecision: 'block'
+    });
+    if (verified) {
+      finalLat = verified.lat;
+      finalLng = verified.lng;
+      gsiCount++;
+    } else if (golden) {
       finalLat = golden.lat;
       finalLng = golden.lng;
+      goldenCount++;
+    } else {
+      continue;
+    }
+    if (golden) {
       nearestStation = golden.nearestStation;
       walkMinutes = golden.walkMinutes;
       stationAccess = golden.stationAccess;
       stationLine = golden.stationLine;
-      goldenCount++;
-    } else {
-      // 2. 舎鈴門市：國土地理院 GSI 精確街廓定位
-      const gsi = await geocodeAddressGSI(store.address);
-      if (gsi && gsi.lat && gsi.lng) {
-        finalLat = gsi.lat;
-        finalLng = gsi.lng;
-        gsiCount++;
-      } else if (finalLng) {
-        // 3. 系統性反向平移補正（補正 Google Maps embed 視窗中心約 0.0024 度偏西量）
-        finalLng = Number((finalLng + 0.0024).toFixed(6));
-        finalLat = Number(finalLat.toFixed(6));
-        offsetAdjusted++;
-      } else {
-        // 兜底預設（東京車站一番街）
-        finalLat = 35.680594;
-        finalLng = 139.768080;
-      }
     }
 
     const spot = formatSpotRecord({

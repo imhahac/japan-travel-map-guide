@@ -16,6 +16,7 @@ import {
 } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
+import { isGarbageAddress, resolveVerifiedCoord, sanitizeAddressText } from '../core/geocoder.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -264,25 +265,25 @@ export async function crawlLoftRaw(options = {}) {
       const $d = cheerio.load(dHtml);
       
       const shopTitle = $d('h1, .shopname, title').first().text().replace(/｜株式会社ロフト.*$/, '').trim() || item.name;
-      const iframe = $d('iframe[src*="google.com/maps"]').attr('src') || '';
-      let lat = null, lng = null;
-      if (iframe) {
-        const latM = iframe.match(/!3d([0-9.]+)/);
-        const lngM = iframe.match(/!2d([0-9.]+)/);
-        if (latM && lngM) {
-          lat = parseFloat(latM[1]);
-          // Google Maps iframe !2d 為側邊欄展開後的視窗中心，會系統性西偏 ~220m，予以正向補償
-          lng = Number((parseFloat(lngM[1]) + 0.0024).toFixed(6));
-        }
-      }
 
       let address = '';
       $d('dd, p, td').each((_, el) => {
-        const txt = $d(el).text().trim();
-        if (/^(東京都|北海道|大阪府|京都府|神奈川県|千葉県|埼玉県|愛知県|福岡県|.*?[都道府県])/.test(txt)) {
-          if (!address || txt.length < address.length) address = txt.replace(/\s+/g, ' ');
+        const txt = sanitizeAddressText($d(el).text());
+        if (
+          /^(〒\d{3}-\d{4}\s+)?(東京都|北海道|大阪府|京都府|神奈川県|千葉県|埼玉県|愛知県|福岡県|.*?[都道府県])/.test(txt) &&
+          !isGarbageAddress(txt) &&
+          /[0-9０-９]/.test(txt)
+        ) {
+          if (!address || txt.length < address.length) address = txt;
         }
       });
+
+      // 禁止使用 Google Maps iframe `!2d!3d` 與魔術常數 +0.0024；統一透過 GSI/OSM 嚴格驗證
+      const verified = address
+        ? await resolveVerifiedCoord({ address, name: shopTitle, isIframeEmbed: true, minPrecision: 'block' })
+        : null;
+      const lat = verified?.lat ?? null;
+      const lng = verified?.lng ?? null;
 
       let hours = '';
       $d('dd, p, td').each((_, el) => {

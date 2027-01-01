@@ -119,6 +119,98 @@ export function validateSpotsBatch(spots) {
  * @param {number} threshold
  * @returns {Array<{brand: string, coordKey: string, count: number, sampleNames: string[]}>}
  */
+import { isGarbageAddress } from './geocoder.js';
+
+const HTML_LEAK_REGEX = /<(?:br|p|div|span|a|b|i|strong|em)\b[^>]*>|&(?:amp|nbsp|lt|gt|quot);/i;
+
+/**
+ * 偵測跨品牌異常同點座標聚集（排除同棟商場/大樓/百貨/車站，只通報 >= minDistinctAddresses 不同地址）
+ * @param {Array<object>} spots
+ * @param {number} threshold
+ * @returns {Array<{coordKey: string, count: number, distinctAddresses: number, sampleItems: string[]}>}
+ */
+export function detectCrossBrandCentroidStacks(spots, threshold = 4) {
+  if (!Array.isArray(spots)) return [];
+  const buckets = new Map();
+  const kanjiNumToAscii = (str) =>
+    str
+      .replace(/十/g, '10') // simplified for common chome/banchi 1-19
+      .replace(/[一二三四五六七八九]/g, (c) => String('一二三四五六七八九'.indexOf(c) + 1));
+
+  const normCore = (addr = '') => {
+    const cleaned = String(addr || '')
+      .replace(/〒\s*\d{3}-?\d{4}\s*/g, '')
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/[−‐ー–—－]/g, '-')
+      .replace(/曾/g, '曽')
+      .replace(/丁目/g, '-')
+      .replace(/番地?/g, '-')
+      .replace(/号/g, '')
+      .replace(/^(?:大阪府|京都府|東京都|北海道|.{2,3}県)/, '')
+      .replace(/^[^郡]+郡/, '')
+      .replace(/(?:\s+|^)(?:B?\d+F|\d+階).*$/i, '')
+      .replace(/[\s\u3000]+/g, '')
+      .replace(/(?:B?\d+F|\d+階).*$/i, '')
+      .replace(/-+/g, '-');
+    const normalized = kanjiNumToAscii(cleaned).replace(/10([1-9])/g, '1$1');
+    // 優先擷取到「市/區/町/村＋町名＋番地數字」作為建築核心，忽略樓層與商場名稱差異
+    const m = normalized.match(/^([^\d]{2,14}\d+(?:-\d+){0,2})/);
+    return m ? m[1] : normalized.slice(0, 16);
+  };
+
+  for (const s of spots) {
+    if (!s || typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
+    const coordKey = `${s.lat.toFixed(4)},${s.lng.toFixed(4)}`;
+    if (!buckets.has(coordKey)) buckets.set(coordKey, []);
+    buckets.get(coordKey).push(s);
+  }
+
+  const alerts = [];
+  for (const [coordKey, arr] of buckets.entries()) {
+    if (arr.length < threshold) continue;
+    // 若同點所有項目屬於同一品牌旗艦棟（如 Alpen TOKYO 1F-8F）或同一建築地址前綴，不算異常質心
+    const uniqueBrands = new Set(arr.map((x) => x.brand));
+    if (uniqueBrands.size === 1) continue;
+    const cores = new Set(arr.map((x) => normCore(x.address)));
+    if (cores.size >= threshold - 1 && cores.size >= 3) {
+      alerts.push({
+        coordKey,
+        count: arr.length,
+        distinctAddresses: cores.size,
+        sampleItems: arr.slice(0, 5).map((x) => `${x.id}(${x.brand}:${x.name})`)
+      });
+    }
+  }
+  return alerts;
+}
+
+/**
+ * 檢查地址與欄位是否存在商業品質缺陷（HTML 外洩、活動公告髒地址、粗精度座標）
+ * @param {object} spot
+ * @returns {string[]}
+ */
+export function getQualityWarnings(spot) {
+  const warnings = [];
+  if (!spot || typeof spot !== 'object') return warnings;
+  if (spot.address && HTML_LEAK_REGEX.test(spot.address)) {
+    warnings.push(`address 含 HTML 標籤或實體: ${spot.address}`);
+  }
+  if (spot.notes && HTML_LEAK_REGEX.test(spot.notes)) {
+    warnings.push('notes 含 HTML 標籤或實體');
+  }
+  if (spot.address && isGarbageAddress(spot.address)) {
+    warnings.push(`address 疑似非門牌髒字串: ${spot.address}`);
+  }
+  if (typeof spot.lat === 'number' && typeof spot.lng === 'number') {
+    const ld = (String(spot.lat).split('.')[1] || '').length;
+    const gd = (String(spot.lng).split('.')[1] || '').length;
+    if (ld <= 3 && gd <= 3) {
+      warnings.push(`座標精度過低 (<=3位小數): ${spot.lat},${spot.lng}`);
+    }
+  }
+  return warnings;
+}
+
 export function detectCoordinateClusters(spots, threshold = 5) {
   if (!Array.isArray(spots)) return [];
   const clusters = new Map();

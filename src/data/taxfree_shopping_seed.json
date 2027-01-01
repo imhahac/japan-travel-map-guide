@@ -15064,9 +15064,9 @@
     "stationAccess": "鄰近 二條城前站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒604-8026 京都府京都市中京区河原町通四条上ル米屋町385番地",
-    "coordinates": "35.009998, 135.751389",
-    "lat": 35.009998,
-    "lng": 135.751389,
+    "coordinates": "35.004379, 135.769104",
+    "lat": 35.004379,
+    "lng": 135.769104,
     "phone": "075-606-5388",
     "openingHours": "11:00～21:00",
     "googlePlaceId": "",
@@ -15077,7 +15077,10 @@
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "免稅, 鞋履・運動, 日本潮流鞋履",
-    "notes": "鬼塚虎 (Onitsuka Tiger) 官方直營／概念門市（新制退稅手續費約 2.0%，依門市與百貨櫃檯實際免稅規定為準）。"
+    "notes": "鬼塚虎 (Onitsuka Tiger) 官方直營／概念門市（新制退稅手續費約 2.0%，依門市與百貨櫃檯實際免稅規定為準）。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-onitsuka-kobe",

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink, ReceiptText, PhoneCall, CarFront } from 'lucide-react';
+import { X, Luggage, Landmark, Hospital, ShieldAlert, Calculator, Languages, ExternalLink, ReceiptText, PhoneCall, CarFront, HardDriveDownload, Scale } from 'lucide-react';
 import { useModalFocusTrap } from '../utils/focusTrap.js';
 
 function buildNearbyGmapsSearchUrl(anchor, keyword) {
@@ -18,7 +18,9 @@ export default function LivingHelperSheet({
   onOpenCurrencyModal,
   onOpenReceiptModal,
   onOpenPhrasebook,
-  onOpenHotelTaxiCard
+  onOpenHotelTaxiCard,
+  onOpenOfflinePacks,
+  onOpenLegalInfo
 }) {
   const cardRef = useRef(null);
   useModalFocusTrap(isOpen, cardRef);
@@ -152,6 +154,32 @@ export default function LivingHelperSheet({
             >
               <CarFront size={15} />
               <span>一鍵回飯店計程車卡</span>
+            </button>
+          )}
+          {onOpenOfflinePacks && (
+            <button
+              type="button"
+              className="living-helper-action-btn"
+              onClick={() => {
+                onClose?.();
+                onOpenOfflinePacks();
+              }}
+            >
+              <HardDriveDownload size={15} />
+              <span>離線資料包管理</span>
+            </button>
+          )}
+          {onOpenLegalInfo && (
+            <button
+              type="button"
+              className="living-helper-action-btn"
+              onClick={() => {
+                onClose?.();
+                onOpenLegalInfo();
+              }}
+            >
+              <Scale size={15} />
+              <span>授權與隱私聲明</span>
             </button>
           )}
         </div>

@@ -95,8 +95,9 @@ export async function crawlAllIppudoStores(stationsList = []) {
           else if (['福岡縣', '佐賀縣', '長崎縣', '熊本縣', '大分縣', '宮崎縣', '鹿兒島縣', '沖繩縣'].includes(prefecture)) region = '九州・沖繩';
           else if (['廣島縣', '岡山縣', '山口縣', '鳥取縣', '島根縣', '香川縣', '愛媛縣', '高知縣', '德島縣'].includes(prefecture)) region = '中國・四國';
 
-          const lat = doc.yextDisplayCoordinate?.latitude || doc.geocodedCoordinate?.latitude || 35.6812;
-          const lng = doc.yextDisplayCoordinate?.longitude || doc.geocodedCoordinate?.longitude || 139.7671;
+          const lat = doc.yextDisplayCoordinate?.latitude || doc.geocodedCoordinate?.latitude;
+          const lng = doc.yextDisplayCoordinate?.longitude || doc.geocodedCoordinate?.longitude;
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
           // 車站匹配
           let nearestStation = `${prefecture}主要車站`;

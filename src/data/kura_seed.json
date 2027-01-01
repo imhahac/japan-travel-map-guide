@@ -12857,9 +12857,9 @@
     "stationAccess": "鄰近 Nijojo-mae站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府 京都市中京区新京極通三条下る桜之町415 京都松竹座ビルB1F",
-    "coordinates": "35.009998, 135.751389",
-    "lat": 35.009998,
-    "lng": 135.751389,
+    "coordinates": "35.007889, 135.76767",
+    "lat": 35.007889,
+    "lng": 135.76767,
     "phone": "075-366-6107",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E3%83%97%E3%83%A9%E3%82%B9%E5%9E%8B%E5%BA%97%E8%88%97%20%E4%BA%AC%E9%83%BD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E9%80%9A%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%82%8B%E6%A1%9C%E4%B9%8B%E7%94%BA415%20%E4%BA%AC%E9%83%BD%E6%9D%BE%E7%AB%B9%E5%BA%A7%E3%83%93%E3%83%ABB1F",
     "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
@@ -12867,7 +12867,10 @@
       "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "無添加壽司, 扭蛋遊戲 (Bikkura Pon), 抗菌壽司罩",
-    "notes": "藏壽司 プラス型店舗 京都，地址：京都府 京都市中京区新京極通三条下る桜之町415 京都松竹座ビルB1F，電話：075-366-6107。"
+    "notes": "藏壽司 プラス型店舗 京都，地址：京都府 京都市中京区新京極通三条下る桜之町415 京都松竹座ビルB1F，電話：075-366-6107。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-kura-491",
@@ -14365,9 +14368,9 @@
     "stationAccess": "鄰近 Nijojo-mae站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "京都府 京都市中京区寺町通四条上る東大文字町302 寺町MEGA POWERビル 2F",
-    "coordinates": "35.009998, 135.751389",
-    "lat": 35.009998,
-    "lng": 135.751389,
+    "coordinates": "35.004459, 135.766678",
+    "lat": 35.004459,
+    "lng": 135.766678,
     "phone": "075-746-4610",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E3%83%97%E3%83%A9%E3%82%B9%E5%9E%8B%E5%BA%97%E8%88%97%20%E4%BA%AC%E9%83%BD%E5%AF%BA%E7%94%BA%E9%80%9A%20%E4%BA%AC%E9%83%BD%E5%BA%9C%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%82%8B%E6%9D%B1%E5%A4%A7%E6%96%87%E5%AD%97%E7%94%BA302%20%E5%AF%BA%E7%94%BAMEGA%20POWER%E3%83%93%E3%83%AB%202F",
     "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
@@ -14375,7 +14378,10 @@
       "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "無添加壽司, 扭蛋遊戲 (Bikkura Pon), 抗菌壽司罩",
-    "notes": "藏壽司 プラス型店舗　京都寺町通，地址：京都府 京都市中京区寺町通四条上る東大文字町302 寺町MEGA POWERビル 2F，電話：075-746-4610。"
+    "notes": "藏壽司 プラス型店舗　京都寺町通，地址：京都府 京都市中京区寺町通四条上る東大文字町302 寺町MEGA POWERビル 2F，電話：075-746-4610。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-kura-554",

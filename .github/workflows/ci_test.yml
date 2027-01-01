@@ -36,6 +36,9 @@ jobs:
       - name: Validate Production Build & Data Generation
         run: npm run build
 
+      - name: Run Coordinate & Commercial Quality Gate
+        run: node scripts/audit_coords.js --strict
+
       - name: Run Vitest Suite (Unit & Integration)
         run: npm test
 

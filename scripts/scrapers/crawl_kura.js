@@ -33,32 +33,12 @@ const PREF_CENTERS = {
   '鹿児島県': [31.5602, 130.5581], '沖縄県': [26.2124, 127.6809]
 };
 
-async function geocodeAddressWithGSI(address) {
-  if (!address) return null;
-  const cleanAddr = address
-    .replace(/^〒\d{3}-\d{4}\s*/, '')
-    .replace(/\s+/g, '')
-    .trim();
-  const candidates = [
-    cleanAddr,
-    cleanAddr.replace(/(B?\d+F|地下\d+階|\d+階).*$/i, '')
-  ].filter(Boolean);
+import { geocodeGsiStrict, sanitizeAddressText } from '../core/geocoder.js';
 
-  for (const q of [...new Set(candidates)]) {
-    try {
-      const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(q)}`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-      if (!res.ok) continue;
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0 && Array.isArray(data[0]?.geometry?.coordinates)) {
-        const [lng, lat] = data[0].geometry.coordinates;
-        if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146) {
-          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
-        }
-      }
-    } catch {}
-  }
-  return null;
+async function geocodeAddressWithGSI(address) {
+  const res = await geocodeGsiStrict(address, { minPrecision: 'block', timeoutMs: 7000 });
+  if (!res) return null;
+  return { lat: res.lat, lng: res.lng, coordSource: res.coordSource, coordPrecision: res.coordPrecision };
 }
 
 export async function crawlKuraSushi(stationsList = [], options = {}) {
@@ -101,9 +81,9 @@ export async function crawlKuraSushi(stationsList = [], options = {}) {
 
       const pref = item.pref || item.address?.administrativeArea || '其他';
       const addressLines = Array.isArray(item.address?.addressLines) ? item.address.addressLines.join(' ') : (item.address?.addressLines || '');
-      let fullAddress = `${pref} ${addressLines}`.trim();
+      let fullAddress = sanitizeAddressText(`${pref} ${addressLines}`);
       if (addressLines.startsWith(pref)) {
-        fullAddress = addressLines;
+        fullAddress = sanitizeAddressText(addressLines);
       }
 
       const phone = item.phone || '';
@@ -113,6 +93,10 @@ export async function crawlKuraSushi(stationsList = [], options = {}) {
       if (coord) {
         gsiHits++;
       } else {
+        if (!skipGsi) {
+          fallbackHits++;
+          return;
+        }
         const center = PREF_CENTERS[pref];
         if (!center) return;
         coord = { lat: center[0], lng: center[1] };

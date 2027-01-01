@@ -13,9 +13,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒066-0063 北海道千歳市幸町4丁目20番地1号",
-    "coordinates": "42.824322, 141.645938",
-    "lat": 42.824322,
-    "lng": 141.645938,
+    "coordinates": "42.824753, 141.648544",
+    "lat": 42.824753,
+    "lng": 141.648544,
     "phone": "0123-29-6050",
     "openingHours": "",
     "googlePlaceId": "",
@@ -26,7 +26,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0624/8463/2000/DMI千歳_001.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-premium_sapporo",
@@ -55,7 +58,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/premium_sapporo.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-sapporo_ax",
@@ -84,7 +90,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/sapporo_ax.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-otaru",
@@ -100,9 +109,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒047-0032 北海道小樽市稲穂3-9-1",
-    "coordinates": "43.198419, 140.992141",
-    "lat": 43.198419,
-    "lng": 140.992141,
+    "coordinates": "43.198433, 140.994797",
+    "lat": 43.198433,
+    "lng": 140.994797,
     "phone": "0134-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -113,7 +122,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0731/4225/4136/DMI小樽_288.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-tomakomai",
@@ -129,9 +141,9 @@
     "stationAccess": "鄰近 苫小牧站 步行約 11 分鐘",
     "walkMinutes": 11,
     "address": "〒053-0023 北海道苫小牧市錦町2-1-22",
-    "coordinates": "42.633815, 141.597121",
-    "lat": 42.633815,
-    "lng": 141.597121,
+    "coordinates": "42.633881, 141.599701",
+    "lat": 42.633881,
+    "lng": 141.599701,
     "phone": "0144-32-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -142,7 +154,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0205/7459/9866/苫小牧_061_リサイズ43.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-asahikawa",
@@ -158,9 +173,9 @@
     "stationAccess": "鄰近 旭川站 步行約 14 分鐘",
     "walkMinutes": 14,
     "address": "〒070-0035 北海道旭川市５条通6丁目964-1",
-    "coordinates": "43.770935, 142.357559",
-    "lat": 43.770935,
-    "lng": 142.357559,
+    "coordinates": "43.770927, 142.359482",
+    "lat": 43.770927,
+    "lng": 142.359482,
     "phone": "0166-27-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -171,7 +186,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/1021/7479/0394/正面入り口・夜１.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-wakkanai",
@@ -187,9 +205,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒097-0022 北海道稚内市中央2-7-13",
-    "coordinates": "45.418342, 141.672283",
-    "lat": 45.418342,
-    "lng": 141.672283,
+    "coordinates": "45.418266, 141.675125",
+    "lat": 45.418266,
+    "lng": 141.675125,
     "phone": "0162-24-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -200,7 +218,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0107/9252/0688/大浴場内湯2.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-abashiri",
@@ -216,9 +237,9 @@
     "stationAccess": "鄰近 網走站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒093-0012 北海道網走市南二条西3丁目1番地の1",
-    "coordinates": "44.021824, 144.261273",
-    "lat": 44.021824,
-    "lng": 144.261273,
+    "coordinates": "44.021957, 144.264008",
+    "lat": 44.021957,
+    "lng": 144.264008,
     "phone": "0152-45-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -229,7 +250,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0522/4923/5596/網走外観.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kitami",
@@ -245,9 +269,9 @@
     "stationAccess": "鄰近 北見站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒090-0044 北海道北見市北四条西2丁目7-1",
-    "coordinates": "43.805384, 143.890438",
-    "lat": 43.805384,
-    "lng": 143.890438,
+    "coordinates": "43.805389, 143.892838",
+    "lat": 43.805389,
+    "lng": 143.892838,
     "phone": "0157-23-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -258,7 +282,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0109/8935/1974/男性大浴場内湯.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-furano",
@@ -274,9 +301,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒076-0026 北海道富良野市朝日町5-14",
-    "coordinates": "43.34905, 142.386868",
-    "lat": 43.34905,
-    "lng": 142.386868,
+    "coordinates": "43.348984, 142.389145",
+    "lat": 43.348984,
+    "lng": 142.389145,
     "phone": "0167-23-8666",
     "openingHours": "",
     "googlePlaceId": "",
@@ -287,7 +314,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-obihiro",
@@ -303,9 +333,9 @@
     "stationAccess": "鄰近 帶廣站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒080-0012 北海道帯広市西二条南9-11−1",
-    "coordinates": "42.921873, 143.199179",
-    "lat": 42.921873,
-    "lng": 143.199179,
+    "coordinates": "42.921921, 143.201752",
+    "lat": 42.921921,
+    "lng": 143.201752,
     "phone": "0155-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -316,7 +346,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0413/3556/8375/ツインルーム.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kushiro",
@@ -332,9 +365,9 @@
     "stationAccess": "鄰近 釧路站 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒085-0015 北海道釧路市北大通2-1",
-    "coordinates": "42.982314, 144.382966",
-    "lat": 42.982314,
-    "lng": 144.382966,
+    "coordinates": "42.982422, 144.385529",
+    "lat": 42.982422,
+    "lng": 144.385529,
     "phone": "0154-31-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -345,7 +378,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-higashimuroran",
@@ -361,9 +397,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒050-0074 北海道室蘭市中島町2-30-11",
-    "coordinates": "42.352692, 141.018597",
-    "lat": 42.352692,
-    "lng": 141.018597,
+    "coordinates": "42.352596, 141.021164",
+    "lat": 42.352596,
+    "lng": 141.021164,
     "phone": "0143-41-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -374,7 +410,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/higashimuroran.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-ex_sendai",
@@ -390,9 +429,9 @@
     "stationAccess": "鄰近 仙台站 步行約 14 分鐘",
     "walkMinutes": 14,
     "address": "〒980-0021 宮城県仙台市青葉区中央2-10-17",
-    "coordinates": "38.262632, 140.872888",
-    "lat": 38.262632,
-    "lng": 140.872888,
+    "coordinates": "38.262726, 140.87532",
+    "lat": 38.262726,
+    "lng": 140.87532,
     "phone": "022-715-7077",
     "openingHours": "",
     "googlePlaceId": "",
@@ -403,7 +442,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-sendai_ax",
@@ -419,9 +461,9 @@
     "stationAccess": "鄰近 仙台站 步行約 11 分鐘",
     "walkMinutes": 11,
     "address": "〒980-0021 宮城県仙台市青葉区中央2-11-26",
-    "coordinates": "38.262707, 140.875189",
-    "lat": 38.262707,
-    "lng": 140.875189,
+    "coordinates": "38.262833, 140.877808",
+    "lat": 38.262833,
+    "lng": 140.877808,
     "phone": "022-715-7333",
     "openingHours": "",
     "googlePlaceId": "",
@@ -432,7 +474,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0624/6536/5436/施設TOP2番目写真.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-sendaiekimae",
@@ -448,9 +493,9 @@
     "stationAccess": "鄰近 仙台站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒980-0014 宮城県仙台市青葉区本町1-5-38",
-    "coordinates": "38.264219, 140.877361",
-    "lat": 38.264219,
-    "lng": 140.877361,
+    "coordinates": "38.264145, 140.880066",
+    "lat": 38.264145,
+    "lng": 140.880066,
     "phone": "022-715-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -461,7 +506,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/1013/5692/1787/海鮮丼（2026秋）.jpeg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-sendai_ex",
@@ -477,9 +525,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒983-0013 宮城県仙台市宮城野区中野3-4-9",
-    "coordinates": "38.2704, 140.987311",
-    "lat": 38.2704,
-    "lng": 140.987311,
+    "coordinates": "38.272617, 140.986221",
+    "lat": 38.272617,
+    "lng": 140.986221,
     "phone": "022-388-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -490,7 +538,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0906/7834/8486/笹かまぼこCP.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_sendai",
@@ -506,9 +557,9 @@
     "stationAccess": "鄰近 仙台站 步行約 14 分鐘",
     "walkMinutes": 14,
     "address": "〒980-0014 宮城県仙台市青葉区本町2丁目2番5号",
-    "coordinates": "38.263097, 140.873368",
-    "lat": 38.263097,
-    "lng": 140.873368,
+    "coordinates": "38.263069, 140.8759",
+    "lat": 38.263069,
+    "lng": 140.8759,
     "phone": "022-216-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -519,7 +570,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/nono_sendai.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-hirosaki",
@@ -535,9 +589,9 @@
     "stationAccess": "鄰近 弘前站 步行約 26 分鐘",
     "walkMinutes": 26,
     "address": "〒036-8203 青森県弘前市本町71-1",
-    "coordinates": "40.600667, 140.465871",
-    "lat": 40.600667,
-    "lng": 140.465871,
+    "coordinates": "40.600887, 140.468521",
+    "lat": 40.600887,
+    "lng": 140.468521,
     "phone": "0172-37-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -548,7 +602,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-aomori",
@@ -564,9 +621,9 @@
     "stationAccess": "鄰近 青森站 步行約 13 分鐘",
     "walkMinutes": 13,
     "address": "〒030-0801 青森県青森市新町二丁目5-1",
-    "coordinates": "40.825989, 140.741409",
-    "lat": 40.825989,
-    "lng": 140.741409,
+    "coordinates": "40.826122, 140.741547",
+    "lat": 40.826122,
+    "lng": 140.741547,
     "phone": "017-721-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -577,7 +634,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/aomori.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-honhachinohe",
@@ -593,9 +653,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒031-0087 青森県八戸市朔日町５番1",
-    "coordinates": "40.509852, 141.489994",
-    "lat": 40.509852,
-    "lng": 141.489994,
+    "coordinates": "40.510132, 141.492996",
+    "lat": 40.510132,
+    "lng": 141.492996,
     "phone": "0178-73-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -606,7 +666,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1114/6036/9264/180313honhachinohe_restaurant_286.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-morioka",
@@ -622,9 +685,9 @@
     "stationAccess": "鄰近 盛岡站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒020-0021 岩手県盛岡市中央通2丁目8-12",
-    "coordinates": "39.705322, 141.142006",
-    "lat": 39.705322,
-    "lng": 141.142006,
+    "coordinates": "39.705219, 141.144684",
+    "lat": 39.705219,
+    "lng": 141.144684,
     "phone": "019-622-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -635,7 +698,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/morioka.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-rikuzentakata",
@@ -651,9 +717,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒029-2205 岩手県陸前高田市高田町並杉303",
-    "coordinates": "39.019421, 141.636246",
-    "lat": 39.019421,
-    "lng": 141.636246,
+    "coordinates": "39.014054, 141.631166",
+    "lat": 39.014054,
+    "lng": 141.631166,
     "phone": "019-622-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -664,7 +730,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。 電話備註：開業準備中のため、ドーミーイン盛岡にて承ります／受付時間：9:00-18:00。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。 電話備註：開業準備中のため、ドーミーイン盛岡にて承ります／受付時間：9:00-18:00。",
+    "coordSource": "osm_photon",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-akita",
@@ -680,9 +749,9 @@
     "stationAccess": "鄰近 秋田站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒010-0001 秋田県秋田市中通2-3-1",
-    "coordinates": "39.717593, 140.121412",
-    "lat": 39.717593,
-    "lng": 140.121412,
+    "coordinates": "39.717319, 140.124557",
+    "lat": 39.717319,
+    "lng": 140.124557,
     "phone": "018-835-6777",
     "openingHours": "",
     "googlePlaceId": "",
@@ -693,7 +762,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0629/5612/5025/⑤男性露天.jpeg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-koriyama",
@@ -709,9 +781,9 @@
     "stationAccess": "鄰近 郡山站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒963-8001 福島県郡山市大町2-18-1",
-    "coordinates": "37.402119, 140.386197",
-    "lat": 37.402119,
-    "lng": 140.386197,
+    "coordinates": "37.401653, 140.388489",
+    "lat": 37.401653,
+    "lng": 140.388489,
     "phone": "024-935-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -722,7 +794,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0604/4371/0351/ソースかつ丼.JPG?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-tokyohatchobori",
@@ -738,9 +813,9 @@
     "stationAccess": "鄰近 八丁堀站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "〒104-0033 東京都中央区新川2-20-4",
-    "coordinates": "35.674429, 139.778155",
-    "lat": 35.674429,
-    "lng": 139.778155,
+    "coordinates": "35.674431, 139.780914",
+    "lat": 35.674431,
+    "lng": 139.780914,
     "phone": "03-5541-6700",
     "openingHours": "",
     "googlePlaceId": "",
@@ -751,7 +826,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0805/8980/8737/DMI_東京八丁堀_024.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-meguro",
@@ -767,9 +845,9 @@
     "stationAccess": "鄰近 澀谷站 步行約 23 分鐘",
     "walkMinutes": 23,
     "address": "〒153-0042 東京都目黒区青葉台3-21-8",
-    "coordinates": "35.649233, 139.689583",
-    "lat": 35.649233,
-    "lng": 139.689583,
+    "coordinates": "35.649101, 139.692276",
+    "lat": 35.649101,
+    "lng": 139.692276,
     "phone": "03-6894-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -780,7 +858,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1224/5827/1157/目黒軽食.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-shibuya",
@@ -796,9 +877,9 @@
     "stationAccess": "鄰近 京溜池山王站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒150-0001 東京都渋谷区神宮前6-24-4",
-    "coordinates": "35.665761, 139.699738",
-    "lat": 35.665761,
-    "lng": 139.699738,
+    "coordinates": "35.665512, 139.702103",
+    "lat": 35.665512,
+    "lng": 139.702103,
     "phone": "03-5774-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -809,7 +890,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0730/7634/7208/大浴場.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-ginza",
@@ -838,7 +922,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0930/9389/5315/1790752021.png?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-ueno",
@@ -854,9 +941,9 @@
     "stationAccess": "鄰近 京成上野站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒110-0005 東京都台東区上野6丁目7番22号",
-    "coordinates": "35.709014, 139.773481",
-    "lat": 35.709014,
-    "lng": 139.773481,
+    "coordinates": "35.709007, 139.776199",
+    "lat": 35.709007,
+    "lng": 139.776199,
     "phone": "03-5807-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -867,7 +954,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/ueno.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-akihabara",
@@ -883,9 +973,9 @@
     "stationAccess": "鄰近 末廣町站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "〒101-0021 東京都千代田区外神田4-12-5",
-    "coordinates": "35.702598, 139.770708",
-    "lat": 35.702598,
-    "lng": 139.770708,
+    "coordinates": "35.702721, 139.773285",
+    "lat": 35.702721,
+    "lng": 139.773285,
     "phone": "03-5295-0012",
     "openingHours": "",
     "googlePlaceId": "",
@@ -896,7 +986,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0302/3957/2917/うなぎ飯.jpg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-korakuen",
@@ -912,9 +1005,9 @@
     "stationAccess": "鄰近 後樂園站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "〒113-0033 東京都文京区本郷4-23-14",
-    "coordinates": "35.71022, 139.750992",
-    "lat": 35.71022,
-    "lng": 139.750992,
+    "coordinates": "35.710247, 139.753311",
+    "lat": 35.710247,
+    "lng": 139.753311,
     "phone": "03-3868-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -925,7 +1018,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0604/2094/8532/くわ焼き.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-asakusa",
@@ -941,9 +1037,9 @@
     "stationAccess": "鄰近 淺草站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒111-0033 東京都台東区花川戸1-3-4",
-    "coordinates": "35.711956, 139.796333",
-    "lat": 35.711956,
-    "lng": 139.796333,
+    "coordinates": "35.71191, 139.798859",
+    "lat": 35.71191,
+    "lng": 139.798859,
     "phone": "03-3845-1122",
     "openingHours": "",
     "googlePlaceId": "",
@@ -954,7 +1050,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0904/5406/7050/IMG_8692.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_asakusa",
@@ -970,9 +1069,9 @@
     "stationAccess": "鄰近 淺草站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒111-0032 東京都台東区浅草2-7-20",
-    "coordinates": "35.715214, 139.79163",
-    "lat": 35.715214,
-    "lng": 139.79163,
+    "coordinates": "35.715229, 139.79422",
+    "lat": 35.715229,
+    "lng": 139.79422,
     "phone": "03-5830-0510",
     "openingHours": "",
     "googlePlaceId": "",
@@ -983,7 +1082,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0522/2684/9893/190731nonoasakusa_spa_042.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_asakusabettei",
@@ -999,9 +1101,9 @@
     "stationAccess": "鄰近 淺草站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒111-0032 東京都台東区浅草2-7-26",
-    "coordinates": "35.714956, 139.794812",
-    "lat": 35.714956,
-    "lng": 139.794812,
+    "coordinates": "35.715088, 139.795197",
+    "lat": 35.715088,
+    "lng": 139.795197,
     "phone": "03-5830-0130",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1012,7 +1114,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/2987/6597/asakusabettei_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kanda",
@@ -1028,9 +1133,9 @@
     "stationAccess": "鄰近 秋葉原站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒101-0041 東京都千代田区神田須田町1-16",
-    "coordinates": "35.695524, 139.770638",
-    "lat": 35.695524,
-    "lng": 139.770638,
+    "coordinates": "35.695324, 139.770599",
+    "lat": 35.695324,
+    "lng": 139.770599,
     "phone": "03-3256-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1041,7 +1146,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/1210/5559/4306/朝食写真①.JPG?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-tokyokodenmacho",
@@ -1057,9 +1165,9 @@
     "stationAccess": "鄰近 小傳馬町站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "〒103-0001 東京都中央区日本橋小伝馬町2番3号",
-    "coordinates": "35.690354, 139.775548",
-    "lat": 35.690354,
-    "lng": 139.775548,
+    "coordinates": "35.690365, 139.778091",
+    "lat": 35.690365,
+    "lng": 139.778091,
     "phone": "03-5614-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1070,7 +1178,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0716/4641/8234/添付ファイル①.jpg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-ikebukuro",
@@ -1086,9 +1197,9 @@
     "stationAccess": "鄰近 池袋站 步行約 9 分鐘",
     "walkMinutes": 9,
     "address": "〒170-0013 東京都豊島区東池袋3-11-11",
-    "coordinates": "35.731806, 139.716432",
-    "lat": 35.731806,
-    "lng": 139.716432,
+    "coordinates": "35.731922, 139.719162",
+    "lat": 35.731922,
+    "lng": 139.719162,
     "phone": "03-5956-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1099,7 +1210,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/ikebukuro.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-mito",
@@ -1115,9 +1229,9 @@
     "stationAccess": "鄰近 水戶站 步行約 13 分鐘",
     "walkMinutes": 13,
     "address": "〒310-0021 茨城県水戸市南町2丁目6-7",
-    "coordinates": "36.376275, 140.470782",
-    "lat": 36.376275,
-    "lng": 140.470782,
+    "coordinates": "36.376072, 140.470657",
+    "lat": 36.376072,
+    "lng": 140.470657,
     "phone": "029-302-5081",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1128,7 +1242,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-takasaki",
@@ -1144,9 +1261,9 @@
     "stationAccess": "鄰近 高崎站 步行約 11 分鐘",
     "walkMinutes": 11,
     "address": "〒370-0831 群馬県高崎市あら町55-1",
-    "coordinates": "36.323566, 139.00503",
-    "lat": 36.323566,
-    "lng": 139.00503,
+    "coordinates": "36.323536, 139.00769",
+    "lat": 36.323536,
+    "lng": 139.00769,
     "phone": "027-330-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1157,7 +1274,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0529/4899/6475/DMI_Takasaki_237_リサイズ43.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-maebashi",
@@ -1173,9 +1293,9 @@
     "stationAccess": "鄰近 前橋站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "〒371-0024 群馬県前橋市表町2丁目24-7",
-    "coordinates": "36.385044, 139.069761",
-    "lat": 36.385044,
-    "lng": 139.069761,
+    "coordinates": "36.385063, 139.072464",
+    "lat": 36.385063,
+    "lng": 139.072464,
     "phone": "027-220-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1186,7 +1306,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-soga",
@@ -1202,9 +1325,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒260-0842 千葉県千葉市中央区南町2-15-4",
-    "coordinates": "35.581158, 140.130306",
-    "lat": 35.581158,
-    "lng": 140.130306,
+    "coordinates": "35.581314, 140.132736",
+    "lat": 35.581314,
+    "lng": 140.132736,
     "phone": "043-261-2590",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1215,7 +1338,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/1126/2096/1760/ツイン.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kawasaki",
@@ -1231,9 +1357,9 @@
     "stationAccess": "鄰近 川崎站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "〒210-0005 神奈川県川崎市川崎区東田町9-3",
-    "coordinates": "35.529107, 139.700523",
-    "lat": 35.529107,
-    "lng": 139.700523,
+    "coordinates": "35.52879, 139.70343",
+    "lat": 35.52879,
+    "lng": 139.70343,
     "phone": "044-230-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1244,7 +1370,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/kawasaki.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-gc_yokohama",
@@ -1260,9 +1389,9 @@
     "stationAccess": "鄰近 關內站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒231-0023 神奈川県横浜市中区山下町166",
-    "coordinates": "35.442, 139.645218",
-    "lat": 35.442,
-    "lng": 139.645218,
+    "coordinates": "35.44165, 139.64502",
+    "lat": 35.44165,
+    "lng": 139.64502,
     "phone": "",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1273,7 +1402,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0501/7818/2140/180719yokohama_exterior_003.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-niigata",
@@ -1289,9 +1421,9 @@
     "stationAccess": "鄰近 新潟站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒950-0084 新潟県新潟市中央区明石1-7-14",
-    "coordinates": "37.916288, 139.061959",
-    "lat": 37.916288,
-    "lng": 139.061959,
+    "coordinates": "37.916397, 139.064484",
+    "lat": 37.916397,
+    "lng": 139.064484,
     "phone": "025-247-7755",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1302,7 +1434,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0529/7860/0843/DMI_Nigata_354リサイズ４３.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nagano",
@@ -1318,9 +1453,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒380-0826 長野県長野市北石堂町1373-1",
-    "coordinates": "36.71854, 138.165268",
-    "lat": 36.71854,
-    "lng": 138.165268,
+    "coordinates": "36.646237, 138.184809",
+    "lat": 36.646237,
+    "lng": 138.184809,
     "phone": "026-291-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1331,7 +1466,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0821/1505/6740/nagano.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "osm_nominatim",
+    "coordPrecision": "town",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-matsumoto",
@@ -1347,9 +1485,9 @@
     "stationAccess": "鄰近 松本站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒390-0815 長野県松本市深志2-2-1",
-    "coordinates": "36.23093, 137.966201",
-    "lat": 36.23093,
-    "lng": 137.966201,
+    "coordinates": "36.231033, 137.968689",
+    "lat": 36.231033,
+    "lng": 137.968689,
     "phone": "0263-33-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1360,7 +1498,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0526/1809/0346/DMI_Matsumoto_002.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_matsumoto",
@@ -1376,9 +1517,9 @@
     "stationAccess": "鄰近 松本站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "〒390-0815 長野県松本市深志1丁目5-17",
-    "coordinates": "36.22788, 137.964278",
-    "lat": 36.22788,
-    "lng": 137.964278,
+    "coordinates": "36.227718, 137.966797",
+    "lat": 36.227718,
+    "lng": 137.966797,
     "phone": "0263-37-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1389,7 +1530,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/4881/1259/matsumoto_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kofu",
@@ -1405,9 +1549,9 @@
     "stationAccess": "鄰近 甲府站 步行約 13 分鐘",
     "walkMinutes": 13,
     "address": "〒400-0032 山梨県甲府市中央1-14-3",
-    "coordinates": "35.659741, 138.568243",
-    "lat": 35.659741,
-    "lng": 138.568243,
+    "coordinates": "35.659546, 138.570908",
+    "lat": 35.659546,
+    "lng": 138.570908,
     "phone": "055-226-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1418,7 +1562,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0925/7533/8202/ホテル入口.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kofumarunouchi",
@@ -1434,9 +1581,9 @@
     "stationAccess": "鄰近 甲府站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒400-0031 山梨県甲府市丸の内3-1-3",
-    "coordinates": "35.661332, 138.564514",
-    "lat": 35.661332,
-    "lng": 138.564514,
+    "coordinates": "35.661251, 138.5672",
+    "lat": 35.661251,
+    "lng": 138.5672,
     "phone": "055-223-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1447,7 +1594,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nagoyasakae",
@@ -1463,9 +1613,9 @@
     "stationAccess": "鄰近 丸之內站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒460-0003 愛知県名古屋市中区錦2丁目20番1号",
-    "coordinates": "35.169259, 136.898637",
-    "lat": 35.169259,
-    "lng": 136.898637,
+    "coordinates": "35.16935, 136.901077",
+    "lat": 35.16935,
+    "lng": 136.901077,
     "phone": "052-231-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1476,7 +1626,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0523/2963/1771/DMI_Nagoya_001リサイズ４３.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-mikawaanjo",
@@ -1492,9 +1645,9 @@
     "stationAccess": "鄰近 三河安城站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒446-0059 愛知県安城市三河安城本町1-1-3",
-    "coordinates": "34.968815, 137.059501",
-    "lat": 34.968815,
-    "lng": 137.059501,
+    "coordinates": "34.96888, 137.059265",
+    "lat": 34.96888,
+    "lng": 137.059265,
     "phone": "0566-71-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1505,7 +1658,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0530/9252/8655/大浴場TOP１.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-toyohashi",
@@ -1521,9 +1677,9 @@
     "stationAccess": "鄰近 豐橋站 步行約 14 分鐘",
     "walkMinutes": 14,
     "address": "〒440-0893 愛知県豊橋市札木町118",
-    "coordinates": "34.765872, 137.390548",
-    "lat": 34.765872,
-    "lng": 137.390548,
+    "coordinates": "34.765995, 137.390762",
+    "lat": 34.765995,
+    "lng": 137.390762,
     "phone": "0532-54-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1534,7 +1690,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0507/7510/0440/_SA_8022.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 夜鳴きそば免費拉麵",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖，提供住客免費宵夜夜鳴きそば拉麵。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖，提供住客免費宵夜夜鳴きそば拉麵。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-mishima",
@@ -1550,9 +1709,9 @@
     "stationAccess": "鄰近 富士山三島站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "〒411-0035 静岡県三島市大宮町3-18-33",
-    "coordinates": "35.126512, 138.912424",
-    "lat": 35.126512,
-    "lng": 138.912424,
+    "coordinates": "35.126423, 138.914795",
+    "lat": 35.126423,
+    "lng": 138.914795,
     "phone": "055-991-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1563,7 +1722,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0521/9990/1795/DMI_Mishima_153_リサイズ169.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kakegawa",
@@ -1579,9 +1741,9 @@
     "stationAccess": "鄰近 掛川站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒436-0075 静岡県掛川市仁藤町3-12",
-    "coordinates": "34.773239, 138.015026",
-    "lat": 34.773239,
-    "lng": 138.015026,
+    "coordinates": "34.773243, 138.018005",
+    "lat": 34.773243,
+    "lng": 138.018005,
     "phone": "0537-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1592,7 +1754,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0821/2370/9741/roomkakegawa.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-gotemba",
@@ -1608,9 +1773,9 @@
     "stationAccess": "鄰近 御殿場站 步行約 31 分鐘",
     "walkMinutes": 31,
     "address": "〒412-0026 静岡県御殿場市東田中1505-3",
-    "coordinates": "35.289898, 138.951928",
-    "lat": 35.289898,
-    "lng": 138.951928,
+    "coordinates": "35.290348, 138.953796",
+    "lat": 35.290348,
+    "lng": 138.953796,
     "phone": "0550-82-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1621,7 +1786,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-gifu",
@@ -1637,9 +1805,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒500-8844 岐阜県岐阜市吉野町6丁目31番",
-    "coordinates": "35.41175, 136.751103",
-    "lat": 35.41175,
-    "lng": 136.751103,
+    "coordinates": "35.41119, 136.75499",
+    "lat": 35.41119,
+    "lng": 136.75499,
     "phone": "058-267-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1650,7 +1818,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1115/5390/6558/Hight_DMI_Gifu_143.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-yokkaichi",
@@ -1666,9 +1837,9 @@
     "stationAccess": "鄰近 近鐵四日市站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒510-0067 三重県四日市市浜田町1番４号",
-    "coordinates": "34.964582, 136.619084",
-    "lat": 34.964582,
-    "lng": 136.619084,
+    "coordinates": "34.964554, 136.621719",
+    "lat": 34.964554,
+    "lng": 136.621719,
     "phone": "059-328-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1679,7 +1850,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0316/7256/7232/DMI四日市_128外観夜③.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-tsu",
@@ -1695,9 +1869,9 @@
     "stationAccess": "鄰近 津站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒514-0009 三重県津市羽所町374番",
-    "coordinates": "34.733175, 136.509179",
-    "lat": 34.733175,
-    "lng": 136.509179,
+    "coordinates": "34.733192, 136.511536",
+    "lat": 34.733192,
+    "lng": 136.511536,
     "phone": "059-213-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1708,7 +1882,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/tsu.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_toyama",
@@ -1724,9 +1901,9 @@
     "stationAccess": "鄰近 富山站 步行約 22 分鐘",
     "walkMinutes": 22,
     "address": "〒930-0083 富山県富山市総曲輪3-9-2",
-    "coordinates": "36.68948, 137.209474",
-    "lat": 36.68948,
-    "lng": 137.209474,
+    "coordinates": "36.689781, 137.211731",
+    "lat": 36.689781,
+    "lng": 137.211731,
     "phone": "076-421-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1737,7 +1914,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/8664/6176/toyama_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-toyama",
@@ -1753,9 +1933,9 @@
     "stationAccess": "鄰近 富山站 步行約 21 分鐘",
     "walkMinutes": 21,
     "address": "〒930-0084 富山県富山市大手町4-8",
-    "coordinates": "36.690562, 137.207228",
-    "lat": 36.690562,
-    "lng": 137.207228,
+    "coordinates": "36.690582, 137.212387",
+    "lat": 36.690582,
+    "lng": 137.212387,
     "phone": "076-420-0005",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1766,7 +1946,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0916/8036/5090/DMI富山_143.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_kanazawa",
@@ -1795,7 +1978,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1023/6547/6982/IMG_0668アタリ画像.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kanazawa",
@@ -1811,9 +1997,9 @@
     "stationAccess": "鄰近 金澤站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒920-0849 石川県金沢市堀川新町2-25",
-    "coordinates": "36.579263, 136.648014",
-    "lat": 36.579263,
-    "lng": 136.648014,
+    "coordinates": "36.57935, 136.650436",
+    "lat": 36.57935,
+    "lng": 136.650436,
     "phone": "076-263-9888",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1824,7 +2010,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0428/5121/5725/PなんばANNEX_116.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-komatsu",
@@ -1840,9 +2029,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒923-0868 石川県小松市日の出町4丁目211番",
-    "coordinates": "36.399413, 136.452073",
-    "lat": 36.399413,
-    "lng": 136.452073,
+    "coordinates": "36.399488, 136.454669",
+    "lat": 36.399488,
+    "lng": 136.454669,
     "phone": "0761-48-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1853,7 +2042,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0702/5671/1776/DMI小松_002.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "osm_node",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_fukui",
@@ -1869,9 +2061,9 @@
     "stationAccess": "鄰近 福井站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒910-0005 福井県福井市大手3丁目7番2号",
-    "coordinates": "36.062819, 136.216912",
-    "lat": 36.062819,
-    "lng": 136.216912,
+    "coordinates": "36.062782, 136.218002",
+    "lat": 36.062782,
+    "lng": 136.218002,
     "phone": "0776-25-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1882,7 +2074,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0312/9764/7859/野乃福井_002aa.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-fukui",
@@ -1898,9 +2093,9 @@
     "stationAccess": "鄰近 福井站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒910-0006 福井県福井市中央1丁目18-1",
-    "coordinates": "36.061254, 136.215352",
-    "lat": 36.061254,
-    "lng": 136.215352,
+    "coordinates": "36.061638, 136.218201",
+    "lat": 36.061638,
+    "lng": 136.218201,
     "phone": "0776-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1911,7 +2106,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0521/8799/2339/DMI_Fukui155リサイズ43.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-tsuruga",
@@ -1927,9 +2125,9 @@
     "stationAccess": "鄰近 敦賀站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒914-0051 福井県敦賀市本町2-8-17",
-    "coordinates": "35.649137, 136.070538",
-    "lat": 35.649137,
-    "lng": 136.070538,
+    "coordinates": "35.649586, 136.07254",
+    "lat": 35.649586,
+    "lng": 136.07254,
     "phone": "0770-37-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1940,7 +2138,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0718/7458/8787/DMI_敦賀_206.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kyoto",
@@ -1956,9 +2157,9 @@
     "stationAccess": "鄰近 京都站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒600-8216 京都府京都市下京区東塩小路町558-8",
-    "coordinates": "34.987447, 135.759326",
-    "lat": 34.987447,
-    "lng": 135.759326,
+    "coordinates": "34.987415, 135.761673",
+    "lat": 34.987415,
+    "lng": 135.761673,
     "phone": "075-371-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1969,7 +2170,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0604/8855/0949/DMI_Kyotoekimae_014.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_kyoto",
@@ -1985,9 +2189,9 @@
     "stationAccess": "鄰近 京都站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "〒600-8146 京都府京都市下京区材木町491番地",
-    "coordinates": "34.989044, 135.759783",
-    "lat": 34.989044,
-    "lng": 135.759783,
+    "coordinates": "34.988369, 135.761993",
+    "lat": 34.988369,
+    "lng": 135.761993,
     "phone": "075-365-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -1998,7 +2202,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0603/9122/3795/野乃京都_001リサイズ43.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_nara",
@@ -2014,9 +2221,9 @@
     "stationAccess": "鄰近 奈良站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒630-8115 奈良県奈良市大宮町一丁目1番6号",
-    "coordinates": "34.68232, 135.817614",
-    "lat": 34.68232,
-    "lng": 135.817614,
+    "coordinates": "34.682083, 135.820251",
+    "lat": 34.682083,
+    "lng": 135.820251,
     "phone": "0742-20-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2027,7 +2234,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/3457/9323/nara_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-himeji",
@@ -2043,9 +2253,9 @@
     "stationAccess": "鄰近 姬路站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒670-0964 兵庫県姫路市豊沢町160-2",
-    "coordinates": "34.824766, 134.687955",
-    "lat": 34.824766,
-    "lng": 134.687955,
+    "coordinates": "34.824757, 134.690186",
+    "lat": 34.824757,
+    "lng": 134.690186,
     "phone": "079-286-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2056,7 +2266,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0110/2839/8607/男子内湯.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kobemotomachi",
@@ -2072,9 +2285,9 @@
     "stationAccess": "鄰近 神戶站 步行約 18 分鐘",
     "walkMinutes": 18,
     "address": "〒650-0023 兵庫県神戸市中央区栄町通二丁目5番1号",
-    "coordinates": "34.687549, 135.185337",
-    "lat": 34.687549,
-    "lng": 135.185337,
+    "coordinates": "34.687519, 135.18779",
+    "lat": 34.687519,
+    "lng": 135.18779,
     "phone": "078-393-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2085,7 +2298,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/kobemotomachi.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-wakayama",
@@ -2101,9 +2317,9 @@
     "stationAccess": "鄰近 和歌山站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒640-8331 和歌山県和歌山市美園町3-36",
-    "coordinates": "34.231609, 135.184707",
-    "lat": 34.231609,
-    "lng": 135.184707,
+    "coordinates": "34.231483, 135.187149",
+    "lat": 34.231483,
+    "lng": 135.187149,
     "phone": "073-402-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2114,7 +2330,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0603/3176/0118/DMI_和歌山_072リサイズ４３.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-premium_nanba",
@@ -2130,9 +2349,9 @@
     "stationAccess": "鄰近 四橋站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒542-0082 大阪府大阪市中央区島之内2-14-23",
-    "coordinates": "34.670992, 135.503843",
-    "lat": 34.670992,
-    "lng": 135.503843,
+    "coordinates": "34.670872, 135.506332",
+    "lat": 34.670872,
+    "lng": 135.506332,
     "phone": "06-6214-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2143,7 +2362,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1114/8983/8689/Hight_外観夜_修正_B.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nanba_ax",
@@ -2159,9 +2381,9 @@
     "stationAccess": "鄰近 四橋站 步行約 12 分鐘",
     "walkMinutes": 12,
     "address": "〒542-0083 大阪府大阪市中央区東心斎橋2-1-6",
-    "coordinates": "34.671127, 135.503657",
-    "lat": 34.671127,
-    "lng": 135.503657,
+    "coordinates": "34.671329, 135.506104",
+    "lat": 34.671329,
+    "lng": 135.506104,
     "phone": "06-6212-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2172,7 +2394,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1114/6335/8759/180720_p_nanba_a_exterior_002.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_nanba",
@@ -2188,9 +2413,9 @@
     "stationAccess": "鄰近 難波站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒542-0073 大阪府大阪市中央区日本橋1-4-18",
-    "coordinates": "34.667989, 135.503751",
-    "lat": 34.667989,
-    "lng": 135.503751,
+    "coordinates": "34.668041, 135.506256",
+    "lat": 34.668041,
+    "lng": 135.506256,
     "phone": "06-6211-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2201,7 +2426,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0522/4392/9030/160912nononanba_spa_020.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-osakatanimachi",
@@ -2217,9 +2445,9 @@
     "stationAccess": "鄰近 堺筋本町站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒540-0026 大阪府大阪市中央区内本町2-1-9",
-    "coordinates": "34.68361, 135.511117",
-    "lat": 34.68361,
-    "lng": 135.511117,
+    "coordinates": "34.683548, 135.513901",
+    "lat": 34.683548,
+    "lng": 135.513901,
     "phone": "06-6945-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2230,7 +2458,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0513/6778/6512/No1.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-osakakitahama",
@@ -2246,9 +2477,9 @@
     "stationAccess": "鄰近 淀屋橋站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒541-0043 大阪府大阪市中央区高麗橋1丁目6番7号",
-    "coordinates": "34.689316, 135.505372",
-    "lat": 34.689316,
-    "lng": 135.505372,
+    "coordinates": "34.689457, 135.507935",
+    "lat": 34.689457,
+    "lng": 135.507935,
     "phone": "06-6201-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2259,7 +2490,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1114/6009/0397/181112_p_osakakitahama_spa_159.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_yodoyabashi",
@@ -2275,9 +2509,9 @@
     "stationAccess": "鄰近 淀屋橋站 步行約 2 分鐘",
     "walkMinutes": 2,
     "address": "〒541-0041 大阪府大阪市中央区北浜2丁目5番19号",
-    "coordinates": "34.691812, 135.502194",
-    "lat": 34.691812,
-    "lng": 135.502194,
+    "coordinates": "34.691822, 135.504715",
+    "lat": 34.691822,
+    "lng": 135.504715,
     "phone": "06-6208-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2288,7 +2522,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1114/9200/5351/EOS_5763_1.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-umedahigashi",
@@ -2304,9 +2541,9 @@
     "stationAccess": "鄰近 南森町站 步行約 3 分鐘",
     "walkMinutes": 3,
     "address": "〒530-0047 大阪府大阪市北区西天満3丁目5-35",
-    "coordinates": "34.697055, 135.509154",
-    "lat": 34.697055,
-    "lng": 135.509154,
+    "coordinates": "34.696777, 135.509186",
+    "lat": 34.696777,
+    "lng": 135.509186,
     "phone": "06-6945-5400",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2317,7 +2554,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 夜鳴きそば免費拉麵, 車站步行3分內",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖，提供住客免費宵夜夜鳴きそば拉麵。 電話備註：ドーミーイン西日本予約センター／営業時間：平日10:00-17:00。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖，提供住客免費宵夜夜鳴きそば拉麵。 電話備註：ドーミーイン西日本予約センター／営業時間：平日10:00-17:00。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kurashiki",
@@ -2333,9 +2573,9 @@
     "stationAccess": "鄰近 倉敷站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒710-0055 岡山県倉敷市阿知3-21-11",
-    "coordinates": "34.596867, 133.768383",
-    "lat": 34.596867,
-    "lng": 133.768383,
+    "coordinates": "34.596775, 133.768982",
+    "lat": 34.596775,
+    "lng": 133.768982,
     "phone": "086-426-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2346,7 +2586,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0415/4598/0052/DMI_Kurashiki_005.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-okayama",
@@ -2362,9 +2605,9 @@
     "stationAccess": "鄰近 岡山站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "〒700-0902 岡山県岡山市北区錦町8-1",
-    "coordinates": "34.662942, 133.91901",
-    "lat": 34.662942,
-    "lng": 133.91901,
+    "coordinates": "34.663151, 133.92157",
+    "lat": 34.663151,
+    "lng": 133.92157,
     "phone": "086-233-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2375,7 +2618,10 @@
       "https://dormy-hotels.com/static/img/hotels/detail/structured-data/okayama.jpg"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-hiroshima",
@@ -2391,9 +2637,9 @@
     "stationAccess": "鄰近 廣島站 步行約 34 分鐘",
     "walkMinutes": 34,
     "address": "〒730-0041 広島県広島市中区小町3-28",
-    "coordinates": "34.38792, 132.454837",
-    "lat": 34.38792,
-    "lng": 132.454837,
+    "coordinates": "34.389118, 132.456573",
+    "lat": 34.389118,
+    "lng": 132.456573,
     "phone": "082-240-1177",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2404,7 +2650,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0512/3104/0003/_DSF8649.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-hiroshima_ax",
@@ -2420,9 +2669,9 @@
     "stationAccess": "鄰近 廣島站 步行約 26 分鐘",
     "walkMinutes": 26,
     "address": "〒730-0026 広島県広島市中区田中町5番9号",
-    "coordinates": "34.387898, 132.462562",
-    "lat": 34.387898,
-    "lng": 132.462562,
+    "coordinates": "34.387825, 132.465164",
+    "lat": 34.387825,
+    "lng": 132.465164,
     "phone": "082-541-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2433,7 +2682,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0515/6063/3928/男性大浴場③.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-izumo",
@@ -2449,9 +2701,9 @@
     "stationAccess": "鄰近 出雲市站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒693-0008 島根県出雲市駅南町1-3-3",
-    "coordinates": "35.360151, 132.753869",
-    "lat": 35.360151,
-    "lng": 132.753869,
+    "coordinates": "35.360153, 132.755814",
+    "lat": 35.360153,
+    "lng": 132.755814,
     "phone": "0853-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2462,7 +2714,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0319/5816/1352/IMG_4217.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-unnan",
@@ -2478,9 +2733,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒690-2404 島根県雲南市三刀屋町三刀屋73-6",
-    "coordinates": "35.300242, 132.887381",
-    "lat": 35.300242,
-    "lng": 132.887381,
+    "coordinates": "35.300518, 132.889954",
+    "lat": 35.300518,
+    "lng": 132.889954,
     "phone": "0854-45-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2491,7 +2746,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0912/4754/0293/Hight_DMI_雲南_236.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-matsue",
@@ -2507,9 +2765,9 @@
     "stationAccess": "鄰近 松江站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒690-0003 島根県松江市朝日町498-1",
-    "coordinates": "35.464556, 133.057522",
-    "lat": 35.464556,
-    "lng": 133.057522,
+    "coordinates": "35.464699, 133.060745",
+    "lat": 35.464699,
+    "lng": 133.060745,
     "phone": "0852-59-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2520,7 +2778,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0616/1564/5942/写真①.JPG?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 夜鳴きそば免費拉麵",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場，提供住客免費宵夜夜鳴きそば拉麵。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場，提供住客免費宵夜夜鳴きそば拉麵。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_matsue",
@@ -2536,9 +2797,9 @@
     "stationAccess": "鄰近 松江站 步行約 17 分鐘",
     "walkMinutes": 17,
     "address": "〒690-0842 島根県松江市東本町2-35",
-    "coordinates": "35.469448, 133.054514",
-    "lat": 35.469448,
-    "lng": 133.054514,
+    "coordinates": "35.469486, 133.057175",
+    "lat": 35.469486,
+    "lng": 133.057175,
     "phone": "0852-28-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2549,7 +2810,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/5878/3328/matsue_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_sakaiminato",
@@ -2565,9 +2829,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒684-0004 鳥取県境港市大正町216",
-    "coordinates": "35.545263, 133.218827",
-    "lat": 35.545263,
-    "lng": 133.218827,
+    "coordinates": "35.54549, 133.224152",
+    "lat": 35.54549,
+    "lng": 133.224152,
     "phone": "0859-44-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2578,7 +2842,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/3441/9003/sakaiminato_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-shimonoseki",
@@ -2594,9 +2861,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒750-0017 山口県下関市細江新町3番40号",
-    "coordinates": "33.949027, 130.925066",
-    "lat": 33.949027,
-    "lng": 130.925066,
+    "coordinates": "33.94907, 130.927521",
+    "lat": 33.94907,
+    "lng": 130.927521,
     "phone": "083-223-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2607,7 +2874,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1002/6380/2601/DP_Shimonoseki_179リサイズ169.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-takamatsu",
@@ -2623,9 +2893,9 @@
     "stationAccess": "鄰近 高松站 步行約 18 分鐘",
     "walkMinutes": 18,
     "address": "〒760-0052 香川県高松市瓦町1-10-10",
-    "coordinates": "34.340644, 134.048143",
-    "lat": 34.340644,
-    "lng": 134.048143,
+    "coordinates": "34.341618, 134.049866",
+    "lat": 34.341618,
+    "lng": 134.049866,
     "phone": "087-832-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2636,7 +2906,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0415/4948/1725/_DSF8145b.jpg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-takamatsuchuo",
@@ -2652,9 +2925,9 @@
     "stationAccess": "鄰近 高松站 步行約 20 分鐘",
     "walkMinutes": 20,
     "address": "〒760-0018 香川県高松市天神前1番3号",
-    "coordinates": "34.339829, 134.044597",
-    "lat": 34.339829,
-    "lng": 134.044597,
+    "coordinates": "34.339821, 134.047333",
+    "lat": 34.339821,
+    "lng": 134.047333,
     "phone": "087-835-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2665,7 +2938,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-matsuyama",
@@ -2681,9 +2957,9 @@
     "stationAccess": "鄰近 松山站 步行約 24 分鐘",
     "walkMinutes": 24,
     "address": "〒790-0004 愛媛県松山市大街道2-6-5",
-    "coordinates": "33.839587, 132.767989",
-    "lat": 33.839587,
-    "lng": 132.767989,
+    "coordinates": "33.839668, 132.770325",
+    "lat": 33.839668,
+    "lng": 132.770325,
     "phone": "089-934-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2694,7 +2970,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kochi",
@@ -2710,9 +2989,9 @@
     "stationAccess": "鄰近 大橋通站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒780-0841 高知県高知市帯屋町1-9-12",
-    "coordinates": "33.561003, 133.536852",
-    "lat": 33.561003,
-    "lng": 133.536852,
+    "coordinates": "33.560871, 133.539291",
+    "lat": 33.560871,
+    "lng": 133.539291,
     "phone": "088-872-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2723,7 +3002,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0318/1000/0670/1649646685_Original.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-hakata",
@@ -2752,7 +3034,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0611/5366/3775/TOP画面用ツインルーム③.jpeg?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-hakatacanal",
@@ -2781,7 +3066,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2026/0713/2089/8710/変更①.jpeg?w=800&fit=inside&ext=webp"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-oita",
@@ -2797,9 +3085,9 @@
     "stationAccess": "鄰近 大分站 步行約 7 分鐘",
     "walkMinutes": 7,
     "address": "〒870-0027 大分県大分市末広町1丁目2-1",
-    "coordinates": "33.234092, 131.602936",
-    "lat": 33.234092,
-    "lng": 131.602936,
+    "coordinates": "33.234016, 131.605469",
+    "lat": 33.234016,
+    "lng": 131.605469,
     "phone": "097-536-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2810,7 +3098,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_beppu",
@@ -2826,9 +3117,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "〒874-0934 大分県別府市駅前本町2番6号",
-    "coordinates": "33.279504, 131.50028",
-    "lat": 33.279504,
-    "lng": 131.50028,
+    "coordinates": "33.279457, 131.501602",
+    "lat": 33.279457,
+    "lng": 131.501602,
     "phone": "0977-21-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2839,7 +3130,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/0412/5872/6420/beppu_white_50.png"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nagasaki",
@@ -2868,7 +3162,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-premium_nagasaki",
@@ -2897,7 +3194,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-nono_kumamoto",
@@ -2913,9 +3213,9 @@
     "stationAccess": "鄰近 辛島町站 步行約 1 分鐘",
     "walkMinutes": 1,
     "address": "〒860-0807 熊本県熊本市中央区下通二丁目2番20号",
-    "coordinates": "32.799246, 130.705562",
-    "lat": 32.799246,
-    "lng": 130.705562,
+    "coordinates": "32.798782, 130.708557",
+    "lat": 32.798782,
+    "lng": 130.708557,
     "phone": "096-274-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2926,7 +3226,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2025/0818/6399/3251/野乃熊本_190.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖, 車站步行3分內",
-    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。"
+    "notes": "御宿 野乃（Dormy Inn 和風天然溫泉旗艦系列）：全館榻榻米風格、附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kumamoto",
@@ -2942,9 +3245,9 @@
     "stationAccess": "鄰近 辛島町站 步行約 8 分鐘",
     "walkMinutes": 8,
     "address": "〒860-0804 熊本県熊本市中央区辛島町3-1",
-    "coordinates": "32.799333, 130.700094",
-    "lat": 32.799333,
-    "lng": 130.700094,
+    "coordinates": "32.799404, 130.702789",
+    "lat": 32.799404,
+    "lng": 130.702789,
     "phone": "096-311-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2955,7 +3258,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-miyazaki",
@@ -2971,9 +3277,9 @@
     "stationAccess": "鄰近 宮崎站 步行約 20 分鐘",
     "walkMinutes": 20,
     "address": "〒880-0001 宮崎県宮崎市橘通西二丁目5-32",
-    "coordinates": "31.91166, 131.419343",
-    "lat": 31.91166,
-    "lng": 131.419343,
+    "coordinates": "31.91157, 131.42218",
+    "lat": 31.91157,
+    "lng": 131.42218,
     "phone": "0985-35-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -2984,7 +3290,10 @@
       "https://img.dormy-hotels.com/static/dmsimg/media/cms_v2/2024/1115/2937/2844/_H9A9145.JPG?w=800&fit=inside&ext=webp&quality=75"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-kagoshima",
@@ -3000,9 +3309,9 @@
     "stationAccess": "鄰近 天文館通站 步行約 10 分鐘",
     "walkMinutes": 10,
     "address": "〒892-0847 鹿児島県鹿児島市西千石町17番30号",
-    "coordinates": "31.589222, 130.548963",
-    "lat": 31.589222,
-    "lng": 130.548963,
+    "coordinates": "31.589146, 130.551544",
+    "lat": 31.589146,
+    "lng": 130.551544,
     "phone": "099-216-5489",
     "openingHours": "",
     "googlePlaceId": "",
@@ -3013,7 +3322,10 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "hotel-dormy-naha",
@@ -3029,9 +3341,9 @@
     "stationAccess": "鄰近 旭橋站 步行約 4 分鐘",
     "walkMinutes": 4,
     "address": "〒900-0015 沖縄県那覇市久茂地1丁目5番15号",
-    "coordinates": "26.214063, 127.674948",
-    "lat": 26.214063,
-    "lng": 127.674948,
+    "coordinates": "26.214241, 127.677574",
+    "lat": 26.214241,
+    "lng": 127.677574,
     "phone": "06-6945-5400",
     "openingHours": "",
     "googlePlaceId": "",
@@ -3042,6 +3354,9 @@
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "連鎖飯店, 大浴場, 天然溫泉, 三溫暖",
-    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。 電話備註：ドーミーイン西日本予約センター／営業時間：平日10:00-17:00。"
+    "notes": "Dormy Inn 多米飯店（共立集團）：附設天然溫泉大浴場與三溫暖。 電話備註：ドーミーイン西日本予約センター／営業時間：平日10:00-17:00。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   }
 ]

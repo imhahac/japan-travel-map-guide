@@ -138,7 +138,7 @@ export default function WelcomeExplorer({
         </p>
         <div className="welcome-stats-strip" role="list" aria-label="資料庫收錄統計">
           <div className="welcome-stat-item" role="listitem">
-            <span className="welcome-stat-value">{totalSpots > 0 ? totalSpots.toLocaleString() : '31,615'}</span>
+            <span className="welcome-stat-value">{totalSpots > 0 ? totalSpots.toLocaleString() : '31,601'}</span>
             <span className="welcome-stat-label">驗證地標</span>
           </div>
           <div className="welcome-stat-item" role="listitem">

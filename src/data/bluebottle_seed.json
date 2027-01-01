@@ -309,7 +309,7 @@
       "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "精品咖啡, 手沖咖啡, 設計空間",
-    "notes": "藍瓶咖啡 高輪カフェ，地址：東京都港区高輪2-21-２，營業時間：月-金 8:00-20:00 土日祝 10:00~20:00 / ニュウマン高輪 South 2F &nbsp;。"
+    "notes": "藍瓶咖啡 高輪カフェ，地址：東京都港区高輪2-21-２，營業時間：月-金 8:00-20:00 土日祝 10:00~20:00 / ニュウマン高輪 South 2F 。"
   },
   {
     "id": "dining-bluebottle-17",
@@ -558,10 +558,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Nijojo-mae站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "京都府京都市中京区",
-    "coordinates": "35.009998, 135.751389",
-    "lat": 35.009998,
-    "lng": 135.751389,
+    "address": "〒604-8082 京都府京都市中京区弁慶石町56 1928ビル1F",
+    "coordinates": "35.008514, 135.766617",
+    "lat": 35.008514,
+    "lng": 135.766617,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9C%E3%83%88%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20HUMAN%20MADE%201928%20Cafeby%20Blue%20Bottle%20Coffee%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA",
     "imageUrl": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80",
@@ -569,7 +569,10 @@
       "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "精品咖啡, 手沖咖啡, 設計空間",
-    "notes": "藍瓶咖啡 HUMAN MADE 1928 Cafeby Blue Bottle Coffee，地址：京都府京都市中京区，營業時間：月-日 9:00-19:00 / 弁慶石町56 1928ビル1階 / 「HUMAN MADE 1928」内。"
+    "notes": "藍瓶咖啡 HUMAN MADE 1928 Cafeby Blue Bottle Coffee，地址：京都府京都市中京区，營業時間：月-日 9:00-19:00 / 弁慶石町56 1928ビル1階 / 「HUMAN MADE 1928」内。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "dining-bluebottle-23",

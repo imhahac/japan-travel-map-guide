@@ -97,6 +97,10 @@ export async function crawlDonkiStores(stationsList = []) {
     const stationName = matchedStation ? matchedStation.name : `${prefecture}主要車站`;
     const walkMin = matchedStation ? 3 : 5;
 
+    if (!matchedStation || !Number.isFinite(matchedStation.lat) || !Number.isFinite(matchedStation.lng)) {
+      console.warn(`[Donki Scraper] 跳過無法定位門市（禁止退回東京站）: ${s.name}`);
+      continue;
+    }
     results.push({
       id: `donki-${s.shopId}`,
       category: '購物藥妝',
@@ -110,9 +114,9 @@ export async function crawlDonkiStores(stationsList = []) {
       stationAccess: `鄰近 ${stationName} 步行約 ${walkMin} 分鐘`,
       walkMinutes: walkMin,
       address: cleanAddr,
-      coordinates: matchedStation ? `${matchedStation.lat}, ${matchedStation.lng}` : '35.6812, 139.7671',
-      lat: matchedStation ? matchedStation.lat : 35.6812,
-      lng: matchedStation ? matchedStation.lng : 139.7671,
+      coordinates: `${matchedStation.lat}, ${matchedStation.lng}`,
+      lat: matchedStation.lat,
+      lng: matchedStation.lng,
       phone: s.tel,
       bookingUrl,
       googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('ドン・キホーテ ' + s.name)}`,

@@ -23,7 +23,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都渋谷区宇田川町18-2。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都渋谷区宇田川町18-2。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-193",
@@ -38,10 +41,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 池袋站 步行約 2 分鐘",
     "walkMinutes": 2,
-    "address": "大河幻想ラジオドラマ「魔道祖師」POP UP STORE in ロフト",
-    "coordinates": "35.728712, 139.713965",
-    "lat": 35.728712,
-    "lng": 139.713965,
+    "address": "東京都豊島区南池袋1-28-1 ヨドバシ池袋ビル内 LINKS IKEBUKURO 9階～12階",
+    "coordinates": "35.727081, 139.710495",
+    "lat": 35.727081,
+    "lng": 139.710495,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E8%A2%8B%E3%83%AD%E3%83%95%E3%83%88%20%E5%A4%A7%E6%B2%B3%E5%B9%BB%E6%83%B3%E3%83%A9%E3%82%B8%E3%82%AA%E3%83%89%E3%83%A9%E3%83%9E%E3%80%8C%E9%AD%94%E9%81%93%E7%A5%96%E5%B8%AB%E3%80%8DPOP%20UP%20STORE%20in%20%E3%83%AD%E3%83%95%E3%83%88",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -49,7 +52,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：大河幻想ラジオドラマ「魔道祖師」POP UP STORE in ロフト。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大河幻想ラジオドラマ「魔道祖師」POP UP STORE in ロフト。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=193",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-407",
@@ -75,7 +82,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都中央区銀座2-4-6 銀座ベルビア館1階～5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都中央区銀座2-4-6 銀座ベルビア館1階～5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-219",
@@ -101,7 +111,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都武蔵野市吉祥寺本町1-10-1。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都武蔵野市吉祥寺本町1-10-1。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-205",
@@ -116,10 +129,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "東急田園都市線・東急大井町線「二子玉川駅」改札よりすぐ",
-    "coordinates": "35.612891, 139.627684",
-    "lat": 35.612891,
-    "lng": 139.627684,
+    "address": "東京都世田谷区玉川2-23-1 二子玉川ライズDogwoodPlaza5・6階",
+    "coordinates": "35.612579, 139.627243",
+    "lat": 35.612579,
+    "lng": 139.627243,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E5%AD%90%E7%8E%89%E5%B7%9D%E3%83%AD%E3%83%95%E3%83%88%20%E6%9D%B1%E6%80%A5%E7%94%B0%E5%9C%92%E9%83%BD%E5%B8%82%E7%B7%9A%E3%83%BB%E6%9D%B1%E6%80%A5%E5%A4%A7%E4%BA%95%E7%94%BA%E7%B7%9A%E3%80%8C%E4%BA%8C%E5%AD%90%E7%8E%89%E5%B7%9D%E9%A7%85%E3%80%8D%E6%94%B9%E6%9C%AD%E3%82%88%E3%82%8A%E3%81%99%E3%81%90",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -127,7 +140,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東急田園都市線・東急大井町線「二子玉川駅」改札よりすぐ。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東急田園都市線・東急大井町線「二子玉川駅」改札よりすぐ。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=205",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-379",
@@ -153,7 +170,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都町田市原町田6-2-6 町田モディ5階・6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都町田市原町田6-2-6 町田モディ5階・6階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-651",
@@ -179,7 +199,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都昭島市代官山2-3-1 モリタウン東館1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都昭島市代官山2-3-1 モリタウン東館1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-603",
@@ -194,10 +217,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 京赤羽站 步行約 37 分鐘",
     "walkMinutes": 37,
-    "address": "都営地下鉄三田線「志村坂上」駅 徒歩6分",
-    "coordinates": "35.780313, 139.696967",
-    "lat": 35.780313,
-    "lng": 139.696967,
+    "address": "東京都板橋区小豆沢３丁目９−５　Coｍrie小豆沢",
+    "coordinates": "35.780003, 139.694962",
+    "lat": 35.780003,
+    "lng": 139.694962,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E8%B1%86%E6%B2%A2%E3%83%AD%E3%83%95%E3%83%88%20%E9%83%BD%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E4%B8%89%E7%94%B0%E7%B7%9A%E3%80%8C%E5%BF%97%E6%9D%91%E5%9D%82%E4%B8%8A%E3%80%8D%E9%A7%85%20%E5%BE%92%E6%AD%A96%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -205,7 +228,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：都営地下鉄三田線「志村坂上」駅 徒歩6分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：都営地下鉄三田線「志村坂上」駅 徒歩6分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=603",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-631",
@@ -221,9 +248,9 @@
     "stationAccess": "鄰近 新宿站 步行約 27 分鐘",
     "walkMinutes": 27,
     "address": "東京都江東区有明2丁目1-8 有明ガーデン・モール2階",
-    "coordinates": "35.6760638, 139.708454",
-    "lat": 35.6760638,
-    "lng": 139.708454,
+    "coordinates": "35.637699, 139.790451",
+    "lat": 35.637699,
+    "lng": 139.790451,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E6%98%8E%E3%83%AD%E3%83%95%E3%83%88%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E6%9C%89%E6%98%8E2%E4%B8%81%E7%9B%AE1-8%20%E6%9C%89%E6%98%8E%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%AB2%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -231,7 +258,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区有明2丁目1-8 有明ガーデン・モール2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区有明2丁目1-8 有明ガーデン・モール2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-195",
@@ -257,7 +287,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都豊島区東池袋3-1 サンシャインシティアルパ1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都豊島区東池袋3-1 サンシャインシティアルパ1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-209",
@@ -283,7 +316,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都台東区上野6-15-1 上野マルイ5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都台東区上野6-15-1 上野マルイ5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-593",
@@ -298,10 +334,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "西武鉄道池袋線「大泉学園」駅 下車徒歩1分",
-    "coordinates": "35.749523, 139.589343",
-    "lat": 35.749523,
-    "lng": 139.589343,
+    "address": "東京都練馬区東大泉1－28－1 グランエミオ大泉学園2階",
+    "coordinates": "35.749428, 139.587463",
+    "lat": 35.749428,
+    "lng": 139.587463,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B3%89%E5%AD%A6%E5%9C%92%E3%83%AD%E3%83%95%E3%83%88%20%E8%A5%BF%E6%AD%A6%E9%89%84%E9%81%93%E6%B1%A0%E8%A2%8B%E7%B7%9A%E3%80%8C%E5%A4%A7%E6%B3%89%E5%AD%A6%E5%9C%92%E3%80%8D%E9%A7%85%20%E4%B8%8B%E8%BB%8A%E5%BE%92%E6%AD%A91%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -309,7 +345,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：西武鉄道池袋線「大泉学園」駅 下車徒歩1分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：西武鉄道池袋線「大泉学園」駅 下車徒歩1分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=593",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-201",
@@ -335,7 +375,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都品川区大井1-2-1 アトレ大井町4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都品川区大井1-2-1 アトレ大井町4階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-231",
@@ -361,7 +404,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都豊島区南大塚3丁目33-1 アトレヴィ大塚3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都豊島区南大塚3丁目33-1 アトレヴィ大塚3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-203",
@@ -387,7 +433,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都大田区大森北2-13-1 イトーヨーカドー大森店3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都大田区大森北2-13-1 イトーヨーカドー大森店3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-415",
@@ -413,7 +462,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都江戸川区東葛西9-3-3 アリオ葛西 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都江戸川区東葛西9-3-3 アリオ葛西 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-479",
@@ -439,7 +491,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区亀戸5-1-1 アトレ亀戸3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区亀戸5-1-1 アトレ亀戸3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-217",
@@ -465,7 +520,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都葛飾区亀有3-49-3 アリオ亀有2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都葛飾区亀有3-49-3 アリオ亀有2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-215",
@@ -491,7 +549,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区北砂2-17-1 アリオ北砂2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区北砂2-17-1 アリオ北砂2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-495",
@@ -517,7 +578,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都足立区千住旭町42-2 ルミネ北千住5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都足立区千住旭町42-2 ルミネ北千住5階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-213",
@@ -543,7 +607,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区木場1-5-30 イトーヨーカドー木場店1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都江東区木場1-5-30 イトーヨーカドー木場店1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-207",
@@ -569,7 +636,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都世田谷区経堂2-1 経堂コルティ2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都世田谷区経堂2-1 経堂コルティ2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-451",
@@ -595,7 +665,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都墨田区江東橋4-27-14 錦糸町パルコ6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都墨田区江東橋4-27-14 錦糸町パルコ6階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-611",
@@ -621,7 +694,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都東久留米市本町3-8-1 イトーヨーカドー東久留米店内3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都東久留米市本町3-8-1 イトーヨーカドー東久留米店内3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-229",
@@ -637,9 +713,9 @@
     "stationAccess": "鄰近 Korakuen站 步行約 6 分鐘",
     "walkMinutes": 6,
     "address": "東京都文京区春日1丁目1-1 ラクーアビル3階",
-    "coordinates": "35.7069352, 139.753011",
-    "lat": 35.7069352,
-    "lng": 139.753011,
+    "coordinates": "35.705814, 139.753983",
+    "lat": 35.705814,
+    "lng": 139.753983,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%8C%E6%A5%BD%E5%9C%92%E3%83%AD%E3%83%95%E3%83%88%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%98%A5%E6%97%A51%E4%B8%81%E7%9B%AE1-1%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E3%83%93%E3%83%AB3%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -647,7 +723,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都文京区春日1丁目1-1 ラクーアビル3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都文京区春日1丁目1-1 ラクーアビル3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-221",
@@ -673,7 +752,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都国分寺市南町3-20-3 セレオ国分寺7階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都国分寺市南町3-20-3 セレオ国分寺7階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-607",
@@ -699,7 +781,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都調布市国領町 8-2-64 イトーヨーカドー国領店３F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都調布市国領町 8-2-64 イトーヨーカドー国領店３F。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-659",
@@ -725,7 +810,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都新宿区新宿三丁目30番13号 新宿マルイ 本館3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都新宿区新宿三丁目30番13号 新宿マルイ 本館3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-455",
@@ -751,7 +839,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都新宿区高田馬場1-35-3 BIGBOX高田馬場2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都新宿区高田馬場1-35-3 BIGBOX高田馬場2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-211",
@@ -766,10 +857,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 押上站 步行約 1 分鐘",
     "walkMinutes": 1,
-    "address": "半蔵門線・都営浅草線・京成押上線「押上駅」直結(B3出口方面改札)",
-    "coordinates": "35.710271, 139.815823",
-    "lat": 35.710271,
-    "lng": 139.815823,
+    "address": "東京都墨田区押上1-1-2 東京スカイツリータウン・ソラマチ イーストヤード3階",
+    "coordinates": "35.710083, 139.808609",
+    "lat": 35.710083,
+    "lng": 139.808609,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E3%83%AD%E3%83%95%E3%83%88%20%E5%8D%8A%E8%94%B5%E9%96%80%E7%B7%9A%E3%83%BB%E9%83%BD%E5%96%B6%E6%B5%85%E8%8D%89%E7%B7%9A%E3%83%BB%E4%BA%AC%E6%88%90%E6%8A%BC%E4%B8%8A%E7%B7%9A%E3%80%8C%E6%8A%BC%E4%B8%8A%E9%A7%85%E3%80%8D%E7%9B%B4%E7%B5%90(B3%E5%87%BA%E5%8F%A3%E6%96%B9%E9%9D%A2%E6%94%B9%E6%9C%AD)",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -777,7 +868,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：半蔵門線・都営浅草線・京成押上線「押上駅」直結(B3出口方面改札)。"
+    "notes": "LOFT 日本全國連鎖門市，地址：半蔵門線・都営浅草線・京成押上線「押上駅」直結(B3出口方面改札)。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=211",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-227",
@@ -803,7 +898,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都八王子市旭町1-1 セレオ八王子 北館6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都八王子市旭町1-1 セレオ八王子 北館6階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-309",
@@ -829,7 +927,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都八王子市南大沢2-28-1 イトーヨーカドー南大沢店1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都八王子市南大沢2-28-1 イトーヨーカドー南大沢店1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-343",
@@ -855,7 +956,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都武蔵野市境南町2-3-6 イトーヨーカドー西館1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都武蔵野市境南町2-3-6 イトーヨーカドー西館1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-225",
@@ -881,7 +985,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都立川市曙町2-1-1 ルミネ立川店6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都立川市曙町2-1-1 ルミネ立川店6階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-547",
@@ -907,7 +1014,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都千代田区丸の内1丁目9-1 JR東日本 東京駅構内B1F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都千代田区丸の内1丁目9-1 JR東日本 東京駅構内B1F。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-489",
@@ -922,10 +1032,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "【予告】江原道 商品ご紹介イベント",
-    "coordinates": "35.699295, 139.445336",
-    "lat": 35.699295,
-    "lng": 139.445336,
+    "address": "東京都国立市北1-14-1 nonowa国立EAST 1階",
+    "coordinates": "35.699123, 139.444565",
+    "lat": 35.699123,
+    "lng": 139.444565,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%AD%E3%83%95%E3%83%88nonowa%E5%9B%BD%E7%AB%8B%E5%BA%97%20%E3%80%90%E4%BA%88%E5%91%8A%E3%80%91%E6%B1%9F%E5%8E%9F%E9%81%93%20%E5%95%86%E5%93%81%E3%81%94%E7%B4%B9%E4%BB%8B%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -933,7 +1043,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：【予告】江原道 商品ご紹介イベント。"
+    "notes": "LOFT 日本全國連鎖門市，地址：【予告】江原道 商品ご紹介イベント。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=489",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-563",
@@ -959,7 +1073,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都小金井市本町6丁目14-29 nonowa武蔵小金井。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都小金井市本町6丁目14-29 nonowa武蔵小金井。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-373",
@@ -985,7 +1102,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：東京都渋谷区神宮前5-10-1 GYRE 3F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：東京都渋谷区神宮前5-10-1 GYRE 3F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-233",
@@ -1011,7 +1131,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市西区高島2-18-1 そごう横浜店7階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市西区高島2-18-1 そごう横浜店7階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-241",
@@ -1027,9 +1150,9 @@
     "stationAccess": "鄰近 Kamata站 步行約 21 分鐘",
     "walkMinutes": 21,
     "address": "神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎PlazaEast3階",
-    "coordinates": "35.562932, 139.735431",
-    "lat": 35.562932,
-    "lng": 139.735431,
+    "coordinates": "35.531395, 139.695801",
+    "lat": 35.531395,
+    "lng": 139.695801,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E5%B4%8E%E3%83%AD%E3%83%95%E3%83%88%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B9%B8%E5%8C%BA%E5%A0%80%E5%B7%9D%E7%94%BA72-1%20%E3%83%A9%E3%82%BE%E3%83%BC%E3%83%8A%E5%B7%9D%E5%B4%8EPlazaEast3%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -1037,7 +1160,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎PlazaEast3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎PlazaEast3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-365",
@@ -1063,7 +1189,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県海老名市扇町13-1 ららぽーと海老名 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県海老名市扇町13-1 ららぽーと海老名 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-127",
@@ -1089,7 +1218,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県小田原市中里208 ダイナシティウエスト3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県小田原市中里208 ダイナシティウエスト3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-601",
@@ -1115,7 +1247,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市港南区上大岡西 1-6-1 京急百貨店 3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市港南区上大岡西 1-6-1 京急百貨店 3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-347",
@@ -1141,7 +1276,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県相模原市南区古淵3-13-33 イトーヨーカドー古淵店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県相模原市南区古淵3-13-33 イトーヨーカドー古淵店2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-235",
@@ -1193,7 +1331,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市泉区中田西１－１ー１５ イトーヨーカドー立場店 ３F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市泉区中田西１－１ー１５ イトーヨーカドー立場店 ３F。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-123",
@@ -1219,7 +1360,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-133",
@@ -1245,7 +1389,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県相模原市緑区大山町1番22号 アリオ橋本1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県相模原市緑区大山町1番22号 アリオ橋本1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-239",
@@ -1271,7 +1418,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C. モール館5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市戸塚区品濃町537-1 西武東戸塚S.C. モール館5階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-629",
@@ -1297,7 +1447,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県平塚市宝町1丁目1番地ラスカ平塚3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県平塚市宝町1丁目1番地ラスカ平塚3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-335",
@@ -1323,7 +1476,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県川崎市中原区新丸子東3丁目1135番地1グランツリー武蔵小杉3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県川崎市中原区新丸子東3丁目1135番地1グランツリー武蔵小杉3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-135",
@@ -1349,7 +1505,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県大和市下鶴間1-3-1 イトーヨーカドー大和鶴間店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県大和市下鶴間1-3-1 イトーヨーカドー大和鶴間店2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-237",
@@ -1375,7 +1534,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市港北区師岡町700 トレッサ横浜南棟2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市港北区師岡町700 トレッサ横浜南棟2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-481",
@@ -1401,7 +1563,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横須賀市若松町2-30 横須賀モアーズシティ3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横須賀市若松町2-30 横須賀モアーズシティ3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-589",
@@ -1427,7 +1592,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市鶴見区鶴見中央1丁目1-2 CIAL鶴見 4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県横浜市鶴見区鶴見中央1丁目1-2 CIAL鶴見 4階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-549",
@@ -1453,7 +1621,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県厚木市泉町1-1 本厚木ミロード1 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：神奈川県厚木市泉町1-1 本厚木ミロード1 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-245",
@@ -1479,7 +1650,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県さいたま市大宮区桜木町1-6-2 そごう大宮店8階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県さいたま市大宮区桜木町1-6-2 そごう大宮店8階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-253",
@@ -1505,7 +1679,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県三郷市新三郷ららシティ3-1-1 ららぽーと新三郷1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-259",
@@ -1557,7 +1734,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県さいたま市浦和区東高砂町11-1 浦和パルコ3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県さいたま市浦和区東高砂町11-1 浦和パルコ3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-251",
@@ -1583,7 +1763,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県川口市並木元町1−79 アリオ川口2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県川口市並木元町1−79 アリオ川口2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-261",
@@ -1609,7 +1792,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県川越市脇田本町39-19 ルミネ川越店3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県川越市脇田本町39-19 ルミネ川越店3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-247",
@@ -1624,10 +1810,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Saitama-shintoshin站 步行約 4 分鐘",
     "walkMinutes": 4,
-    "address": "JR線「さいたま新都心駅」東口より徒歩3分",
-    "coordinates": "35.895159, 139.636107",
-    "lat": 35.895159,
-    "lng": 139.636107,
+    "address": "埼玉県さいたま市大宮区吉敷町4-267-2 コクーン1 北館2階",
+    "coordinates": "35.894691, 139.635742",
+    "lat": 35.894691,
+    "lng": 139.635742,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E6%96%B0%E9%83%BD%E5%BF%83%E3%83%AD%E3%83%95%E3%83%88%20JR%E7%B7%9A%E3%80%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E6%96%B0%E9%83%BD%E5%BF%83%E9%A7%85%E3%80%8D%E6%9D%B1%E5%8F%A3%E3%82%88%E3%82%8A%E5%BE%92%E6%AD%A93%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -1635,7 +1821,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：JR線「さいたま新都心駅」東口より徒歩3分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：JR線「さいたま新都心駅」東口より徒歩3分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=247",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-263",
@@ -1661,7 +1851,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県所沢市日吉町12-1 西武所沢Ｓ.Ｃ.5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県所沢市日吉町12-1 西武所沢Ｓ.Ｃ.5階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-557",
@@ -1687,7 +1880,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県深谷市上柴町西4-2-14 アリオ深谷２階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県深谷市上柴町西4-2-14 アリオ深谷２階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-619",
@@ -1713,7 +1909,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県和光市丸山台1丁目9-3 イトーヨーカドー和光店 2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県和光市丸山台1丁目9-3 イトーヨーカドー和光店 2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-257",
@@ -1739,7 +1938,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県久喜市久本寺谷田7-1 アリオ鷲宮1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：埼玉県久喜市久本寺谷田7-1 アリオ鷲宮1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-265",
@@ -1765,7 +1967,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市中央区新町1000 そごう千葉店8階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市中央区新町1000 そごう千葉店8階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-445",
@@ -1791,7 +1996,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県船橋市本町7-6-1 イトーヨーカドー船橋店西館2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県船橋市本町7-6-1 イトーヨーカドー船橋店西館2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-571",
@@ -1817,7 +2025,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県市川市鬼高1丁目1番1号 ニッケコルトンプラザ２階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県市川市鬼高1丁目1番1号 ニッケコルトンプラザ２階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-271",
@@ -1843,7 +2054,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県市原市更級4-3-2 アリオ市原1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県市原市更級4-3-2 アリオ市原1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-605",
@@ -1869,7 +2083,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市中央区川崎町52-7。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市中央区川崎町52-7。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-385",
@@ -1895,7 +2112,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県柏市大島田1-6-1 セブンパークアリオ柏2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県柏市大島田1-6-1 セブンパークアリオ柏2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-447",
@@ -1910,10 +2130,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "イトーヨーカドー四街道店の情報はこちら",
-    "coordinates": "35.667987, 140.164976",
-    "lat": 35.667987,
-    "lng": 140.164976,
+    "address": "千葉県四街道市中央5番地 イトーヨーカドー四街道店1階",
+    "coordinates": "35.667564, 140.165146",
+    "lat": 35.667564,
+    "lng": 140.165146,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%95%E3%83%88%E5%9B%9B%E8%A1%97%E9%81%93%E5%BA%97%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E5%9B%9B%E8%A1%97%E9%81%93%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -1921,7 +2141,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：イトーヨーカドー四街道店の情報はこちら。"
+    "notes": "LOFT 日本全國連鎖門市，地址：イトーヨーカドー四街道店の情報はこちら。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=447",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-475",
@@ -1947,7 +2171,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県松戸市八ケ崎2丁目8ｰ1 テラスモール松戸1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県松戸市八ケ崎2丁目8ｰ1 テラスモール松戸1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-269",
@@ -1973,7 +2200,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県流山市おおたかの森 南1-5-1 流山おおたかの森S.C. 2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県流山市おおたかの森 南1-5-1 流山おおたかの森S.C. 2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-565",
@@ -1999,7 +2229,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市花見川区幕張町4丁目417-25 イトーヨーカドー幕張店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県千葉市花見川区幕張町4丁目417-25 イトーヨーカドー幕張店2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-487",
@@ -2025,7 +2258,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：千葉県浦安市舞浜1-4 イクスピアリ2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：千葉県浦安市舞浜1-4 イクスピアリ2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-275",
@@ -2051,7 +2287,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：茨城県つくば市吾妻1-6-1 トナリエつくばスクエア キュート3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：茨城県つくば市吾妻1-6-1 トナリエつくばスクエア キュート3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-617",
@@ -2077,7 +2316,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：茨城県つくば市研究学園５丁目１９番地 イーアスつくば１階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：茨城県つくば市研究学園５丁目１９番地 イーアスつくば１階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-273",
@@ -2103,7 +2345,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：茨城県水戸市泉町1-6-1 水戸京成百貨店8階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：茨城県水戸市泉町1-6-1 水戸京成百貨店8階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-383",
@@ -2118,10 +2363,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 宇都宮站 步行約 28 分鐘",
     "walkMinutes": 28,
-    "address": "FKDショッピングプラザ宇都宮店の情報はこちら",
-    "coordinates": "36.573768, 139.900708",
-    "lat": 36.573768,
-    "lng": 139.900708,
+    "address": "〒321-0962 栃木県宇都宮市今泉町237 FKDショッピングプラザ宇都宮店2F",
+    "coordinates": "36.573658, 139.90004",
+    "lat": 36.573658,
+    "lng": 139.90004,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E9%83%BD%E5%AE%AE%E3%83%AD%E3%83%95%E3%83%88%20FKD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%83%97%E3%83%A9%E3%82%B6%E5%AE%87%E9%83%BD%E5%AE%AE%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -2129,7 +2374,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：FKDショッピングプラザ宇都宮店の情報はこちら。"
+    "notes": "LOFT 日本全國連鎖門市，地址：FKDショッピングプラザ宇都宮店の情報はこちら。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-349",
@@ -2144,7 +2392,7 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "JR東北本線「宇都宮駅」より無料シャトルバス30分",
+    "address": "栃木県宇都宮市インターパーク6-1-1 FKDショッピングモール 宇都宮インターパーク店2階",
     "coordinates": "36.491226, 139.906271",
     "lat": 36.491226,
     "lng": 139.906271,
@@ -2155,7 +2403,8 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：JR東北本線「宇都宮駅」より無料シャトルバス30分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：JR東北本線「宇都宮駅」より無料シャトルバス30分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=349"
   },
   {
     "id": "shopping-loft-453",
@@ -2181,7 +2430,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：群馬県前橋市文京町2-1-1 けやきウォーク1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：群馬県前橋市文京町2-1-1 けやきウォーク1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-519",
@@ -2207,7 +2459,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：群馬県伊勢崎市西小保方町368 スマーク伊勢崎1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：群馬県伊勢崎市西小保方町368 スマーク伊勢崎1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-277",
@@ -2389,7 +2644,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：青森県五所川原市大字唐笠柳字藤巻 517 番地１ ELM１階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：青森県五所川原市大字唐笠柳字藤巻 517 番地１ ELM１階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-281",
@@ -2415,7 +2673,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：秋田県秋田市中通2-8-1 フォンテアキタ2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：秋田県秋田市中通2-8-1 フォンテアキタ2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-283",
@@ -2430,10 +2691,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 盛岡站 步行約 12 分鐘",
     "walkMinutes": 12,
-    "address": "JR線・IGRいわて銀河鉄道線「盛岡駅」東口より徒歩14分",
-    "coordinates": "39.700839, 141.14753",
-    "lat": 39.700839,
-    "lng": 141.14753,
+    "address": "岩手県盛岡市菜園1-10-1 パルクアベニュー・カワトク6階",
+    "coordinates": "39.700752, 141.146988",
+    "lat": 39.700752,
+    "lng": 141.146988,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E3%83%AD%E3%83%95%E3%83%88%20JR%E7%B7%9A%E3%83%BBIGR%E3%81%84%E3%82%8F%E3%81%A6%E9%8A%80%E6%B2%B3%E9%89%84%E9%81%93%E7%B7%9A%E3%80%8C%E7%9B%9B%E5%B2%A1%E9%A7%85%E3%80%8D%E6%9D%B1%E5%8F%A3%E3%82%88%E3%82%8A%E5%BE%92%E6%AD%A914%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -2441,7 +2702,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：JR線・IGRいわて銀河鉄道線「盛岡駅」東口より徒歩14分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：JR線・IGRいわて銀河鉄道線「盛岡駅」東口より徒歩14分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=283",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-285",
@@ -2467,7 +2732,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：宮城県仙台市青葉区中央1-10-10。"
+    "notes": "LOFT 日本全國連鎖門市，地址：宮城県仙台市青葉区中央1-10-10。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-287",
@@ -2493,7 +2761,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：宮城県仙台市太白区長町7-20-5 ララガーデン長町2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：宮城県仙台市太白区長町7-20-5 ララガーデン長町2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-647",
@@ -2519,7 +2790,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：宮城県名取市杜せきのした5－3－１ イオンモール名取2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：宮城県名取市杜せきのした5－3－１ イオンモール名取2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-633",
@@ -2545,7 +2819,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福島県郡山市西ノ内2-11-40 ヨークパーク2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福島県郡山市西ノ内2-11-40 ヨークパーク2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-525",
@@ -2571,7 +2848,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市中区栄三丁目4番5号 SAKAE NOVA 3～6F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市中区栄三丁目4番5号 SAKAE NOVA 3～6F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-441",
@@ -2597,7 +2877,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市港区港明2丁目-3-2 ららぽーと名古屋みなとアクルス1階 1010番。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市港区港明2丁目-3-2 ららぽーと名古屋みなとアクルス1階 1010番。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-673",
@@ -2649,7 +2932,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県安城市大東町9-30 三井ショッピングパーク ららぽーと安城 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県安城市大東町9-30 三井ショッピングパーク ららぽーと安城 1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-297",
@@ -2675,7 +2961,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県岡崎市戸崎町字外山38-5 イオンモール岡崎4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県岡崎市戸崎町字外山38-5 イオンモール岡崎4階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-577",
@@ -2701,7 +2990,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市千種区星が丘元町16-50 星が丘テラスEAST 2・3F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県名古屋市千種区星が丘元町16-50 星が丘テラスEAST 2・3F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-535",
@@ -2727,7 +3019,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県春日井市六軒屋町字東丘22 ヨロッカ春日井 2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県春日井市六軒屋町字東丘22 ヨロッカ春日井 2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-497",
@@ -2779,7 +3074,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：愛知県一宮市新生1-1-1 イチ＊ビル2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：愛知県一宮市新生1-1-1 イチ＊ビル2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-299",
@@ -2805,7 +3103,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県岐阜市長住町2-11-1。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県岐阜市長住町2-11-1。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-511",
@@ -2831,7 +3132,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県岐阜市柳津町 丸野3-3-6 カラフルタウン岐阜1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県岐阜市柳津町 丸野3-3-6 カラフルタウン岐阜1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-615",
@@ -2857,7 +3161,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県本巣市三橋1100 モレラ岐阜1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岐阜県本巣市三橋1100 モレラ岐阜1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-291",
@@ -2883,7 +3190,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：静岡県静岡市葵区紺屋町6-7 静岡パルコ8階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：静岡県静岡市葵区紺屋町6-7 静岡パルコ8階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-293",
@@ -2909,7 +3219,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：静岡県浜松市中央区砂山町6-1メイワン6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：静岡県浜松市中央区砂山町6-1メイワン6階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-367",
@@ -2924,10 +3237,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 三島站 步行約 26 分鐘",
     "walkMinutes": 26,
-    "address": "伊豆箱根鉄道駿豆線「三島田町駅」より徒歩7分",
-    "coordinates": "35.112978, 138.919572",
-    "lat": 35.112978,
-    "lng": 138.919572,
+    "address": "静岡県三島市中田町9-30 イトーヨーカドー三島店2階",
+    "coordinates": "35.114281, 138.919418",
+    "lat": 35.114281,
+    "lng": 138.919418,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%95%E3%83%88%E4%B8%89%E5%B3%B6%E5%BA%97%20%E4%BC%8A%E8%B1%86%E7%AE%B1%E6%A0%B9%E9%89%84%E9%81%93%E9%A7%BF%E8%B1%86%E7%B7%9A%E3%80%8C%E4%B8%89%E5%B3%B6%E7%94%B0%E7%94%BA%E9%A7%85%E3%80%8D%E3%82%88%E3%82%8A%E5%BE%92%E6%AD%A97%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -2935,7 +3248,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：伊豆箱根鉄道駿豆線「三島田町駅」より徒歩7分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：伊豆箱根鉄道駿豆線「三島田町駅」より徒歩7分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=367",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-471",
@@ -2977,9 +3294,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "三重県鈴鹿市庄野羽山4丁目1-2 イオンモール鈴鹿1階",
-    "coordinates": "34.87131250000001, 136.530991",
-    "lat": 34.87131250000001,
-    "lng": 136.530991,
+    "coordinates": "34.87376, 136.533142",
+    "lat": 34.87376,
+    "lng": 136.533142,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%88%B4%E9%B9%BF%E3%83%AD%E3%83%95%E3%83%88%20%E4%B8%89%E9%87%8D%E7%9C%8C%E9%88%B4%E9%B9%BF%E5%B8%82%E5%BA%84%E9%87%8E%E7%BE%BD%E5%B1%B14%E4%B8%81%E7%9B%AE1-2%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E9%88%B4%E9%B9%BF1%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -2987,7 +3304,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：三重県鈴鹿市庄野羽山4丁目1-2 イオンモール鈴鹿1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：三重県鈴鹿市庄野羽山4丁目1-2 イオンモール鈴鹿1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-139",
@@ -3013,7 +3333,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：新潟県新潟市中央区万代1-5-1 ラブラ万代5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：新潟県新潟市中央区万代1-5-1 ラブラ万代5階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-597",
@@ -3039,7 +3362,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：新潟県長岡市城内町1-611-1 CoCoLo長岡2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：新潟県長岡市城内町1-611-1 CoCoLo長岡2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-363",
@@ -3065,7 +3391,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：石川県金沢市堀川新町3-1 金沢フォーラス5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：石川県金沢市堀川新町3-1 金沢フォーラス5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-655",
@@ -3091,7 +3420,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：石川県小松市園町ハ23番地１ アル・プラザ小松 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：石川県小松市園町ハ23番地１ アル・プラザ小松 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-679",
@@ -3107,9 +3439,9 @@
     "stationAccess": "鄰近 福井站 步行約 31 分鐘",
     "walkMinutes": 31,
     "address": "福井県福井市大和田２丁目1230番地 フェアモール福井・アピタ福井大和田店1階",
-    "coordinates": "36.079161, 136.21653",
-    "lat": 36.079161,
-    "lng": 136.21653,
+    "coordinates": "36.096699, 136.250656",
+    "lat": 36.096699,
+    "lng": 136.250656,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A7%E3%82%A2%E3%83%A2%E3%83%BC%E3%83%AB%E7%A6%8F%E4%BA%95%E3%83%AD%E3%83%95%E3%83%88%20%E7%A6%8F%E4%BA%95%E7%9C%8C%E7%A6%8F%E4%BA%95%E5%B8%82%E5%A4%A7%E5%92%8C%E7%94%B0%EF%BC%92%E4%B8%81%E7%9B%AE1230%E7%95%AA%E5%9C%B0%20%E3%83%95%E3%82%A7%E3%82%A2%E3%83%A2%E3%83%BC%E3%83%AB%E7%A6%8F%E4%BA%95%E3%83%BB%E3%82%A2%E3%83%94%E3%82%BF%E7%A6%8F%E4%BA%95%E5%A4%A7%E5%92%8C%E7%94%B0%E5%BA%971%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3117,7 +3449,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福井県福井市大和田２丁目1230番地 フェアモール福井・アピタ福井大和田店1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福井県福井市大和田２丁目1230番地 フェアモール福井・アピタ福井大和田店1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-141",
@@ -3143,7 +3478,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福井県福井市中央1-8-1西武福井店6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福井県福井市中央1-8-1西武福井店6階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-473",
@@ -3169,7 +3507,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：富山県富山市婦中町下轡田165番地の1 ファボーレ1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：富山県富山市婦中町下轡田165番地の1 ファボーレ1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-537",
@@ -3195,7 +3536,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：富山県富山市明輪町1番231号JR富山駅ビル マルート3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：富山県富山市明輪町1番231号JR富山駅ビル マルート3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-137",
@@ -3221,7 +3565,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：長野県上田市天神3-5-1 アリオ上田1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：長野県上田市天神3-5-1 アリオ上田1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-131",
@@ -3237,9 +3584,9 @@
     "stationAccess": "鄰近 松本站 步行約 32 分鐘",
     "walkMinutes": 32,
     "address": "長野県松本市中央4丁目9-51 空庭1階 イオンモール松本",
-    "coordinates": "36.212617, 137.961366",
-    "lat": 36.212617,
-    "lng": 137.961366,
+    "coordinates": "36.233635, 137.978333",
+    "lat": 36.233635,
+    "lng": 137.978333,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E3%83%AD%E3%83%95%E3%83%88%20%E9%95%B7%E9%87%8E%E7%9C%8C%E6%9D%BE%E6%9C%AC%E5%B8%82%E4%B8%AD%E5%A4%AE4%E4%B8%81%E7%9B%AE9-51%20%E7%A9%BA%E5%BA%AD1%E9%9A%8E%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%9D%BE%E6%9C%AC",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3247,7 +3594,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：長野県松本市中央4丁目9-51 空庭1階 イオンモール松本。"
+    "notes": "LOFT 日本全國連鎖門市，地址：長野県松本市中央4丁目9-51 空庭1階 イオンモール松本。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-301",
@@ -3262,10 +3612,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "イトーヨーカドー甲府昭和店の情報はこちら",
-    "coordinates": "35.639872, 138.543423",
-    "lat": 35.639872,
-    "lng": 138.543423,
+    "address": "山梨県中巨摩郡昭和町西条13-1 イトーヨーカドー甲府昭和店1階",
+    "coordinates": "35.635384, 138.537491",
+    "lat": 35.635384,
+    "lng": 138.537491,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%B2%E5%BA%9C%E6%98%AD%E5%92%8C%E3%83%AD%E3%83%95%E3%83%88%20%E3%82%A4%E3%83%88%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AB%E3%83%89%E3%83%BC%E7%94%B2%E5%BA%9C%E6%98%AD%E5%92%8C%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3273,7 +3623,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：イトーヨーカドー甲府昭和店の情報はこちら。"
+    "notes": "LOFT 日本全國連鎖門市，地址：イトーヨーカドー甲府昭和店の情報はこちら。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=301",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-143",
@@ -3299,7 +3653,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市北区梅田1丁目13番13号 阪神梅田本店 6階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市北区梅田1丁目13番13号 阪神梅田本店 6階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-31",
@@ -3325,7 +3682,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市阿倍野区阿倍野筋1-1-43 あべのハルカス近鉄本店ウイング館7階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市阿倍野区阿倍野筋1-1-43 あべのハルカス近鉄本店ウイング館7階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-47",
@@ -3351,7 +3711,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市浪速区難波中 2-10-70 なんばパークス5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市浪速区難波中 2-10-70 なんばパークス5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-111",
@@ -3377,7 +3740,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市北区梅田3-1-3 ルクア9階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市北区梅田3-1-3 ルクア9階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-403",
@@ -3403,7 +3769,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市天王寺区悲田院町10-48 天王寺ミオ プラザ館3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市天王寺区悲田院町10-48 天王寺ミオ プラザ館3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-73",
@@ -3429,7 +3798,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府堺市西区鳳南町3-199-12 アリオ鳳1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府堺市西区鳳南町3-199-12 アリオ鳳1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-369",
@@ -3455,7 +3827,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府吹田市千里万博公園2-1 ららぽーとエキスポシティ1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府吹田市千里万博公園2-1 ららぽーとエキスポシティ1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-307",
@@ -3481,7 +3856,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府和泉市あゆみ野4-4-7 ららぽーと和泉4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府和泉市あゆみ野4-4-7 ららぽーと和泉4階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-71",
@@ -3507,7 +3885,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府枚方市楠葉花園町15-1 京阪百貨店くずはモール店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府枚方市楠葉花園町15-1 京阪百貨店くずはモール店2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-49",
@@ -3533,7 +3914,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府高槻市白梅町4-1 高槻阪急スクエア3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府高槻市白梅町4-1 高槻阪急スクエア3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-61",
@@ -3559,7 +3943,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府八尾市光町2-60 LINOAS 5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府八尾市光町2-60 LINOAS 5階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-523",
@@ -3601,9 +3988,9 @@
     "stationAccess": "鄰近 大阪門真市站 步行約 5 分鐘",
     "walkMinutes": 5,
     "address": "大阪府門真市松生町 1番11号 三井ショッピングパーク ららぽーと門真１階",
-    "coordinates": "34.7326098, 135.582824",
-    "lat": 34.7326098,
-    "lng": 135.582824,
+    "coordinates": "34.733517, 135.582626",
+    "lat": 34.733517,
+    "lng": 135.582626,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%96%80%E7%9C%9F%E3%83%AD%E3%83%95%E3%83%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%96%80%E7%9C%9F%E5%B8%82%E6%9D%BE%E7%94%9F%E7%94%BA%201%E7%95%AA11%E5%8F%B7%20%E4%B8%89%E4%BA%95%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%83%91%E3%83%BC%E3%82%AF%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F%EF%BC%91%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3611,7 +3998,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府門真市松生町 1番11号 三井ショッピングパーク ららぽーと門真１階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府門真市松生町 1番11号 三井ショッピングパーク ららぽーと門真１階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-585",
@@ -3637,7 +4027,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県尼崎市塚口本町４丁目８−１ グンゼタウンセンターつかしん ひがしまち/南館 2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県尼崎市塚口本町４丁目８−１ グンゼタウンセンターつかしん ひがしまち/南館 2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-539",
@@ -3652,10 +4045,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "山陽電鉄「別府駅」下車 南へ徒歩5分",
-    "coordinates": "34.728404, 134.851684",
-    "lat": 34.728404,
-    "lng": 134.851684,
+    "address": "兵庫県加古川市別府町緑町2 アリオ加古川1階",
+    "coordinates": "34.728249, 134.84967",
+    "lat": 34.728249,
+    "lng": 134.84967,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8A%A0%E5%8F%A4%E5%B7%9D%E3%83%AD%E3%83%95%E3%83%88%20%E5%B1%B1%E9%99%BD%E9%9B%BB%E9%89%84%E3%80%8C%E5%88%A5%E5%BA%9C%E9%A7%85%E3%80%8D%E4%B8%8B%E8%BB%8A%20%E5%8D%97%E3%81%B8%E5%BE%92%E6%AD%A95%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3663,7 +4056,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：山陽電鉄「別府駅」下車 南へ徒歩5分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：山陽電鉄「別府駅」下車 南へ徒歩5分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=539",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-645",
@@ -3689,7 +4086,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県川西市栄町 26-1 川西阪急スクエア 1 階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県川西市栄町 26-1 川西阪急スクエア 1 階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-581",
@@ -3715,7 +4115,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県西宮市甲子園八番町1-100 三井ショッピングパーク ららぽーと甲子園 2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県西宮市甲子園八番町1-100 三井ショッピングパーク ららぽーと甲子園 2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-15",
@@ -3741,7 +4144,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県神戸市中央区小野柄通8-1-8 神戸阪急 新館4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県神戸市中央区小野柄通8-1-8 神戸阪急 新館4階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-33",
@@ -3767,7 +4173,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県西宮市高松町14-2 阪急西宮ガーデンズ本館2階 東モール。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県西宮市高松町14-2 阪急西宮ガーデンズ本館2階 東モール。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-635",
@@ -3793,7 +4202,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県神戸市須磨区中落合2-3-1 南ゾーン2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：兵庫県神戸市須磨区中落合2-3-1 南ゾーン2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-83",
@@ -3834,10 +4246,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 Shijo站 步行約 11 分鐘",
     "walkMinutes": 11,
-    "address": "オンタイム京都ロフト店",
-    "coordinates": "35.007785, 135.768895",
-    "lat": 35.007785,
-    "lng": 135.768895,
+    "address": "京都府京都市中京区河原町通三条下ル大黒町58番地 ミーナ京都4階～6階",
+    "coordinates": "35.008156, 135.768829",
+    "lat": 35.008156,
+    "lng": 135.768829,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E3%83%AD%E3%83%95%E3%83%88%20%E3%82%AA%E3%83%B3%E3%82%BF%E3%82%A4%E3%83%A0%E4%BA%AC%E9%83%BD%E3%83%AD%E3%83%95%E3%83%88%E5%BA%97",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3845,7 +4257,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：オンタイム京都ロフト店。"
+    "notes": "LOFT 日本全國連鎖門市，地址：オンタイム京都ロフト店。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=37",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-677",
@@ -3860,10 +4276,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 京都站 步行約 9 分鐘",
     "walkMinutes": 9,
-    "address": "JR線・近鉄線・地下鉄「京都駅」から徒歩5分",
-    "coordinates": "34.98249, 135.756608",
-    "lat": 34.98249,
-    "lng": 135.756608,
+    "address": "京都府京都市南区西九条鳥居口町1番地 イオンモールKYOTO Sakura館2階",
+    "coordinates": "34.982719, 135.754532",
+    "lat": 34.982719,
+    "lng": 135.754532,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%ABKYOTO%E3%83%AD%E3%83%95%E3%83%88%20JR%E7%B7%9A%E3%83%BB%E8%BF%91%E9%89%84%E7%B7%9A%E3%83%BB%E5%9C%B0%E4%B8%8B%E9%89%84%E3%80%8C%E4%BA%AC%E9%83%BD%E9%A7%85%E3%80%8D%E3%81%8B%E3%82%89%E5%BE%92%E6%AD%A95%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -3871,7 +4287,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：JR線・近鉄線・地下鉄「京都駅」から徒歩5分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：JR線・近鉄線・地下鉄「京都駅」から徒歩5分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=677",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-625",
@@ -3897,7 +4317,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：京都府京都市山科区竹鼻竹ノ街道町 91 ラクト山科ショッピングセンター4 階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：京都府京都市山科区竹鼻竹ノ街道町 91 ラクト山科ショッピングセンター4 階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-587",
@@ -3923,7 +4346,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県草津市西渋川1-23-1 エイスクエア南エリア アル・プラザ 草津2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県草津市西渋川1-23-1 エイスクエア南エリア アル・プラザ 草津2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-595",
@@ -3949,7 +4375,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県彦根市竹ヶ鼻町 43-1 ビバシティ彦根 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県彦根市竹ヶ鼻町 43-1 ビバシティ彦根 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-627",
@@ -3975,7 +4404,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県甲賀市水口町本綾野566番地1号 アル・プラザ水口 1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：滋賀県甲賀市水口町本綾野566番地1号 アル・プラザ水口 1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-425",
@@ -3990,7 +4422,7 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "近畿日本鉄道「生駒駅」より徒歩2分",
+    "address": "奈良県生駒市谷田1600 近鉄百貨店生駒店5階",
     "coordinates": "34.694037, 135.70056",
     "lat": 34.694037,
     "lng": 135.70056,
@@ -4001,7 +4433,8 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：近畿日本鉄道「生駒駅」より徒歩2分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：近畿日本鉄道「生駒駅」より徒歩2分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=425"
   },
   {
     "id": "shopping-loft-643",
@@ -4027,7 +4460,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：奈良県橿原市曲川町7-20-1。"
+    "notes": "LOFT 日本全國連鎖門市，地址：奈良県橿原市曲川町7-20-1。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-667",
@@ -4105,7 +4541,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市中央区心斎橋筋1-7-1 大丸心斎橋店 本館4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：大阪府大阪市中央区心斎橋筋1-7-1 大丸心斎橋店 本館4階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-165",
@@ -4131,7 +4570,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岡山県岡山市北区表町2-1-1 天満屋岡山本店 5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岡山県岡山市北区表町2-1-1 天満屋岡山本店 5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-553",
@@ -4157,7 +4599,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岡山県岡山市南区築港新町1-18-5 天満屋ハピータウン 岡南店1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岡山県岡山市南区築港新町1-18-5 天満屋ハピータウン 岡南店1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-429",
@@ -4183,7 +4628,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岡山県倉敷市寿町12-2 アリオ倉敷2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岡山県倉敷市寿町12-2 アリオ倉敷2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-397",
@@ -4209,7 +4657,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：岡山県津山市新魚町17 天満屋津山店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：岡山県津山市新魚町17 天満屋津山店2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-21",
@@ -4235,7 +4686,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：広島県広島市中区基町6-27 アクア広島センター街5階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：広島県広島市中区基町6-27 アクア広島センター街5階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-663",
@@ -4261,7 +4715,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：広島県広島市中区本通10-1本館7階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：広島県広島市中区本通10-1本館7階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-653",
@@ -4276,10 +4733,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "JR福塩線「道上駅」下車 徒歩25分",
-    "coordinates": "34.546135, 133.359519",
-    "lat": 34.546135,
-    "lng": 133.359519,
+    "address": "広島県福山市神辺町新道上二丁目10番26号 フジグラン神辺２階",
+    "coordinates": "34.545383, 133.358856",
+    "lat": 34.545383,
+    "lng": 133.358856,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E8%BE%BA%E3%83%AD%E3%83%95%E3%83%88%20JR%E7%A6%8F%E5%A1%A9%E7%B7%9A%E3%80%8C%E9%81%93%E4%B8%8A%E9%A7%85%E3%80%8D%E4%B8%8B%E8%BB%8A%20%E5%BE%92%E6%AD%A925%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4287,7 +4744,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：JR福塩線「道上駅」下車 徒歩25分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：JR福塩線「道上駅」下車 徒歩25分。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=653",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-351",
@@ -4313,7 +4774,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：広島県廿日市市下平良2-2-1 ゆめタウン廿日市2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：広島県廿日市市下平良2-2-1 ゆめタウン廿日市2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-171",
@@ -4339,7 +4803,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：広島県福山市元町1-1 天満屋福山店7階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：広島県福山市元町1-1 天満屋福山店7階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-393",
@@ -4365,7 +4832,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：広島県福山市入船町3-1-25 ハピータウンポートプラザ店2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：広島県福山市入船町3-1-25 ハピータウンポートプラザ店2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-591",
@@ -4391,7 +4861,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：鳥取県鳥取市今町2-151 丸由百貨店3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：鳥取県鳥取市今町2-151 丸由百貨店3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-169",
@@ -4417,7 +4890,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：鳥取県米子市西福原2-1-10 米子しんまち天満屋4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：鳥取県米子市西福原2-1-10 米子しんまち天満屋4階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-671",
@@ -4443,7 +4919,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：島根県出雲市大塚町650-1 東館2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：島根県出雲市大塚町650-1 東館2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-669",
@@ -4459,9 +4938,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "山口県山陽小野田市中川6丁目4番1号 本館1階",
-    "coordinates": "33.984388, 131.021702",
-    "lat": 33.984388,
-    "lng": 131.021702,
+    "coordinates": "33.985802, 131.170547",
+    "lat": 33.985802,
+    "lng": 131.170547,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%AE%E3%81%A0%E3%82%B5%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AD%E3%83%95%E3%83%88%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%B1%B1%E9%99%BD%E5%B0%8F%E9%87%8E%E7%94%B0%E5%B8%82%E4%B8%AD%E5%B7%9D6%E4%B8%81%E7%9B%AE4%E7%95%AA1%E5%8F%B7%20%E6%9C%AC%E9%A4%A81%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4469,7 +4948,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：山口県山陽小野田市中川6丁目4番1号 本館1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：山口県山陽小野田市中川6丁目4番1号 本館1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-665",
@@ -4495,7 +4977,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：山口県下関市伊倉新町三丁目1番1号ゆめシティ1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：山口県下関市伊倉新町三丁目1番1号ゆめシティ1階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-115",
@@ -4511,9 +4996,9 @@
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
     "address": "徳島県徳島市寺島本町西1-5 アミコ東館1階",
-    "coordinates": "34.09657, 134.493128",
-    "lat": 34.09657,
-    "lng": 134.493128,
+    "coordinates": "34.073792, 134.54892",
+    "lat": 34.073792,
+    "lng": 134.54892,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B3%B6%E3%83%AD%E3%83%95%E3%83%88%20%E5%BE%B3%E5%B3%B6%E7%9C%8C%E5%BE%B3%E5%B3%B6%E5%B8%82%E5%AF%BA%E5%B3%B6%E6%9C%AC%E7%94%BA%E8%A5%BF1-5%20%E3%82%A2%E3%83%9F%E3%82%B3%E6%9D%B1%E9%A4%A81%E9%9A%8E",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4521,7 +5006,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：徳島県徳島市寺島本町西1-5 アミコ東館1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：徳島県徳島市寺島本町西1-5 アミコ東館1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-435",
@@ -4547,7 +5035,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：徳島県板野郡藍住町奥野字東中須88-1 ゆめタウン徳島1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：徳島県板野郡藍住町奥野字東中須88-1 ゆめタウン徳島1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-155",
@@ -4562,10 +5053,10 @@
     "stationLine": "",
     "stationAccess": "鄰近 周邊生活圈 步行約 15 分鐘",
     "walkMinutes": 15,
-    "address": "伊予鉄道郡中線「古泉駅」より徒歩6分",
-    "coordinates": "33.790114, 132.717599",
-    "lat": 33.790114,
-    "lng": 132.717599,
+    "address": "愛媛県伊予郡松前町筒井850 エミフルMASAKI 1階",
+    "coordinates": "33.789639, 132.715591",
+    "lat": 33.789639,
+    "lng": 132.715591,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%B1%E3%83%AD%E3%83%95%E3%83%88%20%E4%BC%8A%E4%BA%88%E9%89%84%E9%81%93%E9%83%A1%E4%B8%AD%E7%B7%9A%E3%80%8C%E5%8F%A4%E6%B3%89%E9%A7%85%E3%80%8D%E3%82%88%E3%82%8A%E5%BE%92%E6%AD%A96%E5%88%86",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4573,7 +5064,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：伊予鉄道郡中線「古泉駅」より徒歩6分。"
+    "notes": "LOFT 日本全國連鎖門市，地址：伊予鉄道郡中線「古泉駅」より徒歩6分。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=155"
   },
   {
     "id": "shopping-loft-173",
@@ -4599,7 +5094,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：香川県高松市丸亀町7-16 丸亀町グリーン西館3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：香川県高松市丸亀町7-16 丸亀町グリーン西館3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-621",
@@ -4625,7 +5123,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活, 車站步行3分內",
-    "notes": "LOFT 日本全國連鎖門市，地址：香川県高松市浜ノ町1-20 高松オルネ北館2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：香川県高松市浜ノ町1-20 高松オルネ北館2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-29",
@@ -4651,7 +5152,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市中央区天神4-3-8 ミーナ天神4階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市中央区天神4-3-8 ミーナ天神4階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-545",
@@ -4677,7 +5181,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福岡県久留米市新合川１丁目２-１ ゆめタウン久留米２F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福岡県久留米市新合川１丁目２-１ ゆめタウン久留米２F。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-81",
@@ -4703,7 +5210,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福岡県北九州市小倉北区京町3-1-1 セントシティ6F。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福岡県北九州市小倉北区京町3-1-1 セントシティ6F。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-543",
@@ -4729,7 +5239,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市博多区那珂6丁目23-1号 ららぽーと福岡2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市博多区那珂6丁目23-1号 ららぽーと福岡2階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-661",
@@ -4755,7 +5268,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市中央区天神一丁目11番1号 ONE FUKUOKA BLDG.2階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：福岡県福岡市中央区天神一丁目11番1号 ONE FUKUOKA BLDG.2階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-153",
@@ -4796,10 +5312,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 大分縣主要車站 步行約 10 分鐘",
     "walkMinutes": 10,
-    "address": "トキハ別府店の情報はこちら",
-    "coordinates": "33.280509, 131.507389",
-    "lat": 33.280509,
-    "lng": 131.507389,
+    "address": "大分県別府市北浜2-9-1 トキハ別府店 東館2階",
+    "coordinates": "33.279552, 131.504898",
+    "lat": 33.279552,
+    "lng": 131.504898,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E3%83%AD%E3%83%95%E3%83%88%20%E3%83%88%E3%82%AD%E3%83%8F%E5%88%A5%E5%BA%9C%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4807,7 +5323,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：トキハ別府店の情報はこちら。"
+    "notes": "LOFT 日本全國連鎖門市，地址：トキハ別府店の情報はこちら。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=623",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-401",
@@ -4833,7 +5353,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：佐賀県佐賀市兵庫北5-14-1 ゆめタウン佐賀1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：佐賀県佐賀市兵庫北5-14-1 ゆめタウン佐賀1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-567",
@@ -4848,10 +5371,10 @@
     "stationLine": "JR / 地鐵",
     "stationAccess": "鄰近 長崎站 步行約 7 分鐘",
     "walkMinutes": 7,
-    "address": "ゆめタウン夢彩都の情報はこちら",
-    "coordinates": "32.746199, 129.872146",
-    "lat": 32.746199,
-    "lng": 129.872146,
+    "address": "長崎県長崎市元船町10番１号 ゆめタウン夢彩都１階",
+    "coordinates": "32.74733, 129.87117",
+    "lat": 32.74733,
+    "lng": 129.87117,
     "phone": "",
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E3%83%AD%E3%83%95%E3%83%88%20%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%A4%A2%E5%BD%A9%E9%83%BD%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89",
     "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -4859,7 +5382,11 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：ゆめタウン夢彩都の情報はこちら。"
+    "notes": "LOFT 日本全國連鎖門市，地址：ゆめタウン夢彩都の情報はこちら。",
+    "bookingUrl": "https://www.loft.co.jp/shop_list/detail.php?shop_id=567",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-431",
@@ -4885,7 +5412,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：熊本県熊本市南区田井島1-2-1 ゆめタウンはません3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：熊本県熊本市南区田井島1-2-1 ゆめタウンはません3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-459",
@@ -4911,7 +5441,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：熊本県菊池郡菊陽町光の森7丁目33-1 ゆめタウン光の森南館1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：熊本県菊池郡菊陽町光の森7丁目33-1 ゆめタウン光の森南館1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-501",
@@ -4963,7 +5496,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：鹿児島県鹿児島市呉服町6-5 マルヤガーデンズ3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：鹿児島県鹿児島市呉服町6-5 マルヤガーデンズ3階。",
+    "coordSource": "gsi_building",
+    "coordPrecision": "building",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-485",
@@ -4989,7 +5525,10 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：沖縄県豊見城市豊崎3-35 イーアス沖縄豊崎3階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：沖縄県豊見城市豊崎3-35 イーアス沖縄豊崎3階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   },
   {
     "id": "shopping-loft-493",
@@ -5015,6 +5554,9 @@
       "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
     ],
     "tags": "生活雜貨, 文具精品, 美妝生活",
-    "notes": "LOFT 日本全國連鎖門市，地址：沖縄県中頭郡北中城村字ライカム1番地 イオンモール沖縄ライカム1階。"
+    "notes": "LOFT 日本全國連鎖門市，地址：沖縄県中頭郡北中城村字ライカム1番地 イオンモール沖縄ライカム1階。",
+    "coordSource": "gsi_block",
+    "coordPrecision": "block",
+    "coordVerifiedAt": "2027-01-01"
   }
 ]

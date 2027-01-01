@@ -23,11 +23,10 @@ import {
   fetchWithRetry,
   formatSpotRecord,
   isValidJpCoord,
-  geocodeAddressViaGsi,
   runPool,
   detectPrefectureFromAddress
 } from './crawler_utils.js';
-import { calculateDistance } from '../core/geo.js';
+import { resolveVerifiedCoord } from '../core/geocoder.js';
 import { validateSpotsBatch } from '../core/validator.js';
 import { deduplicateSpots } from '../core/dedupe.js';
 
@@ -165,25 +164,17 @@ export async function crawlDormyInn(stationsList = [], { verbose = true } = {}) 
     if (!detail.address || CLOSED_OR_UPCOMING_REGEX.test(detail.name)) return null;
     if (detectPrefectureFromAddress(detail.bodyAddr) === '其他') return null;
 
-    let lat = detail.embedLat;
-    let lng = detail.embedLng;
-    const gsiCoord = await geocodeAddressViaGsi(detail.bodyAddr);
-
-    if (isValidJpCoord(lat, lng) && gsiCoord) {
-      const diffM = calculateDistance(lat, lng, gsiCoord.lat, gsiCoord.lng);
-      if (diffM > 500) {
-        lat = gsiCoord.lat;
-        lng = gsiCoord.lng;
-        gsiFallbackCount += 1;
-      }
-    } else if (!isValidJpCoord(lat, lng) && gsiCoord) {
-      lat = gsiCoord.lat;
-      lng = gsiCoord.lng;
-      gsiFallbackCount += 1;
-    }
-
-    if (!isValidJpCoord(lat, lng)) return null;
-    return { slug, detail, pageUrl, lat, lng, gsiCoord };
+    // 嚴格禁止將 Google Maps iframe `!2d!3d`（系統性西偏 150-243m）當成真實地標座標
+    const verified = await resolveVerifiedCoord({
+      address: detail.bodyAddr,
+      name: detail.name,
+      isIframeEmbed: true,
+      minPrecision: 'block'
+    });
+    if (!verified || !isValidJpCoord(verified.lat, verified.lng)) return null;
+    const { lat, lng, coordSource, coordPrecision } = verified;
+    gsiFallbackCount += 1;
+    return { slug, detail, pageUrl, lat, lng, coordSource, coordPrecision, gsiCoord: verified };
   });
 
   const candidates = resolved.filter(Boolean);
@@ -199,7 +190,7 @@ export async function crawlDormyInn(stationsList = [], { verbose = true } = {}) 
     const distinctAddrs = new Set(group.map((x) => x.detail.address));
     if (distinctAddrs.size < 2) continue;
     for (const item of group) {
-      if (item.gsiCoord && calculateDistance(item.lat, item.lng, item.gsiCoord.lat, item.gsiCoord.lng) > 50) {
+      if (item.gsiCoord) {
         item.lat = item.gsiCoord.lat;
         item.lng = item.gsiCoord.lng;
         gsiFallbackCount += 1;

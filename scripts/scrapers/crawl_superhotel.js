@@ -226,7 +226,7 @@ export async function crawlSuperHotel(stationsList = [], { verbose = true } = {}
     let lng = detail.lng;
     if (isValidJpCoord(lat, lng) && gsiCoord) {
       const diffM = calculateDistance(lat, lng, gsiCoord.lat, gsiCoord.lng);
-      if (diffM > 600) {
+      if (diffM > 150) {
         lat = gsiCoord.lat;
         lng = gsiCoord.lng;
         gsiFallbackCount += 1;
