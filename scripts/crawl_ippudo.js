@@ -97,7 +97,7 @@ export async function crawlAllIppudoStores(stationsList = []) {
 
           const lat = doc.yextDisplayCoordinate?.latitude || doc.geocodedCoordinate?.latitude;
           const lng = doc.yextDisplayCoordinate?.longitude || doc.geocodedCoordinate?.longitude;
-          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+          if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146.5) return;
 
           // 車站匹配
           let nearestStation = `${prefecture}主要車站`;
@@ -137,8 +137,8 @@ export async function crawlAllIppudoStores(stationsList = []) {
             phone: doc.mainPhone || '',
             bookingUrl: storeUrl,
             googleMapUrl: `https://maps.google.com/?q=${lat},${lng}`,
-            imageUrl: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80',
-            images: ['https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80'],
+            imageUrl: '',
+            images: [],
             tags: tags.join(', '),
             notes: '博多豚骨拉麵名門【一風堂】，以極致絲滑的白丸元味與香濃赤丸新味享譽國際。'
           });

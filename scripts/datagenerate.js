@@ -184,9 +184,10 @@ function normalizeSpot(row, fallbackCategory = '飯店') {
     phone: row.Phone || row.phone || '',
     openingHours: rawHours,
     googlePlaceId: String(row.GooglePlaceId || row.googlePlaceId || '').trim(),
-    bookingUrl: row.BookingUrl || row.bookingUrl || '',
+    bookingUrl: /^https?:\/\//i.test(String(row.BookingUrl || row.bookingUrl || '').trim()) ? String(row.BookingUrl || row.bookingUrl || '').trim() : '',
     googleMapUrl: (() => {
-      const existing = row.GoogleMapUrl || row.googleMapUrl || '';
+      const existingRaw = String(row.GoogleMapUrl || row.googleMapUrl || '').trim();
+      const existing = /^https?:\/\//i.test(existingRaw) ? existingRaw : '';
       const nameStr = (row.NameJa || row.nameJa || row.Name || row.name || '').trim();
       const addrStr = address.replace(/〒?\s*\d{3}[-－]?\d{4}\s*/g, '');
       const isLegacyCoordUrl = /^https?:\/\/(www\.)?google\.com\/maps\/search\/\?api=1&query=[0-9.-]+,[0-9.-]+$/i.test(existing);

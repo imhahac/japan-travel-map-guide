@@ -120,8 +120,8 @@ export async function crawlDonkiStores(stationsList = []) {
       phone: s.tel,
       bookingUrl,
       googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('ドン・キホーテ ' + s.name)}`,
-      imageUrl: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80',
-      images: ['https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80'],
+      imageUrl: '',
+      images: [],
       tags: tags.join(', '),
       notes: `營業時間: ${s.hours}。日本大型綜合折扣連鎖量販店，提供免稅與各類美妝、電器、伴手禮。`
     });

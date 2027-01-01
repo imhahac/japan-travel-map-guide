@@ -4,7 +4,28 @@
 
 ---
 
-## [v0.5.0] - 2027-01-01（最新：Policy A+ 零第三方圖片熱連結＋再修 43 筆零星 `<=4` 位小數偏移＋擴充 Google Sheet 同步目標）
+## [v0.5.0] - 2027-01-01（最新：3 角度深度審查全面修復 — 資安／深色模式無障礙／離線包／地理編碼／CI 防漏報）
+
+### Security & CI/CD
+- **[sync_to_sheet.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/sync_to_sheet.yml)**：移除可覆蓋 `GAS_WEBHOOK_URL` 造成 `WEBHOOK_SECRET` 外洩的 `inputs.gas_webhook_url` 輸入、加上 `permissions: contents: read`、嚴格白名單驗證 `https://script.google.com/macros/s/*` 並於同步前執行 `audit_coords.js --strict`。
+- **[audit_coords.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/audit_coords.yml)**：改以 `env:` 傳遞 `SAMPLE` 防 shell 注入，並加上 `set -euo pipefail` 修復 `| tee` 吞掉失敗退出碼導致警報 Issue 永不觸發的 Bug。
+- **[ci_test.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/ci_test.yml) / [deploy.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/deploy.yml)**：新增 `permissions: contents: read`、`env:` 傳遞 PR 分支名、並於部署前接入 `audit_coords.js --strict`。
+- **[gas/Code.gs](file:///workspaces/japan-travel-map-guide/gas/Code.gs)**：加固 `addQueue` SSRF 過濾（阻擋 `user:pass@`、尾點、`*.localhost`、CGNAT `100.64/10`、長度 > 2048）與 `markQueueDone` 空表防護；**[workers/apa-crawler/src/index.js](file:///workspaces/japan-travel-map-guide/workers/apa-crawler/src/index.js)** 移除殘留 Unsplash 並補齊 GSI 驗證。
+- **API / MCP 防護**：[travelApiCore.js](file:///workspaces/japan-travel-map-guide/src/utils/core/travelApiCore.js) 對 `bookingUrl` 套用 `sanitizeHttpUrl`；[workers/travel-api/src/index.js](file:///workspaces/japan-travel-map-guide/workers/travel-api/src/index.js) 與 [mcp_server.js](file:///workspaces/japan-travel-map-guide/scripts/mcp_server.js) 防護 `arguments: null` 與非字串 `rpc.method`。
+
+### Fixed (Frontend, Dark Mode, Offline Packs & Importer)
+- **深色模式隱形文字修復**：[LegalInfoModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/LegalInfoModal.jsx) 與 [OfflinePackModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/OfflinePackModal.jsx) 改用真實 CSS tokens（`--bg-card` / `--text-main` / `--text-muted` / `--bg-soft` / `--border`），補齊 **≥44×44px** 觸控目標與 WCAG AA 對比度、修正 `try/catch` 錯誤提示；[SidebarBanners.jsx](file:///workspaces/japan-travel-map-guide/src/components/SidebarBanners.jsx) 與 [SpotInspector.jsx](file:///workspaces/japan-travel-map-guide/src/components/SpotInspector.jsx) 徽章改為 CSS 變數亮暗雙主題。
+- **離線資料包與 Service Worker 修復**：[offlinePacks.js](file:///workspaces/japan-travel-map-guide/src/utils/offlinePacks.js) 修正不存在的 `kyushu.json` / `okinawa.json` → `kyushu_okinawa.json` 並補上 `kanto_other.json`，新增 JSON `Content-Type` 防污染與失敗回滾；[public/sw.js](file:///workspaces/japan-travel-map-guide/public/sw.js) 將 `japan-map-offline-packs-v1` 加入 `VALID_CACHES` 防止部署時清空離線包。
+- **[App.jsx](file:///workspaces/japan-travel-map-guide/src/App.jsx)**：修復 `onRemoveCompareHotel` 在 `setState` updater 內呼叫另一個 `setState`（鐵律 #18），並將 `isOfflinePackModalOpen` / `isLegalInfoModalOpen` 納入全域 `Escape` 防護。
+- **[externalImport.js](file:///workspaces/japan-travel-map-guide/src/utils/externalImport.js) / [CollectionsModal.jsx](file:///workspaces/japan-travel-map-guide/src/components/CollectionsModal.jsx) / [useCollectionsState.js](file:///workspaces/japan-travel-map-guide/src/hooks/useCollectionsState.js)**：限制 200KB / 500 筆與 Google Maps 網域白名單、防護 `null` JSON 元素與隨機 ID 衝突、保留 `referenceUrl` 與筆記、`handleImportJson` 回傳 `{ ok }` 防止失敗顯示假成功、修正重新命名 `Escape` 關閉整個視窗。
+- **[spotInsights.js](file:///workspaces/japan-travel-map-guide/src/utils/spotInsights.js)**：對齊 `features.js` 30 分鐘打烊門檻、支援平日/假日分段與 `翌` 跨夜時間、補齊 `extractDiningNuanceTags` 否定詞防護（`予約不要`、`お通しなし`、`分煙` 等），且排除 `isCustom` 地點誤標建物級徽章。
+
+### Fixed (Geocoder, Validator, Scrapers & Seeds)
+- **[geocoder.js](file:///workspaces/japan-travel-map-guide/scripts/core/geocoder.js)**：修復 `extractPrefAndMuni` 無法解析內含 `都/府/道/県` 市名（影響 **1,161 筆**如 `京都市`、`宇都宮市`、`府中市`、`甲府市`）與雙市名（**113 筆**如 `四日市市`、`野々市市`）；保留片假名長音 `ー`；修復 `西入る` 多餘 `る`；補強 `classifyGsiPrecision`、`isGarbageAddress` 與 `geocodeOsmPhoton` 名稱比對。
+- **[validator.js](file:///workspaces/japan-travel-map-guide/scripts/core/validator.js)**：修復 `kanjiNumToAscii` 十位數錯誤（`二十`→`20`、`三十`→`30`）與繁簡混合重複都道府縣正則；清除種子資料中 **6 筆**真實重複字首（`沖繩縣沖縄県` ×5、`福岡県県` ×1）。
+- **[sync_to_sheet.js](file:///workspaces/japan-travel-map-guide/scripts/sync_to_sheet.js) / [crawler_utils.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawler_utils.js) / 爬蟲群**：同步時清除 `imageUrl`/`images` 並執行 `validateSpotsBatch` 過濾、轉傳 `coordSource`/`coordPrecision`、修復 `crawl_ichiran.js` `(0,0)` 防護、`crawl_url.js` `schemaData.image` 陣列檢查、移除 `crawler_utils.js`/`crawl_ippudo.js`/`crawl_donki.js` 殘留 Unsplash、補齊 `crawl_dormyinn.js` Unicode 破折號電話正則。
+
+## [v0.5.0] - 2027-01-01（Policy A+ 零第三方圖片熱連結＋再修 43 筆零星 `<=4` 位小數偏移＋擴充 Google Sheet 同步目標）
 
 ### Compliance & Data Accuracy
 - **Policy A+ 圖片合規（零第三方 CDN 熱連結）**：[scripts/datagenerate.js](file:///workspaces/japan-travel-map-guide/scripts/datagenerate.js) 移除全部 `5,285` 筆未授權第三方 CDN 圖片熱連結（`award-cdn.tabelog.com`、`toyoko-inn.imagewave.pictures`、`prod-pics.guide.michelin.com`、`www.superhotel.co.jp`、`dormy-hotels.com`、`imagedelivery.net`），全站改採精緻品牌色向量卡片呈現（保留 `bookingUrl` 直達官網）；[scripts/audit_coords.js](file:///workspaces/japan-travel-map-guide/scripts/audit_coords.js) 硬閘門升級為 `hotlinkCount === 0`。

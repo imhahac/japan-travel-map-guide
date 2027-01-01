@@ -20,7 +20,10 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose?.();
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose?.();
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -38,7 +41,7 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
       setMeta(loadOfflinePackMeta());
       onNotify?.(`已離線快取完成（${formatBytes(info.bytes)}）`);
     } catch (err) {
-      onNotify?.(`離線快取失敗：${err.message}`);
+      onNotify?.(`離線快取失敗：${err?.message || '請確認網路連線'}`);
     } finally {
       setBusyId('');
     }
@@ -50,6 +53,8 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
       await removeOfflinePack(packId);
       setMeta(loadOfflinePackMeta());
       onNotify?.('已移除該區域離線快取');
+    } catch (err) {
+      onNotify?.(`移除快取失敗：${err?.message || '請稍後再試'}`);
     } finally {
       setBusyId('');
     }
@@ -61,6 +66,8 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
       await clearAllOfflinePacks();
       setMeta({});
       onNotify?.('已清除全部離線資料包');
+    } catch (err) {
+      onNotify?.(`清除快取失敗：${err?.message || '請稍後再試'}`);
     } finally {
       setBusyId('');
     }
@@ -78,29 +85,36 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
         ref={cardRef}
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'var(--bg-surface, #fff)',
-          color: 'var(--text-primary, #0f172a)',
+          background: 'var(--bg-card)',
+          color: 'var(--text-main)',
+          border: '1px solid var(--border)',
           borderRadius: '18px',
           maxWidth: '520px',
           width: '92vw',
           maxHeight: '85vh',
           overflowY: 'auto',
           padding: '20px',
-          boxShadow: '0 24px 64px rgba(15, 23, 42, 0.28)'
+          boxShadow: '0 24px 64px rgba(15, 23, 42, 0.32)'
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', gap: '8px' }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3 style={{ margin: 0, fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-main)' }}>
               <HardDriveDownload size={18} />
               <span>離線資料包管理</span>
             </h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--text-secondary, #475569)' }}>
+            <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               出發前在 Wi-Fi 下快取目的地分片，地下鐵無訊號也能秒查店家
             </p>
           </div>
-          <button type="button" className="inspector-close-btn" onClick={onClose} aria-label="關閉離線資料包管理">
-            <X size={16} />
+          <button
+            type="button"
+            className="inspector-close-btn"
+            onClick={onClose}
+            aria-label="關閉離線資料包管理"
+            style={{ minWidth: '44px', minHeight: '44px', justifyContent: 'center', flexShrink: 0 }}
+          >
+            <X size={18} />
           </button>
         </div>
 
@@ -112,14 +126,23 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
 
         {supported && (
           <>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', padding: '8px 12px', borderRadius: '10px', background: 'var(--bg-subtle, #f1f5f9)', fontSize: '0.82rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', padding: '8px 12px', borderRadius: '10px', background: 'var(--bg-soft)', border: '1px solid var(--border)', fontSize: '0.82rem', color: 'var(--text-main)' }}>
               <span>已快取總容量：<strong>{formatBytes(totalBytes)}</strong></span>
               {totalBytes > 0 && (
                 <button
                   type="button"
                   disabled={Boolean(busyId)}
                   onClick={handleClearAll}
-                  style={{ border: 'none', background: 'transparent', color: '#dc2626', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
+                  style={{
+                    minHeight: '44px',
+                    padding: '0 10px',
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'var(--danger-text, #b91c1c)',
+                    cursor: 'pointer',
+                    fontSize: '0.82rem',
+                    fontWeight: 700
+                  }}
                 >
                   全部清除
                 </button>
@@ -140,17 +163,18 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
                       gap: '10px',
                       padding: '10px 12px',
                       borderRadius: '12px',
-                      border: '1px solid var(--border-color, #e2e8f0)'
+                      background: 'var(--bg-soft)',
+                      border: '1px solid var(--border)'
                     }}
                   >
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
                         <span>{pack.label}</span>
-                        {info && <CheckCircle2 size={14} color="#059669" />}
+                        {info && <CheckCircle2 size={14} color="#059669" aria-label="已快取" />}
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary, #64748b)' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                         {info
-                          ? `${formatBytes(info.bytes)}・更新 ${info.cachedAt.slice(0, 10)}`
+                          ? `${formatBytes(info.bytes)}・更新 ${String(info.cachedAt).slice(0, 10)}`
                           : pack.desc}
                       </div>
                     </div>
@@ -161,13 +185,13 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
                         disabled={Boolean(busyId)}
                         onClick={() => handleDownload(pack.id)}
                         style={{
-                          minHeight: '36px',
-                          padding: '0 10px',
+                          minHeight: '44px',
+                          padding: '0 12px',
                           borderRadius: '8px',
-                          border: '1px solid #0284c7',
-                          background: info ? 'transparent' : '#0284c7',
-                          color: info ? '#0284c7' : '#fff',
-                          fontSize: '0.78rem',
+                          border: '1px solid var(--primary-text, #0369a1)',
+                          background: info ? 'transparent' : '#0369a1',
+                          color: info ? 'var(--primary-text, #0369a1)' : '#ffffff',
+                          fontSize: '0.8rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -175,7 +199,7 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
                           gap: '4px'
                         }}
                       >
-                        <Download size={13} />
+                        <Download size={14} />
                         <span>{isBusy ? '下載中…' : info ? '更新' : '快取'}</span>
                       </button>
                       {info && (
@@ -185,19 +209,19 @@ export default function OfflinePackModal({ isOpen, onClose, onNotify }) {
                           onClick={() => handleRemove(pack.id)}
                           aria-label={`移除 ${pack.label} 離線快取`}
                           style={{
-                            minHeight: '36px',
-                            minWidth: '36px',
+                            minHeight: '44px',
+                            minWidth: '44px',
                             borderRadius: '8px',
-                            border: '1px solid #cbd5e1',
+                            border: '1px solid var(--border)',
                             background: 'transparent',
-                            color: '#64748b',
+                            color: 'var(--text-muted)',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
                             justifyContent: 'center'
                           }}
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={15} />
                         </button>
                       )}
                     </div>

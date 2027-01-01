@@ -41,7 +41,8 @@ const META = fs.existsSync(META_PATH)
 
 const SPOTS_BY_ID = new Map(SPOTS.map((s) => [s.id, s]));
 
-function handleToolCall(name, args = {}) {
+function handleToolCall(name, rawArgs = {}) {
+  const args = rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs) ? rawArgs : {};
   switch (name) {
     case 'search_japan_spots':
       return searchSpotsCore(SPOTS, { ...args, limit: Math.min(20, Number(args.limit) || 15) }, { stations: STATIONS });

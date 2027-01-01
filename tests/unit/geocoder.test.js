@@ -39,12 +39,30 @@ describe('unified geocoder safeguards (AGENTS.md rules #1-#5)', () => {
     expect(extractPrefAndMuni('東京都新宿区西新宿1-6-1')).toEqual({ pref: '東京都', muni: '新宿区' });
   });
 
+  it('handles cities containing 都/府/道/県, double-市 names, katakana ー, and mixed duplicate prefs', () => {
+    expect(extractPrefAndMuni('東京都府中市宮町1-1')).toEqual({ pref: '東京都', muni: '府中市' });
+    expect(extractPrefAndMuni('京都府京都市中京区中之町538')).toEqual({ pref: '京都府', muni: '京都市中京区' });
+    expect(extractPrefAndMuni('栃木県宇都宮市今泉町237')).toEqual({ pref: '栃木県', muni: '宇都宮市' });
+    expect(extractPrefAndMuni('三重県四日市市安島1-3-31')).toEqual({ pref: '三重県', muni: '四日市市' });
+    expect(extractPrefAndMuni('石川県野々市市御経塚2-91')).toEqual({ pref: '石川県', muni: '野々市市' });
+    expect(matchesAdminArea('東京都府中市宮町1-1', '東京都八王子市旭町1-1')).toBe(false);
+    expect(matchesAdminArea('京都府京都市中京区中之町538', '京都府宇治市宇治蓮華')).toBe(false);
+    expect(buildGsiQuery('京都府京都市中京区河原町通三条下ル ミーナ京都')).toContain('ミーナ京都');
+    expect(sanitizeAddressText('沖繩縣沖縄県那覇市久茂地２丁目２１−１４')).toBe('沖繩縣那覇市久茂地２丁目２１−１４');
+    expect(sanitizeAddressText('福岡県県福岡市中央区六本松4-2-6')).toBe('福岡県福岡市中央区六本松4-2-6');
+    expect(classifyGsiPrecision('京都府京都市下京区東塩小路町')).not.toBe('city');
+    expect(classifyGsiPrecision('東京都千代田区丸の内一丁目9')).toBe('block');
+    expect(isGarbageAddress('東京都渋谷区神南1-23-10 ※臨時休業中 キャンペーン実施中')).toBe(true);
+    expect(isGarbageAddress('大阪府大阪市中央区 イベント2026年1月')).toBe(true);
+  });
+
   it('classifies GSI match precision accurately and rejects city/pref centroids', () => {
     expect(classifyGsiPrecision('東京都新宿区西新宿一丁目６番１号')).toBe('building');
     expect(classifyGsiPrecision('東京都中央区銀座四丁目４番１号')).toBe('building');
     expect(classifyGsiPrecision('京都府京都市下京区材木町４９１番地')).toBe('block');
     expect(classifyGsiPrecision('東京都江東区有明二丁目１番')).toBe('block');
-    expect(classifyGsiPrecision('東京都渋谷区宇田川町')).toBe('city');
+    expect(classifyGsiPrecision('東京都渋谷区宇田川町')).toBe('town');
+    expect(isAcceptablePrecision('town', 'block')).toBe(false);
     expect(classifyGsiPrecision('京都府京都市中京区')).toBe('city');
     expect(classifyGsiPrecision('東京都')).toBe('pref');
     expect(isAcceptablePrecision('city', 'block')).toBe(false);

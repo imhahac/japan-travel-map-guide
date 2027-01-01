@@ -33,13 +33,16 @@ const PREFECTURE_REGEX = /(北海道|東京都|大阪府|京都府|青森[縣県
  */
 async function geocodeAddressWithGSI(address) {
   try {
-    const clean = address
-      .replace(/^〒\d{3}-\d{4}\s*/, '')
+    const clean = String(address || '')
+      .replace(/^日本\s*[、,]\s*/g, '')
+      .replace(/^〒\s*\d{3}[-－]?\d{4}\s*/g, '')
       .replace(/（.*?）|\(.*?\)|〈.*?〉/g, '')
       .replace(/\s+/g, '')
       .trim();
 
     if (!clean || clean.length < 3) return null;
+    const prefMatch = clean.match(/^(北海道|東京都|大阪府|京都府|.{2,3}[県府])/);
+    const expectedPref = prefMatch ? prefMatch[1] : '';
 
     const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(clean)}`;
     const res = await fetch(url, {
@@ -48,9 +51,18 @@ async function geocodeAddressWithGSI(address) {
     });
     if (!res.ok) return null;
     const list = await res.json();
-    if (list && list.length > 0 && list[0].geometry?.coordinates) {
-      const [lng, lat] = list[0].geometry.coordinates;
-      return { lat: parseFloat(lat), lng: parseFloat(lng) };
+    if (!Array.isArray(list) || list.length === 0) return null;
+    const hit = list[0];
+    const title = String(hit?.properties?.title || '').trim();
+    if (expectedPref && !title.startsWith(expectedPref)) return null;
+    if (/(?:市|区|町|村|都|道|府|県)$/.test(title) && !/[0-9０-９]/.test(title)) return null;
+    const coords = hit?.geometry?.coordinates;
+    if (Array.isArray(coords) && coords.length >= 2) {
+      const lng = parseFloat(coords[0]);
+      const lat = parseFloat(coords[1]);
+      if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146.5) {
+        return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+      }
     }
   } catch {
     // 忽略逾時
@@ -195,7 +207,7 @@ async function crawlApaHotels(targetRegionSlug = '', maxGeocodeRequests = 35, of
           phone: '',
           bookingUrl: 'https://www.apahotel.com/hotel/',
           googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
-          imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+          imageUrl: '',
           tags: tags.join(', '),
           notes: `APA Hotel 官方 No. ${no}。新都市型商務連鎖飯店，具備自動 Check-in、優良車站生活圈。`
         });

@@ -122,8 +122,11 @@ export function useCollectionsState(showToast, onMergeTaxReceipts = null) {
       } else {
         showToast?.(`成功匯入並合併 ${importedGroupCount} 個口袋名單分組`);
       }
+      return { ok: true, importedGroupCount };
     } catch (err) {
-      showToast?.(`匯入失敗：${err.message || 'JSON 格式錯誤'}`);
+      const message = err?.message || 'JSON 格式錯誤';
+      showToast?.(`匯入失敗：${message}`);
+      return { ok: false, error: message };
     }
   }, [showToast, onMergeTaxReceipts]);
 

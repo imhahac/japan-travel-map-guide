@@ -314,20 +314,9 @@ export default function SidebarBanners({
             const badges = getStationTransitBadges(selectedStation.name);
             if (!badges.length) return null;
             return (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginTop: '0.12rem' }} aria-label="特快列車與周遊券提示">
+              <div className="transit-badge-row" aria-label="特快列車與周遊券提示">
                 {badges.map((badge) => (
-                  <span
-                    key={badge}
-                    style={{
-                      fontSize: '0.66rem',
-                      fontWeight: 600,
-                      padding: '1px 7px',
-                      borderRadius: '999px',
-                      background: 'rgba(14, 165, 233, 0.14)',
-                      color: '#0369a1',
-                      border: '1px solid rgba(14, 165, 233, 0.3)'
-                    }}
-                  >
+                  <span key={badge} className="transit-badge-chip">
                     {badge}
                   </span>
                 ))}

@@ -68,50 +68,6 @@ export async function fetchWithRetry(url, options = {}, maxRetries = 3, timeoutM
   throw new Error(`Failed to fetch ${url} after ${maxRetries} attempts`);
 }
 
-const BRAND_IMAGE_MAP = {
-  'すき家': 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
-  '松屋': 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
-  '吉野家': 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
-  '壽司郎': 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-  '藏壽司': 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-  'はま寿司': 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-  'やよい軒': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
-  '大戶屋': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
-  '客美多咖啡': 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
-  'Bic Camera': 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80',
-  'Shake Shack': 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
-  '薩莉亞': 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80',
-  '六厘舎': 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
-  '舎鈴': 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80',
-  'しゃぶ葉': 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80',
-  'Wendy\'s First Kitchen': 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
-  'ねぎし': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
-  'UNIQLO': 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80',
-  '無印良品': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
-  '3COINS': 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
-  'LOFT': 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
-  'DAISO': 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80',
-  '藍瓶咖啡': 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
-  '天丼てんや': 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
-  'なか卯': 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
-  'はなまるうどん': 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80',
-  '丸亀製麺': 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80',
-  '多慶屋': 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80',
-  '大國藥妝': 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80',
-  '札幌藥妝': 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80',
-  '三井 Outlet Park': 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80',
-  'LaLaport': 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80',
-  'AEON 永旺夢樂城': 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80',
-  '沖繩 PARCO CITY': 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80',
-  '沖繩 ASHIBINAA': 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80',
-  'ABC-MART GRAND STAGE': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
-  'Super Sports Xebio': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
-  '鬼塚虎': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
-  'Alpen': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
-  'Super Hotel': 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
-  'Dormy Inn': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80',
-  '御宿野乃': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80'
-};
 
 export function isValidJpCoord(lat, lng) {
   return (
@@ -192,7 +148,8 @@ export function formatSpotRecord(raw, stationsList = []) {
   if (raw.hasWifi && !tags.includes('提供Wi-Fi')) tags.push('提供Wi-Fi');
   if (raw.hasPower && !tags.includes('提供充電插座')) tags.push('提供充電插座');
 
-  const imageUrl = raw.imageUrl || BRAND_IMAGE_MAP[raw.brand] || 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80';
+  // Policy A+: 不再寫入預設 Unsplash 通用假示意圖
+  const imageUrl = '';
 
   const cleanId = raw.id.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
 
@@ -213,6 +170,9 @@ export function formatSpotRecord(raw, stationsList = []) {
     coordinates: `${lat}, ${lng}`,
     lat,
     lng,
+    ...(raw.coordSource ? { coordSource: raw.coordSource } : {}),
+    ...(raw.coordPrecision ? { coordPrecision: raw.coordPrecision } : {}),
+    ...(raw.coordVerifiedAt ? { coordVerifiedAt: raw.coordVerifiedAt } : {}),
     phone: raw.phone || '',
     openingHours,
     googlePlaceId: String(raw.googlePlaceId || '').trim(),
@@ -226,7 +186,7 @@ export function formatSpotRecord(raw, stationsList = []) {
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q.replace(/[\u3000\s]+/g, ' ').trim())}`;
     })(),
     imageUrl,
-    images: [imageUrl],
+    images: [],
     tags: tags.join(', '),
     notes
   };

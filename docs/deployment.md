@@ -27,7 +27,7 @@
   - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `cloudflare/wrangler-action@v4` 部署，套用 `public/_headers`）
   - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
   - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
-- **資料規模**：**`31,601` 筆**日本全國精準地標（飯店 `921`、購物藥妝 `7,942`、在地美食 `12,115`、米其林餐廳 `1,068`、Tabelog 名店 `4,482`、便利商店 `5,073`；Policy A+ 零第三方圖片熱連結、`<=4` 位小數僅剩 `19` 筆）、**`998` 座**權威物理車站（`seed_hotel` 退回數 `0`）、**`33` 座台灣直飛機場**，切分為 **8 區按需分片 JSON ＋ `789` 格 `api_grid`（最大 `376.6 KB`）**
+- **安全與品質閘門**：全工作流採最小權限 `permissions: contents: read`、`sync_to_sheet.yml` 僅讀 Secret 並阻斷任意 Webhook、`audit_coords.yml` 以 `set -euo pipefail` 確保偏移自動開 Issue 警報；部署與同步前強制通過 `oxlint`、`audit_coords.js --strict`、`npm test` 與 Playwright E2E。
 
 ---
 

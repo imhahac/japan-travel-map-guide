@@ -30,6 +30,7 @@ const PREF_ZH_TO_JA = [
 ];
 
 const GARBAGE_ADDR_REGEX = /(POP\s*UP|ポップアップ|イベント|【予告】|の情報はこちら|改札より|徒歩\s*\d+\s*分|下車|直結\(|無料シャトル|駅」?(?:より|から|東口|西口|南口|北口|直結)|※臨時|キャンペーン)/i;
+const HARD_GARBAGE_ADDR_REGEX = /(POP\s*UP\s*STORE|【予告】|の情報はこちら|※臨時休業|キャンペーン実施中)/i;
 
 const KYOTO_STREET_REGEX = /京都府京都市.*?(通|通り).*(上ル|上る|下ル|下る|東入|西入)/;
 
@@ -75,11 +76,18 @@ export function sanitizeAddressText(raw = '') {
     .replace(/\s+日本$/g, '')
     .trim();
 
-  // 清除重複都道府縣字首（例：北海道北海道）
+  // 清除重複都道府縣字首（含繁簡混用：沖繩縣沖縄県、北海道北海道、福岡県県）
+  const normalizedPref = normalizeJpPrefToken(out);
   for (const p of JP_PREFECTURES) {
-    const dupRe = new RegExp(`(〒\\d{3}-\\d{4}\\s+)?(${p})\\s*\\2`);
-    if (dupRe.test(out)) out = out.replace(dupRe, '$1$2');
+    const dupNormRe = new RegExp(`^(〒\\d{3}-\\d{4}\\s+)?(${p})\\s*\\2`);
+    if (dupNormRe.test(normalizedPref)) {
+      const m = out.match(/^(〒\d{3}-\d{4}\s+)?(\S{2,4}?[都道府県縣])\s*(\S{2,4}?[都道府県縣])/);
+      if (m && normalizeJpPrefToken(m[2]) === p && normalizeJpPrefToken(m[3]) === p) {
+        out = `${m[1] || ''}${m[2]}${out.slice(m[0].length)}`;
+      }
+    }
   }
+  out = out.replace(/([都道府県縣])\1+/g, '$1');
   return out;
 }
 
@@ -89,12 +97,12 @@ export function sanitizeAddressText(raw = '') {
 export function isGarbageAddress(raw = '') {
   const s = stripHtmlAndEntities(raw);
   if (!s) return true;
-  // 含「の情報はこちら」或「POP UP STORE」或「【予告】」一律視為髒地址
-  if (/の情報はこちら|POP\s*UP\s*STORE|【予告】/i.test(s)) return true;
-  // 若已具備完整日本都道府縣＋番地門牌（例：京都府京都市下京区東塩小路町927 JR京都駅西口直結），視為合法地址
+  if (HARD_GARBAGE_ADDR_REGEX.test(s)) return true;
+  // 若已具備完整日本都道府縣＋番地門牌（排除純日期如 2026年1月），視為合法地址
   const hasRealPref = JP_PREFECTURES.some((p) => s.includes(p));
-  const hasNumber = /[0-9０-９]/.test(s);
-  if (hasRealPref && hasNumber) return false;
+  const withoutDates = s.replace(/\d{4}年\d{1,2}月(?:\d{1,2}日)?/g, '');
+  const hasStreetNumber = /[0-9０-９]+[丁目番地号\-－−‐ー][0-9０-９]|[0-9０-９]+(?:丁目|番地?|号)|[町丁目][0-9０-９]+/.test(withoutDates);
+  if (hasRealPref && hasStreetNumber) return false;
   if (GARBAGE_ADDR_REGEX.test(s)) return true;
   return false;
 }
@@ -110,10 +118,11 @@ export function buildGsiQuery(rawAddress = '') {
     .replace(/\([^)]*\)/g, '')
     .trim();
 
-  // 統一全形數字與減號
+  // 統一全形數字與連字號（保留片假名長音符號「ー」，避免把 ミーナ京都 破壞成 ミ-ナ京都）
   q = q
     .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
-    .replace(/[−‐ー–—－]/g, '-')
+    .replace(/[−‐–—－]/g, '-')
+    .replace(/(?<=\d)ー(?=\d)|(?<=\d)ー|ー(?=\d)/g, '-')
     .replace(/(\d+)[Ff階]\b.*$/g, '')
     .replace(/(?:B\d+F?|\d+階|[一二三四五六七八九十]+階).*$/i, '')
     .trim();
@@ -154,11 +163,16 @@ export function normalizeJpPrefToken(str = '') {
 export function extractPrefAndMuni(raw = '') {
   const s = normalizeJpPrefToken(sanitizeAddressText(raw)).replace(/^〒\d{3}-\d{4}\s*/g, '').replace(/\s+/g, '');
   const pref = JP_PREFECTURES.find((p) => s.includes(p)) || '';
-  let rest = pref ? s.slice(s.indexOf(pref) + pref.length) : s;
-  // 政令指定都市：保留 `〇〇市〇〇区` 或僅 `〇〇市`；東京 23 區：`〇〇区`
+  const rest = pref ? s.slice(s.indexOf(pref) + pref.length) : s;
+  // 允許市名內含都/府/道/県（京都市、宇都宮市、府中市、甲府市、別府市、尾道市、四街道市）與雙市名（四日市市、廿日市市、野々市市）
   let muni = '';
-  const muniMatch = rest.match(/^([^都道府県]{1,8}?市(?:[^市]{1,6}?区)?|[^都道府県]{1,6}?区|[^都道府県]{1,8}?郡[^町村]{1,6}?[町村]|[^都道府県]{1,6}?[町村])/);
-  if (muniMatch) muni = muniMatch[1];
+  const specialDoubleCity = rest.match(/^(四日市市|廿日市市|野々市市)/);
+  if (specialDoubleCity) {
+    muni = specialDoubleCity[1];
+  } else {
+    const muniMatch = rest.match(/^(.{1,8}?市(?:[^市]{1,6}?区)?|.{1,6}?区|.{1,8}?郡.{1,6}?[町村]|.{1,6}?[町村])/);
+    if (muniMatch) muni = muniMatch[1];
+  }
   return { pref, muni };
 }
 
@@ -169,13 +183,15 @@ export function matchesAdminArea(inputAddress = '', matchedTitle = '') {
   const inArea = extractPrefAndMuni(inputAddress);
   const outArea = extractPrefAndMuni(matchedTitle);
   if (!inArea.pref) {
-    // 若輸入地址缺都道府縣，至少確認市區町村吻合
     return Boolean(inArea.muni && outArea.muni && (outArea.muni.includes(inArea.muni) || inArea.muni.includes(outArea.muni)));
   }
   if (inArea.pref !== outArea.pref) return false;
-  if (!inArea.muni) return true;
+  if (!inArea.muni) {
+    // 若原地址含有行政區關鍵字卻沒解析出來，拒絕盲目通過
+    const rest = normalizeJpPrefToken(inputAddress).replace(/^〒\d{3}-\d{4}\s*/g, '').replace(inArea.pref, '');
+    return !/[市区郡町村]/.test(rest);
+  }
   if (!outArea.muni) return false;
-  // 允許「京都市中京区」vs「京都市」、「標津郡中標津町」vs「中標津町」等合理簡稱
   const stripGun = (m) => m.replace(/^[^郡]+郡/, '');
   const a = stripGun(inArea.muni);
   const b = stripGun(outArea.muni);
@@ -189,17 +205,20 @@ export function matchesAdminArea(inputAddress = '', matchedTitle = '') {
 export function classifyGsiPrecision(matchedTitle = '') {
   const t = String(matchedTitle || '').trim();
   if (!t) return 'unknown';
-  if (/(?:[0-9０-９]+号|[0-9０-９]+番地[0-9０-９]+|[0-9０-９]+-[0-9０-９]+)$/.test(t)) {
+  if (/(?:[0-9０-９]+号|[0-9０-９]+番地[0-9０-９]+|[0-9０-９]+-[0-9０-９]+)(?:\s|$)/.test(t)) {
     return 'building';
   }
-  if (/(?:[0-9０-９]+番地?|[0-9０-９]+番)$/.test(t)) {
+  if (/(?:[0-9０-９]+番地?|[0-9０-９]+番|[0-9０-９一二三四五六七八九十]+丁目[0-9０-９]+)(?:\s|$)/.test(t)) {
     return 'block';
   }
   if (/(?:[0-9０-９一二三四五六七八九十]+丁目|字[^\s]{1,8})$/.test(t)) {
     return 'town';
   }
   if (JP_PREFECTURES.includes(t)) return 'pref';
-  if (/(?:市|区|町|村)$/.test(t)) return 'city';
+  // 僅當結尾為行政區且前面不含已進入下層市/區時才判定為 city（防止把「京都市下京区東塩小路町」誤判為 city）
+  const { pref, muni } = extractPrefAndMuni(t);
+  const stripped = t.replace(pref, '').replace(muni, '');
+  if (!stripped && /(?:市|区|町|村)$/.test(t)) return 'city';
   return 'town';
 }
 
@@ -223,8 +242,8 @@ export async function geocodeGsiStrict(rawAddress, { minPrecision = 'block', tim
 
   // 若為京都傳統「通り上る/下る」且不含一般丁目番地，先試原字串去掉郵遞區號，若失敗讓呼叫端轉 Photon
   const queries = [query];
-  // 京都傳統「通り上る/下る/東入/西入」→ 剝離路名描述改以「市區＋町名＋番地」精準查詢 GSI
-  const kyotoStripped = query.replace(/(京都府京都市[^区]+区)[^0-9０-９]*?(?:通|通り)[^0-9０-９]*?(?:上ル|上る|下ル|下る|東入ル?|西入ル?|北入ル?|南入ル?)/, '$1');
+  // 京都傳統「通り上る/下る/東入/西入」→ 剝離路名描述改以「市區＋町名＋番地」精準查詢 GSI（含平假名「入る」）
+  const kyotoStripped = query.replace(/(京都府京都市[^区]+区)[^0-9０-９]*?(?:通|通り)[^0-9０-９]*?(?:上[ルる]|下[ルる]|東入[ルる]?|西入[ルる]?|北入[ルる]?|南入[ルる]?)/, '$1');
   if (kyotoStripped !== query) {
     queries.unshift(kyotoStripped);
   }
@@ -298,12 +317,19 @@ export async function geocodeOsmPhoton(queryText, expectedAddress = '', { timeou
       const p = f?.properties || {};
       if (p.countrycode && String(p.countrycode).toUpperCase() !== 'JP') continue;
       const candidateAddr = `${p.state || ''}${p.city || ''}${p.county || ''}${p.district || ''}${p.suburb || ''}`;
-      if (expected.pref && (!candidateAddr || !matchesAdminArea(expectedAddress, candidateAddr))) {
+      if ((expected.pref || expected.muni) && (!candidateAddr || !matchesAdminArea(expectedAddress, candidateAddr))) {
         continue;
       }
-      // 必須比對名稱關鍵字避免匹配到同區無關マンション（如「宇都宮ロイヤルコーポ」）
+      // 拒絕僅有 city/state/place 級的大區域點
       if (p.osm_value === 'city' || p.osm_value === 'administrative' || p.type === 'city' || p.type === 'state' || p.osm_key === 'place') {
         continue;
+      }
+      // 若呼叫端提供店名，檢查至少一項核心關鍵字重疊（防止匹配同區無關マンション）
+      const qTokens = q.split(/[\s\u3000・()（）]+/).filter((t) => t.length >= 2 && !/^(東京都|大阪府|京都府|北海道|.{2,3}県|〒)/.test(t));
+      const candidateName = String(p.name || '');
+      if (candidateName && qTokens.length > 0 && !p.housenumber) {
+        const hitName = qTokens.some((tok) => candidateName.includes(tok) || tok.includes(candidateName));
+        if (!hitName) continue;
       }
       return {
         lat: Number(lat.toFixed(6)),
@@ -344,7 +370,16 @@ export async function resolveVerifiedCoord({
 
   if (hasOfficial && gsi) {
     const dist = calculateDistance(officialLat, officialLng, gsi.lat, gsi.lng);
-    if (dist <= maxDriftMeters || gsi.coordPrecision === 'town') {
+    if (dist <= maxDriftMeters) {
+      return {
+        lat: Number(officialLat.toFixed(6)),
+        lng: Number(officialLng.toFixed(6)),
+        coordSource: 'official_api',
+        coordPrecision: 'building',
+        matchedTitle: gsi.matchedTitle
+      };
+    }
+    if (gsi.coordPrecision === 'town' && dist <= 1500) {
       return {
         lat: Number(officialLat.toFixed(6)),
         lng: Number(officialLng.toFixed(6)),
@@ -360,8 +395,8 @@ export async function resolveVerifiedCoord({
     return {
       lat: Number(officialLat.toFixed(6)),
       lng: Number(officialLng.toFixed(6)),
-      coordSource: 'official_api',
-      coordPrecision: 'building',
+      coordSource: 'official_api_unverified',
+      coordPrecision: 'block',
       matchedTitle: ''
     };
   }

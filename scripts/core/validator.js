@@ -15,7 +15,7 @@ export const JAPAN_BOUNDS = {
   maxLng: 146.5
 };
 
-const DUPLICATE_PREF_REGEX = /(北海道|東京都|大阪府|京都府|青森[県縣]|岩手[県縣]|宮城[県縣]|秋田[県縣]|山形[県縣]|福島[県縣]|茨城[県縣]|栃木[県縣]|群馬[県縣]|埼玉[県縣]|千葉[県縣]|神奈川[県縣]|新潟[県縣]|富山[県縣]|石川[県縣]|福井[県縣]|山梨[県縣]|長野[県縣]|岐阜[県縣]|静岡[県縣]|愛知[県縣]|三重[県縣]|滋賀[県縣]|兵庫[県縣]|奈良[県縣]|和歌山[県縣]|鳥取[県縣]|島根[県縣]|岡山[県縣]|広島[県縣]|山口[県縣]|徳島[県縣]|香川[県縣]|愛媛[県縣]|高知[県縣]|福岡[県縣]|佐賀[県縣]|長崎[県縣]|熊本[県縣]|大分[県縣]|宮崎[県縣]|鹿児島[県縣]|沖縄[県縣])\s*\1/;
+const DUPLICATE_PREF_REGEX = /(?:(北海道|東京都|大阪府|京都府|青森[県縣]|岩手[県縣]|宮城[県縣]|秋田[県縣]|山形[県縣]|福島[県縣]|茨城[県縣]|栃木[県縣]|群馬[県縣]|埼玉[県縣]|千葉[県縣]|神奈川[県縣]|新潟[県縣]|富山[県縣]|石川[県縣]|福井[県縣]|山梨[県縣]|長野[県縣]|岐阜[県縣]|静岡[県縣]|靜岡[県縣]|愛知[県縣]|三重[県縣]|滋賀[県縣]|兵庫[県縣]|奈良[県縣]|和歌山[県縣]|鳥取[県縣]|島根[県縣]|岡山[県縣]|広島[県縣]|廣島[県縣]|山口[県縣]|徳島[県縣]|德島[県縣]|香川[県縣]|愛媛[県縣]|高知[県縣]|福岡[県縣]|佐賀[県縣]|長崎[県縣]|熊本[県縣]|大分[県縣]|宮崎[県縣]|鹿児島[県縣]|鹿兒島[県縣]|沖縄[県縣]|沖繩[県縣])\s*\1|(?:沖繩縣\s*沖縄県|沖縄県\s*沖繩縣|廣島縣\s*広島県|靜岡縣\s*静岡県|德島縣\s*徳島県|鹿兒島縣\s*鹿児島県)|([都道府県縣])\2+)/;
 
 /**
  * 驗證單筆景點/門市資料格式
@@ -132,10 +132,14 @@ const HTML_LEAK_REGEX = /<(?:br|p|div|span|a|b|i|strong|em)\b[^>]*>|&(?:amp|nbsp
 export function detectCrossBrandCentroidStacks(spots, threshold = 4) {
   if (!Array.isArray(spots)) return [];
   const buckets = new Map();
-  const kanjiNumToAscii = (str) =>
-    str
-      .replace(/十/g, '10') // simplified for common chome/banchi 1-19
-      .replace(/[一二三四五六七八九]/g, (c) => String('一二三四五六七八九'.indexOf(c) + 1));
+  const kanjiNumToAscii = (str) => {
+    const digits = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+    return str
+      .replace(/([二三四五六七八九])?十([一二三四五六七八九])?/g, (_, t, o) =>
+        String((t ? digits[t] : 1) * 10 + (o ? digits[o] : 0))
+      )
+      .replace(/[一二三四五六七八九]/g, (c) => String(digits[c]));
+  };
 
   const normCore = (addr = '') => {
     const cleaned = String(addr || '')
@@ -152,7 +156,7 @@ export function detectCrossBrandCentroidStacks(spots, threshold = 4) {
       .replace(/[\s\u3000]+/g, '')
       .replace(/(?:B?\d+F|\d+階).*$/i, '')
       .replace(/-+/g, '-');
-    const normalized = kanjiNumToAscii(cleaned).replace(/10([1-9])/g, '1$1');
+    const normalized = kanjiNumToAscii(cleaned);
     // 優先擷取到「市/區/町/村＋町名＋番地數字」作為建築核心，忽略樓層與商場名稱差異
     const m = normalized.match(/^([^\d]{2,14}\d+(?:-\d+){0,2})/);
     return m ? m[1] : normalized.slice(0, 16);

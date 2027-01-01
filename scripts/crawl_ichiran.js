@@ -92,9 +92,9 @@ export async function crawlAllIchiranStores(stationsList = []) {
             if (label.includes('席数')) seats = val;
           });
 
-          // 抓取 GPS
-          let lat = 0;
-          let lng = 0;
+          // 抓取 GPS（嚴禁以 0,0 作為預設座標）
+          let lat = null;
+          let lng = null;
           $('a[href*="google.com/maps"]').each((_, a) => {
             const href = $(a).attr('href') || '';
             const match = href.match(/destination=([0-9.]+),([0-9.]+)/) || href.match(/q=([0-9.]+),([0-9.]+)/);
@@ -143,8 +143,8 @@ export async function crawlAllIchiranStores(stationsList = []) {
           const codeMatch = item.url.match(/\/shop\/([a-z0-9-]+)\/([a-z0-9-]+)\//);
           const shopCode = codeMatch ? `ichiran-${codeMatch[1]}-${codeMatch[2]}` : `ichiran-${Math.random().toString(36).slice(2, 8)}`;
 
-          if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-            console.warn(`[Ichiran] 跳過無座標門市: ${nameJa}`);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 24 || lat > 46 || lng < 122 || lng > 146.5) {
+            console.warn(`[Ichiran] 跳過無有效日本座標門市: ${nameJa}`);
             return;
           }
           results.push({

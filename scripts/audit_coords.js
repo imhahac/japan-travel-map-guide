@@ -20,7 +20,8 @@ const strict = args.includes('--strict');
 const sampleArg = args.find((a) => a.startsWith('--sample='));
 const sampleSize = sampleArg ? Math.max(0, parseInt(sampleArg.split('=')[1], 10) || 0) : 0;
 const driftRateArg = args.find((a) => a.startsWith('--max-drift-rate='));
-const maxDriftRate = driftRateArg ? parseFloat(driftRateArg.split('=')[1]) || 0.15 : 0.15;
+const parsedDriftRate = driftRateArg ? parseFloat(driftRateArg.split('=')[1]) : NaN;
+const maxDriftRate = Number.isFinite(parsedDriftRate) && parsedDriftRate >= 0 ? parsedDriftRate : 0.15;
 
 export function runOfflineAudit(spots, stations = []) {
   const schema = validateSpotsBatch(spots);
@@ -31,7 +32,7 @@ export function runOfflineAudit(spots, stations = []) {
   const ultraLowPrec = [];
   const hotlinkCount = spots.filter((s) => {
     const urls = [s.imageUrl, ...(Array.isArray(s.images) ? s.images : [])].filter(Boolean);
-    return urls.some((u) => /^https?:\/\//i.test(String(u)));
+    return urls.some((u) => /^(?:https?:)?\/\//i.test(String(u).trim()));
   }).length;
 
   for (const s of spots) {
@@ -143,7 +144,7 @@ async function main() {
   console.log('\n✅ Audit PASSED.');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);

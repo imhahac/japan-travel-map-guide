@@ -235,7 +235,8 @@ function buildOpenApiSpec(origin) {
   };
 }
 
-async function executeMcpTool(name, args = {}, ctx) {
+async function executeMcpTool(name, rawArgs = {}, ctx) {
+  const args = rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs) ? rawArgs : {};
   const { meta, airports, loadSpots } = ctx;
   const stations = meta.stations || [];
 
@@ -451,7 +452,11 @@ export default {
         }
         const id = rpc.id ?? null;
 
-        if (rpc.method === 'notifications/initialized' || rpc.method?.startsWith('notifications/')) {
+        const rpcMethod = typeof rpc.method === 'string' ? rpc.method : '';
+        if (!rpcMethod) {
+          return jsonResponse({ jsonrpc: '2.0', id, error: { code: -32600, message: 'Invalid JSON-RPC method' } }, 400);
+        }
+        if (rpcMethod === 'notifications/initialized' || rpcMethod.startsWith('notifications/')) {
           return new Response(null, { status: 202, headers: CORS_HEADERS });
         }
 

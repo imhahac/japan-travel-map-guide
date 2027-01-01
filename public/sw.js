@@ -6,7 +6,8 @@
 
 const SHELL_CACHE = 'japan-map-shell-0.4.1-r2';
 const DATA_CACHE = 'japan-map-data-0.4.1-r2';
-const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
+const OFFLINE_PACKS_CACHE = 'japan-map-offline-packs-v1';
+const VALID_CACHES = new Set([SHELL_CACHE, DATA_CACHE, OFFLINE_PACKS_CACHE]);
 
 const PRECACHE_SHELL_URLS = ['./', './index.html', './manifest.webmanifest'];
 const PRECACHE_ASSET_URLS = [];
@@ -53,10 +54,12 @@ self.addEventListener('fetch', (event) => {
       caches.open(DATA_CACHE).then(async (cache) => {
         try {
           const res = await fetch(request);
-          if (res && res.ok) {
+          const contentType = res?.headers?.get('content-type') || '';
+          if (res && res.ok && /application\/json/i.test(contentType)) {
             cache.put(request, res.clone()).catch(() => {});
             return res;
           }
+          if (res && res.ok) return res;
           const cached =
             (await cache.match(request, { ignoreSearch: true })) ||
             (await caches.match(request, { ignoreSearch: true }));

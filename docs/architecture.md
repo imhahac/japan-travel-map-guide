@@ -1,6 +1,6 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（`31,601` 筆驗證地標、`998` 座權威物理車站、`seed_hotel` 假車站數 `0`、`33` 座台灣直飛機場、6 大領域＋購物 7 子類＋飯店 5 品牌＋27 類料理類型、8 大區分片＋`789` 格 `api_grid`＋`search_lite.json` v2 字典壓縮、統一 `geocoder.js`＋`audit_coords.js` CI 硬閘門、Policy A+ 全面移除未授權第三方 CDN 圖片熱連結、P0/P1 離線資料包管理與外部匯入＋授權隱私聲明）  
+> **版本**：`v0.5.0`（`31,601` 筆驗證地標、`998` 座權威物理車站、`seed_hotel` 假車站數 `0`、`33` 座台灣直飛機場、8 大區離線資料包與 SW 快取保護、統一 `geocoder.js` 支援全 47 都道府縣特殊市名＋`audit_coords.js` CI 硬閘門、Policy A+ 零第三方 CDN 圖片熱連結、WCAG AA 亮暗雙主題）  
 > **更新日期**：2026-12-26（Commit `30647d7`）  
 > **維護人員**：`imhahac`
 

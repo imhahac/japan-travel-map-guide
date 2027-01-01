@@ -739,3 +739,21 @@
 .compare-radar-wrap {
   padding: 0.5rem 0.9rem 0.25rem;
 }
+
+/* Short viewport scroll & 44px touch targets for LivingHelperSheet */
+.living-helper-sheet {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.living-helper-action-btn {
+  min-height: 44px;
+}
+
+.collection-group-actions button {
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

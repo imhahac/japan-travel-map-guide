@@ -353,26 +353,36 @@ export default function CollectionsModal({
   };
 
   const handleExternalTextImport = () => {
-    const { spots, skipped } = parseExternalSpotsText(importText);
+    const { spots, skipped, error } = parseExternalSpotsText(importText);
+    if (error) {
+      onNotify?.(`匯入失敗：${error}`);
+      return;
+    }
     if (spots.length === 0) {
       onNotify?.('未解析到有效日本地點（請確認每行格式為「名稱, Google Maps 網址」或「名稱, 緯度, 經度」）');
       return;
     }
     const targetGroupId = activeGroup?.id || 'grp-import';
     const customSpots = {};
-    spots.forEach((s) => { customSpots[s.id] = s; });
+    const notes = {};
+    spots.forEach((s) => {
+      customSpots[s.id] = s;
+      if (s.notes) notes[s.id] = s.notes;
+    });
     const payload = {
       version: 2,
       groups: [
         {
           id: targetGroupId,
           name: activeGroup?.name || '外部匯入清單',
-          spotIds: spots.map((s) => s.id)
+          spotIds: spots.map((s) => s.id),
+          notes
         }
       ],
       customSpots
     };
-    onImportJson?.(JSON.stringify(payload));
+    const result = onImportJson?.(JSON.stringify(payload));
+    if (result && result.ok === false) return;
     setImportText('');
     onNotify?.(`已成功匯入 ${spots.length} 筆自訂地點${skipped > 0 ? `（略過 ${skipped} 筆無效）` : ''}`);
   };
@@ -415,7 +425,10 @@ export default function CollectionsModal({
                           onChange={(e) => setRenameText(e.target.value)}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') handleConfirmRename(g.id);
-                            if (e.key === 'Escape') setRenamingGroupId(null);
+                            if (e.key === 'Escape') {
+                              e.stopPropagation();
+                              setRenamingGroupId(null);
+                            }
                           }}
                           autoFocus
                         />
@@ -436,6 +449,7 @@ export default function CollectionsModal({
                           <button
                             type="button"
                             title="重新命名"
+                            aria-label={`重新命名 ${g.name}`}
                             onClick={() => {
                               setRenamingGroupId(g.id);
                               setRenameText(g.name);
@@ -447,6 +461,7 @@ export default function CollectionsModal({
                             <button
                               type="button"
                               title="刪除群組"
+                              aria-label={`刪除群組 ${g.name}`}
                               className="danger"
                               onClick={() => onDeleteGroup?.(g.id)}
                             >
@@ -704,11 +719,12 @@ export default function CollectionsModal({
               />
             </div>
 
-            <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed var(--border-color, #cbd5e1)' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 600, marginBottom: '6px' }}>
+            <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed var(--border)' }}>
+              <label htmlFor="collections-external-import" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
                 從 Google Maps 連結 / CSV / JSON 批次匯入自訂地點
-              </div>
+              </label>
               <textarea
+                id="collections-external-import"
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
                 rows={3}
@@ -717,7 +733,9 @@ export default function CollectionsModal({
                   width: '100%',
                   boxSizing: 'border-box',
                   borderRadius: '8px',
-                  border: '1px solid var(--border-color, #cbd5e1)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg-soft)',
+                  color: 'var(--text-main)',
                   padding: '8px',
                   fontSize: '0.76rem',
                   fontFamily: 'inherit',

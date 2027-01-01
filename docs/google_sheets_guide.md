@@ -1,6 +1,6 @@
 # Google 試算表對齊與 GAS Webhook 設定手冊 (Google Sheets Integration Guide)
 
-> **適用版本**：`v0.5.0`（2027-01-01 最新修訂，對應全站 **`31,601`** 筆驗證資料與 20 欄標準結構；`sync_to_sheet.yml` 已擴充 `loft` / `matsufuji` / `jojoen` / `bluebottle` 獨立同步選項）
+> **適用版本**：`v0.5.0`（2027-01-01 最新修訂，對應全站 **`31,601`** 筆驗證資料與 20 欄標準結構；`sync_to_sheet.yml` 已移除外部 URL 覆蓋輸入、強制 `audit_coords.js --strict` 與 `validateSpotsBatch` 過濾且清空第三方圖片熱連結）
 >
 > **目標**：完整說明 Google Sheets 與 [`gas/Code.gs`](file:///workspaces/japan-travel-map-guide/gas/Code.gs) 的雙向橋接設計，包含 **7 大標準分頁結構**、**20 欄標準欄位定義（含 `OpeningHours` 與 `GooglePlaceId`）**、**常數時間密鑰比對與 Fail-Closed 防護**、**HTTP(S) URL 消毒**、**LockService 並發鎖定**、**二維矩陣原子批次寫入**、**個人筆記永久保護**，以及供 Tabelog 名店使用的 **`action: 'geocode'` 代理端點**。
 

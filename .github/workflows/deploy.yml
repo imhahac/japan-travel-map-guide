@@ -55,7 +55,7 @@ jobs:
           VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY || '' }}
 
       - name: Run Tests Against Freshly Built Data
-        run: npm test
+        run: node scripts/audit_coords.js --strict && npm test
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

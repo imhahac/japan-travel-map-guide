@@ -297,7 +297,10 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
     phone: phone,
     bookingUrl: safeUrl,
     googleMapUrl: `https://www.google.com/maps/search/?api=1&query=${numLat},${numLng}`,
-    imageUrl: schemaData?.image?.[0] || ogImage || '',
+    imageUrl: (() => {
+      const candidate = Array.isArray(schemaData?.image) ? schemaData.image[0] : (typeof schemaData?.image === 'string' ? schemaData.image : ogImage);
+      return /^https?:\/\//i.test(String(candidate || '').trim()) ? '' : '';
+    })(),
     tags: category,
     notes: ogDesc.slice(0, 100) || `透過爬蟲自動匯入 (${safeUrl})`
   };

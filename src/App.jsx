@@ -324,7 +324,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isReceiptModalOpen || isCollectionsModalOpen || isCompareModalOpen || livingHelperAnchor) return;
+      if (taxiCardSpot || embedPreview || manualPinCoords || phrasebookModal || currencyModal || isReceiptModalOpen || isCollectionsModalOpen || isCompareModalOpen || livingHelperAnchor || isOfflinePackModalOpen || isLegalInfoModalOpen) return;
       if (selectedSpot) {
         if (selectedSpot.isExternal) setExternalPin(null);
         setSelectedSpot(null);
@@ -334,7 +334,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isReceiptModalOpen, isCollectionsModalOpen, isCompareModalOpen, livingHelperAnchor]);
+  }, [selectedSpot, externalPin, setExternalPin, taxiCardSpot, embedPreview, manualPinCoords, phrasebookModal, currencyModal, isReceiptModalOpen, isCollectionsModalOpen, isCompareModalOpen, livingHelperAnchor, isOfflinePackModalOpen, isLegalInfoModalOpen]);
 
   const prevCollapsedRef = useRef(isDesktopSidebarCollapsed);
   useEffect(() => {
@@ -1171,13 +1171,11 @@ return (
           setCompareHotels([]);
           setIsCompareModalOpen(false);
         }}
-        onRemoveCompareHotel={(id) =>
-          setCompareHotels((prev) => {
-            const next = prev.filter((h) => h.id !== id);
-            if (next.length < 2) setIsCompareModalOpen(false);
-            return next;
-          })
-        }
+        onRemoveCompareHotel={(id) => {
+          const next = compareHotels.filter((h) => h.id !== id);
+          setCompareHotels(next);
+          if (next.length < 2) setIsCompareModalOpen(false);
+        }}
         isCompareModalOpen={isCompareModalOpen}
         onCloseCompareModal={() => setIsCompareModalOpen(false)}
         combinedSpots={combinedSpots}

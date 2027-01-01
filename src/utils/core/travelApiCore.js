@@ -17,6 +17,7 @@ import {
   buildTabelogSpotSearchUrl
 } from '../navigation.js';
 import { isLateNightSpot, isRainyIndoorSpot } from './sceneMatchers.js';
+import { sanitizeHttpUrl } from '../sanitize.js';
 import {
   TAX_FREE_PLATFORMS,
   TAX_FREE_BRAND_RULES,
@@ -112,7 +113,7 @@ export function getSpotDetailCore(spot, nowDate = new Date()) {
     tags: Array.isArray(spot.tags) ? spot.tags : (spot.tags ? String(spot.tags).split(/[,，]/).map((t) => t.trim()).filter(Boolean) : []),
     features,
     notes: spot.notes || '',
-    bookingUrl: spot.bookingUrl || '',
+    bookingUrl: sanitizeHttpUrl(spot.bookingUrl) || '',
     streetViewUrl: buildGoogleStreetViewUrl(spot),
     tabelogSearchUrl: buildTabelogSpotSearchUrl(spot),
     navigationQuery: buildNavigationQuery(spot),

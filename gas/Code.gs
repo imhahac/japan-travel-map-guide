@@ -320,8 +320,12 @@ function doPost(e) {
 
     if (action === 'addQueue') {
       const url = String(postData.url || '').trim();
-      const disallowedHostRe = /^https?:\/\/(?:localhost\.?|metadata\.google\.internal|127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\d+(?::|\/|$)|0x[0-9a-f]+|0\d+\.|\[?(?:::1|::ffff:|fc[0-9a-f]{2}:|fd[0-9a-f]{2}:|fe80:))/i;
-      if (!/^https?:\/\//i.test(url) || disallowedHostRe.test(url)) {
+      if (url.length > 2048 || !/^https?:\/\//i.test(url) || /^https?:\/\/[^/]*@/i.test(url)) {
+        return jsonResponse({ success: false, error: 'Invalid or disallowed URL' });
+      }
+      const host = url.replace(/^https?:\/\//i, '').split(/[/?#]/)[0].replace(/\.+$/, '').replace(/:\d+$/, '').toLowerCase();
+      const disallowedHostRe = /^(?:localhost|.*\.localhost|metadata\.google\.internal|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+|198\.1[89]\.\d+\.\d+|22[4-9]\.\d+\.\d+\.\d+|23\d\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|0\.0\.0\.0|\d+|0x[0-9a-f]+|0\d+\.|\[?(?:::1|::ffff:|fc[0-9a-f]{2}:|fd[0-9a-f]{2}:|fe80:))/i;
+      if (!host || disallowedHostRe.test(host)) {
         return jsonResponse({ success: false, error: 'Invalid or disallowed URL' });
       }
       const category = String(postData.category || '飯店').trim();
@@ -349,10 +353,14 @@ function doPost(e) {
       const queueSheet = ss.getSheetByName('待爬清單');
       if (queueSheet) {
         const data = queueSheet.getDataRange().getValues();
+        const targetUrl = String(postData.url || '').trim();
+        if (!targetUrl || !data || data.length === 0 || !data[0]) {
+          return jsonResponse({ success: true, message: 'No rows updated' });
+        }
         const nowIso = new Date().toISOString();
         let changed = false;
         for (let i = 1; i < data.length; i++) {
-          if (data[i][0] === postData.url) {
+          if (data[i][0] === targetUrl) {
             data[i][2] = 'DONE';
             data[i][4] = nowIso;
             changed = true;

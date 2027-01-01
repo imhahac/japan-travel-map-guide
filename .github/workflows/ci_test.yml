@@ -9,6 +9,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-test-${{ github.ref }}
   cancel-in-progress: true
@@ -62,7 +65,10 @@ jobs:
         if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         continue-on-error: true
         uses: cloudflare/wrangler-action@v4
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=japan-travel-map-guide --branch="${{ github.head_ref }}" --commit-hash="${{ github.event.pull_request.head.sha }}" --commit-dirty=true
+          command: pages deploy dist --project-name=japan-travel-map-guide --branch="$PR_BRANCH" --commit-hash="$PR_SHA" --commit-dirty=true

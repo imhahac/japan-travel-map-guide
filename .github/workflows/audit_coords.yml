@@ -8,7 +8,8 @@ on:
       sample_size:
         description: 'Number of spots to sample against live GSI'
         required: false
-        default: '120'
+        type: number
+        default: 120
 
 permissions:
   contents: read
@@ -32,8 +33,14 @@ jobs:
 
       - name: Run Offline + Live GSI Coordinate Audit
         id: audit
+        env:
+          SAMPLE: ${{ inputs.sample_size || '120' }}
         run: |
-          SAMPLE="${{ github.event.inputs.sample_size || '120' }}"
+          set -euo pipefail
+          if ! echo "$SAMPLE" | grep -Eq '^[0-9]+$'; then
+            echo "::error::sample_size must be a non-negative integer"
+            exit 1
+          fi
           node scripts/audit_coords.js --strict --sample="$SAMPLE" --max-drift-rate=0.10 | tee audit_report.txt
         continue-on-error: true
 

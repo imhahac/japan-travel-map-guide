@@ -306,67 +306,23 @@ export default function SpotInspector({
 
         {/* Nearest Station + Coord Confidence + Closing-Soon + Bilingual Dining Nuance */}
         {(coordConfidence || closingSoonAlert || diningNuanceTags.length > 0) && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.45rem' }}>
+          <div className="inspector-insights-row">
             {closingSoonAlert && (
-              <span
-                style={{
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  padding: '2px 8px',
-                  borderRadius: '999px',
-                  background: '#fef3c7',
-                  color: '#92400e',
-                  border: '1px solid #fcd34d'
-                }}
-              >
+              <span className="inspector-insight-pill is-warning">
                 ⏰ {closingSoonAlert.label}
               </span>
             )}
             {coordConfidence && (
               <span
                 title={coordConfidence.title}
-                style={{
-                  fontSize: '0.68rem',
-                  fontWeight: 600,
-                  padding: '2px 8px',
-                  borderRadius: '999px',
-                  background:
-                    coordConfidence.level === 'high'
-                      ? '#ecfdf5'
-                      : coordConfidence.level === 'medium'
-                        ? '#eff6ff'
-                        : '#fff7ed',
-                  color:
-                    coordConfidence.level === 'high'
-                      ? '#047857'
-                      : coordConfidence.level === 'medium'
-                        ? '#1d4ed8'
-                        : '#c2410c',
-                  border:
-                    coordConfidence.level === 'high'
-                      ? '1px solid #a7f3d0'
-                      : coordConfidence.level === 'medium'
-                        ? '1px solid #bfdbfe'
-                        : '1px solid #fed7aa'
-                }}
+                className={`inspector-insight-pill is-conf-${coordConfidence.level}`}
               >
                 {coordConfidence.level === 'high' ? '✓ ' : coordConfidence.level === 'low' ? '⚠ ' : '◎ '}
                 {coordConfidence.label}
               </span>
             )}
             {diningNuanceTags.map((tag) => (
-              <span
-                key={tag.id}
-                style={{
-                  fontSize: '0.68rem',
-                  fontWeight: 600,
-                  padding: '2px 7px',
-                  borderRadius: '999px',
-                  background: '#f8fafc',
-                  color: '#334155',
-                  border: '1px solid #cbd5e1'
-                }}
-              >
+              <span key={tag.id} className="inspector-insight-pill is-nuance">
                 {tag.label}
               </span>
             ))}

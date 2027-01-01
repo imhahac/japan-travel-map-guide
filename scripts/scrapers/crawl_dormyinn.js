@@ -89,8 +89,8 @@ export function parseDormyDetailHtml(html = '', slug = '') {
   const fullAddress = postalCode && bodyAddr ? `〒${postalCode} ${bodyAddr}` : '';
 
   // 從地址區塊之後或主要內容抓取電話，避免誤抓韓國國際線 header (+82-2-548-5489)
-  const telAnchorMatch = str.match(/href=["']tel:\s*(0\d{1,4}-\d{1,4}-\d{3,4}|0\d{9,10})([^"']*)["']/i);
-  const telTextMatch = str.match(/TEL[：:\s]+(0\d{1,4}-\d{1,4}-\d{3,4})/i);
+  const telAnchorMatch = str.match(/href=["']tel:\s*(0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}|0\d{9,10})([^"']*)["']/i);
+  const telTextMatch = str.match(/TEL[：:\s]+(0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4})/i);
   const phone = (telAnchorMatch ? telAnchorMatch[1] : telTextMatch ? telTextMatch[1] : '').trim();
   const phoneNote = telAnchorMatch && telAnchorMatch[2]
     ? telAnchorMatch[2].replace(/^[（(]|[）)]$/g, '').trim()

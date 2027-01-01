@@ -19,6 +19,7 @@ import {
   extractHoursFromLegacyNotes,
   mergeSpotEnrichments
 } from './core/enrichment_merger.js';
+import { validateSpotsBatch } from './core/validator.js';
 
 const args = process.argv.slice(2);
 const nonFlagArgs = args.filter(a => !a.startsWith('--'));
@@ -93,7 +94,7 @@ const TARGET_CONFIGS = {
     { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (342門市)' }
   ],
   wendys: [
-    { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' }
+    { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (77門市)' }
   ],
   negishi: [
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' }
@@ -133,14 +134,14 @@ const TARGET_CONFIGS = {
   ],
   new_brands: [
     { file: 'src/data/muji_seed.json', sheetName: '購物藥妝', label: '無印良品 MUJI (767門市)' },
-    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (390門市)' },
+    { file: 'src/data/3coins_seed.json', sheetName: '購物藥妝', label: '3COINS (394門市)' },
     { file: 'src/data/loft_seed.json', sheetName: '購物藥妝', label: 'LOFT 生活雜貨 (193門市)' },
-    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (1,823門市)' }
+    { file: 'src/data/daiso_seed.json', sheetName: '購物藥妝', label: '大創百貨 DAISO (3,661門市)' }
   ],
   new_dining: [
-    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (83門市)' },
-    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (337門市)' },
-    { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (75門市)' },
+    { file: 'src/data/matsufuji_seed.json', sheetName: '美食餐廳', label: '六厘舎 / 舎鈴 (84門市)' },
+    { file: 'src/data/syabuyo_seed.json', sheetName: '美食餐廳', label: 'しゃぶ葉 (342門市)' },
+    { file: 'src/data/wendys_seed.json', sheetName: '美食餐廳', label: 'Wendy\'s First Kitchen (77門市)' },
     { file: 'src/data/negishi_seed.json', sheetName: '美食餐廳', label: 'ねぎし (52門市)' }
   ],
   dining: [
@@ -221,19 +222,28 @@ async function syncDataset(filePath, sheetName, label, webhookUrl = GAS_WEBHOOK_
       const withLegacy = !sp.openingHours && !sp.hours
         ? { ...sp, openingHours: extractHoursFromLegacyNotes(sp.notes, sp.tags) }
         : sp;
-      return mergeSpotEnrichments(withLegacy, osmCache, placeIdCache);
+      const merged = mergeSpotEnrichments(withLegacy, osmCache, placeIdCache);
+      // Policy A+: 同步至 Google Sheet 亦清除第三方 CDN 熱連結圖片
+      return { ...merged, imageUrl: '', images: [] };
     });
+  const validation = validateSpotsBatch(spots);
+  if (validation.invalidCount > 0) {
+    const sample = validation.invalidItems[0];
+    console.warn(`⚠️ [${label}] 跳過 ${validation.invalidCount} 筆未通過驗證資料（範例: ${sample?.item?.id}: ${sample?.errors?.join('; ')}）`);
+  }
+  const invalidSet = new Set(validation.invalidItems.map((x) => x.item));
+  const safeSpots = spots.filter((sp) => !invalidSet.has(sp));
   console.log(`\n==================================================`);
-  console.log(`📡 開始同步 [${label}] (共 ${spots.length} 筆) 至 Google Sheet「${sheetName}」分頁...`);
+  console.log(`📡 開始同步 [${label}] (共 ${safeSpots.length} 筆，通過驗證) 至 Google Sheet「${sheetName}」分頁...`);
   console.log(`==================================================`);
 
   const batchSize = Math.min(500, Math.max(1, Number.isInteger(customBatchSize) && customBatchSize > 0 ? customBatchSize : 80));
   let successCount = 0;
   let errorCount = 0;
 
-  for (let i = 0; i < spots.length; i += batchSize) {
-    const chunk = spots.slice(i, i + batchSize);
-    const progress = `${i + 1} ~ ${Math.min(i + batchSize, spots.length)} / ${spots.length}`;
+  for (let i = 0; i < safeSpots.length; i += batchSize) {
+    const chunk = safeSpots.slice(i, i + batchSize);
+    const progress = `${i + 1} ~ ${Math.min(i + batchSize, safeSpots.length)} / ${safeSpots.length}`;
 
     let attempts = 0;
     let synced = false;
