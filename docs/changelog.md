@@ -8,7 +8,7 @@
 
 ### Governance & CI/CD Supply-Chain Security
 - **[AGENTS.md](file:///workspaces/japan-travel-map-guide/AGENTS.md)**：新增 **鐵律 #27**（發現任何問題、錯誤或技術債一律當下徹底處理，絕不推拖「留到下次」）。
-- **全 10 份 GitHub Actions 工作流（`.github/workflows/*.yml`）**：所有第三方 Action 標籤全面鎖定至經 GitHub API 驗證之不可變 Commit SHA；補齊 `crawl_queue.yml`、`crawl_url.yml`、`deploy_travel_api.yml`、`deploy_worker.yml` 最小權限 `permissions: contents: read`；全面移除 `|| vars.GAS_WEBHOOK_URL` 備援；`deploy.yml` 改以 `env:` 傳遞 `DEPLOY_BRANCH` / `DEPLOY_SHA`；`crawl_tabelog.yml` 驗證升級為 `audit_coords.js --strict && npm test`。
+- **全 10 份 GitHub Actions 工作流（`.github/workflows/*.yml`）**：所有第三方 Action 標籤全面鎖定至經 GitHub API 驗證之不可變 Commit SHA；補齊 `crawl_queue.yml`、`crawl_url.yml`、`deploy_travel_api.yml`、`deploy_worker.yml` 最小權限 `permissions: contents: read`；全面移除 `|| vars.GAS_WEBHOOK_URL` 備援；`deploy.yml` 與 `ci_test.yml` 改用 `run:` + `env:` 呼叫 `wrangler pages deploy`（修復 `wrangler-action` 不展開 `$DEPLOY_BRANCH` 導致部署至 `deploy-branch` 別名而非 `main` 正式站之問題）；`crawl_tabelog.yml` 驗證升級為 `audit_coords.js --strict && npm test`。
 - **[workers/travel-api/wrangler.toml](file:///workspaces/japan-travel-map-guide/workers/travel-api/wrangler.toml)**：啟用 Cloudflare `[[ratelimits]]` 分散式限流綁定（`API_RATE_LIMITER`，`namespace_id = "1001"`，每 60 秒 60 次）。
 
 ### Scrapers & Code Debt Cleanup

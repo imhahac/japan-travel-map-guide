@@ -24,7 +24,7 @@
 - **品質檢驗**：Vitest 5（**55 份測試檔、`347 passed | 9 skipped`**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`, `tests/`, `e2e/` 共 `226` 檔，`scripts/_archive/` 排除）+ **Playwright E2E 雙專案（`desktop-chromium` + `mobile-chromium` `hasTouch: true`，共 `12 / 12 passed`，含 `320px/375px/768px` 無溢位與 `console.error` 斷言）**
 - **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）、`Permissions-Policy: microphone=(self)` 與 `X-Frame-Options: SAMEORIGIN`；Travel API Worker 另附 `[[ratelimits]]` 分散式限流綁定（`API_RATE_LIMITER`）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`
 - **雙軌主機代管 + API Worker**：
-  - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 SHA 鎖定之 `cloudflare/wrangler-action` 部署，套用 `public/_headers`）
+  - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `run:` + `env:` 呼叫 `wrangler@4 pages deploy` 部署至 `main`，套用 `public/_headers`）
   - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
   - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
 - **安全與品質閘門**：全 **10 份工作流**全面鎖定不可變 Commit SHA 並採最小權限 `permissions: contents: read`、`sync_to_sheet.yml` 僅讀 Secret 並阻斷任意 Webhook、`deploy.yml` 以 `env:` 注入變數、`audit_coords.yml` 以 `set -euo pipefail` 確保偏移自動開 Issue 警報；部署與同步前強制通過 `oxlint`、`audit_coords.js --strict`、`npm test` 與 Playwright E2E。
