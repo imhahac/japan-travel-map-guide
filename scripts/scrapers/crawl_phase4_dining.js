@@ -9,6 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import * as cheerio from 'cheerio';
 import { validateSpot } from '../core/validator.js';
 import { normalizePrefecture, normalizeRegion } from '../../src/utils/search.js';
@@ -97,7 +98,7 @@ async function crawlAfuri() {
     const addrMatch = blockText.match(/(?:東京都|神奈川県|北海道|大阪府|京都府|愛知県|福岡県|千葉県|埼玉県)[^\n]{5,60}?(?=\s*TEL|\s*1[0-9]:|$)/i);
     if (!addrMatch) continue;
     const address = addrMatch[0].trim();
-    const phone = blockText.match(/0\d{1,4}-\d{1,4}-\d{3,4}/)?.[0] || '';
+    const phone = blockText.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/)?.[0] || '';
     const jpName = opt.label.split('/')[0].trim();
 
     const coords = await geocodeGSI(address);
@@ -142,7 +143,7 @@ async function crawlJojoen() {
     const txt = container.text().replace(/\s+/g, ' ').trim();
     const addrMatch = txt.match(/(?:〒\d{3}-\d{4}\s*)?(?:東京都|大阪府|京都府|北海道|神奈川県|埼玉県|千葉県|愛知県|兵庫県|福岡県|広島県|宮城県|石川県|沖縄県)[^\n]{4,55}/);
     const address = addrMatch ? addrMatch[0].replace(/TEL.*$/i, '').replace(/営業時間.*$/, '').trim() : '';
-    const phone = txt.match(/0\d{1,4}-\d{1,4}-\d{3,4}/)?.[0] || '';
+    const phone = txt.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/)?.[0] || '';
     const fullUrl = href.startsWith('http') ? href : `https://www.jojoen.co.jp${href.startsWith('/') ? '' : '/'}${href}`;
     rawItems.push({ href, name, address, phone, fullUrl });
   });
@@ -160,7 +161,7 @@ async function crawlJojoen() {
         const dTxt = cheerio.load(dHtml)('body').text().replace(/\s+/g, ' ');
         const m = dTxt.match(/(?:〒\d{3}-\d{4}\s*)?(?:東京都|大阪府|京都府|北海道|神奈川県|埼玉県|千葉県|愛知県|兵庫県|福岡県|広島県|宮城県|石川県|沖縄県)[^\n]{5,55}/);
         if (m) address = m[0].replace(/TEL.*$/i, '').replace(/アクセス.*$/, '').replace(/営業時間.*$/, '').trim();
-        if (!phone) phone = dTxt.match(/0\d{1,4}-\d{1,4}-\d{3,4}/)?.[0] || '';
+        if (!phone) phone = dTxt.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/)?.[0] || '';
       } catch {
         // skip
       }
@@ -227,7 +228,7 @@ async function crawlKamukura() {
           href,
           title,
           address: addrMatch[0].replace(/TEL.*$/i, '').replace(/営業時間.*$/, '').trim(),
-          phone: txt.match(/0\d{1,4}-\d{1,4}-\d{3,4}/)?.[0] || ''
+          phone: txt.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/)?.[0] || ''
         });
       });
 
@@ -286,4 +287,6 @@ async function run() {
   });
 }
 
-run().catch(console.error);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  run().catch(console.error);
+}

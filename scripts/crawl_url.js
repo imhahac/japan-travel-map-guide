@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import http from 'http';
 import https from 'https';
 import dns from 'dns/promises';
@@ -231,7 +232,7 @@ async function scrapeUrl(url, category = '飯店', options = {}) {
   // 5. Phone
   let phone = schemaData?.telephone || '';
   if (!phone) {
-    const phoneMatch = $('body').text().match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
+    const phoneMatch = $('body').text().match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/);
     if (phoneMatch) phone = phoneMatch[0];
   }
 
@@ -412,7 +413,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

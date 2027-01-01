@@ -5,6 +5,9 @@ on:
     - cron: '0 */6 * * *' # Every 6 hours
   workflow_dispatch: # Allows manual run
 
+permissions:
+  contents: read
+
 concurrency:
   group: crawl-queue
   cancel-in-progress: false
@@ -15,10 +18,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node.js (Node 24)
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24'
 
@@ -27,7 +30,7 @@ jobs:
 
       - name: Run Queue Crawler
         env:
-          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL || vars.GAS_WEBHOOK_URL }}
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
         run: |
           if [ -n "$GAS_WEBHOOK_URL" ]; then

@@ -7,6 +7,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
@@ -342,7 +343,7 @@ export async function crawlMichelin(stationsList = [], options = {}) {
   return uniqueSpots;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_michelin.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const stationsPath = path.resolve('src/data/stations.json');
   const stationsList = fs.existsSync(stationsPath) ? JSON.parse(fs.readFileSync(stationsPath, 'utf8')) : [];
   crawlMichelin(stationsList).then(spots => {

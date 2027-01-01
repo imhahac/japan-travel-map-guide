@@ -1,7 +1,7 @@
 # 專案部署與維運手冊 (Deployment & Operations Manual)
 
 > **目標**：提供最詳盡、零猜測（零通靈）的部署與維運指南。依本手冊可完成 **GitHub Pages + Cloudflare Pages 雙軌網站部署**、Node 24 GitHub Actions 工作流、Google Apps Script (GAS) 同步、Playwright 雙端 E2E 驗證與全國爬蟲維運。  
-> **更新日期**：2026-12-26（Commit `30647d7`）
+> **更新日期**：2027-01-01
 
 ---
 
@@ -21,13 +21,13 @@
 - **目前版本**：`v0.5.0`（`vite.config.js` 建置時自動注入版本號、Git Build Hash 與台北時間並產出 `dist/version.json`，且於 `closeBundle()` 自動將實測編譯出的 `./assets/*` 路徑寫入 `dist/sw.js` `PRECACHE_ASSET_URLS`）
 - **前端核心**：React 19 + Vite 8 + MapLibre GL 6 + OpenFreeMap 3D 向量地圖 + PWA
 - **運行環境**：Node.js >= 20.x（GitHub Actions 全面使用 Node 24）
-- **品質檢驗**：Vitest 5（**53 份測試檔、`330 passed | 9 skipped`**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`, `tests/`, `e2e/` 共 `216` 檔，`scripts/_archive/` 排除）+ **Playwright E2E 雙專案（`desktop-chromium` + `mobile-chromium` `hasTouch: true`，共 `11 / 11 passed`，含 `320px/375px/768px` 無溢位與 `console.error` 斷言）**
-- **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）、`Permissions-Policy: microphone=(self)` 與 `X-Frame-Options: SAMEORIGIN`；Travel API Worker 另附 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`
+- **品質檢驗**：Vitest 5（**55 份測試檔、`347 passed | 9 skipped`**）+ Oxlint（`0 errors / 0 warnings`，涵蓋 `src/`, `workers/`, `gas/`, `scripts/`, `tests/`, `e2e/` 共 `226` 檔，`scripts/_archive/` 排除）+ **Playwright E2E 雙專案（`desktop-chromium` + `mobile-chromium` `hasTouch: true`，共 `12 / 12 passed`，含 `320px/375px/768px` 無溢位與 `console.error` 斷言）**
+- **安全標頭**：`public/_headers` 已設定 Strict `Content-Security-Policy`（`script-src 'self'`、`object-src 'none'`、`worker-src 'self' blob:`）、`Permissions-Policy: microphone=(self)` 與 `X-Frame-Options: SAMEORIGIN`；Travel API Worker 另附 `[[ratelimits]]` 分散式限流綁定（`API_RATE_LIMITER`）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`
 - **雙軌主機代管 + API Worker**：
-  - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 `cloudflare/wrangler-action@v4` 部署，套用 `public/_headers`）
+  - **Cloudflare Pages（Canonical 主站）**：`https://japan-travel-map-guide.pages.dev`（透過 SHA 鎖定之 `cloudflare/wrangler-action` 部署，套用 `public/_headers`）
   - **GitHub Pages（備援站點）**：`https://imhahac.github.io/japan-travel-map-guide/`
   - **Cloudflare Worker REST API & MCP**：`https://japan-travel-map-api.imhahac.workers.dev`（`10` 個 MCP 工具）
-- **安全與品質閘門**：全工作流採最小權限 `permissions: contents: read`、`sync_to_sheet.yml` 僅讀 Secret 並阻斷任意 Webhook、`audit_coords.yml` 以 `set -euo pipefail` 確保偏移自動開 Issue 警報；部署與同步前強制通過 `oxlint`、`audit_coords.js --strict`、`npm test` 與 Playwright E2E。
+- **安全與品質閘門**：全 **10 份工作流**全面鎖定不可變 Commit SHA 並採最小權限 `permissions: contents: read`、`sync_to_sheet.yml` 僅讀 Secret 並阻斷任意 Webhook、`deploy.yml` 以 `env:` 注入變數、`audit_coords.yml` 以 `set -euo pipefail` 確保偏移自動開 Issue 警報；部署與同步前強制通過 `oxlint`、`audit_coords.js --strict`、`npm test` 與 Playwright E2E。
 
 ---
 

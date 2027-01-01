@@ -7,6 +7,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 
 const DONKI_SEED_PATH = path.resolve('src/data/donki_full_seed.json');
 
@@ -119,7 +120,9 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  console.error('[Donki Geocoder] 發生錯誤:', err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(err => {
+    console.error('[Donki Geocoder] 發生錯誤:', err);
+    process.exit(1);
+  });
+}

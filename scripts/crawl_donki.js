@@ -7,6 +7,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { validateSpotsBatch } from './core/validator.js';
@@ -160,6 +161,6 @@ async function run() {
   }
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_donki.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(console.error);
 }

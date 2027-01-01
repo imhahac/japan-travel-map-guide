@@ -13,6 +13,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { validateSpotsBatch } from './core/validator.js';
@@ -163,8 +164,11 @@ export async function runApaCrawler() {
   fs.writeFileSync(outPath, JSON.stringify(uniqueSpots, null, 2), 'utf8');
   console.log(`💾 資料已成功儲存至: ${outPath}`);
 
-  // 若要求同步至 Google Sheet
+  // 若要求同步至 Google Sheet（依鐵律 #13 先確認驗證無錯誤）
   if (syncToSheet) {
+    if (validation.invalidCount > 0) {
+      throw new Error(`APA 資料驗證未通過 (${validation.invalidCount} 筆無效)，中止 Google Sheet 同步`);
+    }
     console.log('\n📡 開始執行 Google Sheet 同步...');
     const syncScript = path.resolve('scripts/sync_to_sheet.js');
     const { execFileSync } = await import('child_process');
@@ -179,6 +183,6 @@ export async function runApaCrawler() {
 }
 
 // Direct execution
-if (process.argv[1] && process.argv[1].endsWith('crawl_apa.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runApaCrawler().catch(console.error);
 }

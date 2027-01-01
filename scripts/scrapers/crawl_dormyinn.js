@@ -11,13 +11,13 @@
  * 內建防護：
  *   - 排除海外分館（韓國首爾 `gangnam`、`insadong` 等非日本 `〒` 地址或非日本國土經緯度）
  *   - 排除 `閉館` / `休業` / `開業予定` 等非現役門市
- *   - Google Maps Embed `!2d!3d` 與國土地理院 GSI API 雙重交叉比對
+ *   - 以國土地理院 GSI API 為主進行真實地番座標解析（嚴禁採信 Google Maps iframe `!2d!3d`）
  *   - `proximityThresholdMeters: 0` 保留相距極近之本館與 ANNEX 別館（例：札幌本館＋ANNEX）
  */
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
@@ -96,6 +96,7 @@ export function parseDormyDetailHtml(html = '', slug = '') {
     ? telAnchorMatch[2].replace(/^[（(]|[）)]$/g, '').trim()
     : '';
 
+  // 僅供 parseDormyDetailHtml 單元測試與異常診斷檢查，正式座標一律由 GSI/OSM 重新解析（嚴禁採信 iframe）
   const llMatch = str.match(/!2d([0-9.-]+)!3d([0-9.-]+)/);
   let embedLat = null;
   let embedLng = null;
@@ -174,29 +175,10 @@ export async function crawlDormyInn(stationsList = [], { verbose = true } = {}) 
     if (!verified || !isValidJpCoord(verified.lat, verified.lng)) return null;
     const { lat, lng, coordSource, coordPrecision } = verified;
     gsiFallbackCount += 1;
-    return { slug, detail, pageUrl, lat, lng, coordSource, coordPrecision, gsiCoord: verified };
+    return { slug, detail, pageUrl, lat, lng, coordSource, coordPrecision };
   });
 
   const candidates = resolved.filter(Boolean);
-  // 偵測不同館別共用完全相同經緯度（例：博多祇園與博多キャナルシティ前共用中點）並以既得 GSI 座標精準拆開
-  const coordBuckets = new Map();
-  for (const item of candidates) {
-    const key = `${item.lat.toFixed(5)},${item.lng.toFixed(5)}`;
-    if (!coordBuckets.has(key)) coordBuckets.set(key, []);
-    coordBuckets.get(key).push(item);
-  }
-  for (const group of coordBuckets.values()) {
-    if (group.length < 2) continue;
-    const distinctAddrs = new Set(group.map((x) => x.detail.address));
-    if (distinctAddrs.size < 2) continue;
-    for (const item of group) {
-      if (item.gsiCoord) {
-        item.lat = item.gsiCoord.lat;
-        item.lng = item.gsiCoord.lng;
-        gsiFallbackCount += 1;
-      }
-    }
-  }
 
   const nonNull = candidates.map(({ slug, detail, pageUrl, lat, lng }) => {
     // 嚴格對應 TRAVEL_FEATURES：依實測頁面結果賦予大浴場、天然溫泉、三溫暖與夜鳴きそば標籤
@@ -257,7 +239,7 @@ export async function crawlDormyInn(stationsList = [], { verbose = true } = {}) 
   return validSpots;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_dormyinn.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   (async () => {
     const stations = fs.existsSync(STATIONS_PATH) ? JSON.parse(fs.readFileSync(STATIONS_PATH, 'utf8')) : [];
     const spots = await crawlDormyInn(stations, { verbose: true });

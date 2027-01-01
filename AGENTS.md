@@ -35,3 +35,6 @@
 ## 工具契約與安全鐵律（API / MCP / Security）
 25. **共用工具 Schema（如 `mcpSchema.js`）為單一真實來源**，本機 `scripts/mcp_server.js` 與線上 Worker `/mcp` 工具清單必須完全一致，不得各自長出隱藏分支。
 26. **所有回傳網址與使用者輸入欄位（`bookingUrl` / `googleMapUrl` / `imageUrl` 等）只允許 `http(s)://`**，且 CSP / `public/_headers` 僅開放實際需要之最小權限（如 `microphone=(self)`）。
+
+## 交付與紀律鐵律（Execution Discipline）
+27. **發現任何問題、錯誤或技術債一律當下徹底處理，絕不推拖「留到下次」**；僅在缺乏外部憑證／權限或會造成破壞性風險時才停下明確回報。

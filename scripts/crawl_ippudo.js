@@ -6,6 +6,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { findNearestStation } from './core/geo.js';
 import { validateSpotsBatch } from './core/validator.js';
@@ -167,6 +168,6 @@ async function run() {
   console.log(`💾 成功儲存一風堂全日本 ${stores.length} 間門市至 ${outPath}`);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_ippudo.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(console.error);
 }

@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
@@ -265,18 +265,39 @@ export async function crawlLoftRaw(options = {}) {
       const $d = cheerio.load(dHtml);
       
       const shopTitle = $d('h1, .shopname, title').first().text().replace(/｜株式会社ロフト.*$/, '').trim() || item.name;
+      const shopIdM = item.url.match(/shop_id=(\d+)/);
+      if (!shopIdM) continue;
+      const shopId = shopIdM[1];
 
       let address = '';
-      $d('dd, p, td').each((_, el) => {
-        const txt = sanitizeAddressText($d(el).text());
-        if (
-          /^(〒\d{3}-\d{4}\s+)?(東京都|北海道|大阪府|京都府|神奈川県|千葉県|埼玉県|愛知県|福岡県|.*?[都道府県])/.test(txt) &&
-          !isGarbageAddress(txt) &&
-          /[0-9０-９]/.test(txt)
-        ) {
-          if (!address || txt.length < address.length) address = txt;
+      let hours = '';
+      let phone = '';
+      // 優先成對讀取 <dl><dt>住所／営業時間／電話番号</dt><dd>，杜絕抓到活動公告或交通文字
+      $d('dl dt').each((_, dt) => {
+        const label = $d(dt).text().trim();
+        const ddTxt = sanitizeAddressText($d(dt).next('dd').text());
+        if (!address && /住所|所在地/.test(label) && !isGarbageAddress(ddTxt) && /[0-9０-９]/.test(ddTxt)) {
+          address = ddTxt;
+        } else if (!hours && /営業時間/.test(label) && ddTxt.length <= 120) {
+          hours = ddTxt.slice(0, 80);
+        } else if (!phone && /電話|TEL/i.test(label)) {
+          const pm = ddTxt.match(/0[0-9０-９]{1,4}[-－−‐ー–—][0-9０-９]{1,4}[-－−‐ー–—][0-9０-９]{3,4}/);
+          if (pm) phone = pm[0];
         }
       });
+
+      if (!address) {
+        $d('dd, p, td').each((_, el) => {
+          const txt = sanitizeAddressText($d(el).text());
+          if (
+            /^(〒\d{3}-\d{4}\s+)?(東京都|北海道|大阪府|京都府|.{2,3}[県府])/.test(txt) &&
+            !isGarbageAddress(txt) &&
+            /[0-9０-９]/.test(txt)
+          ) {
+            if (!address || txt.length < address.length) address = txt;
+          }
+        });
+      }
 
       // 禁止使用 Google Maps iframe `!2d!3d` 與魔術常數 +0.0024；統一透過 GSI/OSM 嚴格驗證
       const verified = address
@@ -285,27 +306,26 @@ export async function crawlLoftRaw(options = {}) {
       const lat = verified?.lat ?? null;
       const lng = verified?.lng ?? null;
 
-      let hours = '';
-      $d('dd, p, td').each((_, el) => {
-        const txt = $d(el).text().trim();
-        if (/([0-9]{1,2}:[0-9]{2}\s*[～~-]\s*[0-9]{1,2}:[0-9]{2}|午前|午後)/.test(txt) && txt.length <= 80) {
-          hours = txt.slice(0, 60).replace(/\s+/g, ' ');
-          return false;
-        }
-      });
+      if (!hours) {
+        $d('dd, p, td').each((_, el) => {
+          const txt = $d(el).text().trim();
+          if (/([0-9]{1,2}:[0-9]{2}\s*[～~-]\s*[0-9]{1,2}:[0-9]{2}|午前|午後)/.test(txt) && txt.length <= 80) {
+            hours = txt.slice(0, 60).replace(/\s+/g, ' ');
+            return false;
+          }
+        });
+      }
 
-      let phone = '';
-      $d('dd, p, td').each((_, el) => {
-        const txt = $d(el).text().trim();
-        const pm = txt.match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
-        if (pm && txt.length <= 40) {
-          phone = pm[0];
-          return false;
-        }
-      });
-
-      const shopIdM = item.url.match(/shop_id=(\d+)/);
-      const shopId = shopIdM ? shopIdM[1] : Math.random().toString(36).slice(2, 7);
+      if (!phone) {
+        $d('dd, p, td').each((_, el) => {
+          const txt = $d(el).text().trim();
+          const pm = txt.match(/0[0-9０-９]{1,4}[-－−‐ー–—][0-9０-９]{1,4}[-－−‐ー–—][0-9０-９]{3,4}/);
+          if (pm && txt.length <= 40) {
+            phone = pm[0];
+            return false;
+          }
+        });
+      }
 
       if (lat && lng && address) {
         stores.push({
@@ -377,6 +397,6 @@ export async function run() {
   console.log(`[LOFT Scraper] ✅ 已儲存 ${spots.length} 筆門市資料至 ${outputPath}`);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_loft.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(console.error);
 }

@@ -12,7 +12,7 @@
 - **遠端 MCP 端點**：`POST https://japan-travel-map-api.imhahac.workers.dev/mcp`
 
 位於 [`workers/travel-api/`](file:///workspaces/japan-travel-map-guide/workers/travel-api/)，採用 **`api_grid` 迷你分片（`789` 格，最大 `379.7 KB`）+ Isolate 記憶體快取 + `cf.cacheTtl`**，避開 Cloudflare Worker 免費版 `10ms` CPU 上限與 `caches.default` 子網域限制。
-已內建安全與快取防護：長度常數時間 Bearer Token 比對、串流 UTF-8 **`32 KB`** Request Body 上限（超額回 `413`）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、唯讀 GET 端點 `Cache-Control: public, max-age=300, s-maxage=3600`、`X-Data-Version` 回應標頭與去敏 `500` 錯誤處理；`api_grid` 已同步輸出 `status`、`statusNote`、`features`、`region`、`googlePlaceId`。
+已內建安全與快取防護：長度常數時間 Bearer Token 比對、Cloudflare `[[ratelimits]]` 分散式限流綁定（`API_RATE_LIMITER`，每 IP 60 秒 60 次；無綁定環境自動降級為 Isolate 記憶體限流）、串流 UTF-8 **`32 KB`** Request Body 上限（超額回 `413`）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、唯讀 GET 端點 `Cache-Control: public, max-age=300, s-maxage=3600`、`X-Data-Version` 回應標頭與去敏 `500` 錯誤處理；`api_grid` 已同步輸出 `status`、`statusNote`、`features`、`region`、`googlePlaceId`。
 
 ### 自動部署與 CI 驗證方式
 已設定 GitHub Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），推送至 `main` 且變更涵蓋 `workers/travel-api/**`、`src/utils/core/**`、`src/constants/taxFreeGuide.js` 或其傳遞依賴模組時，會自動執行 [`.github/workflows/deploy_travel_api.yml`](file:///workspaces/japan-travel-map-guide/.github/workflows/deploy_travel_api.yml)（依序跑 `npm ci` → `oxlint` → `travel_api_mcp` / `mcp_server_stdio` / `data_parity` Vitest → Wrangler 部署 → 部署後 `/api/v1/health` 冒煙檢查）。

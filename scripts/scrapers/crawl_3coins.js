@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import {
   fetchWithRetry,
   formatSpotRecord,
@@ -384,6 +384,6 @@ export async function run() {
   console.log(`[3COINS Scraper] ✅ 已儲存 ${spots.length} 筆門市資料至 ${outputPath}`);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_3coins.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(console.error);
 }

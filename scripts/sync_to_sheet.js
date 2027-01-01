@@ -11,6 +11,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import {
   OSM_CACHE_PATH,
@@ -362,7 +363,7 @@ export async function runSync(options = {}) {
   return results;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('sync_to_sheet.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runSync().catch(err => {
     console.error(err);
     process.exit(1);

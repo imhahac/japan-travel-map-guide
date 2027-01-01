@@ -1,7 +1,7 @@
 # 系統架構與演算法規格手冊 (Architecture & Algorithm Specification)
 
-> **版本**：`v0.5.0`（`31,601` 筆驗證地標、`998` 座權威物理車站、`seed_hotel` 假車站數 `0`、`33` 座台灣直飛機場、8 大區離線資料包與 SW 快取保護、統一 `geocoder.js` 支援全 47 都道府縣特殊市名＋`audit_coords.js` CI 硬閘門、Policy A+ 零第三方 CDN 圖片熱連結、WCAG AA 亮暗雙主題）  
-> **更新日期**：2026-12-26（Commit `30647d7`）  
+> **版本**：`v0.5.0`（`31,601` 筆驗證地標、`998` 座權威物理車站、`seed_hotel` 假車站數 `0`、`33` 座台灣直飛機場、8 大區離線資料包與 SW 快取保護、統一 `geocoder.js`＋`pathToFileURL` CLI 守護＋`audit_coords.js` CI 硬閘門、Policy A+ 零第三方 CDN 圖片熱連結、WCAG AA 亮暗雙主題、全 10 份工作流 SHA 鎖定與 `[[ratelimits]]` 分散式限流）  
+> **更新日期**：2027-01-01  
 > **維護人員**：`imhahac`
 
 ---

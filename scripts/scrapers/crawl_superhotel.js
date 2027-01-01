@@ -14,7 +14,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import {
   fetchWithRetry,
   formatSpotRecord,
@@ -189,7 +189,7 @@ export function parseSuperHotelDetailHtml(html = '') {
     if (zipM) out.postalCode = zipM[1];
   }
   if (!out.telephone) {
-    const telM = String(html || '').match(/href=["']tel:\s*(0\d{1,4}-\d{1,4}-\d{3,4}|0\d{9,10})/i);
+    const telM = String(html || '').match(/href=["']tel:\s*(0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}|0\d{9,10})/i);
     if (telM) out.telephone = formatJapanesePhone(telM[1]);
   } else {
     out.telephone = formatJapanesePhone(out.telephone);
@@ -303,7 +303,7 @@ export async function crawlSuperHotel(stationsList = [], { verbose = true } = {}
   return validSpots;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_superhotel.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   (async () => {
     const stations = fs.existsSync(STATIONS_PATH) ? JSON.parse(fs.readFileSync(STATIONS_PATH, 'utf8')) : [];
     const spots = await crawlSuperHotel(stations, { verbose: true });

@@ -8,6 +8,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { BIC_CAMERA_SEED } from './electronics.js';
@@ -119,7 +120,7 @@ export async function crawlBicCameraLive(stationsList = [], options = {}) {
           const coord = await geocodeBicAddressWithGsi(address);
           if (!coord) return;
 
-          const phoneMatch = bodyText.match(/0\d{1,4}-\d{1,4}-\d{4}/);
+          const phoneMatch = bodyText.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{4}/);
           const code = relPath.match(/shop(\d+)\.jsp/)?.[1] || `${Date.now()}`;
           const spot = formatSpotRecord({
             id: `shopping-bic-live-${code}`,
@@ -161,7 +162,7 @@ async function run() {
   process.exit(0);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_bic_camera.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(err => {
     console.error(err);
     process.exit(1);

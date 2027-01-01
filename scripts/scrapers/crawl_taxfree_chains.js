@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import * as cheerio from 'cheerio';
 import {
   fetchWithRetry,
@@ -250,7 +250,7 @@ export function extractPostalAndAddr(html) {
       postal = dtText.match(/〒\d{3}-\d{4}/)[0];
       addr = ddText;
     } else if (/電話番号/.test(dtText) && ddText && !phone) {
-      const pm = rawDd.match(/0\d{1,4}-\d{1,4}-\d{3,4}/);
+      const pm = rawDd.match(/0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4}/);
       if (pm) phone = pm[0];
     }
   });
@@ -266,7 +266,7 @@ export function extractPostalAndAddr(html) {
       }
     }
     if (!phone) {
-      const pm = bodyTxt.match(/(?:電話番号|TEL)\s*[:：]?\s*(0\d{1,4}-\d{1,4}-\d{3,4})/i);
+      const pm = bodyTxt.match(/(?:電話番号|TEL)\s*[:：]?\s*(0\d{1,4}[-－−‐ー–—]\d{1,4}[-－−‐ー–—]\d{3,4})/i);
       if (pm) phone = pm[1];
     }
   }
@@ -533,7 +533,7 @@ export async function crawlXebio(stationsList = [], { verbose = true } = {}) {
 
     const $ = cheerio.load(html);
     const domPhone = $('a[href^="tel:"]').first().text().replace(/\s+/g, '').trim();
-    if (/^0\d{1,4}-?\d{1,4}-?\d{3,4}$/.test(domPhone)) {
+    if (/^0\d{1,4}[-－−‐ー–—]?\d{1,4}[-－−‐ー–—]?\d{3,4}$/.test(domPhone)) {
       phone = domPhone;
     }
 
@@ -897,7 +897,7 @@ export async function crawlAllTaxFreeChains({ write = true, verbose = true, targ
   return uniqueSpots;
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const targetArg = process.argv.find((a) => a.startsWith('--only='));
   const targetBrands = targetArg ? targetArg.replace('--only=', '').split(',').filter(Boolean) : null;

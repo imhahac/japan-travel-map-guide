@@ -1,6 +1,6 @@
 # 🗾 日本在地生活圈與全國門市導覽地圖 (Japan Travel Map Guide)
 
-> **版本：`v0.5.0`**（2027-01-01 最新更新：**3 角度深度審查全面修復**（深色模式隱形變數修復、`offlinePacks` 修正 8 分片並防 SW 誤刪、`sync_to_sheet.yml` 移除 Secret 外洩風險、`audit_coords.yml` 加 `pipefail` 防漏報、修復 `geocoder.js` 1,161 筆內含都/府/道/県城市與 113 筆雙市名、`validator.js` 漢字數字十位數修正、清除 6 筆繁簡重複都道府縣、防禦 `externalImport` 掉欄位與假成功）、全站 **`31,601`** 筆地標 / **`998`** 座權威車站）
+> **版本：`v0.5.0`**（2027-01-01 最新更新：**低優先度技術債全面清零 & `AGENTS.md` 第 27 條鐵律**（全 10 份 GitHub Actions 鎖定不可變 Commit SHA 與最小權限、`workers/travel-api` 啟用 Cloudflare `[[ratelimits]]` 分散式限流綁定、47 支爬蟲／腳本全面統一 `pathToFileURL` CLI 守護、Unicode 破折號電話正則補齊、`crawl_loft.js` `<dl><dt>/<dd>` 結構化解析、`crawl_toyoko.js` / `crawl_apa.js` 同步前驗證守門、`crawl_dormyinn.js` / `crawl_matsufuji.js` 死碼清理）、全站 **`31,601`** 筆地標 / **`998`** 座權威車站）
 >
 > **專為赴日自由行旅人打造的「車站生活圈 × 美食評選 × 2026/11 新制退稅實戰 PWA 導覽地圖」**。搭載 **MapLibre GL 6 + OpenFreeMap 60fps 3D 向量地圖引擎**（含 WebGL context lost 恢復、離線列島＋車站輪廓向量備援、Strict CSP 無行內腳本）、8 大區按需分片＋`search_lite.json` v2 字典壓縮極速載入、**2026/11 日本事後退稅攻略中心與獨立「退稅收據紀錄本」**、**即時免費匯率 API（含來源標示）**、**英文／羅馬拼音模糊搜尋**、**三態日本時間 (JST) 即時營業狀態**、**「深夜／雨天／機場快線」一鍵情境快篩**、**100% 離線日語指差溝通卡（含發音）**、**飯店 7 維生活圈雷達與 PK 比較**、**多日行程 Day 1～14 排程與每日行程分享 PNG 卡**，以及 **Cloudflare Worker REST API + MCP 10 大工具**。
 >
@@ -10,17 +10,17 @@
 ![Frontend](https://img.shields.io/badge/Frontend-Vite%208%20%2B%20React%2019%20%2B%20PWA-blue?style=flat-square)
 ![Map Engine](https://img.shields.io/badge/Map-MapLibre%20GL%206%20%2B%20OpenFreeMap%203D-green?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-8%20Shards%20%2B%20789%20API%20Grid-amber?style=flat-square)
-![Data Volume](https://img.shields.io/badge/Verified%20Spots-31%2C615-orange?style=flat-square)
+![Data Volume](https://img.shields.io/badge/Verified%20Spots-31%2C601-orange?style=flat-square)
 ![Hubs](https://img.shields.io/badge/Hubs-998%20Stations%20%2B%2033%20Airports-red?style=flat-square)
-![Vitest](https://img.shields.io/badge/Vitest-53%20Files%20%2F%20330%20Passed-brightgreen?style=flat-square)
-![Playwright](https://img.shields.io/badge/Playwright%20E2E-11%2F11%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
+![Vitest](https://img.shields.io/badge/Vitest-55%20Files%20%2F%20347%20Passed-brightgreen?style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright%20E2E-12%2F12%20Desktop%20%26%20Mobile-brightgreen?style=flat-square)
 ![Lint](https://img.shields.io/badge/Oxlint-0%20Errors%20%2F%200%20Warnings-brightgreen?style=flat-square)
 
 ---
 
 ## 📚 專案技術與維運文檔
 
-- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 最新：全專案座標偏移根治、商業級品質閘門、`AGENTS.md` 26 條鐵律、P0+P1 離線資料包／外部匯入／法律聲明／座標信心徽章、**998 座權威車站**、**31,601 筆**地標）。
+- 📝 **[版本升級紀錄 (docs/changelog.md)](docs/changelog.md)**：完整版本演進（v0.1.0 → `v0.5.0` 最新：全專案座標偏移根治、商業級品質閘門、`AGENTS.md` **27 條鐵律**、全工作流 SHA 鎖定與分散式限流、P0+P1 離線資料包／外部匯入／法律聲明／座標信心徽章、**998 座權威車站**、**31,601 筆**地標）。
 - 🏛️ **[系統架構與演算法規格手冊 (docs/architecture.md)](docs/architecture.md)**：模組化 React Hooks/元件/15 支 CSS 分層、共用純核心 `src/utils/core/`、`api_grid` 789 格、7 維生活圈雷達與 CSP/Offline Fallback 設計。
 - 🔌 **[REST API 與 MCP 串接指南 (docs/api_and_mcp_guide.md)](docs/api_and_mcp_guide.md)**：Cloudflare Worker 免費唯讀 REST API、Streamable HTTP `/mcp` 與本機 `stdio` MCP Server（10 工具＋3 Resources）。
 - 📖 **[部署與維運手冊 (docs/deployment.md)](docs/deployment.md)**：Cloudflare Pages 主站＋GitHub Pages 備援雙軌部署、8 條 GitHub Actions 工作流、Node 24 CI/CD 與 Playwright 11/11 E2E。

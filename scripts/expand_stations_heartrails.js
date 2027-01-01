@@ -14,6 +14,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import { calculateDistance } from './core/geo.js';
 import { normalizeStationName, PRECISE_STATION_COORDS } from './core/station_anchors.js';
 import { normalizePrefecture, normalizeRegion } from '../src/utils/search.js';
@@ -155,7 +156,9 @@ async function main() {
   console.log(`✅ [HeartRails] 完成！共新增 ${added} 座高密度未綁定聚落實體車站 → station_coords_master.json 總計 ${Object.keys(master).length} 座`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

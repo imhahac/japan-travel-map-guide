@@ -9,7 +9,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import * as cheerio from 'cheerio';
 import { formatSpotRecord } from './crawler_utils.js';
 import { validateSpot, validateSpotsBatch, JAPAN_BOUNDS } from '../core/validator.js';
@@ -122,7 +122,7 @@ export function buildAlpenSeed({
   return uniqueSpots;
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   buildAlpenSeed({ verbose: true });
 }

@@ -8,6 +8,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { JAPAN_PREFECTURES, fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
@@ -124,7 +125,7 @@ async function run() {
   process.exit(0);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_sukiya.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(err => {
     console.error(err);
     process.exit(1);

@@ -9,6 +9,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
@@ -322,7 +323,7 @@ export async function crawlSyabuyo(stations = [], options = {}) {
 }
 
 // 直接執行腳本時產出種子資料
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const stationsFile = path.resolve('src/data/stations.json');
   let stations = [];
   if (fs.existsSync(stationsFile)) {

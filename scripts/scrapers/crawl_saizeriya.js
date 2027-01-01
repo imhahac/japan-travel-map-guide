@@ -8,6 +8,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress, tokyoDatumToWgs84 } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -103,6 +104,6 @@ async function runStandalone() {
   console.log(`💾 薩莉亞種子資料已寫入 ${outPath} (${spots.length} 筆)`);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_saizeriya.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runStandalone().catch(console.error);
 }

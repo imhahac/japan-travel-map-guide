@@ -11,6 +11,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { calculateDistance } from './core/geo.js';
 import {
@@ -259,7 +260,7 @@ export async function runOsmEnrichment({
   };
 }
 
-if (process.argv[1] && process.argv[1].endsWith('enrich_from_osm.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const limitArg = args.find((a) => a.startsWith('--limit-tiles='));
   const catsArg = args.find((a) => a.startsWith('--categories='));

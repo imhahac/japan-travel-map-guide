@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { findNearestStation as _findNearestStation } from './core/geo.js';
 import { validateSpotsBatch } from './core/validator.js';
@@ -148,6 +149,6 @@ export async function crawlAllApaHotels() {
   return uniqueSpots;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_all_apa.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   crawlAllApaHotels().catch(console.error);
 }

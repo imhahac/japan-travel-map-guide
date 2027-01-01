@@ -4,7 +4,21 @@
 
 ---
 
-## [v0.5.0] - 2027-01-01（最新：3 角度深度審查全面修復 — 資安／深色模式無障礙／離線包／地理編碼／CI 防漏報）
+## [v0.5.0] - 2027-01-01（最新：技術債全面清零＋`AGENTS.md` 第 27 條鐵律＋全工作流 SHA 鎖定＋分散式限流＋爬蟲結構化強化）
+
+### Governance & CI/CD Supply-Chain Security
+- **[AGENTS.md](file:///workspaces/japan-travel-map-guide/AGENTS.md)**：新增 **鐵律 #27**（發現任何問題、錯誤或技術債一律當下徹底處理，絕不推拖「留到下次」）。
+- **全 10 份 GitHub Actions 工作流（`.github/workflows/*.yml`）**：所有第三方 Action 標籤全面鎖定至經 GitHub API 驗證之不可變 Commit SHA；補齊 `crawl_queue.yml`、`crawl_url.yml`、`deploy_travel_api.yml`、`deploy_worker.yml` 最小權限 `permissions: contents: read`；全面移除 `|| vars.GAS_WEBHOOK_URL` 備援；`deploy.yml` 改以 `env:` 傳遞 `DEPLOY_BRANCH` / `DEPLOY_SHA`；`crawl_tabelog.yml` 驗證升級為 `audit_coords.js --strict && npm test`。
+- **[workers/travel-api/wrangler.toml](file:///workspaces/japan-travel-map-guide/workers/travel-api/wrangler.toml)**：啟用 Cloudflare `[[ratelimits]]` 分散式限流綁定（`API_RATE_LIMITER`，`namespace_id = "1001"`，每 60 秒 60 次）。
+
+### Scrapers & Code Debt Cleanup
+- **CLI 進入點全面標準化（47 支腳本）**：統一使用 `process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href`，並補齊原本無守護的 6 支腳本（`crawl_url.js`、`datagenerate.js`、`sync_station_coords.js`、`expand_stations_heartrails.js`、`crawl_phase4_dining.js`、`geocode_donki_full.js`）。
+- **[scripts/scrapers/crawl_loft.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawl_loft.js)**：改採 `<dl><dt>/<dd>` 配對解析 `住所` / `営業時間` / `電話番号`，支援 Unicode 破折號並移除 `Math.random()` 假 ID 退路。
+- **[scripts/crawl_toyoko.js](file:///workspaces/japan-travel-map-guide/scripts/crawl_toyoko.js) / [scripts/crawl_apa.js](file:///workspaces/japan-travel-map-guide/scripts/crawl_apa.js)**：移除硬編碼 OGP 圖片退路與未使用變數，並補齊 `validateSpotsBatch` 匯入與 `--sync` 前驗證阻斷。
+- **[scripts/scrapers/crawl_dormyinn.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawl_dormyinn.js) / [scripts/scrapers/crawl_matsufuji.js](file:///workspaces/japan-travel-map-guide/scripts/scrapers/crawl_matsufuji.js)**：移除冗餘 `coordBuckets` 分桶迴圈、死碼 `geocodeAddressGSI`、未使用 `offsetAdjusted`、過時 `+0.0024` 註解與 `Math.random()` 假 ID。
+- **Unicode 破折號電話正則補齊**：升級 `crawl_superhotel.js`、`crawl_url.js`、`crawl_bic_camera.js`、`crawl_taxfree_chains.js`、`crawl_phase4_dining.js` 支援全形／Unicode 減號（`[-－−‐ー–—]`）。
+
+## [v0.5.0] - 2027-01-01（3 角度深度審查全面修復 — 資安／深色模式無障礙／離線包／地理編碼／CI 防漏報）
 
 ### Security & CI/CD
 - **[sync_to_sheet.yml](file:///workspaces/japan-travel-map-guide/.github/workflows/sync_to_sheet.yml)**：移除可覆蓋 `GAS_WEBHOOK_URL` 造成 `WEBHOOK_SECRET` 外洩的 `inputs.gas_webhook_url` 輸入、加上 `permissions: contents: read`、嚴格白名單驗證 `https://script.google.com/macros/s/*` 並於同步前執行 `audit_coords.js --strict`。

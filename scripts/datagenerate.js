@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import crypto from 'crypto';
 import csv from 'csv-parser';
 import { Readable } from 'stream';
@@ -818,7 +819,9 @@ async function generate() {
   - Station Master: ${stationMasterOut}`);
 }
 
-generate().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  generate().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

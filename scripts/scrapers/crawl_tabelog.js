@@ -19,6 +19,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
@@ -1013,7 +1014,7 @@ export async function runTabelogCrawl({
   };
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_tabelog.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const modeArg = args.find((a) => a.startsWith('--mode='));
   const presetArg = args.find((a) => a.startsWith('--preset='));

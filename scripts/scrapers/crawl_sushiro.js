@@ -7,6 +7,7 @@
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { fetchWithRetry, formatSpotRecord, detectPrefectureFromAddress } from './crawler_utils.js';
 import { deduplicateSpots } from '../core/dedupe.js';
@@ -139,7 +140,7 @@ async function run() {
   process.exit(0);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_sushiro.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(err => {
     console.error(err);
     process.exit(1);

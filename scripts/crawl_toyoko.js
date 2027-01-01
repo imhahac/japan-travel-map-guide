@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { validateSpotsBatch } from './core/validator.js';
 
 const HAS_JA_TEXT = /[\u3040-\u30ff\u4e00-\u9faf]/;
 
@@ -189,10 +190,6 @@ async function run() {
       if (walkTime <= 3) tags.push('車站步行3分內');
       if (detail?.isOmotenasi) tags.push('安心認證');
 
-      const images = Array.isArray(detail?.hotelImages) && detail.hotelImages.length > 0
-        ? detail.hotelImages.slice(0, 5)
-        : ['https://www.toyoko-inn.com/images/ogp/ogp_default.png'];
-
       const lat = Number(detail?.geo?.lat);
       const lng = Number(detail?.geo?.lng);
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || !lat || !lng) {
@@ -220,8 +217,8 @@ async function run() {
         phone: h.phoneNumber || detail?.phoneNumber || '',
         bookingUrl: `https://www.toyoko-inn.com/china/search/detail/${h.hotelCode}/`,
         googleMapUrl: h.googleMapUrl || `https://maps.google.com/?q=${lat},${lng}`,
-        imageUrl: images[0],
-        images: images,
+        imageUrl: '',
+        images: [],
         tags: tags.join(', '),
         notes: `東橫 INN 連鎖飯店，提供免費自助早餐與便利交通。`
       };
@@ -245,6 +242,10 @@ async function run() {
   const shouldSync = process.argv.includes('--sync');
   const GAS_WEBHOOK_URL = process.env.GAS_WEBHOOK_URL;
   if (shouldSync && GAS_WEBHOOK_URL) {
+    const check = validateSpotsBatch(finalHotels);
+    if (check.invalidCount > 0) {
+      throw new Error(`Refusing to sync invalid Toyoko Inn records (${check.invalidCount} invalid)`);
+    }
     console.log(`\n☁️ 偵測到 --sync 與 GAS_WEBHOOK_URL，全自動推送至 Google Sheet [飯店] 分頁...`);
     const batchSize = 50;
     for (let i = 0; i < finalHotels.length; i += batchSize) {

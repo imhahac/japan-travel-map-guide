@@ -1,6 +1,6 @@
 # Google Maps 雙無上限免費整合與安全隔離設定指南 ($0 Embed + Place ID)
 
-> **適用版本**：`v0.5.0`（2027-01-01 最新修訂，已納入嚴格 CSP `frame-src` 白名單、全站 **`31,601` 筆**規模、Policy A+ 零第三方圖片熱連結、Tabelog `4,482` 筆、Google Maps URL 網域白名單匯入驗證與嚴禁 `!2d!3d` 座標直用之防錯規範）
+> **適用版本**：`v0.5.0`（2027-01-01 最新修訂，已納入嚴格 CSP `frame-src` 白名單、全站 **`31,601` 筆**規模、Policy A+ 零第三方圖片熱連結、Tabelog `4,482` 筆、Google Maps URL 網域白名單匯入驗證、`pathToFileURL` CLI 守護與嚴禁 `!2d!3d` 座標直用之防錯規範）
 >
 > **核心原則**：前端底圖永久維持 **`MapLibre GL 6 + OpenFreeMap 3D + 日本國土地理院 (GSI)`**；透過 Google Maps Platform 中兩項 **No-Cost / Unlimited（$0 無次數上限）** 服務補強站內 360° 街景預覽與精準商家卡：
 > 1. **`Maps Embed API`**：無限免費嵌入 `360° 街頭實景 (streetview)` 與 `官方商家卡 (place)`。

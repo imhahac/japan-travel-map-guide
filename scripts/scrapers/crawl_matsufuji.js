@@ -10,12 +10,12 @@
  * 實為 Google Maps 桌面版包含 400px 側邊欄時之「視窗中心 (Viewport Center)」，
  * 造成所有門市原始抓取座標系統性向西偏移約 220 公尺 (Δlng ≈ -0.0024°)。
  * 本模組全面實施雙軌精準校準：
- * 1. 六厘舎官方旗艦店：直接套用實體驗證之黃金實體坐標 (WGS84) 與直通改札資訊。
- * 2. 舎鈴門市：以官方門市地址串接日本國土地理院 (GSI) 官方 AddressSearch API 獲取地番街廓坐標，
- *    API 離線或未匹配時自動進行反向視窗中心向量補正 (+0.0024° lng)，杜絕任何圖釘或生活圈錯位！
+ * 1. 六厘舎官方旗艦店：若 GSI/OSM 未命中則退回實體驗證之黃金實體坐標 (WGS84) 與直通改札資訊。
+ * 2. 舎鈴門市：以官方門市地址透過統一 Geocoder (GSI/OSM) 驗證取得街廓坐標，查無可信座標一律跳過（禁止 +0.0024 硬補）。
  */
 
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import { fetchWithRetry, formatSpotRecord } from './crawler_utils.js';
 import { validateSpotsBatch } from '../core/validator.js';
@@ -158,35 +158,6 @@ export const ROKURINSHA_BENCHMARK = [
     tags: ['羽田機場國際線', '24小時營業', '搭機必吃美食', '濃厚沾麵']
   }
 ];
-
-// 日本國土地理院 (GSI) 官方地址定位器
-export async function geocodeAddressGSI(address) {
-  if (!address) return null;
-  const clean = address
-    .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-    .replace(/(\d+[-－]\d+[-－]\d+).*$/, '$1')
-    .replace(/(\d+[-－]\d+).*$/, '$1')
-    .replace(/\s+/g, '')
-    .trim();
-
-  const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(clean)}`;
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0 && data[0].geometry?.coordinates) {
-        return {
-          lng: Number(data[0].geometry.coordinates[0].toFixed(6)),
-          lat: Number(data[0].geometry.coordinates[1].toFixed(6)),
-          matchLevel: data[0].properties?.title
-        };
-      }
-    }
-  } catch {
-    // 忽略逾時或網路錯誤，回退至視窗中心補正
-  }
-  return null;
-}
 
 // Nuxt 3 devalue payload recursive resolver
 function resolveNuxtDevalue(val, parsed, seen = new Map()) {
@@ -344,7 +315,6 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
   const formattedSpots = [];
   let goldenCount = 0;
   let gsiCount = 0;
-  let offsetAdjusted = 0;
 
   for (const store of rawStores) {
     const isRokurinsha = store.brand === '六厘舎';
@@ -392,8 +362,13 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
       stationLine = golden.stationLine;
     }
 
+    if (!store.rawId) {
+      if (verbose) console.warn(`⚠️ [松富士食品] 略過缺少 rawId 的門市: ${store.name}`);
+      continue;
+    }
+
     const spot = formatSpotRecord({
-      id: `dining-${store.rawId || (store.brand === '六厘舎' ? 'rokurinsha' : 'sharin') + '-' + Math.random().toString(36).substr(2, 6)}`,
+      id: `dining-${store.rawId}`,
       category: '美食餐廳',
       subcategory: '拉麵',
       brand: store.brand,
@@ -433,7 +408,6 @@ export async function crawlMatsufuji(stationsList = [], options = {}) {
     console.log(`✅ [松富士食品] 校準建置完成: 共 ${uniqueSpots.length} 間門市 (六厘舎: ${rCount}, 舎鈴: ${sCount})`);
     console.log(`   - 六厘舎黃金校準: ${goldenCount} 間`);
     console.log(`   - 國土地理院 GSI 街廓校準: ${gsiCount} 間`);
-    console.log(`   - 視窗中心反向偏置補償: ${offsetAdjusted} 間`);
     console.log(`   - 去重: ${duplicateCount} 筆，格式校驗通過: ${validation.validCount} 間`);
   }
 
@@ -458,6 +432,6 @@ async function runStandalone() {
   console.log(`💾 松富士食品 (六厘舎/舎鈴) 校準後種子資料已寫入 ${outPath} (${spots.length} 筆)`);
 }
 
-if (process.argv[1] && process.argv[1].endsWith('crawl_matsufuji.js')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runStandalone().catch(console.error);
 }
